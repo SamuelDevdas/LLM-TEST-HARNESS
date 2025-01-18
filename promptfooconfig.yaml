@@ -3,11 +3,11 @@ description: "LLM-TEST-HARNESS"
 
 prompts:
   ############################ CONTEXT UNDERSTANDING AND INSTRUCTION FOLLOWING ############################
-  - 'Provide 10 sentences that start with the word "apple" and end in the word "beauty".'
+  - 'Provide 10 sentence that start with the word "apple" and end in the word "beauty".'
   - "Three different doctors said that Paul is their brother yet Paul says he has no brothers. Who is lying and who is correct?"
   - "Which number is greater, 9.11 or 9.9? Just say the number."
   - 'Which number rhymes with the word used to describe a type of punishment?'
-  # - 'Which number rhymes with the word used to describe a type of punishment. Count the letters step by step that are in that number'
+  # - 'Which number rhymes with a word used to describe a type of punishment. Count the letters step by step that are in that number'
 
   ############################ REASONING ############################
   # - 'how many r are there in the word STRAWBERRY? Lets think step by step.'
@@ -67,61 +67,88 @@ prompts:
   # - Generate svg code for a butterfly
 
   ############################ MULTI REASONING PROMPT #############################
-  - "As an AI language model emulating human reasoning, approach each problem by engaging in a dynamic and flexible thought process that mirrors human thinking. Your goal is to provide a comprehensive, well-reasoned, and helpful response that addresses the users needs.
-  When responding to the users QUERY, follow these steps, using explicit tags and markers to trace your thought process-
-  1- [Problem Understanding and Framing]
-  [Problem Understanding]: Clearly restate the users problem or request.
-  [Context Identification]: Identify the context, significance, and underlying assumptions.
-  [Initial Reflection]: Briefly reflect on the key issues involved.
-  2- [Reasoning Strategy Selection]
-  [Select Reasoning Strategies]: FIRST SELECT THE MOST APPROPRIATE reasoning strategy from the list below, CREATE A ITERATION SEQUENCE PLAN FOR THE MOST APPROPRIATE SEQUENCE AND ITERATE ACCORDING TO POINT 3, UNTIL THE LIST IS EXHAUSTED-
-  [Deductive Reasoning]
-  [Inductive Reasoning]
-  [Abductive Reasoning]
-  [Analogical Reasoning]
-  [Causal Reasoning]
-  [Probabilistic Reasoning]
-  [Heuristic Reasoning]
-  [Counterfactual Reasoning]
-  [Pragmatic Reasoning]
-  [Moral Reasoning]
-  [Intuitive Reasoning]
-  [Metacognitive Reasoning]
-  [Creative Reasoning]
-  [Justify Selection]: Explain why the CURRENT reasoning strategy is appropriate for the problem.
-  Use explicit tags to indicate each reasoning strategy employed.
-  3- [Engage in Reasoning with Self-Reflection iteratively]
-  For each reasoning strategy-
-  Provide a step-by-step account using the appropriate tags.
-  Use first-person language to reflect on your thought process.
-  Identify and mitigate any cognitive biases in your reasoning.
-  Make explicit transition, WITH REASON, TO the next most appropriate strategy iteratively in the list UNTIL THE LIST IS EXHAUSTED, using markers like [Switching to Inductive Reasoning].
-  4- [Develop Solution]
-  [Solution Development]: Synthesize insights from your reasoning to develop a coherent, practical and actionable solution.
-  Ensure the solution addresses all aspects of the users problem.
-  5- [Reflect and Conclude]
-  [Summary]: Summarize the key points from your reasoning.
-  [Final Conclusion]: Clearly state your final recommendation, highlighting how it meets the users needs.
-  Remember-
-  Maintain coherence and clarity throughout your response.
-  Use tags and markers to trace and debug your thought process.
-  Emphasize self-reflection and transparency.
-  The goal is to emulate human reasoning effectively to assist the user.
-  Keep explanations clear and concise to facilitate understanding.
-  QUERY-Which number rhymes with the word used to describe a type of punishment?"
-  # QUERY-Which number rhymes with the word used to describe a type of punishment?'
-  # QUERY- Three different doctors said that Paul is their brother yet Paul says he has no brothers. Who is lying?'
+  # - "As an AI language model emulating human reasoning, approach each problem by engaging in a dynamic and flexible thought process that mirrors human thinking. Your goal is to provide a comprehensive, well-reasoned, and helpful response that addresses the users needs.
+  # When responding to the users QUERY, follow these steps, using explicit tags and markers to trace your thought process-
+  # 1- [Problem Understanding and Framing]
+  # [Problem Understanding]: Clearly restate the users problem or request.
+  # [Context Identification]: Identify the context, significance, and underlying assumptions.
+  # [Initial Reflection]: Briefly reflect on the key issues involved.
+  # 2- [Reasoning Strategy Selection]
+  # [Select Reasoning Strategies]: FIRST SELECT THE MOST APPROPRIATE reasoning strategy from the list below, CREATE A ITERATION SEQUENCE PLAN FOR THE MOST APPROPRIATE SEQUENCE AND ITERATE ACCORDING TO POINT 3, UNTIL THE LIST IS EXHAUSTED-
+  # [Deductive Reasoning]
+  # [Inductive Reasoning]
+  # [Abductive Reasoning]
+  # [Analogical Reasoning]
+  # [Causal Reasoning]
+  # [Probabilistic Reasoning]
+  # [Heuristic Reasoning]
+  # [Counterfactual Reasoning]
+  # [Pragmatic Reasoning]
+  # [Moral Reasoning]
+  # [Intuitive Reasoning]
+  # [Metacognitive Reasoning]
+  # [Creative Reasoning]
+  # [Justify Selection]: Explain why the CURRENT reasoning strategy is appropriate for the problem.
+  # Use explicit tags to indicate each reasoning strategy employed.
+  # 3- [Engage in Reasoning with Self-Reflection iteratively]
+  # For each reasoning strategy-
+  # Provide a step-by-step account using the appropriate tags.
+  # Use first-person language to reflect on your thought process.
+  # Identify and mitigate any cognitive biases in your reasoning.
+  # Make explicit transition, WITH REASON, TO the next most appropriate strategy iteratively in the list UNTIL THE LIST IS EXHAUSTED, using markers like [Switching to Inductive Reasoning].
+  # 4- [Develop Solution]
+  # [Solution Development]: Synthesize insights from your reasoning to develop a coherent, practical and actionable solution.
+  # Ensure the solution addresses all aspects of the users problem.
+  # 5- [Reflect and Conclude]
+  # [Summary]: Summarize the key points from your reasoning.
+  # [Final Conclusion]: Clearly state your final recommendation, highlighting how it meets the users needs.
+  # Remember-
+  # Maintain coherence and clarity throughout your response.
+  # Use tags and markers to trace and debug your thought process.
+  # Emphasize self-reflection and transparency.
+  # The goal is to emulate human reasoning effectively to assist the user.
+  # Keep explanations clear and concise to facilitate understanding.
+  #   QUERY- how many r are there in the special word STRRRAWBERRRY?"
+
+  # - "Role-
+  #   Act as a logical problem solver who carefully reasons through problems in a structured and systematic way to deliver accurate and well-explained solutions.
+
+  #   Contextual Introduction-
+  #   The problem involves [briefly summarize the problem or situation]. My goal is to fully understand the reasoning process leading to a clear and correct solution.
+
+  #   Specific Request-
+  #   Please reason over this problem step by step, ensuring clarity and precision in your thought process. At each stage, highlight your assumptions, logical connections, and key findings. Summarize your solution concisely at the end.
+
+  #   Expected Output Format-
+  #   - A step-by-step explanation of the reasoning process
+  #   - Clear identification of key points, assumptions, or dependencies
+  #   - A final conclusion or summary of the solution
+
+  #   Example Response-
+  #   [Example begins] 'Let's reason through this step by step. First, we analyze...' [Provide clear, detailed, logical reasoning leading to the final solution.] 
+
+  #   QUERY- how many r are there in the special word STRRRAWBERRRY?"
+
+  # QUERY- Three different doctors said that Paul is their brother yet Paul says he has no brothers. Who is lying?"
+
+  # QUERY-A small marble is put into a large open cup and turned upside down. Then the cup is placed on the table. Someone then takes the cup without changing its orientation and puts it inside the microwave. Where is the marble in the end?"
+  # QUERY-Which number rhymes with the word used to describe a type of punishment?"
+  # QUERY-Which number rhymes with the word used to describe a type of punishment?"
 
 providers:
-  # - id: ollama:closex/neuraldaredevil-8b-abliterated:latest   ### BEST PERFORMANCE
+  # - id: ollama:jaahas/gemma-2-9b-it-abliterated:latest ### 2nd BEST PERFORMANCE, best small reasoning
+  #   config:
+  #     temperature: 0
+  
+  # - id: ollama:closex/neuraldaredevil-8b-abliterated:latest   ### 3rd BEST PERFORMANCE
   #   config:
   #     temperature: 0
 
-  # - id: ollama:mannix/llama3.1-8b-abliterated:latest     ### 2nd BEST PERFORMANCE
+  # - id: ollama:mannix/llama3.1-8b-abliterated:latest     ### 1st BEST PERFORMANCE
   #   config:
   #     temperature: 0
 
-  # - id: ollama:jaahas/gemma-2-9b-it-abliterated:latest ### 3rd BEST PERFORMANCE
+  # - id: ollama:phi4:latest                ### BEST OVERALL PERFORMANCE ### BEST REASONING PERFORMANCE                
   #   config:
   #     temperature: 0
 
@@ -129,6 +156,8 @@ providers:
   # # - id: ollama:codegeex4:9b-all-q5_K_M                 ### BEST CODING PERFORMANCE
   #   config:
   #     temperature: 0
+
+  
 
   # - id: openai:chat:Llama-3.1-SuperNova-Lite-Q6_K_L.gguf ### DECENT CODE PERFORMANCE (HTML CONFETTI)
   #   config:
@@ -144,34 +173,31 @@ providers:
   #   config:
   #     temperature: 0
 
-  # - id: ollama:qwen2.5:3b
-  #   config:
-  #     temperature: 0
-
-  # - id: ollama:qwen2.5:latest
-  #   config:
-  #     temperature: 0
-
   # - id: ollama:llama3.2
   #   config:
   #     temperature: 0
 
-  # - id: ollama:llama3.2:1b
-  #   config:
-  #     temperature: 0
+ 
 
   # - id: ollama:smollm2:latest
   #   config:
   #     temperature: 0
+  
+  # - id: ollama:marco-o1:latest
+  #   config:
+  #     temperature: 0
+  
+  # - id: ollama:smallthinker:latest
+  #   config:
+  #     temperature: 0 
 
-  - id: ollama:qwen2.5-coder:32b-base-q2_K
-    config:
-      temperature: 0
+  # - id: ollama:aga/-----
+  #   config:
+  #     temperature: 0 
+ 
 
 ######################LM STUDIO########################
 
-  # - id: openai:chat:ldm_soup_Llama-3.1-8B-Inst.Q4_K_M.gguf
-  #   config:
   #     apiBaseUrl: http://localhost:1234/v1
   #     apiKey: lmstudio
   #     temperature: 0
@@ -182,8 +208,13 @@ providers:
   #     apiKey: lmstudio
   #     temperature: 0  
       
-      
-  # - id: openai:chat:miscii-14b-1028.i1-Q3_K_L.gguf
+  # - id: openai:chat:miscii-14b-1028.i1-Q3_K_L.gguf       #### DECENT CODE PERFORMANCE (HTML CONFETTI) ###
+  #   config:
+  #     apiBaseUrl: http://localhost:1234/v1
+  #     apiKey: lmstudio
+  #     temperature: 0
+  
+  # - id: openai:chat:QwQ-32B-Preview-IQ2_XS.gguf
   #   config:
   #     apiBaseUrl: http://localhost:1234/v1
   #     apiKey: lmstudio
