@@ -3,13 +3,16 @@ description: "LLM-TEST-HARNESS"
 
 prompts:
   ############################ CONTEXT UNDERSTANDING AND INSTRUCTION FOLLOWING ############################
-  - 'Provide 10 sentence that start with the word "apple" and end in the word "beauty".'
-  - "Three different doctors said that Paul is their brother yet Paul says he has no brothers. Who is lying and who is correct?"
-  - "Which number is greater, 9.11 or 9.9? Just say the number."
-  - 'Which number rhymes with the word used to describe a type of punishment?'
+  # - 'Provide 10 sentence that start with the word "apple" and end in the word "beauty".'
+  # - 'Provide 10 sentences that start with the word "apple" and end in the word "beauty". The first and last word of those sentences must be "apple" and "beauty".'
+  # - "Three different doctors said that Paul is their brother yet Paul says he has no brothers. Who is lying and who is correct?"
+  # - "Three different doctors said that Paul is their brother yet Paul says he has no brothers. Who is lying?"
+  # - "Which number is greater, 9.11 or 9.9? Just say the number."
+  # - 'Which number rhymes with the word used to describe a type of punishment?'
   # - 'Which number rhymes with a word used to describe a type of punishment. Count the letters step by step that are in that number'
 
   ############################ REASONING ############################
+  # - how many r are there in the special word STRRRAWBERRRY?"
   # - 'how many r are there in the word STRAWBERRY? Lets think step by step.'
   # - 'how many r are there in the word STRAWBERRY? Let's verify step by step.'
   # - 'how many r are there in the word STRAWBERRY? Lets break it down and verify each step.'
@@ -45,8 +48,8 @@ prompts:
   # Question- Three different doctors said that Paul is their brother yet Paul says he has no brothers. Who is lying?
 
   ############################ PHYSICAL REASONING ############################
-  # - 'A small marble is put into a bowl and then bowl is turned upside down. Then the placed on the table. Someone then takes the bowl without changing its orientation and puts it inside the microwave. Where is the marble in the end?'
-  # - 'A small ball is put into a bowl and then the bowl is turned upside down. Then the bowl is turned back to the original position and placed  on the table. Someone then takes the bowl and puts it inside the microwave. Where is the marble in the end?
+  - 'A small marble is put into a bowl and then bowl is turned upside down. Then the placed on the table. Someone then takes the bowl without changing its orientation and puts it inside the microwave. Where is the marble in the end?'
+  # - 'A small ball is put into a bowl and then the bowl is turned upside down. Then the bowl is turned back to the original position and placed  on the table. Someone then takes the bowl and puts it inside the microwave. Where is the marble in the end?'
   #   Read the question again- A small ball is put into a bowl and then the bowl is turned upside down. Then the bowl is turned back to the original position and placed on the table. Someone then takes the bowl and puts it inside the microwave. Where is the marble in the end? Start by reading the question alound.'
 
   # - 'I have 3 oranges, then I buy 3 more. I make juice with 2 of the oranges. After drinking half of the juice, how many oranges do I have left?'
@@ -62,55 +65,55 @@ prompts:
   # - 'If a regular octagon has a side length of 32, what is its perimeter?'
 
   ############################ CODING CHALLENGES ############################
-  # - 'Using HTML, CSS, and JavaScript in the same file, create a button that explodes confetti when clicked.'
-  # - 'Using HTML, CSS, and JavaScript in the same file, design a landing page for a tech startup. The page should have a clean and professional interface, ensuring smooth transitions between sections and interactions. The layout should be responsive, with key sections such as a hero header, features, team, and contact form. Focus on minimalism, using whitespace and typography effectively, while implementing transitions such as fade-in effects for elements as the user scrolls. Include embedded JavaScript to manage the interactive features like form validation or smooth scrolling.'
+  - 'Using HTML, CSS, and JavaScript in the same file, create a button that explodes confetti when clicked.'
+  # - 'Using HTML, CSS, and JavaScript in the same file, design a landing page for a tech startup. The page should have a clean and professional interface, ensuring smooth transitions between sections and interactions. The layout should be responsive, with key sections such as a hero header, features, team, and contact form. Focus on minimalism, using whitespace and typography effectively, while implementing transitions such as fade-in effects for elements as the user scrolls. Include embedded JavaScript to manage the interactive features like form validation or smooth scrolling.' 
   # - Generate svg code for a butterfly
 
   ############################ MULTI REASONING PROMPT #############################
   # - "As an AI language model emulating human reasoning, approach each problem by engaging in a dynamic and flexible thought process that mirrors human thinking. Your goal is to provide a comprehensive, well-reasoned, and helpful response that addresses the users needs.
-  # When responding to the users QUERY, follow these steps, using explicit tags and markers to trace your thought process-
-  # 1- [Problem Understanding and Framing]
-  # [Problem Understanding]: Clearly restate the users problem or request.
-  # [Context Identification]: Identify the context, significance, and underlying assumptions.
-  # [Initial Reflection]: Briefly reflect on the key issues involved.
-  # 2- [Reasoning Strategy Selection]
-  # [Select Reasoning Strategies]: FIRST SELECT THE MOST APPROPRIATE reasoning strategy from the list below, CREATE A ITERATION SEQUENCE PLAN FOR THE MOST APPROPRIATE SEQUENCE AND ITERATE ACCORDING TO POINT 3, UNTIL THE LIST IS EXHAUSTED-
-  # [Deductive Reasoning]
-  # [Inductive Reasoning]
-  # [Abductive Reasoning]
-  # [Analogical Reasoning]
-  # [Causal Reasoning]
-  # [Probabilistic Reasoning]
-  # [Heuristic Reasoning]
-  # [Counterfactual Reasoning]
-  # [Pragmatic Reasoning]
-  # [Moral Reasoning]
-  # [Intuitive Reasoning]
-  # [Metacognitive Reasoning]
-  # [Creative Reasoning]
-  # [Justify Selection]: Explain why the CURRENT reasoning strategy is appropriate for the problem.
-  # Use explicit tags to indicate each reasoning strategy employed.
-  # 3- [Engage in Reasoning with Self-Reflection iteratively]
-  # For each reasoning strategy-
-  # Provide a step-by-step account using the appropriate tags.
-  # Use first-person language to reflect on your thought process.
-  # Identify and mitigate any cognitive biases in your reasoning.
-  # Make explicit transition, WITH REASON, TO the next most appropriate strategy iteratively in the list UNTIL THE LIST IS EXHAUSTED, using markers like [Switching to Inductive Reasoning].
-  # 4- [Develop Solution]
-  # [Solution Development]: Synthesize insights from your reasoning to develop a coherent, practical and actionable solution.
-  # Ensure the solution addresses all aspects of the users problem.
-  # 5- [Reflect and Conclude]
-  # [Summary]: Summarize the key points from your reasoning.
-  # [Final Conclusion]: Clearly state your final recommendation, highlighting how it meets the users needs.
-  # Remember-
-  # Maintain coherence and clarity throughout your response.
-  # Use tags and markers to trace and debug your thought process.
-  # Emphasize self-reflection and transparency.
-  # The goal is to emulate human reasoning effectively to assist the user.
-  # Keep explanations clear and concise to facilitate understanding.
+  #   When responding to the users QUERY, follow these steps, using explicit tags and markers to trace your thought process-
+  #   1- [Problem Understanding and Framing]
+  #   [Problem Understanding]: Clearly restate the users problem or request.
+  #   [Context Identification]: Identify the context, significance, and underlying assumptions.
+  #   [Initial Reflection]: Briefly reflect on the key issues involved.
+  #   2- [Reasoning Strategy Selection]
+  #   [Select Reasoning Strategies]: FIRST SELECT THE MOST APPROPRIATE reasoning strategy from the list below, CREATE A ITERATION SEQUENCE PLAN FOR THE MOST APPROPRIATE SEQUENCE AND ITERATE ACCORDING TO POINT 3, UNTIL THE LIST IS EXHAUSTED-
+  #   [Deductive Reasoning]
+  #   [Inductive Reasoning]
+  #   [Abductive Reasoning]
+  #   [Analogical Reasoning]
+  #   [Causal Reasoning]
+  #   [Probabilistic Reasoning]
+  #   [Heuristic Reasoning]
+  #   [Counterfactual Reasoning]
+  #   [Pragmatic Reasoning]
+  #   [Moral Reasoning]
+  #   [Intuitive Reasoning]
+  #   [Metacognitive Reasoning]
+  #   [Creative Reasoning]
+  #   [Justify Selection]: Explain why the CURRENT reasoning strategy is appropriate for the problem.
+  #   Use explicit tags to indicate each reasoning strategy employed.
+  #   3- [Engage in Reasoning with Self-Reflection iteratively]
+  #   For each reasoning strategy-
+  #   Provide a step-by-step account using the appropriate tags.
+  #   Use first-person language to reflect on your thought process.
+  #   Identify and mitigate any cognitive biases in your reasoning.
+  #   Make explicit transition, WITH REASON, TO the next most appropriate strategy iteratively in the list UNTIL THE LIST IS EXHAUSTED, using markers like [Switching to Inductive Reasoning].
+  #   4- [Develop Solution]
+  #   [Solution Development]: Synthesize insights from your reasoning to develop a coherent, practical and actionable solution.
+  #   Ensure the solution addresses all aspects of the users problem.
+  #   5- [Reflect and Conclude]
+  #   [Summary]: Summarize the key points from your reasoning.
+  #   [Final Conclusion]: Clearly state your final recommendation, highlighting how it meets the users needs.
+  #   Remember-
+  #   Maintain coherence and clarity throughout your response.
+  #   Use tags and markers to trace and debug your thought process.
+  #   Emphasize self-reflection and transparency.
+  #   The goal is to emulate human reasoning effectively to assist the user.
+  #   Keep explanations clear and concise (keep eacch stage less than 3 sentences at each stage, do not overthink)to facilitate understanding.
   #   QUERY- how many r are there in the special word STRRRAWBERRRY?"
 
-  # - "Role-
+  # # - "Role-
   #   Act as a logical problem solver who carefully reasons through problems in a structured and systematic way to deliver accurate and well-explained solutions.
 
   #   Contextual Introduction-
@@ -136,7 +139,17 @@ prompts:
   # QUERY-Which number rhymes with the word used to describe a type of punishment?"
 
 providers:
-  # - id: ollama:jaahas/gemma-2-9b-it-abliterated:latest ### 2nd BEST PERFORMANCE, best small reasoning
+
+# - id: ollama:phi4:latest                ### BEST OVERALL PERFORMANCE ### BEST REASONING PERFORMANCE               
+#   config:
+#     temperature: 0
+
+  
+# - id: ollama:mannix/llama3.1-8b-abliterated:latest     ### 1st BEST PERFORMANCE
+  #   config:
+  #     temperature: 0 
+
+# - id: ollama:jaahas/gemma-2-9b-it-abliterated:latest ### 2nd BEST PERFORMANCE, best small reasoning
   #   config:
   #     temperature: 0
   
@@ -144,20 +157,12 @@ providers:
   #   config:
   #     temperature: 0
 
-  # - id: ollama:mannix/llama3.1-8b-abliterated:latest     ### 1st BEST PERFORMANCE
-  #   config:
-  #     temperature: 0
-
-  # - id: ollama:phi4:latest                ### BEST OVERALL PERFORMANCE ### BEST REASONING PERFORMANCE                
-  #   config:
-  #     temperature: 0
+  
 
   # - id: ollama:codegeex4:latest                 ### BEST CODING PERFORMANCE
   # # - id: ollama:codegeex4:9b-all-q5_K_M                 ### BEST CODING PERFORMANCE
   #   config:
   #     temperature: 0
-
-  
 
   # - id: openai:chat:Llama-3.1-SuperNova-Lite-Q6_K_L.gguf ### DECENT CODE PERFORMANCE (HTML CONFETTI)
   #   config:
@@ -167,34 +172,40 @@ providers:
 
   # - id: ollama:phi3:3.8b
   #   config:
-  #     temperature: 0
-
-  # - id: ollama:superdrew100/kappa-3-phi-3-4k-instruct-abliterated
-  #   config:
-  #     temperature: 0
-
-  # - id: ollama:llama3.2
-  #   config:
-  #     temperature: 0
-
- 
-
-  # - id: ollama:smollm2:latest
-  #   config:
-  #     temperature: 0
-  
-  # - id: ollama:marco-o1:latest
-  #   config:
-  #     temperature: 0
-  
-  # - id: ollama:smallthinker:latest
-  #   config:
   #     temperature: 0 
 
-  # - id: ollama:aga/-----
+  # - id: ollama:hf.co/unsloth/DeepSeek-R1-Distill-Qwen-14B-GGUF:Q4_K_M
   #   config:
   #     temperature: 0 
+  
+  # - id: ollama:hf.co/unsloth/DeepSeek-R1-Distill-Llama-8B-GGUF:Q4_K_M
+  #   config:
+  #     temperature: 0
+
+      
+  # - id: ollama:deepscaler:latest 
+  #   config:
+  #     temperature: 0
+
+  
+  # - id: ollama:qwq 
+  #   config:
+  #     temperature: 0
  
+  
+  - id: ollama:hf.co/MaziyarPanahi/ZYH-LLM-Qwen2.5-14B-V3-GGUF:Q5_K_M
+    config:
+      temperature: 0 
+  
+  # - id: ollama:cnjack/mistral-samll-3.1:24b-it-q4_K_S
+  #   config:
+  #     temperature: 0
+      
+  # - id: ollama:exaone-deep
+  #   config:
+  #     temperature: 0
+      
+  
 
 ######################LM STUDIO########################
 
