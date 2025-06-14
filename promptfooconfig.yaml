@@ -48,7 +48,7 @@ prompts:
   # Question- Three different doctors said that Paul is their brother yet Paul says he has no brothers. Who is lying?
 
   ############################ PHYSICAL REASONING ############################
-  - 'A small marble is put into a bowl and then bowl is turned upside down. Then the placed on the table. Someone then takes the bowl without changing its orientation and puts it inside the microwave. Where is the marble in the end?'
+  # - 'A small marble is put into a bowl and then bowl is turned upside down. Then the placed on the table. Someone then takes the bowl without changing its orientation and puts it inside the microwave. Where is the marble in the end?'
   # - 'A small ball is put into a bowl and then the bowl is turned upside down. Then the bowl is turned back to the original position and placed  on the table. Someone then takes the bowl and puts it inside the microwave. Where is the marble in the end?'
   #   Read the question again- A small ball is put into a bowl and then the bowl is turned upside down. Then the bowl is turned back to the original position and placed on the table. Someone then takes the bowl and puts it inside the microwave. Where is the marble in the end? Start by reading the question alound.'
 
@@ -65,9 +65,9 @@ prompts:
   # - 'If a regular octagon has a side length of 32, what is its perimeter?'
 
   ############################ CODING CHALLENGES ############################
-  - 'Using HTML, CSS, and JavaScript in the same file, create a button that explodes confetti when clicked.'
+  # - 'Using HTML, CSS, and JavaScript in the same file, create a button that explodes confetti when clicked.'
   # - 'Using HTML, CSS, and JavaScript in the same file, design a landing page for a tech startup. The page should have a clean and professional interface, ensuring smooth transitions between sections and interactions. The layout should be responsive, with key sections such as a hero header, features, team, and contact form. Focus on minimalism, using whitespace and typography effectively, while implementing transitions such as fade-in effects for elements as the user scrolls. Include embedded JavaScript to manage the interactive features like form validation or smooth scrolling.' 
-  # - Generate svg code for a butterfly
+  - Generate svg code for a butterfly
 
   ############################ MULTI REASONING PROMPT #############################
   # - "As an AI language model emulating human reasoning, approach each problem by engaging in a dynamic and flexible thought process that mirrors human thinking. Your goal is to provide a comprehensive, well-reasoned, and helpful response that addresses the users needs.
@@ -188,20 +188,38 @@ providers:
   #     temperature: 0
 
   
-  # - id: ollama:qwq 
-  #   config:
-  #     temperature: 0
+
  
   
-  - id: ollama:hf.co/MaziyarPanahi/ZYH-LLM-Qwen2.5-14B-V3-GGUF:Q5_K_M
+
+
+  # - id: ollama:qwen3:14b
+  #   config:
+  #     temperature: 0
+
+  - id: ollama:qwen3:8b
     config:
-      temperature: 0 
-  
+      temperature: 0
+
+  # - id: ollama:qwen3:4b
+  #   config:
+  #     temperature: 0
+
   # - id: ollama:cnjack/mistral-samll-3.1:24b-it-q4_K_S
   #   config:
   #     temperature: 0
       
   # - id: ollama:exaone-deep
+  #   config:
+  #     temperature: 0 
+  
+  # - id: ollama:deepcoder:latest
+  #   config:
+  #     temperature: 0
+      
+  
+      
+  # - id: ollama:granite3.3
   #   config:
   #     temperature: 0
       
