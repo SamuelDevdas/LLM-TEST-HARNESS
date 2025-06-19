@@ -66,7 +66,7 @@ prompts:
 
   ############################ CODING CHALLENGES ############################
   # - 'Using HTML, CSS, and JavaScript in the same file, create a button that explodes confetti when clicked.'
-  # - 'Using HTML, CSS, and JavaScript in the same file, design a landing page for a tech startup. The page should have a clean and professional interface, ensuring smooth transitions between sections and interactions. The layout should be responsive, with key sections such as a hero header, features, team, and contact form. Focus on minimalism, using whitespace and typography effectively, while implementing transitions such as fade-in effects for elements as the user scrolls. Include embedded JavaScript to manage the interactive features like form validation or smooth scrolling.' 
+  # - 'Using HTML, CSS, and JavaScript in the same file, design a landing page for a tech startup. The page should have a clean and professional interface, ensuring smooth transitions between sections and interactions. The layout should be responsive, with key sections such as a hero header, features, team, and contact form. Focus on minimalism, using whitespace and typography effectively, while implementing transitions such as fade-in effects for elements as the user scrolls. Include embedded JavaScript to manage the interactive features like form validation or smooth scrolling.'
   - Generate svg code for a butterfly
 
   ############################ MULTI REASONING PROMPT #############################
@@ -128,7 +128,7 @@ prompts:
   #   - A final conclusion or summary of the solution
 
   #   Example Response-
-  #   [Example begins] 'Let's reason through this step by step. First, we analyze...' [Provide clear, detailed, logical reasoning leading to the final solution.] 
+  #   [Example begins] 'Let's reason through this step by step. First, we analyze...' [Provide clear, detailed, logical reasoning leading to the final solution.]
 
   #   QUERY- how many r are there in the special word STRRRAWBERRRY?"
 
@@ -139,25 +139,21 @@ prompts:
   # QUERY-Which number rhymes with the word used to describe a type of punishment?"
 
 providers:
-
-# - id: ollama:phi4:latest                ### BEST OVERALL PERFORMANCE ### BEST REASONING PERFORMANCE               
-#   config:
-#     temperature: 0
-
-  
-# - id: ollama:mannix/llama3.1-8b-abliterated:latest     ### 1st BEST PERFORMANCE
-  #   config:
-  #     temperature: 0 
-
-# - id: ollama:jaahas/gemma-2-9b-it-abliterated:latest ### 2nd BEST PERFORMANCE, best small reasoning
+  # - id: ollama:phi4:latest                ### BEST OVERALL PERFORMANCE ### BEST REASONING PERFORMANCE
   #   config:
   #     temperature: 0
-  
+
+  # - id: ollama:mannix/llama3.1-8b-abliterated:latest     ### 1st BEST PERFORMANCE
+  #   config:
+  #     temperature: 0
+
+  # - id: ollama:jaahas/gemma-2-9b-it-abliterated:latest ### 2nd BEST PERFORMANCE, best small reasoning
+  #   config:
+  #     temperature: 0
+
   # - id: ollama:closex/neuraldaredevil-8b-abliterated:latest   ### 3rd BEST PERFORMANCE
   #   config:
   #     temperature: 0
-
-  
 
   # - id: ollama:codegeex4:latest                 ### BEST CODING PERFORMANCE
   # # - id: ollama:codegeex4:9b-all-q5_K_M                 ### BEST CODING PERFORMANCE
@@ -172,80 +168,68 @@ providers:
 
   # - id: ollama:phi3:3.8b
   #   config:
-  #     temperature: 0 
+  #     temperature: 0
 
   # - id: ollama:hf.co/unsloth/DeepSeek-R1-Distill-Qwen-14B-GGUF:Q4_K_M
   #   config:
-  #     temperature: 0 
-  
+  #     temperature: 0
+
   # - id: ollama:hf.co/unsloth/DeepSeek-R1-Distill-Llama-8B-GGUF:Q4_K_M
   #   config:
   #     temperature: 0
-
-      
-  # - id: ollama:deepscaler:latest 
-  #   config:
-  #     temperature: 0
-
-  
-
- 
-  
-
 
   # - id: ollama:qwen3:14b
   #   config:
   #     temperature: 0
 
-  - id: ollama:qwen3:8b
-    config:
-      temperature: 0
+  # - id: ollama:qwen3:8b
+  #   config:
+  #     temperature: 0
 
   # - id: ollama:qwen3:4b
   #   config:
   #     temperature: 0
 
-  # - id: ollama:cnjack/mistral-samll-3.1:24b-it-q4_K_S
+  # - id: ollama:hf.co/unsloth/Magistral-Small-2506-GGUF:Q8_0
   #   config:
   #     temperature: 0
-      
-  # - id: ollama:exaone-deep
-  #   config:
-  #     temperature: 0 
-  
-  # - id: ollama:deepcoder:latest
+
+  # - id: ollama:hf.co/unsloth/Devstral-Small-2505-GGUF:Q8_0
   #   config:
   #     temperature: 0
-      
-  
-      
+
+  - id: ollama:hf.co/unsloth/DeepSeek-R1-0528-Qwen3-8B-GGUF:Q8_0
+    config:
+      temperature: 0
+
+  - id: ollama:hf.co/unsloth/Qwen3-30B-A3B-GGUF:Q4_K_M
+    config:
+      temperature: 0
+
   # - id: ollama:granite3.3
   #   config:
   #     temperature: 0
-      
-  
-
 ######################LM STUDIO########################
 
-  #     apiBaseUrl: http://localhost:1234/v1
-  #     apiKey: lmstudio
-  #     temperature: 0
+#     apiBaseUrl: http://localhost:1234/v1
+#     apiKey: lmstudio
+#     temperature: 0
 
-  # - id: openai:chat:sauerkrautlm-v2-14b-dpo-q4_k_m.gguf
-  #   config:
-  #     apiBaseUrl: http://localhost:1234/v1
-  #     apiKey: lmstudio
-  #     temperature: 0  
-      
-  # - id: openai:chat:miscii-14b-1028.i1-Q3_K_L.gguf       #### DECENT CODE PERFORMANCE (HTML CONFETTI) ###
-  #   config:
-  #     apiBaseUrl: http://localhost:1234/v1
-  #     apiKey: lmstudio
-  #     temperature: 0
-  
-  # - id: openai:chat:QwQ-32B-Preview-IQ2_XS.gguf
-  #   config:
-  #     apiBaseUrl: http://localhost:1234/v1
-  #     apiKey: lmstudio
-  #     temperature: 0
+# - id: openai:chat:sauerkrautlm-v2-14b-dpo-q4_k_m.gguf
+#   config:
+#     apiBaseUrl: http://localhost:1234/v1
+#     apiKey: lmstudio
+#     temperature: 0
+
+# - id: openai:chat:miscii-14b-1028.i1-Q3_K_L.gguf       #### DECENT CODE PERFORMANCE (HTML CONFETTI) ###
+#   config:
+#     apiBaseUrl: http://localhost:1234/v1
+#     apiKey: lmstudio
+#     temperature: 0
+
+# - id: openai:chat:QwQ-32B-Preview-IQ2_XS.gguf
+#   config:
+#     apiBaseUrl: http://localhost:1234/v1
+#     apiKey: lmstudio
+#     temperature: 0
 
