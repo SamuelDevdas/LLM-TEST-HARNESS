@@ -24,10 +24,11 @@ the two local 4B models are downloading; next: grader + configs + preflight + sm
 | D7 | Training plan | SFT distillation → RL (GRPO) with the same verifier; disjoint pools | keeps the eval sealed; reward = what we measure |
 | D8 | Answer format | all conditions end with `FINAL ANSWER: <answer>` instruction | smoke showed naive "last number" grading mis-scored a correct baseline answer; equal format contract makes grading fair |
 
-**Your decision needed now:** Gate 4 pilot ran → **PILOT FAIL** (see RESULTS.md): the 40-item set is
-**too easy** (baseline 90 %, ceiling 97.5 %, only 7.5 pp headroom) so the +10 pp threshold was
-impossible; simple CoT (B) and MSRF (C) both landed at 95 %. **Decision:** harden the dataset
-(baseline ≈ 30–70 %) and re-run the pilot — yes / no / other?
+**Your decision needed now:** Gate 4b (hardened 48-item set) ran → **PILOT FAIL again** — the models
+are still at ceiling: A 94.8 %, E 95.8 % (1 pp headroom), and the prompt *hurts*: B 85.4 %, C 84.4 %
+(Δ(C−A) −10.4 pp; 12 A→C negative flips vs 2 positive). **Decision:** (a) stop, record negative;
+(b) go much smaller (1–2B) or much harder (GPQA/AIME-style); (c) repurpose MSRF as a data-generation/
+distillation template instead of an accuracy boost. See `msrf/RESULTS-v2.md`.
 
 **How to review a gate in 60 seconds:** (1) are the success criteria still the ones you agreed?
 (2) do the models/tasks match the end goal (distil/RL a 4B on M4 Max)? (3) is anything expensive
@@ -91,11 +92,12 @@ All four → we scale. Format failure → fix prompt. No signal → stop, don't 
   - grader.mjs + rl/rewards.py (same spec) → 24/24 self-tests
   - preflight OK · promptfoo 0.128.0 configs valid
   - smoke: pilot 5/6 pass · ceiling 1/1 pass (1 question × 3 prompts × 2 local models)
-- ✅ Gate 4 pilot ran (240 local + 40 ceiling calls) — `msrf-gate4`
-  - **A 90.0 % · B 95.0 % · C 95.0 % · E 97.5 %** · Δ(C−A) +5.0 pp · Δ(C−B) 0.0 pp · compliance 96.3 %
-  - **pre-registered verdict: PILOT FAIL** — ceiling effect (only 7.5 pp headroom) + one noisy gold (gsm8k_16)
-  - full numbers + diagnosis: `msrf/RESULTS.md`
-- ⏭ **decision needed:** harden the dataset (baseline ≈ 30–70 %) and re-run pilot (Gate 4b)?
+- ✅ Gate 4 pilot (v1, 40 items) — `msrf-gate4` → PILOT FAIL (ceiling effect; A 90 · B 95 · C 95 · E 97.5)
+- ✅ Gate 4b pilot (v2, 48 harder items: MATH L4-5, BBH, MMLU-Pro) — `msrf-gate4b` → **PILOT FAIL again**
+  - A **94.8 %** · B 85.4 % · C 84.4 % · E 95.8 % · Δ(C−A) −10.4 pp · Δ(C−B) −1.0 pp · compliance 93.8 %
+  - still at ceiling (1 pp headroom) **and the prompt hurts** (12 A→C flips wrong vs 2 right)
+  - full numbers + options: `msrf/RESULTS-v2.md`
+- ⏭ **decision needed:** stop (negative result) · go smaller/harder · or repurpose MSRF as a data-gen template?
 
 ---
 

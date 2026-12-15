@@ -1,0 +1,144 @@
+{
+ "pilotPath": "/tmp/pi/msrf-results/pilot-v2.json",
+ "ceilingPath": "/tmp/pi/msrf-results/ceiling-v2.json",
+ "providers": [
+  "gemma-4-e4b",
+  "qwen3.5-4b"
+ ],
+ "table": {
+  "gemma-4-e4b": {
+   "A": {
+    "n": 48,
+    "pass": 46,
+    "acc": 0.9583,
+    "ci95": 0.0565,
+    "compliance": 0,
+    "empty": 0,
+    "err": 2
+   },
+   "B": {
+    "n": 48,
+    "pass": 42,
+    "acc": 0.875,
+    "ci95": 0.0936,
+    "compliance": 0,
+    "empty": 0,
+    "err": 6
+   },
+   "C": {
+    "n": 48,
+    "pass": 42,
+    "acc": 0.875,
+    "ci95": 0.0936,
+    "compliance": 0.958,
+    "empty": 0,
+    "err": 6
+   }
+  },
+  "qwen3.5-4b": {
+   "A": {
+    "n": 48,
+    "pass": 45,
+    "acc": 0.9375,
+    "ci95": 0.0685,
+    "compliance": 0,
+    "empty": 0,
+    "err": 3
+   },
+   "B": {
+    "n": 48,
+    "pass": 40,
+    "acc": 0.8333,
+    "ci95": 0.1054,
+    "compliance": 0,
+    "empty": 0,
+    "err": 8
+   },
+   "C": {
+    "n": 48,
+    "pass": 39,
+    "acc": 0.8125,
+    "ci95": 0.1104,
+    "compliance": 0.917,
+    "empty": 0,
+    "err": 9
+   }
+  }
+ },
+ "pooled": {
+  "A": {
+   "n": 96,
+   "pass": 91,
+   "acc": 0.9479,
+   "ci95": 0.0444,
+   "compliance": 0,
+   "empty": 0,
+   "err": 5
+  },
+  "B": {
+   "n": 96,
+   "pass": 82,
+   "acc": 0.8542,
+   "ci95": 0.0706,
+   "compliance": 0,
+   "empty": 0,
+   "err": 14
+  },
+  "C": {
+   "n": 96,
+   "pass": 81,
+   "acc": 0.8438,
+   "ci95": 0.0726,
+   "compliance": 0.938,
+   "empty": 0,
+   "err": 15
+  }
+ },
+ "byCat": {
+  "abductive_causal": {
+   "A": 1,
+   "C": 1,
+   "n": 12
+  },
+  "counting": {
+   "A": 0.875,
+   "C": 0.75,
+   "n": 8
+  },
+  "knowledge_mmlu_pro": {
+   "A": 0.9167,
+   "C": 0.7083,
+   "n": 24
+  },
+  "logic_deduction": {
+   "A": 1,
+   "C": 1,
+   "n": 28
+  },
+  "math_competition": {
+   "A": 0.9167,
+   "C": 0.75,
+   "n": 24
+  }
+ },
+ "ceiling": {
+  "n": 48,
+  "pass": 46,
+  "acc": 0.9583,
+  "ci95": 0.0565,
+  "compliance": 0,
+  "empty": 2,
+  "err": 2
+ },
+ "criteria": {
+  "Δ(C−A) >= +10pp": false,
+  "C > B by >= +3pp": false,
+  "compliance(C) >= 90%": true,
+  "gap closed >= 50%": false
+ },
+ "verdict": "PILOT FAIL — do not scale",
+ "deltas": {
+  "C_minus_A_pp": -10.41,
+  "C_minus_B_pp": -1.04
+ }
+}
