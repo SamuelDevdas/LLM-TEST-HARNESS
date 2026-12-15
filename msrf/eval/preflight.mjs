@@ -79,11 +79,17 @@ for (const cfg of ['promptfooconfig.pilot.yaml', 'promptfooconfig.ceiling.yaml']
   check(res.status === 0, `config ${cfg} valid`, `config ${cfg} invalid: ${(res.stderr || res.stdout || '').slice(-300)}`);
 }
 console.log('== decontamination');
+const normQ = (s) => String(s || '').toLowerCase().replace(/\s+/g, ' ').trim()
+  .replace(/^(quick question: |i'd love your take on this: |help me out with this one: )/, '');
+const evalIds = new Set(items.map((it) => it.id));
+const evalQNorm = new Set(items.map((it) => normQ(it.query)));
 for (const p of [path.join(here, '..', 'datagen', 'train_prompts.yaml'), path.join(here, '..', 'rl', 'rl_prompts.yaml')]) {
   if (fs.existsSync(p)) {
-    const txt = fs.readFileSync(p, 'utf8');
-    const leaked = items.filter((it) => txt.includes(it.id) || txt.includes(it.query));
-    check(leaked.length === 0, `${path.basename(p)}: no eval leakage`, `${path.basename(p)}: ${leaked.length} eval items leaked`);
+    const parsed = yaml.load(fs.readFileSync(p, 'utf8')) || [];
+    const tv = parsed.map((t) => (t && t.vars) || t || {});
+    const leaked = tv.filter((t) => evalIds.has(t.id) || evalQNorm.has(normQ(t.query)));
+    check(leaked.length === 0, `${path.basename(p)}: no eval leakage (${tv.length} items checked)`,
+      `${path.basename(p)}: ${leaked.length} eval items leaked: ${leaked.slice(0, 5).map((x) => x.id).join(', ')}`);
   } else {
     console.log(`  - ${path.basename(p)} not built yet (skipped)`);
   }

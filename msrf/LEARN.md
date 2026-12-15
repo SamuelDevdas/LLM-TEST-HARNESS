@@ -24,11 +24,10 @@ the two local 4B models are downloading; next: grader + configs + preflight + sm
 | D7 | Training plan | SFT distillation → RL (GRPO) with the same verifier; disjoint pools | keeps the eval sealed; reward = what we measure |
 | D8 | Answer format | all conditions end with `FINAL ANSWER: <answer>` instruction | smoke showed naive "last number" grading mis-scored a correct baseline answer; equal format contract makes grading fair |
 
-**Your decision needed now:** Gate 4b (hardened 48-item set) ran → **PILOT FAIL again** — the models
-are still at ceiling: A 94.8 %, E 95.8 % (1 pp headroom), and the prompt *hurts*: B 85.4 %, C 84.4 %
-(Δ(C−A) −10.4 pp; 12 A→C negative flips vs 2 positive). **Decision:** (a) stop, record negative;
-(b) go much smaller (1–2B) or much harder (GPQA/AIME-style); (c) repurpose MSRF as a data-generation/
-distillation template instead of an accuracy boost. See `msrf/RESULTS-v2.md`.
+**Your decision needed now:** none — direction chosen: **proceed to data generation + RL pilot**
+(the accuracy claim was falsified on 2026 4B models: A 94.8 % vs E 95.8 %, prompt *hurts* C 84.4 %).
+Rapid iteration loop now: Gate 6 teacher traces -> SFT -> GRPO -> eval with **multi-metrics**
+(quality + tokens + time-to-completion + compliance) on eval v2 **+ a real-work slice**.
 
 **How to review a gate in 60 seconds:** (1) are the success criteria still the ones you agreed?
 (2) do the models/tasks match the end goal (distil/RL a 4B on M4 Max)? (3) is anything expensive
@@ -97,7 +96,12 @@ All four → we scale. Format failure → fix prompt. No signal → stop, don't 
   - A **94.8 %** · B 85.4 % · C 84.4 % · E 95.8 % · Δ(C−A) −10.4 pp · Δ(C−B) −1.0 pp · compliance 93.8 %
   - still at ceiling (1 pp headroom) **and the prompt hurts** (12 A→C flips wrong vs 2 right)
   - full numbers + options: `msrf/RESULTS-v2.md`
-- ⏭ **decision needed:** stop (negative result) · go smaller/harder · or repurpose MSRF as a data-gen template?
+- ✅ **Gate 6** teacher data generation — 300 prompts -> deepseek-v4.1-flash-1214 + MSRF v3.0 traces
+  -> filtered **269/300 kept** (89.7%): 16 wrong, 14 empty/token-cap, 1 non-compliant
+  -> `datagen/data/train.jsonl` (user query -> assistant trace) + `grader.jsonl` (decontamination ✓;
+  details `msrf/datagen/README.md`)
+- ⏭ **Gate 7** Unsloth QLoRA SFT Qwen3.5-4B — **Gate 8** GRPO/RLVR — **Gate 9** eval v2 + real-work
+  slice, reporting **quality · tokens · time-to-completion · compliance**
 
 ---
 
