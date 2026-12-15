@@ -1,0 +1,31 @@
+# MSRF pilot (Gate 4) — conditions A/B/C on the two local dense-4B models.
+# Run with:
+#   OMLX_API_KEY=$(python3 -c "import json;print(json.load(open('/Users/samue/.omlx/settings.json'))['auth']['api_key'])") \
+#   PROMPTFOO_CONFIG_DIR=/tmp/pi/promptfoo PROMPTFOO_DISABLE_TELEMETRY=1 PROMPTFOO_DISABLE_UPDATE=1 PROMPTFOO_DISABLE_SHARING=1 \
+#   ./node_modules/.bin/promptfoo eval -c msrf/eval/promptfooconfig.pilot.yaml -j 2 -o msrf/eval/results/pilot.json
+description: "MSRF pilot — A baseline / B simple CoT / C MSRF-full on local 4B models"
+prompts:
+  - file://prompts/A_baseline.txt
+  - file://prompts/B_cot.txt
+  - file://prompts/C_msrf_chat.json
+providers:
+  - id: openai:chat:Qwen3.5-4B
+    label: qwen3.5-4b
+    config:
+      apiBaseUrl: http://127.0.0.1:8000/v1
+      apiKeyEnvar: OMLX_API_KEY
+      temperature: 0
+      max_tokens: 1536
+  - id: openai:chat:gemma-4-E4B-it
+    label: gemma-4-e4b
+    config:
+      apiBaseUrl: http://127.0.0.1:8000/v1
+      apiKeyEnvar: OMLX_API_KEY
+      temperature: 0
+      max_tokens: 1536
+tests:
+  - file://dataset.yaml
+defaultTest:
+  assert:
+    - type: javascript
+      value: file://grader.mjs:answerMatch

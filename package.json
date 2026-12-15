@@ -10,6 +10,6 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "promptfoo": "^0.112.3"
+    "promptfoo": "^0.128.0"
   }
 }

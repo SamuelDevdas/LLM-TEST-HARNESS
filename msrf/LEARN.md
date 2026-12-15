@@ -8,6 +8,29 @@ better — enough to close most of the gap to a big capable model?
 
 If yes: turn that reasoning into weights (distillation + RL) so a small 4B model gets it on its own.
 
+## Review pad (fast review + decisions)
+
+**Now:** Gate 3 (build the bench) is in progress — 40-item dataset built, promptfoo installed,
+the two local 4B models are downloading; next: grader + configs + preflight + smoke.
+
+| # | Decision made | Choice | Why |
+|---|---|---|---|
+| D1 | System prompt | MSRF v3.0: understand → plan (1-3 strategies) → solve → verify → answer | grounded in Pólya's 4 phases, self-verification, metacognition; fixes the contradictions of the old prompt |
+| D2 | Control condition | B = "Let's think step by step" | shows whether the structure beats plain CoT |
+| D3 | Grading | deterministic extractor/comparator (no LLM judge) | repeatable, free, no drift; same verifier becomes the RL reward |
+| D4 | Dataset | 40 sealed items: 16 GSM8K · 8 MMLU · 8 counting · 8 logic/abductive | numeric + multiple-choice + letter counting + abduction; small pilot size |
+| D5 | Models | pilot local Qwen3.5-4B + Gemma-4-E4B-it; ceiling deepseek-v4.1-flash-1214 | latest dense 4B, Unsloth-ready for the M4 Max fine-tune |
+| D6 | Success criteria | Δ(C−A) ≥ 10 pp · C > B by ≥ 3 pp · gap-to-ceiling closed ≥ 50 % · compliance ≥ 90 % | fixed before running — no moving goalposts |
+| D7 | Training plan | SFT distillation → RL (GRPO) with the same verifier; disjoint pools | keeps the eval sealed; reward = what we measure |
+| D8 | Answer format | all conditions end with `FINAL ANSWER: <answer>` instruction | smoke showed naive "last number" grading mis-scored a correct baseline answer; equal format contract makes grading fair |
+
+**Your decision needed now:** none — Gate 3 done; reply `next` for Gate 4 (pilot run),
+or veto any of D1–D8 with a comment.
+
+**How to review a gate in 60 seconds:** (1) are the success criteria still the ones you agreed?
+(2) do the models/tasks match the end goal (distil/RL a 4B on M4 Max)? (3) is anything expensive
+or irreversible? If yes/no/no → reply `next`.
+
 ## What we're doing, step by step (gates — stop and check each one)
 1. **Prompt (done)** — wrote the MSRF v3.0 prompt, frozen.
 2. **Design (done)** — what to measure, which models, which tasks, what would count as "proven".
@@ -59,10 +82,14 @@ If yes: turn that reasoning into weights (distillation + RL) so a small 4B model
 All four → we scale. Format failure → fix prompt. No signal → stop, don't train.
 
 ## Where we are right now
-- ✅ Prompt v3.0, design, stack pin, RL plan — committed & tagged (`msrf-gate1`, `msrf-gate2`)
-- 🛠 Gate 3 in progress: 40-item dataset built (16 GSM8K · 8 MMLU · 8 counting · 8 logic);
-  Qwen3.5-4B downloading into the local server; promptfoo installing; next: grader,
-  promptfoo configs, preflight, 1-question smoke → commit `msrf-gate3`
+- ✅ Gate 1 prompt v3.0 — `msrf-gate1`
+- ✅ Gate 2 design + stack + RL plan — `msrf-gate2`
+- ✅ Gate 3 eval bench built & smoke-tested — `msrf-gate3`
+  - 40-item dataset (16 GSM8K · 8 MMLU · 8 counting · 8 logic), 28 template / 12 natural
+  - grader.mjs + rl/rewards.py (same spec) → 24/24 self-tests
+  - preflight OK · promptfoo 0.128.0 configs valid
+  - smoke: pilot 5/6 pass · ceiling 1/1 pass (1 question × 3 prompts × 2 local models)
+- ⏭ next: Gate 4 — full pilot run (240 local calls + 40 ceiling calls)
 
 ---
 

@@ -1,3 +1,5 @@
 .history
 .aider*
 Resources/
+node_modules/
+.DS_Store

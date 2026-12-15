@@ -1,0 +1,19 @@
+# MSRF ceiling (Gate 4/5) — condition E only: strong model zero-shot on the same dataset.
+# Run with OPENROUTER_API_KEY set, same env flags as pilot.
+description: "MSRF ceiling E — deepseek-v4.1-flash zero-shot"
+prompts:
+  - file://prompts/A_baseline.txt
+providers:
+  - id: openai:chat:deepseek/deepseek-v4.1-flash-1214
+    label: deepseek-v4.1-flash
+    config:
+      apiBaseUrl: https://openrouter.ai/api/v1
+      apiKeyEnvar: OPENROUTER_API_KEY
+      temperature: 0
+      max_tokens: 1536
+tests:
+  - file://dataset.yaml
+defaultTest:
+  assert:
+    - type: javascript
+      value: file://grader.mjs:answerMatch
