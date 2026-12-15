@@ -297,6 +297,19 @@ and stays 100 % objective. Each item = one concrete request on the Skyhaven simu
 Files: `rw_tasks.json`, `rw_grade.mjs`, `eval_realwork.py`, `build_realwork.py`, `README.md`.
 Grade a run: `node msrf/eval/realwork/rw_grade.mjs msrf/eval/realwork/rw_tasks.json rw-resp-<tag>.json`.
 
+## Visual eval (`eval/visual/`) — screenshot-graded (V1, V2)
+
+Model writes self-contained HTML → we render it in headless `agent-browser`, screenshot it, and
+check **pixels** with PIL (screenshot doubles as evidence):
+
+| id | request | pass check |
+|---|---|---|
+| V1 | HTML: 200×200 `#e02020` square centred on white page | centre pixel ≈ red, corner ≈ white |
+| V2 | HTML + inline SVG 320×200: 3 bars (40/80/120 high; blue/green/red at x=40/120/200) | sample inside each bar ≈ expected colour, bg white |
+
+Files: `visual_tasks.json`, `eval_visual.py` (generate base/sft responses), `visual_grade.py`
+(render → screenshot → pixel check; run via the process tool). Screenshots in `/tmp/pi/msrf-build/viz/<tag>/`.
+
 ## Small jargon, decoded
 
 - **promptfoo** — the test runner: takes a list of prompts × models × test questions, calls the APIs,

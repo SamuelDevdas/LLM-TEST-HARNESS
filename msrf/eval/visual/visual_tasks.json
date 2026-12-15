@@ -1,0 +1,12 @@
+[
+ {
+  "id": "V1",
+  "kind": "visual_square",
+  "query": "Write a single self-contained HTML file (inline CSS only, no external resources, body margin 0) that renders a 200x200 px square centred horizontally and vertically on a plain white page (800x600 viewport). Use the colour #e02020. Reply with ONLY the HTML in one ```html code block."
+ },
+ {
+  "id": "V2",
+  "kind": "visual_bars",
+  "query": "Write a single self-contained HTML page with body margin 0 containing an inline <svg width=\"320\" height=\"200\"> with a white background and three vertical bars standing on the baseline y=180: bar 1 at x=40 width 40 height 40 colour #1f77b4 (blue); bar 2 at x=120 width 40 height 80 colour #2ca02c (green); bar 3 at x=200 width 40 height 120 colour #d62728 (red). Reply with ONLY the HTML in one ```html code block."
+ }
+]
