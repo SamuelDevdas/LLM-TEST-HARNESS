@@ -55,19 +55,23 @@ Notes:
 - The MoE 3-4B-active models (`qwen4-35b-a3b`, `gemma-4-26b-a4b-it`) remain the scale set and a
   second-option distillation target if dense 4B proves too limited.
 
-## Dataset (pilot: 40 items)
+## Dataset v2 (pilot: 48 items — hardened after v1 ceiling effect)
+
+v1 (40 items, GSM8K/MMLU/counting/logic) gave baseline 90 % vs ceiling 97.5 % -> too easy.
+Archived as `eval/dataset.v1.yaml` / `eval/build_dataset.v1.py`.
 
 | category | n | source | answer type |
 |---|---|---|---|
-| `math_gsm8k` | 16 | official GSM8K test split (sampled, stratified across positions) | number |
-| `knowledge_mmlu` | 8 | MMLU test split (mixed subjects) | option letter A-D |
-| `counting` | 8 | strawberry-style letter/character counting (from the original prompt family) | integer |
-| `logic_abductive` | 8 | curated: deduction, abduction (best explanation), physical reasoning, analogy | short string / number |
+| `math_competition` | 12 | MATH (EleutherAI/hendrycks_math) level 4-5, numeric boxed answers, 6 subjects | number |
+| `logic_deduction` | 14 | BIG-Bench Hard (lukaemon/bbh): 7-object deduction, tracking shuffled objects, date, navigate, penguins, temporal | letter A-G / text |
+| `abductive_causal` | 6 | BBH: causal_judgement, web_of_lies, boolean_expressions | Yes/No, True/False |
+| `counting` | 4 | BBH: object_counting | number |
+| `knowledge_mmlu_pro` | 12 | TIGER-Lab/MMLU-Pro (10-option MCQ), 12 distinct categories | letter A-J |
 
 Each item: `{id, category, style: template|natural, query, expected, expected_type}`.
-- `expected_type` in `number | letter | text`
-- `style`: template = clean wording; natural = distractors/noise (start with ~30% natural)
-- Held-out: these 40 are sealed; any later scale run uses a fresh, disjoint sample.
+- `expected_type` in `number | letter | text` (letter range A-J)
+- `style`: template = clean wording; natural = chatty prefix (~27 % natural)
+- Held-out: these 48 are sealed; any later scale run uses a fresh, disjoint sample.
 - No item's answer may appear in its own prompt except as the expected derivation.
 
 ## Grading (deterministic, no LLM judge)
@@ -90,15 +94,15 @@ and `FINAL ANSWER:` parseable).
 - identical question text across A/B/C; same provider config per model
 - no retries that change sampling; transient HTTP errors retried up to 2x same request
 - all outputs saved raw so every verdict can be re-scored without re-running
-- per-cell sample size pilot n=40 (binomial 95% CI ~ ±15 pp) -> **pilot is directional only**
+- per-cell sample size pilot n=48 (pooled n=96; binomial 95% CI ~ ±10 pp) -> **pilot is directional only**
   - confirmatory scale run: n>=120 per cell on fresh items, bootstrap CI, paired McNemar
   - a 10 pp delta is only callable "drastically" when n is large enough; the pilot decides
     whether scaling is worth it
 
 ## Costs (pilot)
 
-40 items x 3 conditions x 2 models = 240 calls + 40 ceiling calls = 280 calls.
-Estimated ~$0.10-0.25, ~5-15 min wall at promptfoo maxConcurrency 4-8.
+48 items x 3 conditions x 2 models = 288 calls + 48 ceiling calls = 336 calls.
+Estimated ~$0.10-0.25, ~15-20 min wall at promptfoo maxConcurrency 4-8.
 
 ## Decision rule at the end of the pilot
 

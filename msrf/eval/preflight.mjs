@@ -18,7 +18,7 @@ const check = (cond, good, badMsg) => (cond ? ok(good) : bad(badMsg || good));
 console.log('== dataset');
 const ds = yaml.load(fs.readFileSync(path.join(here, 'dataset.yaml'), 'utf8'));
 const items = (Array.isArray(ds) ? ds : []).map((t) => (t && t.vars) || t || {});
-check(items.length === 40, '40 items', `expected 40 items, got ${items.length}`);
+check(items.length === 48, '48 items', `expected 48 items, got ${items.length}`);
 const cats = {}; const styles = {};
 const ids = new Set(); const qs = new Set();
 let malformed = 0;
@@ -36,7 +36,7 @@ for (const it of items) {
   styles[it.style] = (styles[it.style] || 0) + 1;
 }
 check(malformed === 0, 'all items have required fields');
-check(cats.math_gsm8k === 16 && cats.knowledge_mmlu === 8 && cats.counting === 8 && cats.logic_abductive === 8,
+check(cats.math_competition === 12 && cats.logic_deduction === 14 && cats.abductive_causal === 6 && cats.counting === 4 && cats.knowledge_mmlu_pro === 12,
   `category counts ok (${JSON.stringify(cats)})`, `category counts wrong: ${JSON.stringify(cats)}`);
 check(styles.natural > 0 && styles.template > 0, `styles mix ok (${JSON.stringify(styles)})`, 'styles missing');
 check(ids.size === items.length && qs.size === items.length, 'ids + queries unique');

@@ -24,5 +24,9 @@
   {"output": "FINAL ANSWER: correct option text", "expected": "A", "expected_type": "letter", "pass": true,
    "query": "Q?\n\nA. correct option text\nB. other\nC. another\nD. last\n\nAnswer with the letter."},
   {"output": "FINAL ANSWER: B", "expected": "B", "expected_type": "letter", "pass": true},
-  {"output": "I think the answer is 12 because 3*4=12.", "expected": "12", "expected_type": "number", "pass": true}
+  {"output": "I think the answer is 12 because 3*4=12.", "expected": "12", "expected_type": "number", "pass": true},
+  {"output": "FINAL ANSWER: J", "expected": "J", "expected_type": "letter", "pass": true},
+  {"output": "The answer is I.", "expected": "I", "expected_type": "letter", "pass": true},
+  {"output": "Answer: G. the option text", "expected": "G", "expected_type": "letter", "pass": true},
+  {"output": "FINAL ANSWER: C", "expected": "J", "expected_type": "letter", "pass": false}
 ]

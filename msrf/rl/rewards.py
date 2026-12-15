@@ -12,8 +12,8 @@ FINAL_RE = re.compile(r"final\s*answer\s*[:：]\s*(.*)$", re.I | re.M)
 BOXED_RE = re.compile(r"\\boxed\s*\{([^{}]*)\}")
 ANSWER_PHRASE_RE = re.compile(r"(?:the\s+)?(?:final\s+)?answer\s*(?:is|:)\s*([^\n]+)", re.I)
 NUMBER_RE = re.compile(r"-?\d[\d,]*(?:\.\d+)?")
-LETTER_RE = re.compile(r"\b([A-E])\b")
-OPTION_RE = re.compile(r"^([A-E])[.)]\s+(.*)$", re.M)
+LETTER_RE = re.compile(r"\b([A-J])\b")
+OPTION_RE = re.compile(r"^([A-J])[.)]\s+(.*)$", re.M)
 
 
 def clean(v):
@@ -89,9 +89,9 @@ def is_correct(output, expected, expected_type="text", query=""):
         return dict(pass_=ok, via=via, extracted=extracted, expected=exp)
 
     if expected_type == "letter":
-        mm = re.search(r"[A-E]", exp.upper())
+        mm = re.search(r"[A-J]", exp.upper())
         exp_l = mm.group(0) if mm else ""
-        ml = re.search(r"\b([A-E])\b", extracted.upper())
+        ml = re.search(r"\b([A-J])\b", extracted.upper())
         cand_l = ml.group(1) if ml else ""
         if cand_l and cand_l == exp_l:
             return dict(pass_=True, via=via, extracted=extracted, expected=exp)

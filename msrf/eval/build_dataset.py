@@ -1,117 +1,124 @@
 #!/usr/bin/env python3
-"""Build the MSRF sealed eval dataset (deterministic).
+"""Build MSRF sealed eval dataset v2 (harder + more varied than v1).
 
-Pilot (default): 16 GSM8K + 8 MMLU + 8 counting + 8 logic/abductive = 40 items.
-Scale: pass --n-math/--n-mmlu/--n-counting/--n-logic and --seed; same builder.
+Pilot v2: 48 items
+  12 math_competition   MATH (EleutherAI/hendrycks_math) level 4-5, numeric boxed answers
+  14 logic_deduction    BBH: logical_deduction_seven_objects, tracking_shuffled_objects_seven_objects,
+                         date_understanding, navigate, penguins_in_a_table, temporal_sequences
+   6 abductive_causal   BBH: causal_judgement, web_of_lies, boolean_expressions
+   4 counting           BBH: object_counting
+  12 knowledge_mmlu_pro TIGER-Lab/MMLU-Pro, 10-option MCQ, mixed categories
 
-Output: YAML list of promptfoo tests (vars = id, category, style, query, expected, expected_type).
-No answers are embedded in `query`; `expected` is only used by the grader.
+Output: promptfoo test YAML (vars = id, category, style, query, expected, expected_type)
+Deterministic for a given seed. v1 builder/dataset kept as build_dataset.v1.py / dataset.v1.yaml.
 """
 import argparse, json, random, re, time, urllib.request, urllib.parse
+from collections import OrderedDict
 
-GSM8K_URL = ("https://raw.githubusercontent.com/openai/grade-school-math/"
-             "master/grade_school_math/data/test.jsonl")
+DSV = "https://datasets-server.huggingface.co"
 
-MMLU_SUBJECTS = [
-    "high_school_mathematics", "high_school_physics", "college_computer_science",
-    "philosophy", "logical_fallacies", "world_religions", "human_aging", "econometrics",
-    "college_biology", "sociology", "astronomy", "machine_learning",
-]
-
-COUNTING = [
-    ("strawberry", "r"), ("STRRRAWBERRRY", "r"), ("mississippi", "s"), ("banana", "a"),
-    ("bookkeeper", "e"), ("rhythm", "h"), ("abracadabra", "a"), ("onomatopoeia", "o"),
-    ("definitely", "e"), ("parallel", "l"), ("assessment", "s"), ("occurrence", "c"),
-]
-
-LOGIC = [
-    ("All engineers who worked on the bridge are licensed. Maya worked on the bridge. "
-     "Is Maya licensed? Answer YES or NO.", "YES", "text"),
-    ("A is taller than B, and B is taller than C. Who is shorter, A or C? Answer A or C.", "C", "text"),
-    ("A farmer has 17 sheep, and all but 9 run away. How many sheep are left? Answer with a number.", 9, "number"),
-    ("At 6 AM the sidewalk is wet, the sky is clear, and the sprinkler system ran from 5:30 to 6:00. "
-     "What most likely made the sidewalk wet? Answer one word: rain, sprinkler, or dew.", "sprinkler", "text"),
-    ("The kitchen smells like vinegar. The dishwasher has just finished, and an empty pickle jar is "
-     "in the sink. What caused the smell? Answer one word: bleach, vinegar, or smoke.", "vinegar", "text"),
-    ("A stone is dropped into a glass of water. Does the water level go up, down, or stay the same? "
-     "Answer up, down, or same.", "up", "text"),
-    ("Hot is to cold as up is to ___.", "down", "text"),
-    ("A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the "
-     "ball cost, in cents? Answer with a number.", 5, "number"),
-]
-
-NATURAL_PREFIXES = ["Quick question: ", "I'd love your take on this: ", "Help me out with this one: "]
-
-
-def fetch(url, retries=5):
+def fetch_json(url, retries=5):
     last = None
     for i in range(retries):
         try:
-            with urllib.request.urlopen(url, timeout=30) as r:
-                return r.read()
-        except Exception as e:  # transient 503s from datasets-server
+            with urllib.request.urlopen(url, timeout=40) as r:
+                return json.loads(r.read())
+        except Exception as e:
             last = e
             time.sleep(2 + i * 2)
     raise RuntimeError(f"fetch failed {url}: {last}")
 
+def rows(ds, cfg, split, offset, length):
+    q = urllib.parse.urlencode({"dataset": ds, "config": cfg, "split": split, "offset": offset, "length": length})
+    d = fetch_json(f"{DSV}/rows?{q}")
+    return [x["row"] for x in d["rows"]]
 
-def load_gsm8k(path=None):
-    if path:
-        raw = open(path).read()
-    else:
-        raw = fetch(GSM8K_URL).decode()
-    return [json.loads(line) for line in raw.splitlines() if line.strip()]
+def boxed_answer(sol):
+    i = sol.rfind("\\boxed{")
+    if i < 0: return None
+    j = i + 7; depth = 1; k = j
+    while k < len(sol) and depth:
+        if sol[k] == "{": depth += 1
+        elif sol[k] == "}": depth -= 1
+        k += 1
+    return sol[j:k-1].strip() if depth == 0 else None
 
+# ---------- math (MATH level 4-5, numeric boxed) ----------
+MATH_SUBJECTS = ["algebra", "geometry", "counting_and_probability", "number_theory",
+                 "intermediate_algebra", "precalculus"]
 
-def gsm8k_items(n, rng, path=None):
-    rows = load_gsm8k(path)
-    idxs = sorted(rng.sample(range(len(rows)), min(n, len(rows))))
+def math_items(per_subject, rng):
     out = []
-    for i, idx in enumerate(idxs):
-        r = rows[idx]
-        gold = r["answer"].split("####")[-1].strip().replace(",", "")
-        q = r["question"].strip().replace("\n", " ")
-        out.append(dict(id=f"gsm8k_{i+1:02d}", category="math_gsm8k", query=q,
-                        expected=gold, expected_type="number"))
+    for subj in MATH_SUBJECTS:
+        rr = rows("EleutherAI/hendrycks_math", subj, "test", 0, 100)
+        ok = []
+        for r in rr:
+            if r.get("level") not in ("Level 4", "Level 5"): continue
+            b = boxed_answer(r.get("solution", ""))
+            if not b or not re.fullmatch(r"-?\d+(?:\.\d+)?", b): continue
+            ok.append((r, b))
+        rng.shuffle(ok)
+        for r, b in ok[:per_subject]:
+            q = r["problem"].strip().replace("\n", " ")
+            out.append(dict(category="math_competition", query=q, expected=b, expected_type="number"))
+    # re-id after
+    for i, it in enumerate(out): it["id"] = f"math_{i+1:02d}"
     return out
 
+# ---------- BBH ----------
+def bbh_clean_target(t):
+    t = str(t).strip()
+    m = re.fullmatch(r"\(([A-J])\)", t)
+    if m: return m.group(1), "letter"
+    if re.fullmatch(r"-?\d+", t): return t, "number"
+    return t, "text"
 
-def mmlu_items(n, rng):
+def bbh_items(spec, rng):
+    # spec: list of (config, count)
     out = []
-    for i, subj in enumerate(MMLU_SUBJECTS[:n]):
-        off = rng.randrange(0, 30) if i else 0
-        url = "https://datasets-server.huggingface.co/rows?" + urllib.parse.urlencode(
-            {"dataset": "cais/mmlu", "config": subj, "split": "test", "offset": off, "length": 1})
-        d = json.loads(fetch(url))
-        row = d["rows"][0]["row"]
-        q = row["question"].strip().replace("\n", " ")
-        choices = row["choices"]
-        opts = "\n".join(f"{chr(65+j)}. {c}" for j, c in enumerate(choices))
-        query = f"{q}\n\n{opts}\n\nAnswer with the letter of the correct option."
-        out.append(dict(id=f"mmlu_{i+1:02d}", category="knowledge_mmlu", query=query,
-                        expected=chr(65 + row["answer"]), expected_type="letter"))
+    for cfg, n in spec:
+        rr = rows("lukaemon/bbh", cfg, "test", 0, 100)
+        picks = rng.sample(range(len(rr)), min(n, len(rr)))
+        for i in picks:
+            r = rr[i]
+            q = str(r["input"]).strip()
+            exp, typ = bbh_clean_target(r["target"])
+            if typ == "letter" and "Answer with the letter" not in q:
+                q += "\n\nAnswer with the letter of the correct option."
+            out.append(dict(category=None, query=q, expected=exp, expected_type=typ, _bbh=cfg))
     return out
 
-
-def counting_items(n):
+# ---------- MMLU-Pro ----------
+def mmlu_pro_items(n, rng):
+    pool = []
+    seen_cat = {}
+    for off in (0, 400, 800, 1200, 1600, 2000):
+        for r in rows("TIGER-Lab/MMLU-Pro", "default", "test", off, 100):
+            pool.append(r)
+    rng.shuffle(pool)
+    chosen = []
+    used_cats = set()
+    for r in pool:
+        cat = r.get("category", "")
+        if cat in used_cats and len(used_cats) < n: continue
+        used_cats.add(cat)
+        chosen.append(r)
+        if len(chosen) >= n: break
     out = []
-    for i, (word, letter) in enumerate(COUNTING[:n]):
-        cnt = word.lower().count(letter.lower())
-        q = f'How many times does the letter "{letter}" appear in the word "{word}"?'
-        out.append(dict(id=f"count_{i+1:02d}", category="counting", query=q,
-                        expected=cnt, expected_type="number"))
+    for r in chosen:
+        opts = r["options"]
+        letters = "ABCDEFGHIJ"
+        body = "\n".join(f"{letters[i]}. {c}" for i, c in enumerate(opts))
+        q = f"{r['question'].strip()}\n\n{body}\n\nAnswer with the letter of the correct option."
+        out.append(dict(category="knowledge_mmlu_pro", query=q,
+                        expected=str(r.get("answer") or letters[int(r["answer_index"])]),
+                        expected_type="letter"))
+    for i, it in enumerate(out): it["id"] = f"mmlupro_{i+1:02d}"
     return out
 
+NATURAL_PREFIXES = ["Quick question: ", "I'd love your take on this: ", "Help me out with this one: "]
 
-def logic_items(n):
-    out = []
-    for i, (q, exp, typ) in enumerate(LOGIC[:n]):
-        out.append(dict(id=f"logic_{i+1:02d}", category="logic_abductive", query=q,
-                        expected=exp, expected_type=typ))
-    return out
-
-
-def add_styles(items, rng, natural_frac=0.3):
+def add_styles_and_ids(items, rng, natural_frac=0.3):
     idx = list(range(len(items)))
     rng.shuffle(idx)
     nat = set(idx[: int(len(items) * natural_frac)])
@@ -123,14 +130,9 @@ def add_styles(items, rng, natural_frac=0.3):
             it["style"] = "template"
     return items
 
-
-def yaml_scalar(s):
-    return json.dumps(s)
-
-
+def yaml_scalar(s): return json.dumps(s)
 def yaml_block(s, indent="      "):
     return "|-\n" + "\n".join(indent + line for line in s.splitlines())
-
 
 def dump_yaml(items, header=""):
     lines = [header] if header else []
@@ -144,35 +146,57 @@ def dump_yaml(items, header=""):
         lines.append(f"    expected_type: {yaml_scalar(it['expected_type'])}")
     return "\n".join(lines) + "\n"
 
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="dataset.yaml")
-    ap.add_argument("--seed", type=int, default=42)
-    ap.add_argument("--n-math", type=int, default=16)
-    ap.add_argument("--n-mmlu", type=int, default=8)
-    ap.add_argument("--n-counting", type=int, default=8)
-    ap.add_argument("--n-logic", type=int, default=8)
-    ap.add_argument("--gsm8k-jsonl", default=None)
+    ap.add_argument("--seed", type=int, default=1337)
     a = ap.parse_args()
-
     rng = random.Random(a.seed)
+
     items = []
-    if a.n_math:
-        items += gsm8k_items(a.n_math, rng, a.gsm8k_jsonl)
-    if a.n_mmlu:
-        items += mmlu_items(a.n_mmlu, rng)
-    if a.n_counting:
-        items += counting_items(a.n_counting)
-    if a.n_logic:
-        items += logic_items(a.n_logic)
-    items = add_styles(items, rng)
+    # math: 12 (2 per subject x 6 subjects)
+    items += math_items(2, rng)
 
-    header = ("# MSRF sealed eval set - generated by build_dataset.py - do not hand-edit.\n"
-              "# each item: vars {id, category, style, query, expected, expected_type}\n")
+    # logic + abductive + counting via BBH
+    bbh_logic_spec = [
+        ("logical_deduction_seven_objects", 3),
+        ("tracking_shuffled_objects_seven_objects", 3),
+        ("date_understanding", 2),
+        ("navigate", 2),
+        ("penguins_in_a_table", 2),
+        ("temporal_sequences", 2),
+    ]
+    logic = bbh_items(bbh_logic_spec, rng)
+    for i, it in enumerate(logic): it["id"] = f"logic_{i+1:02d}"; it["category"] = "logic_deduction"
+    items += logic
+
+    bbh_abductive_spec = [("causal_judgement", 2), ("web_of_lies", 2), ("boolean_expressions", 2)]
+    ab = bbh_items(bbh_abductive_spec, rng)
+    for i, it in enumerate(ab): it["id"] = f"abductive_{i+1:02d}"; it["category"] = "abductive_causal"
+    items += ab
+
+    cnt = bbh_items([("object_counting", 4)], rng)
+    for i, it in enumerate(cnt): it["id"] = f"count_{i+1:02d}"; it["category"] = "counting"
+    items += cnt
+
+    items += mmlu_pro_items(12, rng)
+
+    for it in items: it.pop("_bbh", None)
+    items = add_styles_and_ids(items, rng)
+    # re-assign ids cleanly per category
+    from collections import defaultdict
+    seen = defaultdict(int)
+    for it in items:
+        seen[it["category"]] += 1
+        it["id"] = f"{it['category']}_{seen[it['category']]:02d}"
+
+    header = ("# MSRF sealed eval set v2 (harder + diverse) - generated by build_dataset.py - do not hand-edit.\n"
+              "# categories: math_competition (MATH L4-5), logic_deduction (BBH), abductive_causal (BBH),\n"
+              "# counting (BBH object_counting), knowledge_mmlu_pro (MMLU-Pro 10-option)\n")
     open(a.out, "w").write(dump_yaml(items, header))
-    print(f"wrote {len(items)} items -> {a.out}")
-
+    from collections import Counter
+    print("wrote", len(items), "items ->", a.out, dict(Counter(i["category"] for i in items)),
+          dict(Counter(i["style"] for i in items)))
 
 if __name__ == "__main__":
     main()

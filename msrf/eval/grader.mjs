@@ -9,8 +9,8 @@ const FINAL_RE = /final\s*answer\s*[:：]\s*(.*)$/gim;
 const BOXED_RE = /\\boxed\s*\{([^{}]*)\}/g;
 const ANSWER_PHRASE_RE = /(?:the\s+)?(?:final\s+)?answer\s*(?:is|:)\s*([^\n]+)/gi;
 const NUMBER_RE = /-?\d[\d,]*(?:\.\d+)?/g;
-const LETTER_RE = /\b([A-E])\b/g;
-const OPTION_RE = /^([A-E])[.)]\s+(.*)$/gm;
+const LETTER_RE = /\b([A-J])\b/g;
+const OPTION_RE = /^([A-J])[.)]\s+(.*)$/gm;
 
 function clean(v) {
   return String(v ?? '')
@@ -99,8 +99,8 @@ export function isCorrect(output, expected, expectedType = 'text', query = '') {
   }
 
   if (expectedType === 'letter') {
-    const expL = exp.toUpperCase().match(/[A-E]/)?.[0] || '';
-    const candL = String(ex.value).toUpperCase().match(/\b([A-E])\b/)?.[1] || '';
+    const expL = exp.toUpperCase().match(/[A-J]/)?.[0] || '';
+    const candL = String(ex.value).toUpperCase().match(/\b([A-J])\b/)?.[1] || '';
     if (candL && candL === expL) return { pass: true, via: ex.via, extracted: ex.value, expected: exp };
     // fallback: the model answered with the option text instead of the letter
     const opts = optionsFromQuery(query);
