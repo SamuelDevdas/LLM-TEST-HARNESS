@@ -106,6 +106,10 @@ All four → we scale. Format failure → fix prompt. No signal → stop, don't 
   60-step hurts; 1-epoch only repairs to parity — **no gain**. Mean tokens 704 → 427 (60-step) /
   687 (1-ep). Flips base→model: 60-step 6↓/0↑, 1-ep 2↓/2↑. Details `msrf/RESULTS-SFT.md`.
   `grader.mjs`/`rewards.py` text rule tightened (no raw-output fallback → no Yes/No false pass).
+- ✅ **Gate 8** GRPO/RLVR pilot (Unsloth MLX `MLXGRPOTrainer`, reward = verifier): 8 steps,
+  16 prompts × 4 generations, max_completion 768. Rewards 14×1 / 18×0 (44 %); advantage non-zero on
+  8/32 rows; loss −0.062 at step 6 else 0 (zero-variance groups). Adapter `/tmp/pi/msrf-build/grpo-pilot`.
+  Pipeline works end-to-end; too small a pilot to claim improvement. Details `msrf/RESULTS-GRPO.md`.
 - ⏭ **Gate 8** GRPO/RLVR (same verifier as reward) — **Gate 9** eval v2 + real-work slice,
   **prompt A only** (no MSRF prompt), reporting **quality · tokens · time-to-completion · compliance**
 
