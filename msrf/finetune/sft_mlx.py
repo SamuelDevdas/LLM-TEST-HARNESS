@@ -18,7 +18,7 @@ BASE = os.environ.get('MSRF_BASE_MODEL', '/Users/samue/.omlx/models/unsloth/Qwen
 TRAIN = os.environ.get('MSRF_TRAIN', '/Users/samue/Desktop/2-CODE-PROJECTS/Experiment-projects/Promptfoo-tests/LLM-TEST-HARNESS/msrf/datagen/data/train.jsonl')
 OUT = os.environ.get('MSRF_OUT', '/tmp/pi/msrf-build/sft-qwen35-4b')
 MAX_STEPS = int(os.environ.get('MSRF_MAX_STEPS', '60'))
-SEQ = int(os.environ.get('MSRF_SEQ', '2048'))
+SEQ = int(os.environ.get('MSRF_SEQ', '1024'))
 BS = int(os.environ.get('MSRF_BS', '8'))
 GA = int(os.environ.get('MSRF_GA', '2'))
 LR = float(os.environ.get('MSRF_LR', '2e-4'))
@@ -32,9 +32,10 @@ model, tokenizer = FastMLXModel.from_pretrained(
     BASE, max_seq_length=SEQ, load_in_4bit=False, text_only=True)
 print('loaded model in', round(time.time() - t0, 1), 's', flush=True)
 
-GC = os.environ.get('MSRF_GC', '1') == '1'
-CCE = os.environ.get('MSRF_CCE', '0') == '1'
-print(f'gc={GC} cce={CCE}', flush=True)
+GC = os.environ.get('MSRF_GC', '0') == '1'
+CCE = os.environ.get('MSRF_CCE', '1') == '1'
+PACKING = os.environ.get('MSRF_PACKING', '1') == '1'
+print(f'gc={GC} cce={CCE} packing={PACKING}', flush=True)
 model = FastMLXModel.get_peft_model(
     model, r=16, lora_alpha=16, lora_dropout=0.0,
     use_gradient_checkpointing=('mlx' if GC else False))
@@ -48,6 +49,8 @@ args = MLXTrainingConfig(
     logging_steps=1,
     output_dir=OUT,
     max_seq_length=SEQ,
+    packing=PACKING,
+    gradient_checkpointing=GC,
     train_on_completions=True,
     use_cce=CCE,
     save_steps=0,
