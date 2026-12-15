@@ -267,6 +267,15 @@ and compares it to `expected` — `D` == `D` → pass.
   same sealed 48 items → if accuracy jumps, reasoning moved into the weights, not the prompt;
   also report time-to-completion and tokens per answer
 
+### Training loss — reading the plot (`finetune/loss.svg`)
+
+- `finetune/plot_loss.py` parses `sft.log` and renders `finetune/loss.svg` (pure SVG, no deps)
+- loss = cross-entropy **on the assistant trace tokens only** (prompt tokens masked): lower = the
+  model predicts the MSRF trace better
+- observed: 1.00 at step 1 → noisy warm-up (peak 1.24 at step 2 while LR climbs) → **0.49 by step 16**
+  (~50 % drop), then a flat 0.45–0.55 band
+- sparkline from the log: `▅█▄▆▆▇▂▂▁▁ ▁▁` (each block = one optimizer step)
+
 ## Small jargon, decoded
 
 - **promptfoo** — the test runner: takes a list of prompts × models × test questions, calls the APIs,
