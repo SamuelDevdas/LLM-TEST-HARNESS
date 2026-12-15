@@ -10,9 +10,9 @@ distil (SFT) and/or RL (GRPO with verifiable rewards) a 4B model on the M4 Max (
 |---|---|---|
 | 1 | prompt v3.0 frozen (`prompts/msrf-full.md`, `msrf-compact.md`, `RATIONALE.md`) | `msrf-gate1` |
 | 2 | experiment design + model selection + stack + repo plan (`DESIGN.md`, this file, `STACK.md`, `RL-PLAN.md`) | `msrf-gate2` |
-| 3 | eval bench built: dataset.yaml, promptfoo configs, `grader.js`, `preflight.mjs`, `score.mjs`, smoke run | `msrf-gate3` |
+| 3 | eval bench built: dataset.yaml, promptfoo configs, `grader.js` (+ python mirror `rl/rewards.py`), `preflight.mjs`, `score.mjs`, smoke run | `msrf-gate3` |
 | 4 | pilot run (A/B/C x 2 local 4B models + ceiling E) -> decision | `msrf-gate4` |
-| 5 | confirmatory scale (fresh n>=120) | `msrf-gate5` |
+| 5 | confirmatory scale (fresh n>=120) + RL prompt pool + difficulty calibration (k-sample pass rate) | `msrf-gate5` |
 | 6 | teacher data generation: deepseek-v4.1-flash-1214 + MSRF on separate prompt pool -> `train.jsonl` | `msrf-gate6` |
 | 7 | Unsloth completion-only LoRA SFT on Qwen3.5-4B (M4 Max) | `msrf-gate7` |
 | 8 | Unsloth GRPO / RLVR with the same verifier (`rl/rewards.py`) | `msrf-gate8` |

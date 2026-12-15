@@ -73,3 +73,41 @@ while accuracy stalls -> reward hacking (format term) -> cut the format weight.
   (data contract unchanged).
 - Pin the stack (see `STACK.md`); Apple Silicon Unsloth support needs triton/bitsandbytes built
   from source — treat as a gate-7/8 risk with MLX-LM LoRA as fallback.
+
+## 7) Process implications — what RL changes upstream
+
+1. **The bench is now an RL environment, not just an eval.** The grader is the reward function.
+   -> Gate 3 must ship a **dual-language** verifier (JS for promptfoo, Python for TRL) from one
+   spec, and a **self-test suite** of synthetic answers that both implementations must pass
+   (otherwise eval accuracy != RL reward and results cannot be compared).
+2. **We need far more items than 40.** 40 is enough for a directional pilot; RL needs hundreds to
+   thousands of verifiable prompts plus a train/val split.
+   -> Gate 3's `build_dataset.py` must be parameterised (`--n`, sources, seed) so Gate 5/6 can
+   generate the training pools from the same builder; the 40-item pilot set stays sealed.
+3. **Difficulty calibration is a new step before RL.** GRPO only learns where the policy has
+   variance (pass rate not ~0% and not ~100%).
+   -> Gate 5 (scale) also samples the base model on candidate RL prompts (k=4-8) and filters to
+   the learnable band (e.g. 10-90% pass). Too-easy/too-hard items leave the RL pool.
+4. **Extra eval set for generalisation.** The pilot 40 are used in Gates 4; the confirmatory
+   evaluation at Gate 5/9 needs a **fresh disjoint** set (n>=120) so the final numbers are not
+   tuned to the pilot items.
+5. **Training rows never contain grading notes** (same rule as codex-corrections): the prompt
+   file has queries only; `grader.jsonl`/answer keys live beside it and are joined by id.
+6. **Training/serving parity:** chat template, thinking toggle and (ideally) precision must match
+   between fine-tune/RL (Gate 7-8) and the later evaluation (Gate 9). Record them in the config.
+   Eval always runs prompt A (query only).
+7. **Budget reality:** Gates 6-8 can only be opened after Gate 4 (pilot) passes. If pilot shows
+   no signal, the pipeline stops here — no data generation, no training compute is spent.
+8. **Decontamination is part of the process:** every pool (sft-train, rl-train, eval) carries ids
+   and content hashes; a preflight check asserts no eval item appears in training pools (exact
+   query and normalised-answer collisions both checked).
+
+| Gate | added responsibility from RL |
+|---|---|
+| 3 | dual JS+Python verifier with shared self-tests; parameterised dataset builder |
+| 4 | per-item pass/fail + failure taxonomy + tally of thinking/compliance |
+| 5 | fresh confirmatory set (n>=120); RL prompt pool (queries only) + difficulty calibration (k-sample pass rate) |
+| 6 | teacher traces filtered by the verifier; decontamination check vs eval |
+| 7 | SFT config locked to eval's chat template / thinking setting |
+| 8 | GRPO reward = `rl/rewards.py`; monitor accuracy vs reward for hacking |
+| 9 | sealed eval + fresh set, prompt A only; compare base/SFT/RL/SFT+RL vs ceiling E |
