@@ -63,3 +63,118 @@ All four → we scale. Format failure → fix prompt. No signal → stop, don't 
 - 🛠 Gate 3 in progress: 40-item dataset built (16 GSM8K · 8 MMLU · 8 counting · 8 logic);
   Qwen3.5-4B downloading into the local server; promptfoo installing; next: grader,
   promptfoo configs, preflight, 1-question smoke → commit `msrf-gate3`
+
+---
+
+## What the dataset looks like (real examples from `eval/dataset.yaml`)
+
+Format: a plain YAML list, one block per item. Fields:
+
+| field | role |
+|---|---|
+| `id` | short unique name (`gsm8k_01`, `mmlu_03`, `count_02`, `logic_04`) |
+| `category` | which of the 4 task families |
+| `style` | `template` = clean question; `natural` = same kind with a chatty prefix |
+| `query` | **the text the model sees** — the question only, no hint of the answer |
+| `expected` | the correct answer — used ONLY by the grader, never shown to the model |
+| `expected_type` | `number` / `letter` / `text` — tells the grader how to compare |
+
+**1 — math word problem (16 of 40, GSM8K)**
+```yaml
+- vars:
+    id: "gsm8k_01"
+    category: "math_gsm8k"
+    style: "template"
+    query: |-
+      Tom's ship can travel at 10 miles per hour.  He is sailing from 1 to 4 PM.  He then travels back at a rate of 6 mph.  How long does it take him to get back?
+    expected: "5"
+    expected_type: "number"
+```
+
+**2 — multiple choice (8 of 40, MMLU)**
+```yaml
+- vars:
+    id: "mmlu_01"
+    category: "knowledge_mmlu"
+    style: "template"
+    query: |-
+      If a pentagon P with vertices at (– 2, – 4), (– 4, 1), (–1, 4), (2, 4), and (3, 0) is reflected across the line y = x to get a new pentagon, P’, then one of the vertices of P’ is
+
+      A. (0, – 3)
+      B. (4, 1)
+      C. (2, 2)
+      D. (– 4, –2)
+
+      Answer with the letter of the correct option.
+    expected: "D"
+    expected_type: "letter"
+```
+
+**3 — counting puzzle (8 of 40, strawberry-style)**
+```yaml
+- vars:
+    id: "count_01"
+    category: "counting"
+    style: "template"
+    query: |-
+      How many times does the letter "r" appear in the word "strawberry"?
+    expected: "3"
+    expected_type: "number"
+```
+
+**4 — logic / abductive (8 of 40) — note the `natural` style prefix**
+```yaml
+- vars:
+    id: "logic_01"
+    category: "logic_abductive"
+    style: "natural"
+    query: |-
+      Help me out with this one: All engineers who worked on the bridge are licensed. Maya worked on the bridge. Is Maya licensed? Answer YES or NO.
+    expected: "YES"
+    expected_type: "text"
+```
+
+Lengths (approximate tokens, 1 token ≈ 4 chars):
+
+| category | n | question size (chars) | ≈ tokens |
+|---|---|---|---|
+| math (GSM8K) | 16 | 123 – 696 (median 192) | ~48 |
+| knowledge (MMLU) | 8 | 141 – 474 (median 272) | ~68 |
+| counting | 8 | 63 – 90 (median 68) | ~17 |
+| logic / abductive | 8 | 58 – 176 (median 130) | ~33 |
+
+## The same question under each condition
+
+The model always receives the identical `query`. Only the prompt wrapper changes:
+
+| condition | what is sent |
+|---|---|
+| **A** baseline | user message = `query` |
+| **B** simple CoT | user message = `Let's think step by step.\n\n` + `query` |
+| **C** MSRF | system message = `msrf/prompts/msrf-full.md` · user message = `query` |
+| **E** ceiling | strong model, user message = `query` (no system prompt) |
+
+What a good **C** answer looks like (shortened):
+```
+[UNDERSTAND] ... [PLAN] ... [SOLVE] ... [VERIFY] ...
+[ANSWER]
+[Summary] ...
+[Confidence] 0.9
+FINAL ANSWER: D
+```
+The grader reads the `FINAL ANSWER:` line (or `\boxed{}`, or “the answer is …”, or last number)
+and compares it to `expected` — `D` == `D` → pass.
+
+## Small jargon, decoded
+
+- **promptfoo** — the test runner: takes a list of prompts × models × test questions, calls the APIs,
+  and records pass/fail per assertion (we use it as our bench).
+- **vars** — the per-question variables from the dataset that get substituted into `{{query}}`.
+- **assertion** — the pass/fail check attached to each response (`grader.js`).
+- **temperature 0** — model samples deterministically (same input → nearly same output) so re-runs
+  are comparable.
+- **max_tokens** — the generation budget; kept generous and equal across conditions so no condition
+  runs out of tokens and scores 0 by accident.
+- **preflight** — a script that checks the dataset/config/grader before spending any money on API calls.
+- **smoke test** — run 1 question through every condition to prove the wiring works before the full run.
+- **sealed** — the 40 eval questions are held out: never shown during prompt work, SFT or RL.
