@@ -102,8 +102,10 @@ def is_correct(output, expected, expected_type="text", query=""):
                 return dict(pass_=True, via=via + "+option_text", extracted=extracted, expected=exp)
         return dict(pass_=False, via=via, extracted=extracted, expected=exp)
 
-    e = normalise_text(exp)
-    c = normalise_text(extracted)
+    def canon(t):
+        return re.sub(r'\byes\b', 'true', re.sub(r'\bno\b', 'false', t))
+    e = canon(normalise_text(exp))
+    c = canon(normalise_text(extracted))
     ok = (c == e) or ((" " + c + " ").find(" " + e + " ") != -1)
     return dict(pass_=ok, via=via, extracted=extracted, expected=exp)
 

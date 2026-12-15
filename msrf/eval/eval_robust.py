@@ -31,7 +31,10 @@ done = {}
 if os.path.exists(OUT):
     try:
         prev = json.load(open(OUT))
-        done = {r['id']: r for r in prev.get('rows', [])}
+        if prev.get('eval_set') != EVAL_SET:
+            print(f'[{TAG}] eval_set changed -> discarding old rows', flush=True)
+        else:
+            done = {r['id']: r for r in prev.get('rows', [])}
     except Exception:
         done = {}
 todo = [it for it in items if it['id'] not in done]

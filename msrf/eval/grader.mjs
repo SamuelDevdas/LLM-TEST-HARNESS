@@ -114,9 +114,10 @@ export function isCorrect(output, expected, expectedType = 'text', query = '') {
   }
 
   // text: candidate must equal expected (normalised) or contain it as a token — no raw-output fallback
-  // (which could false-pass Yes/No when the reasoning mentions both words)
-  const e = normaliseText(exp);
-  const c = normaliseText(ex.value);
+  // (which could false-pass Yes/No when the reasoning mentions both words). yes/no are canonicalised to true/false.
+  const canon = (t) => t.replace(/\byes\b/g, 'true').replace(/\bno\b/g, 'false');
+  const e = canon(normaliseText(exp));
+  const c = canon(normaliseText(ex.value));
   const pass = c === e || ` ${c} `.includes(` ${e} `);
   return { pass, via: ex.via, extracted: ex.value, expected: exp };
 }
