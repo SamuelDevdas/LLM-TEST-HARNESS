@@ -24,8 +24,10 @@ the two local 4B models are downloading; next: grader + configs + preflight + sm
 | D7 | Training plan | SFT distillation → RL (GRPO) with the same verifier; disjoint pools | keeps the eval sealed; reward = what we measure |
 | D8 | Answer format | all conditions end with `FINAL ANSWER: <answer>` instruction | smoke showed naive "last number" grading mis-scored a correct baseline answer; equal format contract makes grading fair |
 
-**Your decision needed now:** none — Gate 3 done; reply `next` for Gate 4 (pilot run),
-or veto any of D1–D8 with a comment.
+**Your decision needed now:** Gate 4 pilot ran → **PILOT FAIL** (see RESULTS.md): the 40-item set is
+**too easy** (baseline 90 %, ceiling 97.5 %, only 7.5 pp headroom) so the +10 pp threshold was
+impossible; simple CoT (B) and MSRF (C) both landed at 95 %. **Decision:** harden the dataset
+(baseline ≈ 30–70 %) and re-run the pilot — yes / no / other?
 
 **How to review a gate in 60 seconds:** (1) are the success criteria still the ones you agreed?
 (2) do the models/tasks match the end goal (distil/RL a 4B on M4 Max)? (3) is anything expensive
@@ -89,7 +91,11 @@ All four → we scale. Format failure → fix prompt. No signal → stop, don't 
   - grader.mjs + rl/rewards.py (same spec) → 24/24 self-tests
   - preflight OK · promptfoo 0.128.0 configs valid
   - smoke: pilot 5/6 pass · ceiling 1/1 pass (1 question × 3 prompts × 2 local models)
-- ⏭ next: Gate 4 — full pilot run (240 local calls + 40 ceiling calls)
+- ✅ Gate 4 pilot ran (240 local + 40 ceiling calls) — `msrf-gate4`
+  - **A 90.0 % · B 95.0 % · C 95.0 % · E 97.5 %** · Δ(C−A) +5.0 pp · Δ(C−B) 0.0 pp · compliance 96.3 %
+  - **pre-registered verdict: PILOT FAIL** — ceiling effect (only 7.5 pp headroom) + one noisy gold (gsm8k_16)
+  - full numbers + diagnosis: `msrf/RESULTS.md`
+- ⏭ **decision needed:** harden the dataset (baseline ≈ 30–70 %) and re-run pilot (Gate 4b)?
 
 ---
 

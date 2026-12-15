@@ -1,0 +1,139 @@
+{
+ "pilotPath": "/tmp/pi/msrf-results/pilot.json",
+ "ceilingPath": "/tmp/pi/msrf-results/ceiling.json",
+ "providers": [
+  "gemma-4-e4b",
+  "qwen3.5-4b"
+ ],
+ "table": {
+  "gemma-4-e4b": {
+   "A": {
+    "n": 40,
+    "pass": 36,
+    "acc": 0.9,
+    "ci95": 0.093,
+    "compliance": 0,
+    "empty": 0,
+    "err": 4
+   },
+   "B": {
+    "n": 40,
+    "pass": 38,
+    "acc": 0.95,
+    "ci95": 0.0675,
+    "compliance": 0,
+    "empty": 0,
+    "err": 2
+   },
+   "C": {
+    "n": 40,
+    "pass": 38,
+    "acc": 0.95,
+    "ci95": 0.0675,
+    "compliance": 1,
+    "empty": 0,
+    "err": 2
+   }
+  },
+  "qwen3.5-4b": {
+   "A": {
+    "n": 40,
+    "pass": 36,
+    "acc": 0.9,
+    "ci95": 0.093,
+    "compliance": 0,
+    "empty": 0,
+    "err": 4
+   },
+   "B": {
+    "n": 40,
+    "pass": 38,
+    "acc": 0.95,
+    "ci95": 0.0675,
+    "compliance": 0,
+    "empty": 0,
+    "err": 2
+   },
+   "C": {
+    "n": 40,
+    "pass": 38,
+    "acc": 0.95,
+    "ci95": 0.0675,
+    "compliance": 0.925,
+    "empty": 0,
+    "err": 2
+   }
+  }
+ },
+ "pooled": {
+  "A": {
+   "n": 80,
+   "pass": 72,
+   "acc": 0.9,
+   "ci95": 0.0657,
+   "compliance": 0,
+   "empty": 0,
+   "err": 8
+  },
+  "B": {
+   "n": 80,
+   "pass": 76,
+   "acc": 0.95,
+   "ci95": 0.0478,
+   "compliance": 0,
+   "empty": 0,
+   "err": 4
+  },
+  "C": {
+   "n": 80,
+   "pass": 76,
+   "acc": 0.95,
+   "ci95": 0.0478,
+   "compliance": 0.963,
+   "empty": 0,
+   "err": 4
+  }
+ },
+ "byCat": {
+  "counting": {
+   "A": 0.875,
+   "C": 0.875,
+   "n": 16
+  },
+  "knowledge_mmlu": {
+   "A": 0.9375,
+   "C": 1,
+   "n": 16
+  },
+  "logic_abductive": {
+   "A": 0.9375,
+   "C": 1,
+   "n": 16
+  },
+  "math_gsm8k": {
+   "A": 0.875,
+   "C": 0.9375,
+   "n": 32
+  }
+ },
+ "ceiling": {
+  "n": 40,
+  "pass": 39,
+  "acc": 0.975,
+  "ci95": 0.0484,
+  "compliance": 0,
+  "empty": 0,
+  "err": 1
+ },
+ "criteria": {
+  "Δ(C−A) >= +10pp": false,
+  "C > B by >= +3pp": false,
+  "compliance(C) >= 90%": true,
+  "gap closed >= 50%": true
+ },
+ "verdict": "PILOT FAIL — do not scale",
+ "deltas": {
+  "C_minus_A_pp": 5,
+  "C_minus_B_pp": 0
+ }
+}
