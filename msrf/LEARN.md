@@ -100,9 +100,12 @@ All four → we scale. Format failure → fix prompt. No signal → stop, don't 
   -> filtered **269/300 kept** (89.7%): 16 wrong, 14 empty/token-cap, 1 non-compliant
   -> `datagen/data/train.jsonl` (user query -> assistant trace) + `grader.jsonl` (decontamination ✓;
   details `msrf/datagen/README.md`)
-- ▶ **Gate 7 (running)** Unsloth MLX LoRA SFT on Qwen3.5-4B (M4 Max): 269 train rows, LoRA r16/alpha16
-  = 32.5 M params (0.71 %), completion-only loss, 60 steps, BS 8 × GA 2, lr 2e-4, seq 2048, ~340 tok/s,
-  ~15 GB peak (memory is not the bottleneck), ~25 min → adapter `sft-qwen35-4b`
+- ✅ **Gate 7** SFT (Unsloth MLX LoRA, Qwen3.5-4B): SFT-60 (60 steps, 3.6 ep, lr 2e-4) and the
+  corrective **SFT-1ep** (17 steps, 1.1 ep, lr 1e-4, 245 train / 24 val held out).
+  **val-24 before/after (strict verifier):** base **0.875** · SFT-60 **0.625** · SFT-1ep **0.875**.
+  60-step hurts; 1-epoch only repairs to parity — **no gain**. Mean tokens 704 → 427 (60-step) /
+  687 (1-ep). Flips base→model: 60-step 6↓/0↑, 1-ep 2↓/2↑. Details `msrf/RESULTS-SFT.md`.
+  `grader.mjs`/`rewards.py` text rule tightened (no raw-output fallback → no Yes/No false pass).
 - ⏭ **Gate 8** GRPO/RLVR (same verifier as reward) — **Gate 9** eval v2 + real-work slice,
   **prompt A only** (no MSRF prompt), reporting **quality · tokens · time-to-completion · compliance**
 

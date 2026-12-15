@@ -24,6 +24,7 @@ MAX_NEW = int(os.environ.get('MSRF_MAX_TOKENS', '3072'))
 LIMIT = int(os.environ.get('MSRF_LIMIT', '0'))
 OUT = f'/tmp/pi/msrf-build/evalr-{TAG}.json'
 
+TMPL = open(f'{REPO}/msrf/eval/prompts/A_baseline.txt').read()
 items = json.load(open(EVAL_SET))
 if LIMIT: items = items[:LIMIT]
 done = {}
@@ -41,11 +42,12 @@ if todo:
     model, tokenizer = load(MODEL, adapter_path=ADAPTER)
     print(f'[{TAG}] model loaded', flush=True)
     for it in todo:
+        content = TMPL.replace('{{query}}', it['query'])
         try:
-            prompt = tokenizer.apply_chat_template([{'role': 'user', 'content': it['query']}],
+            prompt = tokenizer.apply_chat_template([{'role': 'user', 'content': content}],
                                                    tokenize=False, add_generation_prompt=True, enable_thinking=False)
         except TypeError:
-            prompt = tokenizer.apply_chat_template([{'role': 'user', 'content': it['query']}],
+            prompt = tokenizer.apply_chat_template([{'role': 'user', 'content': content}],
                                                    tokenize=False, add_generation_prompt=True)
         t1 = time.time()
         try:

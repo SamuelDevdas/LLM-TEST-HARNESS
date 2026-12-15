@@ -105,8 +105,6 @@ def is_correct(output, expected, expected_type="text", query=""):
     e = normalise_text(exp)
     c = normalise_text(extracted)
     ok = (c == e) or ((" " + c + " ").find(" " + e + " ") != -1)
-    if not ok and e:
-        ok = re.search(r"(^|[^a-z0-9])" + re.escape(e) + r"([^a-z0-9]|$)", raw, re.I) is not None
     return dict(pass_=ok, via=via, extracted=extracted, expected=exp)
 
 

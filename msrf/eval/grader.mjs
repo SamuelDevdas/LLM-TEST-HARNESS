@@ -113,14 +113,11 @@ export function isCorrect(output, expected, expectedType = 'text', query = '') {
     return { pass: false, via: ex.via, extracted: ex.value, expected: exp };
   }
 
-  // text
+  // text: candidate must equal expected (normalised) or contain it as a token — no raw-output fallback
+  // (which could false-pass Yes/No when the reasoning mentions both words)
   const e = normaliseText(exp);
   const c = normaliseText(ex.value);
-  let pass = c === e || ` ${c} `.includes(` ${e} `);
-  if (!pass && e) {
-    // exact expected appears as a word-boundary token in the raw output (short labels like YES/sprinkler)
-    pass = new RegExp(`(^|[^a-z0-9])${e.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^a-z0-9]|$)`, 'i').test(raw);
-  }
+  const pass = c === e || ` ${c} `.includes(` ${e} `);
   return { pass, via: ex.via, extracted: ex.value, expected: exp };
 }
 
