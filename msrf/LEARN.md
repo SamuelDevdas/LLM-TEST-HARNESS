@@ -276,6 +276,27 @@ and compares it to `expected` — `D` == `D` → pass.
   (~50 % drop), then a flat 0.45–0.55 band
 - sparkline from the log: `▅█▄▆▆▇▂▂▁▁ ▁▁` (each block = one optimizer step)
 
+## Real-work eval (`eval/realwork/`) — 10 concrete developer tasks
+
+Puzzle benchmarks saturated (A 94.8 % vs E 95.8 %); real work gives range + intuitive interpretation
+and stays 100 % objective. Each item = one concrete request on the Skyhaven simulation:
+
+| id | kind | request | pass rule |
+|---|---|---|---|
+| F1 | text | exact `getRunwayStatus()` when clear | `09L clear` |
+| F2 | number | value of `exitX` | `260` |
+| F3 | contains_all | the two phases calling `releaseRunway` | exiting + climbing |
+| F4 | number | speed when `takeoff-roll` → `climbing` | `39` |
+| T1 | number_tol | `sim.time` SK8901 first enters `takeoff-roll` | `52.017 ± 0.15` |
+| T2 | number_tol | `sim.time` SK2456 first enters `servicing` | `60.733 ± 0.15` |
+| B1 | contains_all | missing call in buggy `exiting` case | `releaseRunway` |
+| N1 | contains_all | why two flights never share the runway | `claimRunway` + `currentFlight` |
+| I1 | impl_occupancy | implement `occupancyPercentOf(windows)` | 14 hidden unit tests (node) |
+| I2 | tests_occupancy | write its node:test file | ref passes + catches ≥3/4 mutants |
+
+Files: `rw_tasks.json`, `rw_grade.mjs`, `eval_realwork.py`, `build_realwork.py`, `README.md`.
+Grade a run: `node msrf/eval/realwork/rw_grade.mjs msrf/eval/realwork/rw_tasks.json rw-resp-<tag>.json`.
+
 ## Small jargon, decoded
 
 - **promptfoo** — the test runner: takes a list of prompts × models × test questions, calls the APIs,
