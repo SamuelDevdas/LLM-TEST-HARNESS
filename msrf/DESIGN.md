@@ -27,24 +27,33 @@ If all four hold on the confirmatory run, H1 is supported. Anything else -> no c
 
 `msrf-compact.md` (D) is held back for the scale stage; not used in the pilot.
 
-## Models (OpenRouter, latest small/efficient 2026 releases, 3-4B active; reasoning disabled)
+## Models (selected for eval AND Unsloth fine-tuning on M4 Max 128 GB)
 
-| role | model id | size (active/total) | released | $/M in -> out | note |
-|---|---|---|---|---|---|
-| non-reasoning #1 | `qwen/qwen4-35b-a3b` | 3B / 35B MoE | 2026-12 | 0.024 -> 0.144 | latest Qwen4; `reasoning` none |
-| non-reasoning #2 | `google/gemma-4-26b-a4b-it` | 4B / 26B MoE | 2026-04 | 0.09 -> 0.27 | latest Gemma 4; reasoning off by default |
-| scale add-on | `thinkingmachines/inkling-2-mini` | 3.4B / 26.4B MoE | 2026-11 | 0.075 -> 0.30 | reasoning none supported |
-| scale add-on | `nvidia/nemotron-3.5-lightning` | 3B / 30B MoE | 2026-08 | 0.03 -> 0.15 | reasoning optional |
-| scale add-on | `ibm-granite/granite-4.2-8b` | 8B dense | 2026-08 | 0.06 -> 0.15 | reasoning none supported |
-| ceiling / teacher | `deepseek/deepseek-v4.1-flash-1214` | - | 2026-12 | 0.15 -> 0.60 | latest DeepSeek; "capable model" target / teacher |
+Fine-tune constraint: the eventual distillation target must be Unsloth-ready, latest generation,
+and small enough for comfortable LoRA/QLoRA on a 128 GB M4 Max. Dense 4B is the sweet spot
+(QLoRA 4-bit ~3-5 GB; full bf16 LoRA ~10 GB). MoE 26-35B (3-4B active) is Unsloth-supported too
+but slower on a Mac and less proven -> scale stage only.
 
-Pilot models are the first two. If a model rejects a request or is unavailable, fall back only to
-the next listed model and record it; never silently substitute.
+| role | model | size | released | eval via | Unsloth | $/M |
+|---|---|---|---|---|---|---|
+| **pilot A (fine-tune target)** | `Qwen/Qwen3.5-4B` | 4B dense | 2026-02 | local oMLX `127.0.0.1:8000/v1` | `unsloth/Qwen3.5-4B` | local |
+| **pilot B** | `google/gemma-4-E4B-it` | E4B (~4B) dense | 2026-03 | local oMLX (or llama.cpp) | `unsloth/gemma-4-E4B-it` incl. bnb-4bit | local |
+| scale (OR) | `qwen/qwen3.5-9b` | 9B dense | 2026-03 | OpenRouter | `unsloth/Qwen3.5-9B` | 0.085 -> 0.125 |
+| scale (OR) | `qwen/qwen4-35b-a3b` | 3B / 35B MoE | 2026-12 | OpenRouter (+ local oMLX) | `unsloth/Qwen4-35B-A3B` | 0.024 -> 0.144 |
+| scale (OR) | `google/gemma-4-26b-a4b-it` | 4B / 26B MoE | 2026-04 | OpenRouter | unsloth GGUF | 0.09 -> 0.27 |
+| ceiling / teacher | `deepseek/deepseek-v4.1-flash-1214` | - | 2026-12 | OpenRouter | - | 0.15 -> 0.60 |
 
-Note: "3-4B" here means *active* parameters of the latest 2026 releases (all are efficient MoE
-with 3-4B active). OpenRouter has no *dense* 3-4B model from 2026 — the only dense 3-4B options
-(`google/gemma-3-4b-it` 2025-03, `meta-llama/llama-3.2-3b-instruct` 2024-09,
-`mistralai/ministral-3b-2512` 2025-12) are older generations and are not used.
+Pilot models are the two dense 4B ones. If a model rejects a request or is unavailable, fall back
+only to the next listed model and record it; never silently substitute.
+
+Notes:
+- **OpenRouter does not host Qwen3.5-4B or Gemma-4-E4B-it** (it has Qwen3.5-9B and the MoE
+  variants only). The 4B pilot is served locally through oMLX's OpenAI-compatible endpoint
+  (`apiBaseUrl: http://127.0.0.1:8000/v1`), same promptfoo mechanics.
+- Fine-tune stage (after positive pilot): completion-only LoRA SFT on `Qwen3.5-4B` in Unsloth on
+  the M4 Max -> adapter is tiny (~tens of MB) and trains in minutes-to-tens-of-minutes.
+- The MoE 3-4B-active models (`qwen4-35b-a3b`, `gemma-4-26b-a4b-it`) remain the scale set and a
+  second-option distillation target if dense 4B proves too limited.
 
 ## Dataset (pilot: 40 items)
 
