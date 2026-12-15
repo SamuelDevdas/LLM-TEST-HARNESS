@@ -87,8 +87,8 @@ All four → we scale. Format failure → fix prompt. No signal → stop, don't 
 - ✅ Gate 1 prompt v3.0 — `msrf-gate1`
 - ✅ Gate 2 design + stack + RL plan — `msrf-gate2`
 - ✅ Gate 3 eval bench built & smoke-tested — `msrf-gate3`
-  - 40-item dataset (16 GSM8K · 8 MMLU · 8 counting · 8 logic), 28 template / 12 natural
-  - grader.mjs + rl/rewards.py (same spec) → 24/24 self-tests
+  - v1 dataset (40 items) — superseded by the v2 48-item set at Gate 4b
+  - grader.mjs + rl/rewards.py (same spec) → 28/28 self-tests (letter range extended to A-J)
   - preflight OK · promptfoo 0.128.0 configs valid
   - smoke: pilot 5/6 pass · ceiling 1/1 pass (1 question × 3 prompts × 2 local models)
 - ✅ Gate 4 pilot (v1, 40 items) — `msrf-gate4` → PILOT FAIL (ceiling effect; A 90 · B 95 · C 95 · E 97.5)
@@ -100,8 +100,11 @@ All four → we scale. Format failure → fix prompt. No signal → stop, don't 
   -> filtered **269/300 kept** (89.7%): 16 wrong, 14 empty/token-cap, 1 non-compliant
   -> `datagen/data/train.jsonl` (user query -> assistant trace) + `grader.jsonl` (decontamination ✓;
   details `msrf/datagen/README.md`)
-- ⏭ **Gate 7** Unsloth QLoRA SFT Qwen3.5-4B — **Gate 8** GRPO/RLVR — **Gate 9** eval v2 + real-work
-  slice, reporting **quality · tokens · time-to-completion · compliance**
+- ▶ **Gate 7 (running)** Unsloth MLX LoRA SFT on Qwen3.5-4B (M4 Max): 269 train rows, LoRA r16/alpha16
+  = 32.5 M params (0.71 %), completion-only loss, 60 steps, BS 8 × GA 2, lr 2e-4, seq 2048, ~340 tok/s,
+  ~15 GB peak (memory is not the bottleneck), ~25 min → adapter `sft-qwen35-4b`
+- ⏭ **Gate 8** GRPO/RLVR (same verifier as reward) — **Gate 9** eval v2 + real-work slice,
+  **prompt A only** (no MSRF prompt), reporting **quality · tokens · time-to-completion · compliance**
 
 ---
 
@@ -204,6 +207,66 @@ FINAL ANSWER: D
 The grader reads the `FINAL ANSWER:` line (or `\boxed{}`, or “the answer is …”, or last number)
 and compares it to `expected` — `D` == `D` → pass.
 
+## Eval dataset v2 (current) — one real example per category
+
+(v1 examples above show the same format; v2 has 48 sealed items in 5 categories)
+
+```yaml
+# math_competition (12) — MATH level 4-5, numeric answer
+- vars: {id: math_competition_01, category: math_competition, style: template,
+    query: "The two solutions of the equation $x^2+bx+48=0$ are in the ratio of 3 to 1 for some values of $b$. What is the largest possible value of $b$?",
+    expected: "16", expected_type: number}
+
+# logic_deduction (14) — BIG-Bench Hard 7-object ordering; natural style = chatty prefix
+- vars: {id: logic_deduction_01, style: natural, expected: "A", expected_type: letter,
+    query: "Quick question: ...seven birds in fixed order... (A) ... (B) ... Answer with the letter of the correct option."}
+
+# abductive_causal (6) — BBH causal judgement (Yes/No)
+- vars: {id: abductive_causal_01, expected: "Yes", expected_type: text,
+    query: "How would a typical person answer each of the following questions about causation? ..."}
+
+# counting (4) — BBH object counting
+- vars: {id: counting_01, expected: "17", expected_type: number,
+    query: "I have two garlics, a cabbage, a stalk of celery, five carrots, ... How many vegetables do I have?"}
+
+# knowledge_mmlu_pro (12) — MMLU-Pro, 10-option multiple choice
+- vars: {id: knowledge_mmlu_pro_01, expected: "B", expected_type: letter,
+    query: "Find the number that makes the statement true: 48 m = Box mm. A. 5 B. 48,000 C. 48 ... Answer with the letter of the correct option."}
+```
+
+## Training data (Gate 6) — what the model learns from
+
+269 kept traces out of 300 train prompts (same schema as eval, **disjoint** from it).
+`msrf/datagen/data/train.jsonl` — one JSON per line:
+
+```json
+{
+  "id": "train_math_competition_011",
+  "prompt": [{"role": "user", "content": "We have positive integers $a,$ $b,$ and $c$ ... what is the remainder?"}],
+  "completion": [{"role": "assistant", "content": "[UNDERSTAND] - [Restate]: ... [PLAN] ... [SOLVE] ... [VERIFY] ... [ANSWER] ... FINAL ANSWER: 11"}]
+}
+```
+
+- the **prompt** is only the question — **no MSRF system prompt** → the model must learn to reason
+  without being told how
+- the **completion** is the teacher's (deepseek-v4.1-flash) full MSRF trace, ~1,100 chars / ~350–600 tokens,
+  ending with `FINAL ANSWER: <answer>`
+- filtered: shared verifier says correct AND all 5 tags present (dropped: 16 wrong, 14 empty/token-cap,
+  1 non-compliant)
+- `grader.jsonl` keeps answers apart (id, category, query, expected, expected_type);
+  `rejects.jsonl` = dropped ids + reason; `raw.jsonl` = unfiltered teacher output
+
+### How SFT (Gate 7) works — plain language
+
+- base model Qwen3.5-4B (4.57 B params); **LoRA r=16, alpha=16** → 32.5 M trainable params (0.71 %)
+- **loss only on the assistant trace** (prompt tokens masked: `train_on_completions=True`)
+- 60 optimizer steps, effective batch 16 (8 × 2 grad-accum), lr 2e-4, seq 2048, ~340 tok/s,
+  ~15 GB peak, ~25 min on the M4 Max
+- adapter saved as a 130 MB `adapters.safetensors`; base weights untouched
+- **eval after SFT = prompt A only** (query + `FINAL ANSWER:` line, NO MSRF system prompt) on the
+  same sealed 48 items → if accuracy jumps, reasoning moved into the weights, not the prompt;
+  also report time-to-completion and tokens per answer
+
 ## Small jargon, decoded
 
 - **promptfoo** — the test runner: takes a list of prompts × models × test questions, calls the APIs,
@@ -216,4 +279,4 @@ and compares it to `expected` — `D` == `D` → pass.
   runs out of tokens and scores 0 by accident.
 - **preflight** — a script that checks the dataset/config/grader before spending any money on API calls.
 - **smoke test** — run 1 question through every condition to prove the wiring works before the full run.
-- **sealed** — the 40 eval questions are held out: never shown during prompt work, SFT or RL.
+- **sealed** — the 48 eval questions are held out: never shown during prompt work, SFT or RL.
