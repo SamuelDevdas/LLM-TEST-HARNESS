@@ -27,18 +27,21 @@ If all four hold on the confirmatory run, H1 is supported. Anything else -> no c
 
 `msrf-compact.md` (D) is held back for the scale stage; not used in the pilot.
 
-## Models (OpenRouter, latest small/efficient)
+## Models (OpenRouter, small 3-4B non-reasoning for efficiency)
 
-| role | model id | $/M in -> out | note |
-|---|---|---|---|
-| non-reasoning #1 | `qwen/qwen3.5-9b` | 0.085 -> 0.125 | latest small Qwen dense; **reasoning disabled** for this test |
-| non-reasoning #2 | `google/gemma-3-12b-it` | 0.05 -> 0.15 | non-reasoning instruct |
-| non-reasoning #3 | `meta-llama/llama-3.1-8b-instruct` | 0.05 -> 0.08 | scale stage only |
-| non-reasoning #4 | `qwen/qwen3-30b-a3b-instruct-2507` | 0.10 -> 0.30 | scale stage only (efficient MoE) |
-| ceiling / teacher | `deepseek/deepseek-v4.1-flash-1214` | 0.05 -> 0.48 | "capable model" target, later teacher for data generation |
+| role | model id | size | $/M in -> out | note |
+|---|---|---|---|---|
+| non-reasoning #1 | `google/gemma-3-4b-it` | 4B | 0.05 -> 0.10 | non-reasoning instruct |
+| non-reasoning #2 | `meta-llama/llama-3.2-3b-instruct` | 3B | 0.05 -> 0.33 | non-reasoning instruct |
+| non-reasoning #3 | `mistralai/ministral-3b-2512` | 3B | 0.10 -> 0.10 | scale stage only |
+| non-reasoning #4 | `qwen/qwen3.5-9b` | 9B | 0.085 -> 0.125 | scale anchor (larger small model; reasoning disabled) |
+| ceiling / teacher | `deepseek/deepseek-v4.1-flash-1214` | - | 0.05 -> 0.48 | "capable model" target, later teacher for data generation |
 
-Pilot models are the first two. If a model rejects a request or is unavailable, fall back only to
+Pilot models are the two 3-4B ones. If a model rejects a request or is unavailable, fall back only to
 the next listed model and record it; never silently substitute.
+
+Note: OpenRouter carries no sub-5B Qwen at this time (smallest is `qwen/qwen3.5-9b`, kept as a scale
+anchor), so the 3-4B pilot uses Gemma-3-4B + Llama-3.2-3B + Ministral-3B.
 
 ## Dataset (pilot: 40 items)
 
