@@ -3,6 +3,11 @@
 Read `msrf/LEARN.md` (state, jargon) + `msrf/HYPOTHESIS-STATUS.md` (evidence verdict) + `msrf/RCCA-FAILURES.md` (error taxonomy) + `msrf/DEFICIENCIES.md` (open deficiency register) before changing anything.
 Speed matters, but only on experiments that can still change the decision.
 
+## Default entry point: the pipeline (gates are automatic)
+`python msrf/pipeline.py doctor` · `… calib --src … --out … --template msrf/prompts/msrf-v5.md` ·
+`… eval --set … --tag … --template … [--compare-with evalr-….json]` · `… grpo-plan`.
+It runs a batch of gates then the batched/fast path, then stats + review sheet — use it instead of ad-hoc scripts.
+
 ## Hard gates (before any GPU run; all must pass)
 ```bash
 python3 msrf/eval/lint_eval.py
