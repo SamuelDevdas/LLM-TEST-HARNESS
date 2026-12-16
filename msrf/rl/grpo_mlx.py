@@ -4,8 +4,9 @@
 Reward = 1.0 if rl/rewards.py says the completion answers the prompt correctly, else 0.0.
 Run via the process tool (Metal GPU).
 
-env: MSRF_MAX_STEPS (default 4), MSRF_NUM_GEN (4), MSRF_MAX_COMPLETION (384),
-     MSRF_PROMPTS (default 16 prompts), MSRF_OUT (/tmp/pi/msrf-build/grpo-pilot), MSRF_LR (1e-5)
+env: MSRF_MAX_STEPS (4), MSRF_NUM_GEN (4), MSRF_MAX_COMPLETION (384),
+     MSRF_PROMPTS (16), MSRF_GRADER (JSONL, repo grader by default),
+     MSRF_STRUCT (0), MSRF_LEN_PEN (0; per 1k chars), MSRF_BETA (0), MSRF_OUT, MSRF_LR (1e-5)
 """
 import importlib.util, json, os, random, time
 os.environ.setdefault('HF_HOME', '/tmp/pi/hf-cache')
@@ -21,6 +22,7 @@ rw = importlib.util.module_from_spec(spec); spec.loader.exec_module(rw)
 
 MODEL = '/Users/samue/.omlx/models/unsloth/Qwen3.5-4B'
 OUT = os.environ.get('MSRF_OUT', '/tmp/pi/msrf-build/grpo-pilot')
+os.makedirs(os.path.dirname(OUT) or '.', exist_ok=True)
 MAX_STEPS = int(os.environ.get('MSRF_MAX_STEPS', '4'))
 NUM_GEN = int(os.environ.get('MSRF_NUM_GEN', '4'))
 MAX_COMP = int(os.environ.get('MSRF_MAX_COMPLETION', '384'))
@@ -29,26 +31,44 @@ LR = float(os.environ.get('MSRF_LR', '1e-5'))
 MAX_SEQ = int(os.environ.get('MSRF_SEQ', '2048'))
 
 tmpl = open(f'{REPO}/msrf/eval/prompts/A_baseline.txt').read()
-grader = {json.loads(l)['id']: json.loads(l) for l in open('/tmp/pi/msrf-build/grader.jsonl')}
-rows_all = [json.loads(l) for l in open('/tmp/pi/msrf-build/train.jsonl')]
-rng = random.Random(7); rng.shuffle(rows_all)
+GR_FILE = os.environ.get('MSRF_GRADER', f'{REPO}/msrf/datagen/data/grader.jsonl')
+gl = [json.loads(line) for line in open(GR_FILE)]
+rng = random.Random(7); rng.shuffle(gl)
 rows = []
-for r in rows_all[:N_PROMPTS]:
-    g = grader[r['id']]
-    q = r['prompt'][0]['content']
-    rows.append({'prompt': tmpl.replace('{{query}}', q), 'query': q,
+for g in gl[:N_PROMPTS]:
+    q = g['query']
+    rows.append({'id': g['id'], 'prompt': tmpl.replace('{{query}}', q), 'query': q,
                  'expected': g['expected'], 'expected_type': g['expected_type']})
-ds = Dataset.from_list(rows)
-print('RL prompts', len(ds), flush=True)
+STRUCT = float(os.environ.get('MSRF_STRUCT', '0'))
+LEN_PEN = float(os.environ.get('MSRF_LEN_PEN', '0'))  # experimental penalty per 1k chars, not tokens
+BETA = float(os.environ.get('MSRF_BETA', '0'))
+STEP_STATS = []
 
 
 def reward_fn(prompts, completions, completion_ids=None, expected=None,
               expected_type=None, query=None, **kwargs):
-    out = []
+    out, lens, correct = [], [], []
     for i, comp in enumerate(completions):
         text = comp[0]['content'] if isinstance(comp, list) else str(comp)
         r = rw.is_correct(text, expected[i], expected_type[i], query[i])
-        out.append(1.0 if r['pass_'] else 0.0)
+        is_right = bool(r['pass_'])
+        reward = 1.0 if is_right else 0.0
+        if is_right and STRUCT and '[ROUTE]' in text and '[REOPEN]' in text and ('[Switching to' in text or '[Route confirmed' in text):
+            reward += STRUCT
+        if LEN_PEN:
+            reward -= LEN_PEN * len(text) / 1000.0
+        out.append(reward)
+        lens.append(len(text))
+        correct.append(int(is_right))
+    n = len(out)
+    mean = sum(out) / n if n else 0.0
+    variance = sum((value - mean) ** 2 for value in out) / n if n else 0.0
+    STEP_STATS.append({'call': len(STEP_STATS), 'n': n, 'mean_reward': round(mean, 4),
+                       'reward_std': round(variance ** 0.5, 4), 'correct': sum(correct),
+                       'mean_chars': round(sum(lens) / n, 1) if n else 0.0,
+                       'zero_variance': variance == 0.0, 'rewards': [round(x, 4) for x in out]})
+    with open(OUT + '.rewards.json', 'w') as f:
+        json.dump(STEP_STATS, f, indent=1)
     return out
 
 
@@ -57,6 +77,21 @@ model, tokenizer = FastMLXModel.from_pretrained(MODEL, max_seq_length=MAX_SEQ, l
 print('loaded in', round(time.time() - t0, 1), 's', flush=True)
 model = FastMLXModel.get_peft_model(model, r=16, lora_alpha=16, lora_dropout=0.0,
                                     use_gradient_checkpointing=False)
+
+# Unsloth treats a plain-string prompt as already rendered. Match eval_adapter.py exactly.
+def _chatfmt(text):
+    messages = [{'role': 'user', 'content': text}]
+    try:
+        return tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True,
+                                             enable_thinking=False)
+    except TypeError:
+        return tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+
+for row in rows:
+    row['prompt'] = _chatfmt(row['prompt'])
+ds = Dataset.from_list(rows)
+print('RL prompts', len(ds), 'struct', STRUCT, 'len_pen', LEN_PEN, 'beta', BETA,
+      'chatfmt=on', 'grader', GR_FILE, flush=True)
 
 args = MLXGRPOConfig(
     per_device_train_batch_size=NUM_GEN,
@@ -71,9 +106,9 @@ args = MLXGRPOConfig(
     save_steps=0,
     temperature=0.8,
     top_p=0.95,
-    beta=0.0,
+    beta=BETA,
     log_completions=True,
-    num_completions_to_print=4,
+    num_completions_to_print=NUM_GEN,
 )
 print('config: steps', MAX_STEPS, 'num_gen', NUM_GEN, 'max_comp', MAX_COMP, 'lr', LR, flush=True)
 trainer = MLXGRPOTrainer(model=model, tokenizer=tokenizer, train_dataset=ds, args=args,

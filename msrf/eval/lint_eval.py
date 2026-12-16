@@ -13,8 +13,9 @@ for f in files:
     s = open(f).read()
     for m in re.finditer(r'max_tokens\s*=\s*\d+', s):
         print(f'✗ {os.path.basename(f)}: bare literal max_tokens -> {m.group(0)}'); bad += 1
-    for m in re.finditer(r'\btemp\s*=', s):
-        print(f'✗ {os.path.basename(f)}: temp= kwarg (use sampler=make_sampler)'); bad += 1
+    for line in s.splitlines():
+        if re.search(r'\btemp\s*=', line) and 'make_sampler' not in line:
+            print(f'✗ {os.path.basename(f)}: temp= kwarg (use sampler=make_sampler)'); bad += 1
     if 'generate(' in s and 'try:' not in s:
         print(f'✗ {os.path.basename(f)}: generate() without try/except'); bad += 1
 print('LINT OK' if not bad else f'LINT FAILED ({bad})')

@@ -14,6 +14,7 @@ spec = importlib.util.spec_from_file_location('rewards', f'{REPO}/msrf/rl/reward
 rw = importlib.util.module_from_spec(spec); spec.loader.exec_module(rw)
 
 from mlx_lm import load, generate
+from mlx_lm.sample_utils import make_sampler
 
 MODEL = '/Users/samue/.omlx/models/unsloth/Qwen3.5-4B'
 TAG = sys.argv[1] if len(sys.argv) > 1 else 'base'
@@ -22,6 +23,7 @@ MAX_NEW = int(os.environ.get('MSRF_MAX_TOKENS', '3072'))
 items = json.load(open('/tmp/pi/msrf-build/eval_dataset.json'))
 tmpl = open(f'{REPO}/msrf/eval/prompts/A_baseline.txt').read()
 
+SAMPLER = make_sampler(temp=0.0)
 t0 = time.time()
 model, tokenizer = load(MODEL, adapter_path=ADAPTER)
 print(f'[{TAG}] loaded in {time.time()-t0:.1f}s adapter={ADAPTER}', flush=True)
@@ -36,7 +38,7 @@ for i, it in enumerate(items):
         prompt = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
     t1 = time.time()
     try:
-        out = generate(model, tokenizer, prompt=prompt, max_tokens=MAX_NEW, temp=0.0)
+        out = generate(model, tokenizer, prompt=prompt, max_tokens=MAX_NEW, sampler=SAMPLER)
     except Exception as e:
         print('gen err', it['id'], str(e)[:200], flush=True)
         out = ''
