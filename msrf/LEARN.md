@@ -22,6 +22,7 @@ of headroom). On the **harder slice val-hard40** (base 62.5 %): **v5 31/40 = 77.
 25/40 = 62.5 %** — 7 wins / 1 loss, McNemar p = 0.070; 1400 vs 1285 tokens; 27.5 vs 25.1 s/item.
 **First positive signal for the method prompt** (+15 pp); confirming needs ≥120 fresh hard items.
 Review sheet: `msrf/reports/val-hard40-v5.html`.
+On a second fresh slice **val-diverse55** (base 70.9 %): v5 41/55 = 74.5 % vs 39/55 = 70.9 % (8 wins/6 losses, p=0.791) — **not confirmed**; pooled n=95: 72 vs 64 (+8.4 pp), 15 wins/7 losses, p=0.134.
 
 | # | Decision made | Choice | Why |
 |---|---|---|---|

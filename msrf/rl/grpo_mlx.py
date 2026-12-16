@@ -6,7 +6,9 @@ Run via the process tool (Metal GPU).
 
 env: MSRF_MAX_STEPS (4), MSRF_NUM_GEN (4), MSRF_MAX_COMPLETION (384),
      MSRF_PROMPTS (16), MSRF_GRADER (JSONL, repo grader by default),
-     MSRF_STRUCT (0), MSRF_LEN_PEN (0; per 1k chars), MSRF_BETA (0), MSRF_OUT, MSRF_LR (1e-5)
+     MSRF_TMPL (prompt template path, default A_baseline.txt; e.g. msrf/prompts/msrf-v5.md),
+     MSRF_STRUCT (0), MSRF_LEN_PEN (0; per 1k tokens when completion_ids present),
+     MSRF_BETA (0), MSRF_OUT, MSRF_LR (1e-5)
 """
 import importlib.util, json, os, random, time
 os.environ.setdefault('HF_HOME', '/tmp/pi/hf-cache')
@@ -30,7 +32,8 @@ N_PROMPTS = int(os.environ.get('MSRF_PROMPTS', '16'))
 LR = float(os.environ.get('MSRF_LR', '1e-5'))
 MAX_SEQ = int(os.environ.get('MSRF_SEQ', '2048'))
 
-tmpl = open(f'{REPO}/msrf/eval/prompts/A_baseline.txt').read()
+TMPL_PATH = os.environ.get('MSRF_TMPL', f'{REPO}/msrf/eval/prompts/A_baseline.txt')
+tmpl = open(TMPL_PATH).read()
 GR_FILE = os.environ.get('MSRF_GRADER', f'{REPO}/msrf/datagen/data/grader.jsonl')
 gl = [json.loads(line) for line in open(GR_FILE)]
 rng = random.Random(7); rng.shuffle(gl)
@@ -40,7 +43,7 @@ for g in gl[:N_PROMPTS]:
     rows.append({'id': g['id'], 'prompt': tmpl.replace('{{query}}', q), 'query': q,
                  'expected': g['expected'], 'expected_type': g['expected_type']})
 STRUCT = float(os.environ.get('MSRF_STRUCT', '0'))
-LEN_PEN = float(os.environ.get('MSRF_LEN_PEN', '0'))  # experimental penalty per 1k chars, not tokens
+LEN_PEN = float(os.environ.get('MSRF_LEN_PEN', '0'))  # per 1k generated tokens (fallback chars//4)
 BETA = float(os.environ.get('MSRF_BETA', '0'))
 STEP_STATS = []
 
@@ -98,7 +101,7 @@ for row in rows:
     row['prompt'] = _chatfmt(row['prompt'])
 ds = Dataset.from_list(rows)
 print('RL prompts', len(ds), 'struct', STRUCT, 'len_pen', LEN_PEN, 'beta', BETA,
-      'chatfmt=on', 'grader', GR_FILE, flush=True)
+      'chatfmt=on', 'grader', GR_FILE, 'tmpl', TMPL_PATH, flush=True)
 
 args = MLXGRPOConfig(
     per_device_train_batch_size=NUM_GEN,

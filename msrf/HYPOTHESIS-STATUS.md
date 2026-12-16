@@ -13,8 +13,11 @@ and that reasoning can be distilled into weights (SFT) and improved by RL (verif
 | v4.1 prompt inference, val-24 | ritual 5-stage prompt | 19/24 vs 21/24; p=0.625; 2.2× tokens | **negative** |
 | v5 selective prompt, val-24 | short prompt w/ stop rule | 19/24 vs 21/24; p=0.625; 1.35× tokens | **negative (ceiling)** |
 | **v5 selective prompt, val-hard40 (n=40)** | same prompt, harder slice (base 62.5 %) | **31/40 (77.5 %) vs 25/40 (62.5 %)**; 7 wins / 1 loss; p=**0.070**; +9 % tokens | **first positive signal** |
+| **v5 selective prompt, val-diverse55 (n=55, batched)** | fresh slice, base 70.9 % | **41/55 (74.5 %) vs 39/55 (70.9 %)**; 8 wins / 6 losses; p=0.791; tokens 1355 vs 1024 | **not confirmed** (+3.6 pp NS) |
 | pooled val-24 + val-hard40 (n=64) | v5 vs base | 50/64 vs 46/64 (+6.3 pp); 8 wins / 4 losses; p=0.388 | not significant |
 | excluding capped items (val-hard40, n=33) | v5 vs base | 30/33 (90.9 %) vs 25/33 (75.8 %) | positive, same direction |
+
+**Pooled val-hard40 + val-diverse55 (n=95):** base 64/95 = 67.4 %, v5 72/95 = 75.8 %; 15 wins / 7 losses; exact McNemar p=0.134 — suggestive, not significant.
 
 ## Where the hypothesis stands — piece by piece
 
