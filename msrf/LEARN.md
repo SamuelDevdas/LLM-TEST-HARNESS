@@ -8,6 +8,9 @@ better — enough to close most of the gap to a big capable model?
 
 If yes: turn that reasoning into weights (distillation + RL) so a small 4B model gets it on its own.
 
+See `msrf/HYPOTHESIS-STATUS.md` (where the hypothesis stands) + `msrf/RCCA-FAILURES.md`
+(wrong-answer taxonomy: 17.5% cap/termination, wins concentrated in bbh_misc).
+
 ## Review pad (fast review + decisions)
 
 **Now:** Trace → SFT → corrected GRPO experiments have been run. Strict val-24: base 21/24,

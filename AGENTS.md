@@ -1,6 +1,6 @@
 # AGENTS.md — MSRF (always loaded)
 
-Read `msrf/LEARN.md` (state, jargon) + `msrf/RCCA-GRPO.md` (latest RCA) before changing anything.
+Read `msrf/LEARN.md` (state, jargon) + `msrf/HYPOTHESIS-STATUS.md` (evidence verdict) + `msrf/RCCA-FAILURES.md` (error taxonomy) before changing anything.
 Speed matters, but only on experiments that can still change the decision.
 
 ## Hard gates (before any GPU run; all must pass)
