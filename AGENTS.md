@@ -1,6 +1,6 @@
 # AGENTS.md — MSRF (always loaded)
 
-Read `msrf/LEARN.md` (state, jargon) + `msrf/HYPOTHESIS-STATUS.md` (evidence verdict) + `msrf/RCCA-FAILURES.md` (error taxonomy) before changing anything.
+Read `msrf/LEARN.md` (state, jargon) + `msrf/HYPOTHESIS-STATUS.md` (evidence verdict) + `msrf/RCCA-FAILURES.md` (error taxonomy) + `msrf/DEFICIENCIES.md` (open deficiency register) before changing anything.
 Speed matters, but only on experiments that can still change the decision.
 
 ## Hard gates (before any GPU run; all must pass)
@@ -25,7 +25,8 @@ python3 msrf/datagen/audit_traces.py msrf/datagen/data/train-v41.jsonl --min-swi
 10. **No scaling (data flywheel / long RL) before a clean aligned test shows a gain.** Also: don't parse rewards from truncated stdout — use the JSON dumps.
 11. **Every A/B eval gets a review sheet (each run).** `python msrf/reports/make_review.py --a <A.json> --b <B.json> --dataset <ds.json> --out msrf/reports/<name>.html` → commit it. Low-cognitive-load: expected answer, chips, extracted answers, line-diff of the traces, tokens/time, filters (wins/losses/both wrong), plus small charts (accuracy, tokens, time; training runs: reward/loss curves from the JSON dumps) each with a one-line plain-English caption saying which direction is better. The human must be able to judge from one screen.
 
-12. **Proceed when the gates are in place.** After a full RCCA round + fixes, the next step is the next empirical test, not another analysis round. Run a new RCCA only if a new failure class appears (zero-variance rewards, capped > 30 %, contract fail, stale metrics). Pre-register the criterion, then act.
+12. **Deficiency register.** Every RCCA finding gets an ID + status in `msrf/DEFICIENCIES.md` (open/partial/fixed) — review the register at each gate so open items are not lost.
+13. **Proceed when the gates are in place.** After a full RCCA round + fixes, the next step is the next empirical test, not another analysis round. Run a new RCCA only if a new failure class appears (zero-variance rewards, capped > 30 %, contract fail, stale metrics). Pre-register the criterion, then act.
 
 ## Environment (MacBook Pro M4 Max, 128 GB)
 - **Use the 128 GB RAM.** Don't starve the GPU with one serial stream: raise `per_device_train_batch_size`, `num_generations` (e.g. 8→16–32), `max_seq_length`, run several model replicas/vLLM-style parallel sampling, or `batch_generate` for eval/calibration sweeps. Benchmark a small fixed workload first (throughput, not a guess), then scale. One GPU job at a time.
