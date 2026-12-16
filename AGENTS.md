@@ -1,11 +1,12 @@
 # AGENTS.md — MSRF (always loaded)
 
-Read `msrf/LEARN.md` (state, jargon) + `msrf/HYPOTHESIS-STATUS.md` (evidence verdict) + `msrf/RCCA-FAILURES.md` (error taxonomy) + `msrf/DEFICIENCIES.md` (open deficiency register) before changing anything.
+Read `msrf/LEARN.md` (state, jargon) + `msrf/HYPOTHESIS-STATUS.md` (evidence verdict) + `msrf/RCCA-THESIS.md` (thesis validity) + `msrf/RCCA-FAILURES.md` (error taxonomy) + `msrf/DEFICIENCIES.md` (open deficiency register) before changing anything.
 Speed matters, but only on experiments that can still change the decision.
 
 ## Default entry point: the pipeline (gates are automatic)
 `python msrf/pipeline.py doctor` · `… calib --src … --out … --template msrf/prompts/msrf-v5.md` ·
-`… eval --set … --tag … --template … [--compare-with evalr-….json]` · `… grpo-plan`.
+`… eval --set … --tag … --template … [--compare-with evalr-….json]` ·
+`… grpo --grader pool-band.jsonl --out adapter --template … --eval-set … --baseline … --hypothesis … --criterion …` · `… grpo-plan`.
 It runs a batch of gates then the batched/fast path, then stats + review sheet — use it instead of ad-hoc scripts.
 
 ## Hard gates (before any GPU run; all must pass)
@@ -18,13 +19,13 @@ python3 msrf/datagen/audit_traces.py msrf/datagen/data/train-v41.jsonl --min-swi
 ```
 
 ## Rules learned the hard way (each = a real past failure)
-1. **Regrade raw outputs, never trust cached `correct`.** Use `msrf/eval/stats.py --dataset <ds.json>` (re-runs current `rewards.py`). A base answer `No` (expected `Yes`) was once stored `correct:true`. Keep `out`, `expected`, `expected_type` in every result row.
+1. **Regrade raw outputs, never trust cached `correct`.** Use `msrf/eval/stats.py --dataset <ds.json>` (re-runs current `rewards.py`). A base answer `No` (expected `Yes`) was once stored `correct:true`. Keep `out`, `expected`, `expected_type`, `out_tokens`, `capped` in every result row; capped + no explicit final/boxed answer = no-answer (never award via fallback-last-number).
 2. **Train/serve contract = identical text.** Eval and RL render the same chat template with `enable_thinking=False`. Unsloth GRPO passes plain-string prompts *as-is* → pre-render via `apply_chat_template` (`_chatfmt` in `grpo_mlx.py`). The 16-step GRPO 13.3 % run was invalid: template skipped.
 3. **One variable per run; name the hypothesis.** Baseline prompt on the base checkpoint = baseline RL, never a test of MSRF. Record prompt/checkpoint/dataset/grader/decoding/cap in `msrf/EXPERIMENTS.md`.
 4. **Traces must show judgement, not ritual.** v4.1: 8 % `[Switching to` vs 92 % `[Route confirmed`. Gate: `audit_traces.py --min-switch 0.15`.
-5. **Calibration ignores capped samples.** `finish_reason=length` = no answer in budget, not wrong. K=2 is only a screen; use `msrf/rl/calib_pool.py`.
+5. **Calibration ignores capped samples.** `finish_reason=length` = no answer in budget. K=2 is only a screen; use `msrf/rl/calib_batch.py` with the *same engine/sampler/template/cap* as GRPO; HTTP `calib_pool.py` is legacy/serial.
 6. **Rewards earnable + target unit.** Length penalty per 1k **tokens** (`MSRF_LEN_PEN`), not chars; log correctness/length/capped/reward mean-std in `OUT.rewards.json`; structure bonuses off unless the policy can emit the markers.
-7. **Screen ≠ claim.** val-24 (≥20) directional only: report Wilson CI + paired exact McNemar (`stats.py --compare`). Claims need ≥120 fresh sealed items. Don't stop early to cherry-pick; do stop when remaining items can't change the decision.
+7. **Screen ≠ claim.** val-24 (≥20) directional only: report Wilson CI + paired exact McNemar (`stats.py --compare`). Claims need ≥120 fresh sealed items. Don't stop early to cherry-pick; do stop when remaining items can't change the decision. Never call calibration-selected/reused prompts an untouched confirmation set.
 8. **Record every experiment.** Update `msrf/LEARN.md` + `msrf/EXPERIMENTS.md` with raw numbers, commit, tag `msrf-gateN[.M]`. Never `git add promptfooconfig.yaml` (pre-existing edit).
 9. **Prompt lesson.** Mandatory stage rituals hurt: v3 pilot C 84.4 vs A 94.8; v4.1 prompt 19/24 vs base 21/24 at 2.2× tokens/time. Use a short **selective** prompt (stop rule; expand only on ambiguity/stuck route), tested as one variable (val-24, temp 0, thinking off).
 10. **No scaling (data flywheel / long RL) before a clean aligned test shows a gain.** Also: don't parse rewards from truncated stdout — use the JSON dumps.
@@ -32,6 +33,8 @@ python3 msrf/datagen/audit_traces.py msrf/datagen/data/train-v41.jsonl --min-swi
 
 12. **Deficiency register.** Every RCCA finding gets an ID + status in `msrf/DEFICIENCIES.md` (open/partial/fixed) — review the register at each gate so open items are not lost.
 13. **Proceed when the gates are in place.** After a full RCCA round + fixes, the next step is the next empirical test, not another analysis round. Run a new RCCA only if a new failure class appears (zero-variance rewards, capped > 30 %, contract fail, stale metrics). Pre-register the criterion, then act.
+14. **A/B validity is machine-checked.** Use `pipeline.py eval` / `stats.py`; compare manifests. Runner (serial vs batch), model, chat template, thinking mode, sampler, cap, dataset and grader must match; only the declared independent variable may differ. Do not use `--allow-legacy` for claims.
+15. **Calibration matches the trainer.** Same model, chat template, local engine, sampler (temp/top-p/top-k), cap and thinking mode as GRPO; K=2 only screens. Confirm boundaries at K=4–8. Calibrate on train candidates only, never confirmation data.
 
 ## Environment (MacBook Pro M4 Max, 128 GB)
 - **Use the 128 GB RAM.** Don't starve the GPU with one serial stream: raise `per_device_train_batch_size`, `num_generations` (e.g. 8→16–32), `max_seq_length`, run several model replicas/vLLM-style parallel sampling, or `batch_generate` for eval/calibration sweeps. Benchmark a small fixed workload first (throughput, not a guess), then scale. One GPU job at a time.
@@ -46,14 +49,11 @@ python3 msrf/datagen/audit_traces.py msrf/datagen/data/train-v41.jsonl --min-swi
 - Corrected GRPO from base (32 st) = 20/24 vs 21/24 (1 loss / 0 gains, p=1.0), +20 % tokens.
 - v4.1 prompt at inference = 19/24 vs 21/24 (p=0.625), 2.2× tokens/time.
 - v5 selective prompt on val-24 = 19/24 vs 21/24 (p=0.625) — but val-24 is at ceiling (base 87.5 %).
-- **On val-hard40 (n=40, base 62.5 %): v5 = 31/40 (77.5 %) vs base 25/40 (62.5 %), 7 wins / 1 loss, p=0.070 — first positive signal.**
-- GRPO #2 (base + v5 prompt, 16 st × 8 gen, token len-pen): hard40 32/40 vs stock-v5 31/40 (+1, p=1.0), diverse55 39/55 vs 41/55 (−2, p=.625) → **no gain from RL at this scale**.
-- v6.1 trigger prompt (more instructions): hard40 28/40 vs v5 31/40 (p=.45), div55 39/55 vs 41/55 (p=.73), more tokens → **more instruction text hurts; v5 is the best prompt**.
-- val-diverse55 (n=55, base 70.9 %): v5 41/55 vs 39/55, p=0.791 — **not confirmed**; pooled n=95: 72 vs 64, 15 wins/7 losses, p=0.134.
+- On legacy val-hard40 serial, cap-safe v5=30/40 vs base=25/40; on **matched batch**, v5=31/40 vs A_baseline=26/40 (7 wins/2 losses, p=.180; 5 capped each) — direction positive, not significant. Sheet: `msrf/reports/hard40-baseline-v5-matched.html`.
+- GRPO #2 cap-safe, matched: hard40 31/40 vs stock-v5 31/40 (1/1 flips, p=1.0); diverse55 38/55 vs 40/55 (1 GRPO-only / 3 stock-only, p=.625) → **no RL gain at this scale**.
+- v6.1 matched: hard40 28/40 vs v5 31/40 (p=.453); diverse55 38/55 vs v5 40/55 (p=.727), more tokens → no gain.
+- val-diverse55 cap-safe: v5 40/55 vs 38/55, p=.791. Pooled hard40+diverse55 cap-safe n=95: 70 vs 63, 15 wins/8 losses, p=.210 — **not confirmed**.
 - 16-step 13.3 % GRPO run invalid (chat template skipped).
 
 ## Open next decision
-Screen **v6.1 prompt** (`msrf/prompts/msrf-v6.1.md`: trigger toolkit + budget + verify) vs v5 on
-val-hard40 + val-diverse55; if ≥, recalibrate with the v6.1 template and generate v6.1 teacher
-traces for SFT. GRPO at this scale (16×8, 11 prompts) gave no gain — scaling RL needs more data
-and `num_iterations`/`prefix_grouper`/`zero_variance_exclude` knobs from Unsloth.
+Matched hard40 matrix is done: v5 31/40 vs A 26/40 (p=.180), v6.1 28/40 (p=.453 vs v5), GRPO-v5d 31/40 (p=1.0 vs v5). Next reserve ≥120 untouched items for confirmation (not calibrated/reused). v5/v6.1 screens remain development evidence. Original system-role and genuinely non-reasoning-model claims are untested.

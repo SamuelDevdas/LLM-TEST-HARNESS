@@ -1,7 +1,8 @@
 # Hypothesis status — does the MSRF method work?
 
-Hypothesis: a structured reasoning prompt (MSRF) makes a small non-reasoning model better,
-and that reasoning can be distilled into weights (SFT) and improved by RL (verifier reward).
+Original broad hypothesis: a structured reasoning **system prompt** makes a small non-reasoning model better; SFT/RL can transfer the method into weights.
+
+Current narrow test: does a short selective instruction, shown to Qwen3.5-4B (a hybrid reasoning model), improve exact-answer performance? Process-quality, system-role, non-reasoning-model, SFT-transfer, and RL-scaling claims are separate and still unproven.
 
 ## Evidence ledger (strict regrades, paired exact McNemar)
 
@@ -12,40 +13,47 @@ and that reasoning can be distilled into weights (SFT) and improved by RL (verif
 | corrected GRPO from base (32 st) | RLVR, A_baseline, char len-pen | 20/24 vs 21/24; 1 loss/0 gains; p=1.0 | **negative** |
 | v4.1 prompt inference, val-24 | ritual 5-stage prompt | 19/24 vs 21/24; p=0.625; 2.2× tokens | **negative** |
 | v5 selective prompt, val-24 | short prompt w/ stop rule | 19/24 vs 21/24; p=0.625; 1.35× tokens | **negative (ceiling)** |
-| **v5 selective prompt, val-hard40 (n=40)** | same prompt, harder slice (base 62.5 %) | **31/40 (77.5 %) vs 25/40 (62.5 %)**; 7 wins / 1 loss; p=**0.070**; +9 % tokens | **first positive signal** |
-| **v5 selective prompt, val-diverse55 (n=55, batched)** | fresh slice, base 70.9 % | **41/55 (74.5 %) vs 39/55 (70.9 %)**; 8 wins / 6 losses; p=0.791; tokens 1355 vs 1024 | **not confirmed** (+3.6 pp NS) |
-| **GRPO #2 from base + v5 prompt** (16 st × 8 gen, 11 band prompts, token len-pen) | RL under the v5 prompt | hard40 32/40 vs stock-v5 31/40 (p=1.0); diverse55 39/55 vs 41/55 (p=.625); pooled 71/95 vs 72/95 | **no gain — flat** |
-| pooled val-24 + val-hard40 (n=64) | v5 vs base | 50/64 vs 46/64 (+6.3 pp); 8 wins / 4 losses; p=0.388 | not significant |
-| excluding capped items (val-hard40, n=33) | v5 vs base | 30/33 (90.9 %) vs 25/33 (75.8 %) | positive, same direction |
+| v5 on val-hard40 (legacy serial) | prompt vs baseline | cap-safe 30/40 vs 25/40; calibration-selected | exploratory only |
+| **v5 vs A_baseline, val-hard40 matched batch (n=40)** | only prompt text changes; same runner/model/cap/sampler | **31/40 vs 26/40**, 7 wins / 2 losses, p=.180; 5 capped each | positive direction, not significant; development screen only |
+| **v5 selective prompt, val-diverse55 (n=55, batched)** | calibration-exposed development slice, base raw 70.9 % | cap-safe **40/55 vs 38/55**, 8 wins / 6 losses, p=.791 (raw extraction 41/55 vs 39/55) | not confirmed (+3.6 pp cap-safe) |
+| **GRPO #2 from base + v5 prompt** (16 st × 8 gen, 11 band prompts, token len-pen) | RL under the v5 prompt | cap-safe diverse55 **38/55 vs stock-v5 40/55** (p=.625); matched hard40 **31/40 vs 31/40** (p=1.0) | no observed gain |
+| **v6.1 longer trigger/toolkit prompt** | prompt only, compared with v5 | cap-safe diverse55 **38/55 vs v5 40/55** (3 wins / 5 losses, p=.727); matched hard40 **28/40 vs v5 31/40** (5 losses / 2 gains, p=.453) | no benefit |
+| pooled val-24 + val-hard40 (n=64) | v5 vs base | legacy raw cached counts; superseded by cap-safe regrade | not confirmatory |
+| cap-safe scoring (val-hard40) | fallback extraction from capped traces is invalidated unless explicit final/boxed answer exists | base 25/40; v5 30/40; 7 wins / 2 losses; p=.180 | weak screen signal; cap count also reported |
 
-**Pooled val-hard40 + val-diverse55 (n=95):** base 64/95 = 67.4 %, v5 72/95 = 75.8 %; 15 wins / 7 losses; exact McNemar p=0.134 — suggestive, not significant.
+**Pooled val-hard40 + val-diverse55 (n=95, cap-safe):** base **63/95 = 66.3 %**, v5 **70/95 = 73.7 %**; 15 wins / 8 losses; exact McNemar **p=.210** — weak signal, not significant. Raw fallback extraction (72 vs 64) overcounted capped outputs.
+
+## Fresh RCA caveat — construct and comparison validity
+
+See `msrf/RCCA-THESIS.md`. The original claim combines prompt effect, human-like process quality,
+SFT transfer, RL improvement, and cross-domain generality; these are separate hypotheses. The old
+serial-vs-batch hard40 comparison changed 3/40 labels on identical prompts; the matched batch matrix
+is now complete. v5 screens remain calibration-selected; v5/v6.1 are user-message wrappers, and
+Qwen3.5-4B is hybrid reasoning even with `enable_thinking=False`. Cap-safe pooled p=.210, not confirmation.
 
 ## Where the hypothesis stands — piece by piece
 
-1. **"A structured prompt helps" — YES, but only the selective/short one, and only on a slice
-   with headroom.** v5 (+15 pp, p=0.070) beats the ritual v4.1 (negative) and the earlier v3
-   prompt (negative). The val-24 "negative" runs were at ceiling (base 87.5 %, 3 items).
-   Caveats: n=40, p=0.070 > 0.05; the win is concentrated in `bbh_misc` (deliberation/judgement,
-   +4); math is flat except cap items; pooled with val-24 is not significant (p=0.388).
-   **Status: promising — needs confirm on ≥120 fresh hard items.**
+1. **"A prompt can help" — plausible, not established.** Matched hard40 batch: v5 31/40 vs baseline
+   26/40 (+5, 7 wins/2 losses, p=.180); diverse55 cap-safe v5 40/55 vs baseline 38/55 (p=.791).
+   Pooled cap-safe +7/95, p=.210. Direction is positive but the screens were calibration-selected
+   and underpowered. **Status: not confirmed; need a preregistered untouched holdout.**
 2. **"Distil into weights" — NOT TESTED FAIRLY.** The SFT run used the *ritual* v4.1 traces
    (8 % switching, mandatory stages) and was scored on the ceiling set (val-24). It was parity.
    There has been no SFT on v5-style selective traces and no hard-slice eval of any adapter.
    **Status: untested with the improved method.**
-3. **"RL improves it" — NOT TESTED FAIRLY.** GRPO ran from base with A_baseline, no method
-   prompt, a char-based length penalty, and on a 51-prompt pool (noisy). It was negative.
-   No RL from an SFT adapter, no token-based length penalty, no structure reward.
-   **Status: untested in the intended configuration.**
-4. **Efficiency claim** — no evidence yet: v5 costs +9 % tokens/time; the length penalty in
-   the (negative) GRPO was per character, not token.
+3. **"RL improves v5" — TESTED ONCE, NO OBSERVED GAIN AT THIS SCALE.** GRPO-v5d started from
+   base, used v5 in the user message, token length penalty and β=.02, but only 11 unique prompts
+   and 16 steps. Runner-matched diverse55: cap-safe 38/55 vs stock-v5 40/55, 3 stock-only / 1
+   adapter-only, p=.625. It was not SFT→RL and is too small to rule out scale effects.
+4. **Efficiency claim** — not demonstrated. Prompt v5 costs more tokens (+9% hard40, +32% diverse55
+   raw averages); GRPO-v5d shaves only ~2–4% tokens on its eval and does not improve accuracy.
 
 ## Error structure (from `RCCA-FAILURES.md`)
 
-- 7/40 (17.5 %) of answers hit the 3 072-token cap and never emit `FINAL ANSWER:` — 6 of these
-  are math, shared by base and v5. This is the biggest single error class and a training
-  target (stop rule / budget / token length penalty), not a knowledge gap.
-- All 7 v5 wins: 5 bbh_misc, 1 mmlu_pro, 1 math (a capped base item). Base failed mostly by
-  answering impulsively (5 tokens) or looping.
+- 7/40 outputs per model hit the 3 072-token cap; 6 are long math. A capped trace without an
+  explicit final/boxed answer is scored as no-answer; fallback extraction cannot grant lucky credit.
+- v5 gains cluster in BBH judgement/list items; one apparent cap-derived fallback pass was removed.
+  Base failures include impulsive answers (5 tokens) and long loops.
 
 ## What the hypothesis now says (refined)
 
@@ -56,12 +64,8 @@ and that reasoning can be distilled into weights (SFT) and improved by RL (verif
 
 ## Next decisions (priority order)
 
-1. **Confirm v5**: ≥120 fresh hard items (same mix, base ~50–65 %) — pre-registered criterion:
-   paired McNemar p<0.05 and Δ ≥ +8 pp. Build fresh items from the remaining pool or source
-   datasets (not val-24, not val-hard40).
-2. **If confirmed**: generate v5-style selective traces (short, stop rule) for the 245 train
-   prompts with the teacher → SFT (same contract) → evaluate on val-hard40 vs base.
-3. **Then RL** from the SFT adapter, A_baseline or v5 prompt, reward = correctness + token
-   length penalty (per 1k tokens), no structure bonus unless earnable.
-4. **Zero-cost fix**: add "budget + never stop before FINAL ANSWER" to the v5 prompt (v5.1)
-   and re-test — targets the 17.5 % cap failures directly.
+1. **Matched-runner audit done:** baseline-v5, v6.1-v5 and GRPO-v5d-v5 hard40 were rerun through `eval_batch.py` with manifests; see matched review sheets.
+2. **Confirm on untouched data:** ≥120 fresh hard items reserved before calibration/prompt iteration; criterion p<0.05 and Δ ≥ +8 pp. Existing hard40/diverse55 are development screens, not confirmation.
+3. **If prompt confirms:** generate concise v5-style traces; audit reasoning independently; SFT with the intended prompt-free student input; evaluate prompt-free on fresh data.
+4. **Only then test RL** from the SFT adapter with token-based correctness/length reward and >100 distinct calibrated prompts. GRPO-v5d is a small no-gain feasibility run.
+5. **Budget ablation:** v5.1's 1500-token instruction is untested; compare it as one variable, with capped rows reported separately.

@@ -3,10 +3,9 @@
 Plain-language, one page, to stay in the loop.
 
 ## The question in one sentence
-Does a structured "thinking recipe" system prompt (MSRF) make small non-reasoning models much
-better — enough to close most of the gap to a big capable model?
-
-If yes: turn that reasoning into weights (distillation + RL) so a small 4B model gets it on its own.
+Can a short, selective reasoning instruction help Qwen3.5-4B answer harder problems better? If so,
+can SFT/RL transfer that behavior into weights? These are separate claims. The broader claim about
+“human-like / higher-dimensional reasoning” is not measured by answer accuracy alone.
 
 See `msrf/HYPOTHESIS-STATUS.md` (where the hypothesis stands) + `msrf/RCCA-FAILURES.md`
 (wrong-answer taxonomy: 17.5% cap/termination, wins concentrated in bbh_misc).
@@ -19,13 +18,11 @@ with a prompt, or (b) bake that habit into its weights with fine-tuning / RL.
 **The cast.**
 - **Qwen3.5-4B** — the small model we run locally (oMLX / mlx_lm) on the M4 Max.
 - **Question** — from MATH / BBH / MMLU-Pro or our train pool. Answer is known (`expected`).
-- **Prompt template** — text that wraps the question. `A_baseline` = control (bare question +
-  “give FINAL ANSWER: …”); `msrf-v5.md` = the method (short selective reasoning). Same prompt is
-  always put in the **user message**; no extra system role; chat template applied with thinking off.
-- **Verifier** — `msrf/rl/rewards.py`, plain code: read the final `FINAL ANSWER:` line, compare to
-  `expected` → 1 or 0. Same function is the test score and the RL reward. No LLM judge.
-- **Screens** — small held-out sets used to iterate: `val-24` (fast, now at ceiling), `val-hard40`,
-  `val-diverse55` (harder, ~65–70 % base). They are direction only; claims need ≥120 fresh items.
+- **Prompt template** — text that wraps the question. `A_baseline` = control (question + final-answer request); `msrf-v5.md` = short selective method. In v5/v6 screens the instructions were put in the **user message**, not a separate system role; role itself is untested for short v5.
+- **Verifier** — `msrf/rl/rewards.py`, plain code compares the extracted answer with `expected`.
+  On a capped trace, fallback number/letter extraction is not enough: unless an explicit
+  `FINAL ANSWER:` or `\\boxed{}` was emitted, count it as no-answer. Same verifier is used in eval/RL.
+- **Screens** — development sets: `val-24` (ceiling), `val-hard40`, `val-diverse55`. hard40/diverse55 were selected from calibration-probed prompts and reused while tuning; **not untouched confirmation**. Claims need ≥120 reserved fresh items.
 - **Teacher** — deepseek-v4.1-flash (OpenRouter) writes worked reasoning traces for SFT.
 - **Adapters (LoRA)** — small weight patches: SFT (imitate teacher traces) or GRPO (RL from the
   verifier). The base model is never overwritten.
@@ -36,8 +33,10 @@ with a prompt, or (b) bake that habit into its weights with fine-tuning / RL.
 2. **Baseline** — run the *stock* model on a screen with `A_baseline` → e.g. 25/40.
 3. **Change one thing** — e.g. put the v5 prompt on the same screen (`--template msrf-v5.md`),
    same settings (thinking off, temp 0, max_tokens 3072).
-4. **Calibration** (for RL) — sample the policy K times per prompt at T=0.8, keep prompts where it
-   sometimes succeeds (pass rate 0.5 = band). Must use the *same* template as training.
+4. **Calibration** (for RL) — sample the policy K times per train-candidate prompt; keep prompts
+   where it sometimes succeeds (K=2, 1/2 = rough band; repeat boundaries K=4–8). Use the same model,
+   local engine, sampler (temp/top-p/top-k), template, thinking mode and cap as GRPO. Exclude capped
+   samples. Never calibrate on the untouched confirmation set.
 5. **Train** — SFT (show teacher traces) or GRPO (try K answers → reward → push toward the answers
    above the group average). Use `mem_plan.py` for batch size; save `rewards.json`.
 6. **Eval** — same screen, same contract, paired: accuracy, Wilson CI, McNemar p, flips, tokens,
@@ -56,14 +55,13 @@ A change within ±2 items on 24 is noise (Wilson CI ~±13 pp).
 python msrf/pipeline.py eval --set val-hard40.json --tag v5hard \
     --template msrf/prompts/msrf-v5.md --compare-with /tmp/pi/msrf-build/evalr-hbase.json
 python msrf/pipeline.py calib --src candidates.jsonl --out pool.jsonl \
-    --template msrf/prompts/msrf-v5.md      # writes pool-band.jsonl
+    --template msrf/prompts/msrf-v5.md      # writes pool-band.jsonl + manifest
+python msrf/pipeline.py grpo --grader pool-band.jsonl --out /tmp/pi/msrf-build/adapter \\
+    --template msrf/prompts/msrf-v5.md --eval-set val-hard40.json --baseline evalr-stock-v5.json \\
+    --hypothesis "v5-conditioned GRPO improves hard accuracy" --criterion "+5pp or p<.05"
 ```
 
-**What we know today.** Base 87.5 % on val-24 (ceiling) → prompts looked negative there; on the
-harder screens v5 is **+15 pp (p=.070) on hard40**, **+3.6 pp (p=.79) on diverse55**, pooled n=95
-**+8.4 pp, p=.134** → suggestive, not confirmed. SFT-v4.1 = parity; corrected GRPO = 20/24 (negative,
-and it used the baseline prompt). Next: **GRPO #2** — v5 prompt in training, token length penalty,
-fresh calibrated pool; then eval with the v5 prompt against the stock-v5 baseline.
+**What we know today (cap-safe).** v5 pooled hard40+diverse55 = **70/95 vs base 63/95** (+7.4 pp, p=.210); these are calibration-selected development screens, not confirmation. Matched hard40: baseline A 26/40, v5 31/40 (p=.180); v6.1 28/40 (p=.453 vs v5); GRPO-v5d 31/40 (p=1.0 vs v5). On runner-matched diverse55, GRPO-v5d and v6.1 did not beat v5. Original ritual v3/v4.1 prompts hurt; SFT-v4.1 was parity. See `RCCA-THESIS.md`: the open blockers are untouched confirmation, system-role/model scope, and process-quality measurement.
 
 ## How GRPO works (30 seconds, no jargon)
 
@@ -111,16 +109,15 @@ fresh calibrated pool; then eval with the v5 prompt against the stock-v5 baselin
 
 ## Review pad (fast review + decisions)
 
-**Now (GRPO #2 done):** RL from base with the v5 prompt was **flat** — hard40 32/40 vs stock-v5 31/40 (+1), diverse55 39/55 vs 41/55 (−2), pooled 71/95 vs 72/95 (no gain); training had 84/128 correct rollouts, 13/16 mixed groups, 14 capped, no upward trend over 16 steps. v6.1 (more instructions: trigger toolkit, budget, verify) was **worse** than v5 (hard40 28/40 vs 31/40, div55 39/55 vs 41/55, 1629 vs 1400 tokens) → v5 stays the prompt. Next: minimal v5 tweak (budget line only) and/or SFT on v5-style traces.
+**Now (fresh RCCA):** cap-safe v5 on matched batch hard40 = **31/40 vs A_baseline 26/40**
+(7 wins/2 losses, p=.180; 5 capped each) — positive direction, not significant. v6.1 = 28/40;
+GRPO-v5d = 31/40 (same matched runner). On diverse55, v5 40/55 vs base 38/55; GRPO-v5d 38/55;
+v6.1 38/55. Pooled v5 hard40+diverse55 = **70/95 vs 63/95**, p=.210. All are calibration-selected
+development screens, not confirmatory. Read `RCCA-THESIS.md` + `DEFICIENCIES.md`.
 
-The v5 selective prompt is the only variant with any positive signal — **pooled over
-val-hard40 + val-diverse55 (95 items): v5 72/95 = 75.8 % vs base 64/95 = 67.4 %** (+8.4 pp,
-15 wins / 7 losses, exact McNemar p = 0.134; hard40 alone 31/40 vs 25/40, p=0.070;
-diverse55 alone 41/55 vs 39/55, p=0.79). Not confirmed yet — needs ≥120 more fresh hard items.
-Everything earlier was negative or parity: SFT-v4.1 21/24 (= base), corrected GRPO 20/24,
-ritual v4.1/v3 prompts hurt (2.2× tokens). Details `msrf/HYPOTHESIS-STATUS.md`, `RCCA-GRPO.md`,
-`RCCA-FAILURES.md`, `DEFICIENCIES.md`. Next: **GRPO #2** (v5 prompt in training, token length
-penalty, calibrated fresh pool) — then evaluate with the v5 prompt.
+**Best next evidence:** reserve ≥120 truly untouched items before calibration/tuning; preregister
+one prompt comparison. Separately test system-vs-user role / a documented non-reasoning model only
+if those remain part of the claim. Reasoning quality needs a blind rubric, not just exact answers.
 
 | # | Decision made | Choice | Why |
 |---|---|---|---|
@@ -133,10 +130,9 @@ penalty, calibrated fresh pool) — then evaluate with the v5 prompt.
 | D7 | Training plan | SFT distillation → RL (GRPO) with the same verifier; disjoint pools | keeps the eval sealed; reward = what we measure |
 | D8 | Answer format | all conditions end with `FINAL ANSWER: <answer>` instruction | smoke showed naive "last number" grading mis-scored a correct baseline answer; equal format contract makes grading fair |
 
-**Current decision:** proceed with GRPO #2 — base + **v5 prompt** (`MSRF_TMPL`), reward = correctness +
-**token** length penalty, `MSRF_BETA=0.02`, `MSRF_NUM_GEN=16`, 32 steps, fresh calibrated pool
-(calibrated with the v5 template). Evaluate on val-hard40 + val-diverse55 vs the stock model with
-the v5 prompt; pre-registered: ≥ +5 pp or McNemar p<0.05 else revert.
+**Current decision:** do not launch another long RL/SFT run until the matched-runner and untouched-
+holdout issues are resolved. The original system-prompt claim, Qwen hybrid vs truly non-reasoning
+model, and reasoning-process quality are separate unanswered questions.
 
 **How to review a gate in 60 seconds:** (1) are the success criteria still the ones you agreed?
 (2) do the models/tasks match the end goal (distil/RL a 4B on M4 Max)? (3) is anything expensive
@@ -227,13 +223,15 @@ or irreversible? If yes/no/no → reply `next`.
   (`contract_check`, `audit_traces`, `stats`, `calib_pool`, unit tests)
 - ✅ **Gate 8.2** v4.1 prompt screen negative: 19/24 vs 21/24, 2.2× tokens (`msrf-gate8.2`)
 - ✅ **Gate 8.3** v5 selective prompt on val-24: 19/24 (ceiling) (`msrf-gate8.3`)
-- ✅ **Gate 8.4** v5 on **val-hard40**: **31/40 vs 25/40**, 7 wins / 1 loss, p=0.070 — first positive (`msrf-gate8.4`)
+- ✅ **Gate 8.4** v5 on val-hard40: raw 31/40 vs 25/40; cap-safe **30/40 vs 25/40**, 7 wins / 2 losses, p=.180 — weak development signal (`msrf-gate8.4`)
 - ✅ **Gate 8.5** wrong-answer RCCA + hypothesis status: 17.5 % cap failures; wins in bbh_misc (`msrf-gate8.5`)
-- ✅ **Gate 8.6** **val-diverse55** confirmation: 41/55 vs 39/55, p=0.79 — not confirmed; pooled n=95
-  +8.4 pp, p=0.134 (`msrf-gate8.6`)
-- ✅ Deficiency register D01–D22 (`msrf/DEFICIENCIES.md`), review sheets in `msrf/reports/`
-- ⏭ **GRPO #2** (v5 prompt in training, token length penalty, calibrated fresh pool) — in flight
-- ⏭ **Gate 9** eval v2 + real-work slice, **prompt-free** reasoning check; report quality · tokens · time
+- ✅ **Gate 8.6** val-diverse55 cap-safe 40/55 vs 38/55, p=.791; pooled hard40+diverse55 cap-safe 70/95 vs 63/95 (+7.4 pp), p=.210 — not confirmation (`msrf-gate8.6`)
+- ✅ **Gate 8.7** GRPO-v5d: no gain on runner-matched diverse55; hard40 was runner-mismatched (`msrf-gate8.7`)
+- ✅ **Gate 8.8** v6.1 did not beat v5 on matched hard40 (28/40 vs 31/40) or diverse55 (38/55 vs 40/55) (`msrf-gate8.8`)
+- ✅ Deficiency register D01–D36 (`msrf/DEFICIENCIES.md`), review sheets in `msrf/reports/`
+- ✅ **GRPO #2** v5-conditioned feasibility: no gain on matched hard40 (31/40 vs 31/40) or diverse55 (38/55 vs 40/55).
+- ⏭ **Next** matched-runner hard40 matrix + truly untouched ≥120-item confirmation; only then SFT v5 traces.
+- ⏭ **Gate 9** real-work + process-quality eval (blind rubric) — exact-answer scores alone cannot prove reasoning quality.
 
 ---
 
@@ -486,7 +484,7 @@ Files: `visual_tasks.json`, `eval_visual.py` (generate base/sft responses), `vis
 - **calibration** — sampling the model K times per prompt at temperature 0.8 to measure pass rate. Only prompts that are neither always solved nor always failed (the 30–70 % band) are useful for RL.
 - **capped / finish_reason=length** — the model hit the max-token limit before writing an answer. That is "didn't finish", not "wrong": excluded from calibration and reported separately (our 17.5 % cap problem).
 - **ceiling effect** — if the base already scores 87.5 % (val-24), only 3 items are left to win; a prompt test there can't see an improvement. Use a harder slice.
-- **val-24 / val-hard40 / val-diverse55** — 24 original quick-test items; 40 and 55 harder fresh items built from the train pool. These are screens; a claim needs ≥120 fresh items.
+- **val-24 / val-hard40 / val-diverse55** — 24-item ceiling screen; 40/55 harder development screens assembled from the train candidate pool. The latter were calibration-exposed and reused for prompt tuning, so they are **not untouched confirmation**. A claim needs ≥120 fresh, reserved items.
 - **Wilson 95 % CI** — the honest range around an accuracy: 21/24 = 87.5 % means the truth is likely between 69 % and 96 % → ±2 items is noise.
 - **paired McNemar test** — compares the same questions answer-by-answer: counts wins (A right, B wrong) and losses, and gives p. p < 0.05 = likely real; p = 0.07 is suggestive.
 - **reward shaping / length penalty** — extra reward for shorter answers; must be per **token** (not per character). The `MSRF_*` env vars set these.

@@ -1,46 +1,59 @@
 # MSRF deficiency register (do not lose track)
 
-Every RCCA finding gets an ID, evidence, a status, and the systemic fix.
-Status: FIXED (with gate/test) · PARTIAL · OPEN (tracked for later).
+Every RCCA finding gets an ID, evidence, a status, and a systemic fix.
+Status: **FIXED** (guard/test exists) · **PARTIAL** · **OPEN** (tracked for later).
+Review this register at every gate.
 
-## Measurement / pipeline
+## Measurement and pipeline
 
-| id | deficiency | evidence | fix | status |
+| ID | Deficiency | Evidence | Systemic fix | Status |
 |---|---|---|---|---|
-| D01 | GRPO passed plain-string prompts → chat template skipped; train ≠ eval | 13.3 % GRPO run invalid | `_chatfmt` in `grpo_mlx.py`; `contract_check.py` gate | **FIXED** |
-| D02 | Cached `correct` flags trusted; stale false pass (out `No`, expected `Yes`) | base 22/24 vs strict 21/24 | `stats.py` regrades raw `out` with current `rewards.py`; unit test rejects stale flags | **FIXED** |
-| D03 | Calibration counted capped samples as wrong; K=2 noise | 43/102 capped in band | `calib_pool.py` excludes `finish_reason=length`; K=2 screen only → **K=4–8 boundary repeat OPEN** | PARTIAL |
-| D04 | Length penalty per character, not tokens | prior GRPO reward | `grpo_mlx.py` uses `completion_ids` tokens; logs `mean_tokens`, `capped` | **FIXED** |
-| D05 | Structure bonus unearnable by base policy | bonus never fired | `MSRF_STRUCT=0` default; only enable when policy emits markers | **FIXED** |
-| D06 | Rewards parsed from width-truncated stdout | parse lossy | per-step `OUT.rewards.json` written | **FIXED** |
-| D07 | No `finish_reason`/capped flag; fallback extraction grades truncated text | 17.5 % capped; `fallback_last_number` on truncated trace | `capped` field added to eval_batch/eval_robust rows; report accuracy excluding capped separately | **FIXED (field; split-report still manual)** |
-| D08 | Eval serial → 25 s/item | slow | `eval_batch.py` continuous batching (~4×, 6–8 s/item) | **FIXED** |
-| D09 | eval_method summary missing tokens/time → review sheet `?` | card showed `1285 → ?` | compute means from rows; eval_method writes them | **FIXED** |
-| D10 | Batch/seq/num_gen not sized from 128 GB RAM | 19 GB peak vs 128 GB | `mem_plan.py` + AGENTS rule | **FIXED (helper)** |
-| D11 | No per-eval visual review sheet | manual reading of JSON | `make_review.py` (diff, chips, charts, filters) + AGENTS rule 11 | **FIXED** |
-| D25 | GRPO #2 trained with `max_completion=2048` while calibration/eval cap = 3072 → step 2 had **11/16 rollouts capped** (reward ≈ −0.1 dead rollouts); config values set independently per shell command | grpo-v5 step 2 | `grpo_mlx.py` now asserts `MSRF_MAX_COMPLETION == eval_config.max_tokens` and `SEQ >= COMP`, writes a manifest (template/grader sha, caps, lr, betas), and **aborts after step 1 if >30 % rollouts capped** (`MSRF_ABORT_CAP`) | **FIXED** |
-| D24 | Calibration ran with max_tokens default 1024 while eval/v5 answers average ~1355 tokens → 227/520 samples capped, 94 prompts had pass_rate None, band collapsed to 5 | this run | single cap source: `eval_config.json` max_tokens (3072); calib_batch/calib_pool read it by default; batch exits 2 if capped > 20% | **FIXED (this run)** |
-| D23 | Calibration via HTTP to oMLX is serial per request (~3.3 s/req → 28 min for 520 samples) | this run | `msrf/rl/calib_batch.py`: in-process `batch_generate` with G prompts × K in one batch → next calibration ~4× faster | **FIXED (script, use next time)** |
-| D22 | Calibration used default A_baseline template while GRPO #2 trains with the v5 prompt → band measured under wrong contract | this session | calibrate with `--template msrf/prompts/msrf-v5.md` (matches MSRF_TMPL) | **FIXED (this run)** |
-| D12 | Lint false-positive on `make_sampler(temp=)`; `eval_adapter` used `temp=` | lint failed | lint matches only non-sampler `temp=`; adapter uses `sampler=` | **FIXED** |
+| D01 | GRPO plain-string prompts skipped the chat template | 13.3% feasibility run was not train/eval aligned | Pre-render via `_chatfmt`; `contract_check.py` | FIXED |
+| D02 | Cached `correct` was stale | base answered `No` for expected `Yes`, saved as true | Regrade raw outputs with current `rewards.py`; stats unit test | FIXED |
+| D03 | Calibration used K=2 and capped samples | K=2 is noisy; 43/102 capped in an earlier pool | Exclude capped; K=2 is only screen; repeat boundaries K=4–8 | PARTIAL |
+| D04 | Length reward used characters, not target unit | old GRPO length reward was char-based | `completion_ids` token count; log tokens/caps/reward separately | FIXED |
+| D05 | Structure bonus was not earnable | base never emitted required markers | Bonus off unless smoke proves it is earnable | FIXED |
+| D06 | Reward rows parsed from truncated stdout | output width truncated completion/reward data | Per-step `OUT.rewards.json` | FIXED |
+| D07 | Capped traces could get lucky fallback credit | unfinished trace ended in expected number/letter | Store cap status; a capped row without explicit `FINAL ANSWER:` or `\\boxed{...}` is scored no-answer; show cap rate | FIXED (new scorer; old reports need regeneration) |
+| D08 | Eval was serial and slow | ~25s/item | `eval_batch.py` continuous batching (~4× on this workload) | FIXED |
+| D09 | Review summary showed `?` for tokens/time | result summary omitted fields | Review generator computes means from rows | FIXED |
+| D10 | 128 GB unified memory was under-used | GRPO peak once 19 GB | `mem_plan.py`; benchmark/scale batches, keep peak under ~70% | PARTIAL (helper is empirical estimate) |
+| D11 | No low-cognitive-load eval review | humans read raw JSON/traces | `make_review.py`, charts, filters, trace diff | FIXED |
+| D12 | Lint false-positive on `make_sampler(temp=)`; old adapter used `temp=` | lint failure | Lint ignores sampler construction; adapter uses `sampler=` | FIXED |
+| D22 | Calibration template differed from GRPO v5 prompt | initial calibration used A_baseline | Use same full prompt text/role as training; template SHA in manifest | FIXED (procedure) |
+| D23 | HTTP calibration was too slow | ~3s/request, 520 requests >25 min | Use in-process continuous batching `calib_batch.py` | FIXED (use fast path) |
+| D24 | Calibration default cap (1024) was too small for v5 | 227/520 samples capped; 94 pass rates became None | Separate config profiles: full `max_tokens=16384`, screen `screen_max_tokens=3072`; batch calibration exits if cap rate >20% | FIXED |
+| D25 | GRPO cap differed from calibration/eval cap | 2048 completion vs 3072 screen; 11/16 rollouts capped at step 2 | Assert completion cap matches screen cap and seq≥completion; persist manifest; cap guard first 6 steps | FIXED (guard; run v5d used corrected cap) |
+| D26 | A/B tests mixed serial and batched inference | Same v5/model/hard40 produced only 4/40 identical outputs; 3 answer flips (cap-safe 30 serial vs 31 batch) | Run manifest records runner/model/prompt/role/template/sampler/cap/data/grader; stats/review refuse mismatched pairs; matched hard40 matrix completed | FIXED (gate + matched rerun) |
+| D27 | Calibration-selected screens were called “fresh confirmation” | hard40/diverse55 were selected from base calibration responses and reused for prompt tuning | Label them development screens; reserve ≥120 items before calibration/tuning for confirmation | OPEN |
+| D28 | Calibration sampler/engine differed from GRPO | old calibration mixed oMLX top_k=20 and local MLX retries; GRPO uses Unsloth local sampler | `calib_batch.py` now exposes temp/top-p/top-k and manifest; future calibration must match GRPO exactly; old 11-prompt band is approximate | PARTIAL |
+| D32 | Partial eval resume keyed only on dataset | changed prompt/model/cap could reuse rows | Resume only when run-manifest hash matches; otherwise discard partial rows | FIXED (new runners) |
+| D33 | Capped wrong answer could be accepted by `fallback_last_number`/letter | one capped v5-hard40 apparent success was a fallback parse | Cap-safe scoring only accepts explicit final/boxed answer on capped rows; cap count shown separately | FIXED (new stats/review) |
 
-## Method / prompt
+## Thesis, prompt and training
 
-| id | deficiency | evidence | fix | status |
+| ID | Deficiency | Evidence | Systemic fix / next test | Status |
 |---|---|---|---|---|
-| D13 | No budget/stop rule in prompt → 17.5 % answers hit 3 072-token cap, no `FINAL ANSWER:` | 6/7 capped items math, both models | **v5.1** written (`msrf/prompts/msrf-v5.1.md`): explicit ≈1500-token budget, never end without answer | OPEN (needs screen) |
-| D14 | v5 “do one quick check” is soft; model rarely re-verifies | wrong traces show tautological checks | v5.1: concrete re-read/recount/units check | OPEN (in v5.1) |
-| D15 | List/omission slips: sorted list drops an item (“glance”) | bbh_misc_027 v5 wrong | v5.1: “recount any list you produced” | OPEN (in v5.1) |
-| D16 | Ritual traces (v4.1): 8 % `[Switching to]`, 92 % confirm; mandatory stages | 21/263 switch | `audit_traces.py --min-switch` gate; trace data needs v5-style selective traces | OPEN |
-| D17 | SFT rows omit teacher method instruction; prompt ≠ eval prompt | train rows contain only query | one contract via `contract_check`; train rows must carry same prompt | OPEN |
-| D18 | v4.1 prompt hurts (2.2× tokens, 19/24 vs 21/24) | negative screen | replaced by v5 selective | **FIXED (replaced)** |
-| D19 | v5 signal weak/mixed: hard40 +15 pp (p=.070), diverse55 +3.6 pp (p=.79), pooled n=95 +8.4 pp p=.134 | `HYPOTHESIS-STATUS.md` | need ≥120 more fresh hard items; don't claim yet | OPEN |
-| D20 | Label ambiguity in BBH judgement items (pun/pronoun/plausibility) — model reasoning plausible but differs from ground truth | bbh_007, 023 wrong by judgement | flag/annotate subjective subset; exclude from method claims | OPEN |
-| D21 | val-24 at ceiling (base 87.5 %) → hides prompt effect | prompt screens “negative” at ceiling | harder slices; report headroom with every result | **FIXED (process)** |
+| D13 | v5 had no explicit answer budget | long math traces hit 3072 cap without final | v5.1 budget line is written; screen as a single variable (soft instruction is not hard decoding limit) | OPEN |
+| D14 | “Check once” was too vague | tautological checks / no correction | v5.1 says reread literally, check units/constraints | OPEN (screen) |
+| D15 | List/count omissions | BBH sorted-list output omitted “glance” | v5.1 explicitly recounts produced lists | OPEN (screen) |
+| D16 | v4.1 traces encoded ritual, not adaptation | 21/263 switched; 242/263 confirmed route | Trace audit gate; generate selective traces only after v5 prompt is confirmed | OPEN |
+| D17 | SFT transfer was not isolated | SFT-v4.1 = parity on ceiling val-24; no v5 traces or hard eval | Treat v5 SFT as untested; teacher method prompt may be absent from student input intentionally for prompt-free distillation, but the student input/target contract must be preregistered | OPEN |
+| D18 | Mandatory v4.1 prompt hurt | 19/24 vs strict base 21/24; ~2.2× tokens | Retire ritual format; v5 is shorter and selective | FIXED (replaced, negative recorded) |
+| D19 | v5 effect is weak and selected | cap-safe hard40 30/40 vs 25/40 (7/2, p=.180); diverse55 40/55 vs 38/55 (8/6, p=.791); pooled 70/95 vs 63/95 (15/8, p=.210) | Need untouched ≥120-item confirmation; do not claim v5 works yet | OPEN |
+| D20 | Subjective BBH labels can be ambiguous | puns/plausibility/pronoun items have defensible alternate reasoning | Human-adjudicate / quarantine ambiguous labels before claims | OPEN |
+| D21 | val-24 ceiling hid prompt differences | base 21/24 = 87.5% | Report headroom; use hard screens for development, untouched hard set for confirmation | PARTIAL (hard screens still calibration-exposed) |
+| D29 | “Non-reasoning 4B” target is not established | Qwen3.5-4B is hybrid; `enable_thinking=False` only disables explicit think channel | Narrow claim to Qwen hybrid, or separately test a documented non-reasoning model | OPEN |
+| D30 | Original claim says *system prompt*; v5/v6.1 evaluated as user-message wrappers | role not held constant across prompt lineage; v3 system role was negative | Matched v5 system-vs-user ablation, recorded in manifest | OPEN |
+| D31 | “Human / lateral / higher-dimensional reasoning” is not measured | verifier grades final answer only; stage markers are not process quality | Define tasks requiring re-representation/analogy/counterexample + blind rubric; separate process and answer outcomes | OPEN |
+| D34 | SFT-v4.1 parity was overgeneralised to the method | wrong trace style + ceiling set; v5 traces never distilled | Do not infer v5-SFT result from v4.1; test only after prompt confirmation | OPEN |
+| D35 | GRPO-v5d is too small to establish RL efficacy | 11 unique prompts, 16 steps × 8; 84/128 rollout correctness, 14 capped, no reward trend | Call it feasibility; scale only after clean prompt/holdout result and with >100 trainer-calibrated prompts | OPEN |
+| D36 | Research citations were treated as evidence of prompt efficacy | Pólya/CoT/metacognition motivate components but do not guarantee prompting works | Literature is rationale, not proof; empirical tests decide | FIXED (interpretation corrected) |
 
-## Systemic process fixes (standing)
+## Standing systemic controls
 
-- Every RCCA finding lands in this register with ID + status; reviewed each gate.
-- Gates before GPU: `lint_eval`, `preflight`, `contract_check`, unit tests, `audit_traces`.
-- Every A/B eval → `make_review.py` HTML review sheet, committed with the result.
-- Proceed after gates: no second analysis round without a new failure class (AGENTS rule 12).
+- Read `RCCA-THESIS.md`, `HYPOTHESIS-STATUS.md`, `RCCA-FAILURES.md`, and this register before a new gate.
+- Run the default `msrf/pipeline.py`; do not hand-compose runs unless debugging the pipeline.
+- Every comparison requires matching manifests and a review sheet; no `--allow-legacy` for claims.
+- Calibration lives on train candidates; confirmation data is reserved and never calibration-probed.
+- After an RCCA and its fixes, proceed to the next empirical step; open issues stay here with IDs/status.

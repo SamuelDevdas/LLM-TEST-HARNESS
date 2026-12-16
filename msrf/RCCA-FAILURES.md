@@ -1,74 +1,49 @@
-# RCCA — wrong answers on val-hard40 (base vs v5 prompt)
+# RCCA — wrong answers on val-hard40 (base vs v5)
 
-Source: `/tmp/pi/msrf-build/evalr-hbase.json`, `evalr-v5hard.json` (n=40, temp 0, thinking off,
-max 3072, strict regrade). Base 25/40 (62.5 %), v5 31/40 (77.5 %); 7 wins / 1 loss / 8 both
-wrong / 24 both right. McNemar p = 0.070.
+**Purpose:** diagnose answer failures; this is a calibration-selected development screen, not a sealed confirmation set.
 
-## Where the errors are
+Source: `/tmp/pi/msrf-build/evalr-hbase.json` + `evalr-v5hard.json` (n=40, temp 0, thinking off, cap 3072), regraded from raw outputs. Historical raw extraction reported base 25/40 and v5 31/40. **Cap-safe score:** any output at cap with no explicit `FINAL ANSWER:` or `\\boxed{}` is treated as no completed answer, even if a fallback parser finds a number/letter.
 
-| category | n | base | v5 | note |
+- Base: **25/40 = 62.5 %** (7 capped; none received fallback credit).
+- v5: **30/40 = 75.0 %** (7 capped; one false pass removed: `knowledge_mmlu_pro_047`, fallback letter from unfinished reasoning).
+- Paired: **7 wins / 2 losses**, exact McNemar **p=.180**. Raw uncapped-aware claim was 7/1, p=.070; that overstated the evidence.
+- Uncapped-only diagnostic: 25/33 base vs 30/33 v5. Useful diagnostic, but not a replacement for total within-budget success.
+
+## Category view (cap-safe)
+
+| category | n | base | v5 | reading |
 |---|---:|---:|---:|---|
-| math_competition | 19 | 12 | 13 | 6 of 7 capped items are math; cap is the error |
-| bbh_misc | 12 | 5 | 9 | **+4 — where v5 mostly wins** |
-| knowledge_mmlu_pro | 5 | 4 | 5 | +1 |
-| logic_deduction | 3 | 3 | 3 | — |
-| counting | 1 | 1 | 1 | — |
-
-**Excluding capped items (n=33): base 25/33 = 75.8 %, v5 30/33 = 90.9 %.** The cap eats the
-same 7 items for both; outside it the v5 prompt is +15 pp.
+| math_competition | 19 | 12 | 13 | roughly flat; shared long-enumeration/cap failures dominate |
+| bbh_misc | 12 | 5 | 9 | strongest observed benefit: deliberation/semantic judgement |
+| knowledge_mmlu_pro | 5 | 4 | 4 | raw v5 5 included one capped fallback false pass |
+| logic_deduction | 3 | 3 | 3 | no change |
+| counting | 1 | 1 | 1 | no change |
 
 ## Failure taxonomy
 
-1. **Cap / non-termination (7/40 = 17.5 % both models; 6 shared math items).** Both write
-   3 072 tokens of looping derivation and never emit `FINAL ANSWER:`; the verifier then reads a
-   random last number (`fallback_last_number`). This is a stopping failure, not a knowledge gap.
-   Examples: math_016 (base 5→v5 3, expected 1), math_030 (expected 6), math_012, math_074,
-   math_013, math_026, mmlu_pro_047. **The v5 prompt's stop rule was not strong enough.**
-2. **Judgement / world-knowledge errors (3 both-wrong + 1 loss).**
-   - `bbh_misc_051` "Ben Simmons was called for the goal tend" → expected Yes (goaltending is a
-     basketball term); both answer No because they read "goal tend" as a soccer phrase.
-   - `bbh_misc_019` humorous edit of "blade runner" → expected B "blade ruiner"; base C, v5 A.
-   - `bbh_misc_022` "talking heads" → expected A "stalking heads"; v5 C (only loss).
-   These are semantic/pun judgements, not arithmetic.
-3. **Premature answer (base only):** `bbh_misc_054` answered in 5 tokens with no analysis
-   (`FINAL ANSWER: Yes`, expected No); v5 spent 238 tokens and got it right. Same pattern for
-   `bbh_misc_043`, `bbh_misc_044`, `bbh_misc_012` — base jumped, v5 checked.
+1. **Termination/cap — 7/40 for each model.** Six are long math; both reach 3072 tokens without an explicit final answer. Examples: math_016, math_030, math_012, math_074, math_013, math_026. This is a budget/stop failure; do not label it simply “wrong reasoning.” For all capped outputs, preserve `capped`, inspect whether a clear final answer appeared before cutoff, and never award via `fallback_last_number` / fallback option parsing alone.
+2. **Subjective semantic/knowledge judgement.** BBH items include puns, plausibility and pronoun reference. Example `bbh_misc_022` (“talking heads”) v5 chooses C; expected A (“stalking heads”). Some rationales are plausible despite conflicting with the dataset label; these need human adjudication before claiming a reasoning failure.
+3. **Base impulsiveness, fixed by v5 in some items.** `bbh_misc_054` got a 5-token `Yes` (expected No); v5 spent 238 tokens and correctly answered No. Similar improvements: `bbh_misc_012`, `043`, `044`.
+4. **List omission / representation errors.** `bbh_misc_030` alphabetical sort: base ran to cap mid-list; v5 completed. Another list output (`bbh_misc_027` on diverse55) omitted “glance” despite claiming the list was complete. “I checked” is not proof of an independent check.
 
-## Wins (7): what the prompt bought
-
-5 of 7 wins are `bbh_misc` (deliberation on judgement items), 1 mmlu_pro, 1 math
-(`math_075`: base hit the cap without an answer, v5 solved in 2 457 tokens).
-`bbh_misc_030` (alphabetical sort): base hit the cap mid-list (3 054 tok), v5 finished (602 tok).
-So the prompt mainly fixes **impulsiveness and formatting/termination**, not math reasoning.
-
-## Five whys
+## Five Whys
 
 | Why | Finding |
 |---|---|
-| Why are 6 math items wrong for both? | They hit 3 072 tokens and never answer. |
-| Why do they loop? | The prompt has no explicit token budget; v5's "stop when checked" is soft. The model re-derives cases and check-steps. |
-| Why does the eval accept a bad extraction? | `fallback_last_number` reads the last number of an unfinished trace (a 3 072-token truncated output), so a broken answer can accidentally pass or get a random value. |
-| Why do judgement items fail? | Domain idiom/pun knowledge, not a procedure the prompt can fix. |
-| Root cause | **No budget/termination contract** in prompt or data, and the verifier silently grades truncated traces; the model is not trained to stop. |
+| Why do many arithmetic items fail? | The model produces long case enumeration, reaches the output cap, and omits an explicit answer. |
+| Why did the old metric sometimes pass a truncated trace? | Fallback extraction accepted the last number/letter/answer phrase from unfinished reasoning. |
+| Why did v5 appear stronger than the cap-safe result? | One capped MMLU-Pro response got lucky fallback credit; cap was not in the primary score. |
+| Why are semantic misses hard to interpret? | Exact-answer labels encode one target even for subjective BBH puns/plausibility; no human adjudication. |
+| Root cause | **The evaluation contract did not model “answer completed within budget” and did not flag subjective labels.** The prompt is only one factor; data, stopping, inference and grading all affect the observed score. |
 
-## Corrective actions (cheap → expensive)
+## Corrective actions
 
-1. **Add a hard budget line to the prompt** (v5.1): “You have ≈1500 tokens. If you are stuck,
-   give your best answer with `FINAL ANSWER:` — never stop without it.” Re-run val-hard40.
-2. **Eval hygiene:** record `finish_reason`/capped; report accuracy **excluding capped** and
-   **capped rate** separately; never let `fallback_last_number` count on a capped row.
-3. **Training data/reward:** teach termination — SFT traces that end in FINAL ANSWER within
-   budget; RL with token-based length penalty (not chars) and a bonus for *answering* (not only
-   correct answer) so it learns to stop before the cap.
-4. **Raise the cap for the 7 capped items only** (e.g. 6144) to measure whether they are solvable
-   at all — tells us whether stop-rule failures are fixable or just hard.
-5. **Study the 3 judgement misses** (BBH idiom items) as candidate training data — they are
-   knowledge, so SFT/RL will not fix them unless deliberately included.
-6. **Do not tune on bbh_misc alone:** the v5 gain is concentrated there; math stayed ~flat apart
-   from cap items.
+1. **Implemented:** eval outputs store `capped`; `stats.py` and `make_review.py` regrade raw output and invalidate capped rows that have no explicit final/boxed answer; reports show cap count/badge. Keep capped count separate.
+2. **Prompt hypothesis:** v5.1 adds a soft budget, explicit answer-before-stop, re-read/recount/units. It is not a hard decoding cap and must be screened as one variable before use.
+3. **Data:** human-adjudicate subjective BBH labels; quarantine items with ambiguous/incorrect key from confirmatory accuracy claims.
+4. **Reasoning claims:** score process quality separately with a blind rubric; exact final-answer accuracy cannot prove lateral/higher-dimensional reasoning.
+5. **Confirm:** use untouched items reserved before calibration or prompt iteration; current calibration-derived hard40/diverse55 remain development screens.
 
 ## Verdict
 
-v5 improves judgement/termination cases (+15 pp overall; +15 pp excluding cap) but leaves a
-common **cap/termination failure (17.5 % of items)** — the biggest remaining lever and one that
-training (data + reward) can attack directly.
+v5 may reduce impulsive errors on some BBH judgement tasks, but cap-safe gain on this screen is **+5/40, p=.180**, not the prior +6/40, p=.070. Most math caps are shared; one apparent v5 MMLU gain was a truncated fallback false pass. Treat v5 as a candidate, not a proven reasoning method.

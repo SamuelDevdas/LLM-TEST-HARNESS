@@ -51,9 +51,11 @@ without consuming the budget. Bias check and falsification are folded into [VERI
 
 ## v5 / v6 — theory kept, format shrunk (after empirical RCCAs)
 
-What the experiments (pilot v3, v4.1 screen, trace audit) showed:
-- mandatory stage output (v3.0) and forced probing (v4.1) = 2.2x tokens, lower accuracy, 92 % "Route confirmed" — ritual, not judgement.
-- so the theory is kept as a **cognitive policy**, not as required output labels.
+What the experiments (pilot v3, v4.1 screen, v5/v6.1 screens, trace audit) showed:
+- mandatory stage output (v3.0/v4.1) = 2.2× tokens, lower accuracy, 92 % "Route confirmed" — ritual, not judgement.
+- adding more toolkit instructions in v6.1 also did not improve v5 (diverse55 38/55 vs 40/55 cap-safe, more tokens).
+- the cited research is **theoretical motivation, not proof** that this prompt teaches human-like reasoning; current eval scores answer correctness, not process quality.
+- keep the theory as a **cognitive policy**, not as required output labels; test a single short trigger at a time.
 
 | theory | where it lives in v6 (`msrf-v6.md`) |
 |---|---|
