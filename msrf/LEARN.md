@@ -14,10 +14,11 @@ If yes: turn that reasoning into weights (distillation + RL) so a small 4B model
 SFT-v4.1 21/24, GRPO 20/24; the v4.1 method prompt at inference scores 19/24 with 2.2× tokens
 and 2.2× time. No demonstrated accuracy or efficiency gain. See `msrf/RCCA-GRPO.md`.
 Do not scale the data flywheel until a clean test actually exposes the MSRF method.
-The v5 selective/short prompt also scored **19/24** vs base 21/24 (1 win / 3 losses, p=0.625;
-949 vs 704 tokens, 18.7 vs 14.1 s/item) — cheaper than v4.1 but still below base.
-**Ceiling caveat:** base already gets 21/24 (87.5%) on val-24, only 3 items of headroom; a
-harder held-out slice is needed before concluding anything about prompts.
+The v5 selective/short prompt scored **19/24** vs base 21/24 on val-24 (ceiling — only 3 items
+of headroom). On the **harder slice val-hard40** (base 62.5 %): **v5 31/40 = 77.5 % vs base
+25/40 = 62.5 %** — 7 wins / 1 loss, McNemar p = 0.070; 1400 vs 1285 tokens; 27.5 vs 25.1 s/item.
+**First positive signal for the method prompt** (+15 pp); confirming needs ≥120 fresh hard items.
+Review sheet: `msrf/reports/val-hard40-v5.html`.
 
 | # | Decision made | Choice | Why |
 |---|---|---|---|
@@ -340,9 +341,11 @@ Files: `visual_tasks.json`, `eval_visual.py` (generate base/sft responses), `vis
 - The v4.1 method prompt as a system/user message (thinking off, temp 0) scored 19/24 vs base
   21/24 (McNemar p=0.625; 1 win, 3 losses) at 1,543 vs 704 tokens and 30.6 vs 14.1 s per item.
   The mandatory FRAME/ROUTE/REOPEN ritual is a net negative.
-- The v5 selective prompt also scored 19/24 vs base 21/24 (same p, 1 win / 3 losses) at 949
-  tokens / 18.7 s — cheaper than v4.1, still worse than base. Both prompt variants lose.
-  val-24 base = 87.5%, so only 3 items of headroom — need a harder held-out slice to test prompts.
+- On val-24 the v5 selective prompt also scored 19/24 vs base 21/24 (1 win / 3 losses) at 949
+  tokens / 18.7 s — but val-24 is at the ceiling (base 87.5 %, only 3 items of headroom).
+- On the harder held-out slice val-hard40 (base 62.5 %), **v5 scored 31/40 = 77.5 % vs base
+  25/40 = 62.5 %** — 7 wins / 1 loss, exact McNemar p = 0.070, 1400 vs 1285 tokens (25.1 s).
+  First positive signal for the method prompt; needs confirmation on ≥120 fresh hard items.
 
 ## Small jargon, decoded
 

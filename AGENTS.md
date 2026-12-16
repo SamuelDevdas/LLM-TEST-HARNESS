@@ -36,9 +36,10 @@ python3 msrf/datagen/audit_traces.py msrf/datagen/data/train-v41.jsonl --min-swi
 - SFT v3/v4.1 = base parity (21/24), no token/time win.
 - Corrected GRPO from base (32 st) = 20/24 vs 21/24 (1 loss / 0 gains, p=1.0), +20 % tokens.
 - v4.1 prompt at inference = 19/24 vs 21/24 (p=0.625), 2.2× tokens/time.
-- v5 selective prompt = 19/24 vs 21/24 (p=0.625), 1.35× tokens/time (cheaper, still loses).
+- v5 selective prompt on val-24 = 19/24 vs 21/24 (p=0.625) — but val-24 is at ceiling (base 87.5 %).
+- **On val-hard40 (n=40, base 62.5 %): v5 = 31/40 (77.5 %) vs base 25/40 (62.5 %), 7 wins / 1 loss, p=0.070 — first positive signal.** Review sheet: `msrf/reports/val-hard40-v5.html`.
 - 16-step 13.3 % GRPO run invalid (chat template skipped).
 
 ## Open next decision
-val-24 base is 87.5 % → only 3 items of headroom. Build a **harder held-out slice** (base ~40–60 %)
-before any more prompt tests; the ceiling, not the prompt, may be hiding the signal.
+**Confirm v5 on ≥120 fresh hard items** (val-hard40 is n=40 → p=0.070, directional only).
+Only then consider distilling the v5 prompt into SFT traces / RL (from base, same contract).
