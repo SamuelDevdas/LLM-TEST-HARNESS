@@ -48,6 +48,7 @@ python3 msrf/datagen/audit_traces.py msrf/datagen/data/train-v41.jsonl --min-swi
 - v5 selective prompt on val-24 = 19/24 vs 21/24 (p=0.625) — but val-24 is at ceiling (base 87.5 %).
 - **On val-hard40 (n=40, base 62.5 %): v5 = 31/40 (77.5 %) vs base 25/40 (62.5 %), 7 wins / 1 loss, p=0.070 — first positive signal.**
 - GRPO #2 (base + v5 prompt, 16 st × 8 gen, token len-pen): hard40 32/40 vs stock-v5 31/40 (+1, p=1.0), diverse55 39/55 vs 41/55 (−2, p=.625) → **no gain from RL at this scale**.
+- v6.1 trigger prompt (more instructions): hard40 28/40 vs v5 31/40 (p=.45), div55 39/55 vs 41/55 (p=.73), more tokens → **more instruction text hurts; v5 is the best prompt**.
 - val-diverse55 (n=55, base 70.9 %): v5 41/55 vs 39/55, p=0.791 — **not confirmed**; pooled n=95: 72 vs 64, 15 wins/7 losses, p=0.134.
 - 16-step 13.3 % GRPO run invalid (chat template skipped).
 

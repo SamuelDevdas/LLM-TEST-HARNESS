@@ -111,7 +111,7 @@ fresh calibrated pool; then eval with the v5 prompt against the stock-v5 baselin
 
 ## Review pad (fast review + decisions)
 
-**Now (GRPO #2 done):** RL from base with the v5 prompt was **flat** — hard40 32/40 vs stock-v5 31/40 (+1), diverse55 39/55 vs 41/55 (−2), pooled 71/95 vs 72/95 (no gain); training had 84/128 correct rollouts, 13/16 mixed groups, 14 capped, no upward trend over 16 steps. Next: screen v6.1 prompt; distil v6.1-style traces (SFT) — the RL leg did not move the score at this scale.
+**Now (GRPO #2 done):** RL from base with the v5 prompt was **flat** — hard40 32/40 vs stock-v5 31/40 (+1), diverse55 39/55 vs 41/55 (−2), pooled 71/95 vs 72/95 (no gain); training had 84/128 correct rollouts, 13/16 mixed groups, 14 capped, no upward trend over 16 steps. v6.1 (more instructions: trigger toolkit, budget, verify) was **worse** than v5 (hard40 28/40 vs 31/40, div55 39/55 vs 41/55, 1629 vs 1400 tokens) → v5 stays the prompt. Next: minimal v5 tweak (budget line only) and/or SFT on v5-style traces.
 
 The v5 selective prompt is the only variant with any positive signal — **pooled over
 val-hard40 + val-diverse55 (95 items): v5 72/95 = 75.8 % vs base 64/95 = 67.4 %** (+8.4 pp,
