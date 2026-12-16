@@ -58,6 +58,9 @@ for it in todo:
     done[it['id']] = row
     rows = list(done.values()); acc = sum(x['correct'] for x in rows) / len(rows)
     json.dump({'tag': TAG, 'mode': 'V41', 'eval_set': EVAL_SET, 'partial': len(rows) < len(items),
-               'summary': {'n': len(rows), 'accuracy': round(acc, 4)}, 'rows': rows}, open(OUT, 'w'))
+               'summary': {'n': len(rows), 'accuracy': round(acc, 4),
+                           'mean_out_tokens': round(sum(x['out_tokens'] for x in rows) / len(rows), 1),
+                           'mean_time_s': round(sum(x['time_s'] for x in rows) / len(rows), 1)},
+               'rows': rows}, open(OUT, 'w'))
     print(f'  [{TAG}] {len(rows)}/{len(items)} {it["id"]} {"PASS" if row["correct"] else "FAIL"} {dt:.1f}s acc={acc:.3f}', flush=True)
 print('DONE', TAG, flush=True)

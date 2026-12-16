@@ -169,7 +169,13 @@ def main() -> int:
                 "ok": bool(res["pass_"]), "extracted": res["extracted"], "via": res["via"],
                 "out": r.get("out", ""), "tokens": r.get("out_tokens", 0), "time": r.get("time_s", 0),
             }
-        return out, data.get("summary", {})
+        rows = data.get("rows", [])
+        summary = dict(data.get("summary") or {})
+        if rows:
+            summary["mean_out_tokens"] = round(sum(r.get("out_tokens", 0) for r in rows) / len(rows), 1)
+            summary["mean_time_s"] = round(sum(r.get("time_s", 0) for r in rows) / len(rows), 1)
+            summary["n"] = len(rows)
+        return out, summary
 
     A, sa = load(a.a)
     B, sb = load(a.b)
