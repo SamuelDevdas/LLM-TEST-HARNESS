@@ -11,8 +11,11 @@ If yes: turn that reasoning into weights (distillation + RL) so a small 4B model
 ## Review pad (fast review + decisions)
 
 **Now:** Trace → SFT → corrected GRPO experiments have been run. Strict val-24: base 21/24,
-SFT-v4.1 21/24, GRPO 20/24; no demonstrated accuracy or efficiency gain. See `msrf/RCCA-GRPO.md`.
+SFT-v4.1 21/24, GRPO 20/24; the v4.1 method prompt at inference scores 19/24 with 2.2× tokens
+and 2.2× time. No demonstrated accuracy or efficiency gain. See `msrf/RCCA-GRPO.md`.
 Do not scale the data flywheel until a clean test actually exposes the MSRF method.
+Next variable: a **selective, short** method prompt (no mandatory stages, stop rule, expand only
+on ambiguity/stuck route) — v5 — tested the same way (val-24, temp 0, thinking off).
 
 | # | Decision made | Choice | Why |
 |---|---|---|---|
@@ -332,6 +335,9 @@ Files: `visual_tasks.json`, `eval_visual.py` (generate base/sft responses), `vis
   Always regrade raw outputs with the current verifier; never rely on cached correctness booleans.
 - A length penalty measured in characters did not produce shorter held-out outputs. If testing
   thinking efficiency, measure generated tokens and preserve correctness as a constraint.
+- The v4.1 method prompt as a system/user message (thinking off, temp 0) scored 19/24 vs base
+  21/24 (McNemar p=0.625; 1 win, 3 losses) at 1,543 vs 704 tokens and 30.6 vs 14.1 s per item.
+  The mandatory FRAME/ROUTE/REOPEN ritual is a net negative; next prompt must be selective.
 
 ## Small jargon, decoded
 
