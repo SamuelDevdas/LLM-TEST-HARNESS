@@ -105,7 +105,27 @@ pre.diff ins{background:#dcf5e7;color:#0b5a31;text-decoration:none;display:block
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 @media (max-width:800px){.two{grid-template-columns:1fr}}
 .side-label{font-size:12px;color:#6b8b70;font-weight:600;margin:6px 0 2px}
+.charts{display:flex;gap:16px;flex-wrap:wrap;margin:4px 0 14px}
+.chart{background:#fff;border:1px solid #e2e2e6;border-radius:10px;padding:8px 12px}
+.chart .cap{font-size:12px;color:#6b6b70;margin-top:2px}
 """
+
+
+def _bar_row(label: str, value: float, vmax: float, color: str, extra: str = "") -> str:
+    w = 0 if vmax <= 0 else max(2, 160 * value / vmax)
+    return (f"<div style='display:flex;align-items:center;gap:6px;font-size:12px;margin:2px 0'>"
+            f"<span style='width:64px;color:#6b6b70'>{html.escape(label)}</span>"
+            f"<span style='display:inline-block;height:14px;width:{w:.0f}px;background:{color};border-radius:3px'></span>"
+            f"<span>{html.escape(extra)}</span></div>")
+
+
+def chart_pair(title: str, label_a: str, label_b: str, va: float, vb: float,
+               fmt: str, caption: str) -> str:
+    vmax = max(va, vb, 1e-9)
+    return (f"<div class='chart'><b style='font-size:12.5px'>{html.escape(title)}</b>"
+            + _bar_row(label_a, va, vmax, "#9aa0a6", fmt.format(va))
+            + _bar_row(label_b, vb, vmax, "#2f6fed", fmt.format(vb))
+            + f"<div class='cap'>{html.escape(caption)}</div></div>")
 
 JS = """
 function filt(k){
@@ -182,6 +202,11 @@ def main() -> int:
              f"<div class='stat'><b>Δ {kb-ka:+d}</b> · flips: +{b_only} / −{a_only}<br>McNemar p={p:.3f}</div>",
              f"<div class='stat'><b>tokens</b><br>{sa.get('mean_out_tokens', '?')} → {sb.get('mean_out_tokens', '?')}</div>",
              f"<div class='stat'><b>time</b><br>{sa.get('mean_time_s', '?')} → {sb.get('mean_time_s', '?')} s</div>",
+             "</div>",
+             "<div class='charts'>",
+             chart_pair("Accuracy (higher = better)", a.label_a, a.label_b, 100.0 * ka / max(n, 1), 100.0 * kb / max(n, 1), "{:.0f}%", f"{ka}/{n} vs {kb}/{n} correct"),
+             chart_pair("Answer length, mean tokens (lower = cheaper)", a.label_a, a.label_b, float(sa.get('mean_out_tokens') or 0), float(sb.get('mean_out_tokens') or 0), "{:.0f}", "tokens the model wrote per answer"),
+             chart_pair("Time per answer, seconds (lower = faster)", a.label_a, a.label_b, float(sa.get('mean_time_s') or 0), float(sb.get('mean_time_s') or 0), "{:.1f}", "wall-clock per question"),
              "</div>",
              "<div class='filters'>",
              f"<button data-f='all' onclick=\"filt('all')\">all ({n})</button>",
