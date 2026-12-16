@@ -17,8 +17,12 @@ import html
 import importlib.util
 import json
 import math
+import sys
 from collections import Counter
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from msrf.eval.provenance import check_pair
 
 REPO = Path(__file__).resolve().parents[2]
 
@@ -151,6 +155,9 @@ def main() -> int:
     ap.add_argument("--title", default="")
     ap.add_argument("--label-a", default="base")
     ap.add_argument("--label-b", default="candidate")
+    ap.add_argument("--allow-legacy", action="store_true", help="allow missing run manifests (report will be marked unverified)")
+    ap.add_argument("--max-tokens", type=int, default=None, help="cap for legacy result files without manifests")
+    ap.add_argument("--allow-diff", action="append", default=[], help="explicitly allow one run-manifest field to differ")
     a = ap.parse_args()
 
     rw = load_rewards()
@@ -162,11 +169,17 @@ def main() -> int:
     def load(path):
         data = json.load(open(path))
         out = {}
+        manifest = data.get('run_manifest') or {}
+        cap = a.max_tokens or manifest.get('max_tokens')
         for r in data.get("rows", []):
             item = ds[r["id"]]
             res = rw.is_correct(r.get("out", ""), item["expected"], item["expected_type"], item["query"])
+            is_capped = bool(r.get('capped') or r.get('finish_reason') == 'length'
+                             or (cap and int(r.get('out_tokens', 0)) >= int(cap)))
+            explicit = str(res.get('via', '')).startswith(('final_answer', 'boxed'))
             out[r["id"]] = {
-                "ok": bool(res["pass_"]), "extracted": res["extracted"], "via": res["via"],
+                "ok": bool(res["pass_"]) and not (is_capped and not explicit), "capped": is_capped,
+                "extracted": res["extracted"], "via": res["via"],
                 "out": r.get("out", ""), "tokens": r.get("out_tokens", 0), "time": r.get("time_s", 0),
             }
         rows = data.get("rows", [])
@@ -175,10 +188,16 @@ def main() -> int:
             summary["mean_out_tokens"] = round(sum(r.get("out_tokens", 0) for r in rows) / len(rows), 1)
             summary["mean_time_s"] = round(sum(r.get("time_s", 0) for r in rows) / len(rows), 1)
             summary["n"] = len(rows)
-        return out, summary
+        return out, summary, data.get('run_manifest')
 
-    A, sa = load(a.a)
-    B, sb = load(a.b)
+    A, sa, ma = load(a.a)
+    B, sb, mb = load(a.b)
+    manifest_errors = check_pair(ma, mb, allow_legacy=a.allow_legacy,
+                                  allow_differences=tuple(a.allow_diff))
+    if manifest_errors and not a.allow_legacy:
+        raise SystemExit('REFUSE REVIEW: ' + '; '.join(manifest_errors))
+    if manifest_errors:
+        print('WARNING:', '; '.join(manifest_errors))
     ids = [i for i in ds if i in A and i in B]
     ka, kb = sum(A[i]["ok"] for i in ids), sum(B[i]["ok"] for i in ids)
     n = len(ids)
@@ -202,12 +221,14 @@ def main() -> int:
     parts = [f"<!doctype html><html><head><meta charset='utf-8'><title>{html.escape(title)}</title>",
              f"<style>{CSS}</style></head><body>", f"<h1>{html.escape(title)}</h1>",
              f"<p class='meta'>{html.escape(str(a.dataset))} · n={n} · regraded with current rewards.py</p>",
+             (f"<div class='card loss'><b>COMPARISON NOT VERIFIED:</b> {html.escape('; '.join(manifest_errors))}</div>" if manifest_errors else ""),
              "<div class='summary'>",
              f"<div class='stat'><b>{a.label_a}: {ka}/{n} = {ka/n:.1%}</b><br>CI {lo_a:.2f}–{hi_a:.2f}</div>",
              f"<div class='stat'><b>{a.label_b}: {kb}/{n} = {kb/n:.1%}</b><br>CI {lo_b:.2f}–{hi_b:.2f}</div>",
              f"<div class='stat'><b>Δ {kb-ka:+d}</b> · flips: +{b_only} / −{a_only}<br>McNemar p={p:.3f}</div>",
              f"<div class='stat'><b>tokens</b><br>{sa.get('mean_out_tokens', '?')} → {sb.get('mean_out_tokens', '?')}</div>",
              f"<div class='stat'><b>time</b><br>{sa.get('mean_time_s', '?')} → {sb.get('mean_time_s', '?')} s</div>",
+             f"<div class='stat'><b>capped outputs</b><br>{sum(x['capped'] for x in A.values())} → {sum(x['capped'] for x in B.values())} (counted as no answer)</div>",
              "</div>",
              "<div class='charts'>",
              chart_pair("Accuracy (higher = better)", a.label_a, a.label_b, 100.0 * ka / max(n, 1), 100.0 * kb / max(n, 1), "{:.0f}%", f"{ka}/{n} vs {kb}/{n} correct"),
@@ -232,7 +253,8 @@ def main() -> int:
             q = q[:320] + "…"
         open_attr = " open" if kind in ("win", "loss") else ""
         parts.append(f"<div class='card {kind}' data-kind='{kind}'>")
-        parts.append("<div class='hd'>" + chip(A_i["ok"], a.label_a) + chip(B_i["ok"], a.label_b) +
+        cap_badge = "<span class='chip neutral'>CAP</span>" if A_i['capped'] or B_i['capped'] else ""
+        parts.append("<div class='hd'>" + chip(A_i["ok"], a.label_a) + chip(B_i["ok"], a.label_b) + cap_badge +
                      f"<span class='id'>{html.escape(i)}</span><span class='cat'>{html.escape(str(it.get('category','')))}</span>" +
                      f"<span class='right'>expected <b>{html.escape(str(it['expected']))}</b> · tok {A_i['tokens']}→{B_i['tokens']} · {A_i['time']}→{B_i['time']} s</span></div>")
         parts.append(f"<div class='q'>{html.escape(q)}</div>")
@@ -253,7 +275,9 @@ def main() -> int:
     parts.append(f"<script>{JS}</script></body></html>")
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text("\n".join(parts))
+    # Trace lines can contain trailing whitespace from model generations; keep generated HTML/git diff clean.
+    rendered = "\n".join("\n".join(line.rstrip() for line in part.splitlines()) for part in parts) + "\n"
+    out.write_text(rendered)
     print(f"wrote {out} ({out.stat().st_size} bytes); {a.label_a} {ka}/{n} vs {a.label_b} {kb}/{n}; "
           f"wins {counts['win']} losses {counts['loss']} bothwrong {counts['bothwrong']} bothright {counts['bothright']}; p={p:.3f}")
     return 0

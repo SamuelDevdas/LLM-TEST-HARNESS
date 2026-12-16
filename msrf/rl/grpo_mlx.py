@@ -25,14 +25,14 @@ rw = importlib.util.module_from_spec(spec); spec.loader.exec_module(rw)
 MODEL = '/Users/samue/.omlx/models/unsloth/Qwen3.5-4B'
 OUT = os.environ.get('MSRF_OUT', '/tmp/pi/msrf-build/grpo-pilot')
 os.makedirs(os.path.dirname(OUT) or '.', exist_ok=True)
+_CFG = json.loads(open(f'{REPO}/msrf/eval/eval_config.json').read())
+EVAL_CAP = int(os.environ.get('MSRF_EVAL_CAP', _CFG.get('screen_max_tokens', _CFG.get('max_tokens', 3072))))
 MAX_STEPS = int(os.environ.get('MSRF_MAX_STEPS', '4'))
 NUM_GEN = int(os.environ.get('MSRF_NUM_GEN', '4'))
-MAX_COMP = int(os.environ.get('MSRF_MAX_COMPLETION', '384'))
+MAX_COMP = int(os.environ.get('MSRF_MAX_COMPLETION', str(EVAL_CAP)))
 N_PROMPTS = int(os.environ.get('MSRF_PROMPTS', '16'))
 LR = float(os.environ.get('MSRF_LR', '1e-5'))
-MAX_SEQ = int(os.environ.get('MSRF_SEQ', '2048'))
-_CFG = json.loads(open(f'{REPO}/msrf/eval/eval_config.json').read())
-EVAL_CAP = int(_CFG.get('max_tokens', 3072))
+MAX_SEQ = int(os.environ.get('MSRF_SEQ', str(max(4096, MAX_COMP))))
 if MAX_COMP != EVAL_CAP:
     raise SystemExit(f'MSRF_MAX_COMPLETION={MAX_COMP} != eval/calibration cap {EVAL_CAP} — use the same cap in calib/train/eval (D24/D25)')
 if MAX_SEQ < MAX_COMP:
@@ -41,6 +41,21 @@ if MAX_SEQ < MAX_COMP:
 TMPL_PATH = os.environ.get('MSRF_TMPL', f'{REPO}/msrf/eval/prompts/A_baseline.txt')
 tmpl = open(TMPL_PATH).read()
 GR_FILE = os.environ.get('MSRF_GRADER', f'{REPO}/msrf/datagen/data/grader.jsonl')
+CALIB_MANIFEST = os.environ.get('MSRF_CALIB_MANIFEST', GR_FILE + '.manifest.json')
+if os.environ.get('MSRF_REQUIRE_CALIB_MANIFEST') == '1' or 'band' in os.path.basename(GR_FILE):
+    if not os.path.exists(CALIB_MANIFEST):
+        raise SystemExit(f'calibration manifest missing: {CALIB_MANIFEST}; use pipeline.py calib (D28)')
+    _cm = json.loads(open(CALIB_MANIFEST).read())
+    _want = hashlib.sha256(tmpl.encode()).hexdigest()
+    if _cm.get('template_sha256') != _want:
+        raise SystemExit('calibration prompt hash != GRPO prompt hash (D22)')
+    if int(_cm.get('max_tokens', -1)) != MAX_COMP:
+        raise SystemExit('calibration cap != GRPO completion cap (D24/D25)')
+    if (_cm.get('model') not in (MODEL, os.path.basename(MODEL))
+            or float(_cm.get('temperature', -1)) != 0.8
+            or float(_cm.get('top_p', -1)) != 0.95
+            or int(_cm.get('top_k', -1)) != 0):
+        raise SystemExit('calibration model/sampler != GRPO model/sampler (D28)')
 gl = [json.loads(line) for line in open(GR_FILE)]
 rng = random.Random(7); rng.shuffle(gl)
 rows = []
@@ -56,23 +71,27 @@ STEP_STATS = []
 
 def reward_fn(prompts, completions, completion_ids=None, expected=None,
               expected_type=None, query=None, **kwargs):
-    out, lens, toks, correct, trunc = [], [], [], [], []
+    out, lens, toks, correct, trunc, capped_no_answer = [], [], [], [], [], []
     has_ids = completion_ids is not None and len(completion_ids) == len(completions)
     for i, comp in enumerate(completions):
         text = comp[0]['content'] if isinstance(comp, list) else str(comp)
         r = rw.is_correct(text, expected[i], expected_type[i], query[i])
-        is_right = bool(r['pass_'])
+        n_tokens = len(completion_ids[i]) if has_ids else max(1, len(text) // 4)
+        is_capped = n_tokens >= MAX_COMP
+        has_explicit_answer = r['via'].startswith(('final_answer', 'boxed'))
+        # A lucky number/letter in an unfinished chain is not a completed answer.
+        is_right = bool(r['pass_']) and not (is_capped and not has_explicit_answer)
         reward = 1.0 if is_right else 0.0
         if is_right and STRUCT and '[ROUTE]' in text and '[REOPEN]' in text and ('[Switching to' in text or '[Route confirmed' in text):
             reward += STRUCT
-        n_tokens = len(completion_ids[i]) if has_ids else max(1, len(text) // 4)
         if LEN_PEN:
             reward -= LEN_PEN * n_tokens / 1000.0
         out.append(reward)
         lens.append(len(text))
         toks.append(n_tokens)
         correct.append(int(is_right))
-        trunc.append(int(n_tokens >= MAX_COMP))
+        trunc.append(int(is_capped))
+        capped_no_answer.append(int(is_capped and not has_explicit_answer))
     n = len(out)
     mean = sum(out) / n if n else 0.0
     variance = sum((value - mean) ** 2 for value in out) / n if n else 0.0
@@ -80,7 +99,9 @@ def reward_fn(prompts, completions, completion_ids=None, expected=None,
                        'reward_std': round(variance ** 0.5, 4), 'correct': sum(correct),
                        'mean_chars': round(sum(lens) / n, 1) if n else 0.0,
                        'mean_tokens': round(sum(toks) / n, 1) if n else 0.0,
-                       'capped': sum(trunc), 'token_ids_available': has_ids,
+                       'capped': sum(trunc), 'capped_no_answer': sum(capped_no_answer),
+                       'capped_explicit_answer': sum(trunc) - sum(capped_no_answer),
+                       'token_ids_available': has_ids,
                        'len_pen_per_1k_tokens': LEN_PEN,
                        'zero_variance': variance == 0.0, 'rewards': [round(x, 4) for x in out]})
     with open(OUT + '.rewards.json', 'w') as f:
@@ -118,8 +139,11 @@ def _sha(path):
 manifest = {'template': TMPL_PATH, 'template_sha': _sha(TMPL_PATH), 'grader': GR_FILE,
             'grader_sha': _sha(GR_FILE), 'steps': MAX_STEPS, 'num_gen': NUM_GEN,
             'max_completion': MAX_COMP, 'seq': MAX_SEQ, 'lr': LR,
+            'temperature': 0.8, 'top_p': 0.95, 'top_k': None,
             'len_pen_per_1k_tokens': LEN_PEN, 'beta': BETA, 'struct': STRUCT,
-            'abort_capped_ratio': float(os.environ.get('MSRF_ABORT_CAP', '0.3'))}
+            'abort_capped_ratio': float(os.environ.get('MSRF_ABORT_CAP', '0.3')),
+            'hypothesis': os.environ.get('MSRF_HYPOTHESIS', ''),
+            'success_criterion': os.environ.get('MSRF_SUCCESS_CRITERION', '')}
 json.dump(manifest, open(OUT + '.manifest.json', 'w'), indent=1)
 print('MANIFEST', json.dumps(manifest), flush=True)
 

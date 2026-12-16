@@ -26,6 +26,7 @@ stats = load("eval/stats.py", "msrf_stats")
 audit = load("datagen/audit_traces.py", "msrf_audit")
 calib = load("rl/calib_pool.py", "msrf_calib")
 contract = load("eval/contract_check.py", "msrf_contract")
+provenance = load("eval/provenance.py", "msrf_provenance")
 
 
 class TestStatsRegrade(unittest.TestCase):
@@ -38,7 +39,7 @@ class TestStatsRegrade(unittest.TestCase):
                                 "out": "FINAL ANSWER: No", "correct": True}]}
             (root / "ds.json").write_text(json.dumps(dataset))
             (root / "res.json").write_text(json.dumps(result))
-            rows = json.load(open(root / "ds.json"))
+            rows = json.loads((root / "ds.json").read_text())
             ds = {r["id"]: r for r in rows}
             verifier = stats.load_verifier()
             scores = stats.regrade(str(root / "res.json"), ds, verifier)
@@ -53,6 +54,18 @@ class TestStatsRegrade(unittest.TestCase):
         lo, hi = stats.wilson(21, 24)
         self.assertLess(lo, 21 / 24)
         self.assertGreater(hi, 21 / 24)
+
+    def test_capped_output_cannot_pass_by_lucky_fallback(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            ds = {"x": {"id": "x", "expected": "1", "expected_type": "number", "query": "count"}}
+            result = {"run_manifest": {"max_tokens": 20}, "rows": [{
+                "id": "x", "out": "long derivation contains a final-looking number 1 but no final line", "out_tokens": 20,
+                "capped": True, "correct": True,
+            }]}
+            path = root / "capped.json"; path.write_text(json.dumps(result))
+            scores = stats.regrade(str(path), ds, stats.load_verifier())
+            self.assertFalse(scores["x"], "capped output must be no-answer even if fallback matches")
 
     def test_compare_rejects_missing_output(self):
         rows = {"rows": [{"id": "x"}]}
@@ -89,6 +102,16 @@ class TestCalibration(unittest.TestCase):
         self.assertEqual(s["n_valid"], 1)
         self.assertEqual(s["capped"], 1)
         self.assertEqual(s["pass_rate"], 1.0)
+
+
+class TestProvenance(unittest.TestCase):
+    def test_runner_mismatch_is_rejected(self):
+        a = {k: 1 for k in provenance.PAIR_FIELDS}; b = dict(a); b['runner'] = 'batch'
+        self.assertTrue(any('runner differs' in e for e in provenance.check_pair(a, b)))
+
+    def test_prompt_may_differ_as_declared_experiment_variable(self):
+        a = {k: 1 for k in provenance.PAIR_FIELDS}; b = dict(a)
+        self.assertEqual(provenance.check_pair(a, b), [])
 
 
 class TestContract(unittest.TestCase):

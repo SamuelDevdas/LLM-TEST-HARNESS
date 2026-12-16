@@ -12,6 +12,7 @@ env: MSRF_MAX_TOKENS (1024), MSRF_LIMIT (0=all)
 from __future__ import annotations
 
 import argparse
+import hashlib
 import importlib.util
 import json
 import os
@@ -44,11 +45,14 @@ def main() -> int:
     ap.add_argument("--template", default=str(REPO / "msrf/eval/prompts/A_baseline.txt"))
     ap.add_argument("--k", type=int, default=2)
     ap.add_argument("--batch", type=int, default=16)
+    ap.add_argument("--temperature", type=float, default=0.8)
+    ap.add_argument("--top-p", type=float, default=0.95)
+    ap.add_argument("--top-k", type=int, default=0)
     ap.add_argument("--limit", type=int, default=0)
     a = ap.parse_args()
 
     _cfg = json.loads((REPO / "msrf/eval/eval_config.json").read_text())
-    max_tokens = int(os.environ.get("MSRF_MAX_TOKENS", _cfg.get("max_tokens", 3072)))
+    max_tokens = int(os.environ.get("MSRF_MAX_TOKENS", _cfg.get("screen_max_tokens", _cfg.get("max_tokens", 3072))))
     template = Path(a.template).read_text()
     items = [json.loads(l) for l in open(a.src) if l.strip()]
     if a.limit:
@@ -58,12 +62,22 @@ def main() -> int:
         done = {json.loads(l)["id"] for l in open(a.out) if l.strip()}
     todo = [it for it in items if it["id"] not in done]
     print(f"calib_batch: n={len(items)} done={len(done)} todo={len(todo)} k={a.k} batch={a.batch} "
-          f"template={Path(a.template).name} max_tokens={max_tokens}", flush=True)
+          f"template={Path(a.template).name} max_tokens={max_tokens} temp={a.temperature} "
+          f"top_p={a.top_p} top_k={a.top_k}", flush=True)
+    manifest = {'runner': 'mlx_lm.generate.batch_generate', 'model': MODEL,
+                'template': str(Path(a.template).resolve()),
+                'template_sha256': hashlib.sha256(template.encode()).hexdigest(),
+                'source_sha256': hashlib.sha256(Path(a.src).read_bytes()).hexdigest(),
+                'grader_sha256': hashlib.sha256((REPO / 'msrf/rl/rewards.py').read_bytes()).hexdigest(),
+                'k': a.k, 'batch': a.batch, 'max_tokens': max_tokens,
+                'temperature': a.temperature, 'top_p': a.top_p, 'top_k': a.top_k,
+                'thinking': False}
+    json.dump(manifest, open(a.out + '.manifest.json', 'w'), indent=2)
     if not todo:
         return 0
 
     model, tokenizer = load(MODEL)
-    sampler = make_sampler(temp=0.8)
+    sampler = make_sampler(temp=a.temperature, top_p=a.top_p, top_k=a.top_k)
     print("model loaded", flush=True)
 
     def encode(query: str):
