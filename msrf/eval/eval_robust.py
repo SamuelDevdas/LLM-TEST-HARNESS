@@ -64,7 +64,7 @@ if todo:
                'expected': it['expected'], 'expected_type': it['expected_type'],
                'correct': bool(r['pass_']), 'extracted': r['extracted'], 'via': r['via'],
                'time_s': round(dt, 2), 'out_tokens': len(tokenizer.encode(out)) if out else 0,
-               'out': out}
+               'capped': bool(out and len(tokenizer.encode(out)) >= MAX_NEW), 'out': out}
         done[it['id']] = row
         rows = list(done.values())
         acc = sum(x['correct'] for x in rows) / len(rows)

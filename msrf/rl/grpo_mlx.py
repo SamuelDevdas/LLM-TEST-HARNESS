@@ -10,7 +10,7 @@ env: MSRF_MAX_STEPS (4), MSRF_NUM_GEN (4), MSRF_MAX_COMPLETION (384),
      MSRF_STRUCT (0), MSRF_LEN_PEN (0; per 1k tokens when completion_ids present),
      MSRF_BETA (0), MSRF_OUT, MSRF_LR (1e-5)
 """
-import importlib.util, json, os, random, time
+import hashlib, importlib.util, json, os, random, time
 os.environ.setdefault('HF_HOME', '/tmp/pi/hf-cache')
 os.environ.setdefault('HF_HUB_CACHE', '/tmp/pi/hf-cache/hub')
 
@@ -31,6 +31,12 @@ MAX_COMP = int(os.environ.get('MSRF_MAX_COMPLETION', '384'))
 N_PROMPTS = int(os.environ.get('MSRF_PROMPTS', '16'))
 LR = float(os.environ.get('MSRF_LR', '1e-5'))
 MAX_SEQ = int(os.environ.get('MSRF_SEQ', '2048'))
+_CFG = json.loads(open(f'{REPO}/msrf/eval/eval_config.json').read())
+EVAL_CAP = int(_CFG.get('max_tokens', 3072))
+if MAX_COMP != EVAL_CAP:
+    raise SystemExit(f'MSRF_MAX_COMPLETION={MAX_COMP} != eval/calibration cap {EVAL_CAP} — use the same cap in calib/train/eval (D24/D25)')
+if MAX_SEQ < MAX_COMP:
+    raise SystemExit(f'MSRF_SEQ={MAX_SEQ} < MSRF_MAX_COMPLETION={MAX_COMP} — prompt+completion must fit in seq')
 
 TMPL_PATH = os.environ.get('MSRF_TMPL', f'{REPO}/msrf/eval/prompts/A_baseline.txt')
 tmpl = open(TMPL_PATH).read()
@@ -79,6 +85,11 @@ def reward_fn(prompts, completions, completion_ids=None, expected=None,
                        'zero_variance': variance == 0.0, 'rewards': [round(x, 4) for x in out]})
     with open(OUT + '.rewards.json', 'w') as f:
         json.dump(STEP_STATS, f, indent=1)
+    if len(STEP_STATS) == 1:
+        cap_ratio = sum(trunc) / max(1, n)
+        limit = float(os.environ.get('MSRF_ABORT_CAP', '0.3'))
+        if cap_ratio > limit:
+            raise SystemExit(f'ABORT step1: {cap_ratio:.0%} of rollouts capped at {MAX_COMP} tokens (limit {limit:.0%}) — raise cap or fix prompt/data')
     return out
 
 
@@ -102,6 +113,15 @@ for row in rows:
 ds = Dataset.from_list(rows)
 print('RL prompts', len(ds), 'struct', STRUCT, 'len_pen', LEN_PEN, 'beta', BETA,
       'chatfmt=on', 'grader', GR_FILE, 'tmpl', TMPL_PATH, flush=True)
+def _sha(path):
+    return hashlib.sha256(open(path, 'rb').read()).hexdigest()[:16]
+manifest = {'template': TMPL_PATH, 'template_sha': _sha(TMPL_PATH), 'grader': GR_FILE,
+            'grader_sha': _sha(GR_FILE), 'steps': MAX_STEPS, 'num_gen': NUM_GEN,
+            'max_completion': MAX_COMP, 'seq': MAX_SEQ, 'lr': LR,
+            'len_pen_per_1k_tokens': LEN_PEN, 'beta': BETA, 'struct': STRUCT,
+            'abort_capped_ratio': float(os.environ.get('MSRF_ABORT_CAP', '0.3'))}
+json.dump(manifest, open(OUT + '.manifest.json', 'w'), indent=1)
+print('MANIFEST', json.dumps(manifest), flush=True)
 
 args = MLXGRPOConfig(
     per_device_train_batch_size=NUM_GEN,

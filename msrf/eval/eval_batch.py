@@ -87,6 +87,7 @@ if todo:
                    'time_s': round(dt / len(chunk), 2), 'batch_seconds': round(dt, 2),
                    'batch_size': len(chunk),
                    'out_tokens': len(token_ids[i]) if token_ids and i < len(token_ids) else 0,
+                   'capped': bool(token_ids and i < len(token_ids) and len(token_ids[i]) >= MAX_NEW),
                    'out': out}
             done[it['id']] = row
             rows = list(done.values())
