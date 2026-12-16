@@ -1,70 +1,39 @@
-# AGENTS.md — MSRF project rules (always loaded)
+# AGENTS.md — MSRF (always loaded)
 
-Scope: `msrf/` (Multi-Strategy Reasoning Framework). Read `msrf/LEARN.md` (plain-language state)
-and `msrf/RCCA-GRPO.md` (latest root-cause analysis) before changing anything.
+Read `msrf/LEARN.md` (state, jargon) + `msrf/RCCA-GRPO.md` (latest RCA) before changing anything.
+Speed matters, but only on experiments that can still change the decision.
 
-## Non-negotiables (these failure classes already happened)
-
-1. **Regrade, never trust cached correctness.** Stored `rows[].correct` can be stale (a base
-   answer `No` for expected `Yes` was once marked true). Compute every metric with
-   `msrf/eval/stats.py --dataset <dataset.json> ...` (regrades raw `out` with current
-   `msrf/rl/rewards.py`). Any new result row must keep raw `out`, `expected`, `expected_type`.
-2. **Train/serve contract is identical text.** Eval and RL must render the same chat template
-   with `enable_thinking=False`. Unsloth GRPO passes a plain-string prompt through *as-is*, so
-   GRPO pre-renders `tokenizer.apply_chat_template(...)` (see `_chatfmt` in `msrf/rl/grpo_mlx.py`).
-   Before any GPU run: `python3 msrf/eval/contract_check.py` must print `CONTRACT OK`.
-3. **One variable at a time, named hypothesis.** A run that uses the baseline prompt on the base
-   checkpoint tests baseline RL only — never call it a test of MSRF. Record prompt, checkpoint,
-   dataset, grader, decoding and cap in `msrf/EXPERIMENTS.md`.
-4. **Traces must show judgement, not ritual.** `python3 msrf/datagen/audit_traces.py
-   msrf/datagen/data/train-v41.jsonl --min-switch 0.15` — the v4.1 set has 8 % `[Switching to`
-   vs 92 % `[Route confirmed`. Traces with mandatory stages but no real route choices are not
-   method training data.
-5. **Calibration ignores capped samples.** `finish_reason=length` means "no answer in budget",
-   not wrong; exclude it. K=2 is only a screen; use `msrf/rl/calib_pool.py`. Never report a
-   pass-rate band computed with capped samples.
-6. **Reward signals must be earnable and measured in the target unit.** Length penalty is per
-   1k **tokens** (`MSRF_LEN_PEN`), not characters; log correctness, length, capped count,
-   reward mean/std separately in `OUT.rewards.json`. Structure bonuses are off unless the policy
-   can actually emit the markers.
-7. **Screening vs claiming.** val-24 (≥ 20 items) is directional only; report Wilson CI and
-   paired exact McNemar (`stats.py --compare`). Confirm claims on ≥ 120 fresh items with a
-   sealed dataset. Do not stop a run early to cherry-pick; do stop when the remaining items
-   cannot change the decision.
-8. **Every experiment is recorded.** Update `msrf/LEARN.md` and `msrf/EXPERIMENTS.md` with the
-   raw numbers (accuracy, flips, tokens, time, cap hits), then commit and tag
-   (`msrf-gateN`/`msrf-gateN.M`). Never `git add` the pre-existing `promptfooconfig.yaml` edit.
-
-## Gates before spending GPU
-
+## Hard gates (before any GPU run; all must pass)
 ```bash
 python3 msrf/eval/lint_eval.py
 node msrf/eval/preflight.mjs
-python3 msrf/eval/contract_check.py
+python3 msrf/eval/contract_check.py          # must print CONTRACT OK
 /tmp/pi/msrf-train-venv/bin/python -m unittest discover -s msrf/tests -p 'test_*.py'
 python3 msrf/datagen/audit_traces.py msrf/datagen/data/train-v41.jsonl --min-switch 0.15
 ```
 
-## Environment (MacBook Pro M4 Max, 128 GB)
+## Rules learned the hard way (each = a real past failure)
+1. **Regrade raw outputs, never trust cached `correct`.** Use `msrf/eval/stats.py --dataset <ds.json>` (re-runs current `rewards.py`). A base answer `No` (expected `Yes`) was once stored `correct:true`. Keep `out`, `expected`, `expected_type` in every result row.
+2. **Train/serve contract = identical text.** Eval and RL render the same chat template with `enable_thinking=False`. Unsloth GRPO passes plain-string prompts *as-is* → pre-render via `apply_chat_template` (`_chatfmt` in `grpo_mlx.py`). The 16-step GRPO 13.3 % run was invalid: template skipped.
+3. **One variable per run; name the hypothesis.** Baseline prompt on the base checkpoint = baseline RL, never a test of MSRF. Record prompt/checkpoint/dataset/grader/decoding/cap in `msrf/EXPERIMENTS.md`.
+4. **Traces must show judgement, not ritual.** v4.1: 8 % `[Switching to` vs 92 % `[Route confirmed`. Gate: `audit_traces.py --min-switch 0.15`.
+5. **Calibration ignores capped samples.** `finish_reason=length` = no answer in budget, not wrong. K=2 is only a screen; use `msrf/rl/calib_pool.py`.
+6. **Rewards earnable + target unit.** Length penalty per 1k **tokens** (`MSRF_LEN_PEN`), not chars; log correctness/length/capped/reward mean-std in `OUT.rewards.json`; structure bonuses off unless the policy can emit the markers.
+7. **Screen ≠ claim.** val-24 (≥20) directional only: report Wilson CI + paired exact McNemar (`stats.py --compare`). Claims need ≥120 fresh sealed items. Don't stop early to cherry-pick; do stop when remaining items can't change the decision.
+8. **Record every experiment.** Update `msrf/LEARN.md` + `msrf/EXPERIMENTS.md` with raw numbers, commit, tag `msrf-gateN[.M]`. Never `git add promptfooconfig.yaml` (pre-existing edit).
+9. **Prompt lesson.** Mandatory stage rituals hurt: v3 pilot C 84.4 vs A 94.8; v4.1 prompt 19/24 vs base 21/24 at 2.2× tokens/time. Use a short **selective** prompt (stop rule; expand only on ambiguity/stuck route), tested as one variable (val-24, temp 0, thinking off).
+10. **No scaling (data flywheel / long RL) before a clean aligned test shows a gain.** Also: don't parse rewards from truncated stdout — use the JSON dumps.
 
-- Metal is blocked in the bash sandbox. Run any MLX training/eval via the **process tool** with
-  `HF_HOME=/tmp/pi/hf-cache HF_HUB_CACHE=/tmp/pi/hf-cache/hub`.
-- One GPU job at a time; poll logs and report step/loss/reward/ETA periodically.
-- oMLX server: `http://127.0.0.1:8000`, Bearer key = `~/.omlx/settings.json` → `auth.api_key`;
-  admin API is POST `/admin/api/models/<id>/unload|load`. Qwen3.5-4B has `enable_thinking:false`
-  in `~/.omlx/model_settings.json`.
-- Working data dir: `/tmp/pi/msrf-build/` (adapter `grpo-band-fixed`, eval files `evalr-*.json`,
-  `grpo-band-fixed.rewards.json`). Repo data: `msrf/datagen/data/train-v41.jsonl`,
-  `grader-v41.jsonl`, `msrf/rl/rl-pool-band.jsonl`.
+## Environment (MacBook Pro M4 Max, 128 GB)
+- Metal blocked in bash → MLX train/eval only via the **process tool**, `HF_HOME=/tmp/pi/hf-cache HF_HUB_CACHE=/tmp/pi/hf-cache/hub`. One GPU job at a time; poll and report step/loss/reward/ETA.
+- oMLX `http://127.0.0.1:8000`; bearer = `~/.omlx/settings.json` auth.api_key; admin POST `/admin/api/models/<id>/unload|load`; Qwen3.5-4B `enable_thinking:false`.
+- Work dir `/tmp/pi/msrf-build/`; repo data `msrf/datagen/data/{train-v41,grader-v41}.jsonl`, `msrf/rl/rl-pool-band.jsonl`.
 
 ## Known negative results (do not repeat)
-
-- Teacher traces + SFT (v3 and v4.1) = parity with base (21/24); no token/time win.
-- Corrected GRPO from base (32 steps) = 20/24 vs base 21/24 strict (1 loss, 0 gains), +20 % tokens.
-- v4.1 method prompt at inference: interim 15 vs base 17 on shared val-24 items, ~2× tokens/time.
-- The 16-step GRPO run's 13.3 % reward is invalid evidence (chat template was skipped).
+- SFT v3/v4.1 = base parity (21/24), no token/time win.
+- Corrected GRPO from base (32 st) = 20/24 vs 21/24 (1 loss / 0 gains, p=1.0), +20 % tokens.
+- v4.1 prompt at inference = 19/24 vs 21/24 (p=0.625), 2.2× tokens/time.
+- 16-step 13.3 % GRPO run invalid (chat template skipped).
 
 ## Open next decision
-
-A **selective, short** method prompt (no mandatory stages; stop rule; expand only on ambiguity or
-stuck route) tested val-24 temp 0 thinking off vs base — one variable, one comparison.
+v5 selective/short prompt (`msrf/prompts/msrf-v5.md`) vs base, val-24 temp 0 thinking off — one variable.
