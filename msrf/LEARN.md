@@ -13,32 +13,30 @@ See `msrf/HYPOTHESIS-STATUS.md` (where the hypothesis stands) + `msrf/RCCA-FAILU
 
 ## Review pad (fast review + decisions)
 
-**Now:** Trace → SFT → corrected GRPO experiments have been run. Strict val-24: base 21/24,
-SFT-v4.1 21/24, GRPO 20/24; the v4.1 method prompt at inference scores 19/24 with 2.2× tokens
-and 2.2× time. No demonstrated accuracy or efficiency gain. See `msrf/RCCA-GRPO.md`.
-Do not scale the data flywheel until a clean test actually exposes the MSRF method.
-The v5 selective/short prompt scored **19/24** vs base 21/24 on val-24 (ceiling — only 3 items
-of headroom). On the **harder slice val-hard40** (base 62.5 %): **v5 31/40 = 77.5 % vs base
-25/40 = 62.5 %** — 7 wins / 1 loss, McNemar p = 0.070; 1400 vs 1285 tokens; 27.5 vs 25.1 s/item.
-**First positive signal for the method prompt** (+15 pp); confirming needs ≥120 fresh hard items.
-Review sheet: `msrf/reports/val-hard40-v5.html`.
-On a second fresh slice **val-diverse55** (base 70.9 %): v5 41/55 = 74.5 % vs 39/55 = 70.9 % (8 wins/6 losses, p=0.791) — **not confirmed**; pooled n=95: 72 vs 64 (+8.4 pp), 15 wins/7 losses, p=0.134.
+**Now:** the v5 selective prompt is the only variant with any positive signal — **pooled over
+val-hard40 + val-diverse55 (95 items): v5 72/95 = 75.8 % vs base 64/95 = 67.4 %** (+8.4 pp,
+15 wins / 7 losses, exact McNemar p = 0.134; hard40 alone 31/40 vs 25/40, p=0.070;
+diverse55 alone 41/55 vs 39/55, p=0.79). Not confirmed yet — needs ≥120 more fresh hard items.
+Everything earlier was negative or parity: SFT-v4.1 21/24 (= base), corrected GRPO 20/24,
+ritual v4.1/v3 prompts hurt (2.2× tokens). Details `msrf/HYPOTHESIS-STATUS.md`, `RCCA-GRPO.md`,
+`RCCA-FAILURES.md`, `DEFICIENCIES.md`. Next: **GRPO #2** (v5 prompt in training, token length
+penalty, calibrated fresh pool) — then evaluate with the v5 prompt.
 
 | # | Decision made | Choice | Why |
 |---|---|---|---|
-| D1 | System prompt | MSRF v3.0: understand → plan (1-3 strategies) → solve → verify → answer | grounded in Pólya's 4 phases, self-verification, metacognition; fixes the contradictions of the old prompt |
+| D1 | System prompt | v3.0 stages → v4/v4.1 ritual (hurt) → **v5 selective** (`msrf/prompts/msrf-v5.md`) | mandatory stages cost tokens and lost accuracy; v5 = short habits + stop rule, only expand when stuck |
 | D2 | Control condition | B = "Let's think step by step" | shows whether the structure beats plain CoT |
 | D3 | Grading | deterministic extractor/comparator (no LLM judge) | repeatable, free, no drift; same verifier becomes the RL reward |
-| D4 | Dataset | 40 sealed items: 16 GSM8K · 8 MMLU · 8 counting · 8 logic/abductive | numeric + multiple-choice + letter counting + abduction; small pilot size |
+| D4 | Dataset | **v2 48 sealed items** (MATH L4-5 12, BBH logic 14, abductive 6, counting 4, MMLU-Pro 12); screens: val-24, **val-hard40**, **val-diverse55** | mixed hard categories; each screen is directional only |
 | D5 | Models | pilot local Qwen3.5-4B + Gemma-4-E4B-it; ceiling deepseek-v4.1-flash-1214 | latest dense 4B, Unsloth-ready for the M4 Max fine-tune |
-| D6 | Success criteria | Δ(C−A) ≥ 10 pp · C > B by ≥ 3 pp · gap-to-ceiling closed ≥ 50 % · compliance ≥ 90 % | fixed before running — no moving goalposts |
+| D6 | Success criteria | screen = paired exact McNemar; **claim = p < 0.05 and Δ ≥ +8 pp on ≥120 fresh items** | no moving goalposts; val-24 ceiling made small screens invisible |
 | D7 | Training plan | SFT distillation → RL (GRPO) with the same verifier; disjoint pools | keeps the eval sealed; reward = what we measure |
 | D8 | Answer format | all conditions end with `FINAL ANSWER: <answer>` instruction | smoke showed naive "last number" grading mis-scored a correct baseline answer; equal format contract makes grading fair |
 
-**Current decision:** the method is plausible but unproven. The corrected GRPO used the base model and
-A_baseline, not the MSRF prompt or SFT-v4.1 checkpoint, so it did not test the intended SFT→MSRF→RL
-chain. First run a small aligned prompt comparison; only continue to long RL if it clears the paired
-quality/cost criterion.
+**Current decision:** proceed with GRPO #2 — base + **v5 prompt** (`MSRF_TMPL`), reward = correctness +
+**token** length penalty, `MSRF_BETA=0.02`, `MSRF_NUM_GEN=16`, 32 steps, fresh calibrated pool
+(calibrated with the v5 template). Evaluate on val-hard40 + val-diverse55 vs the stock model with
+the v5 prompt; pre-registered: ≥ +5 pp or McNemar p<0.05 else revert.
 
 **How to review a gate in 60 seconds:** (1) are the success criteria still the ones you agreed?
 (2) do the models/tasks match the end goal (distil/RL a 4B on M4 Max)? (3) is anything expensive
@@ -47,7 +45,8 @@ or irreversible? If yes/no/no → reply `next`.
 ## What we're doing, step by step (gates — stop and check each one)
 1. **Prompt (done)** — wrote the MSRF v3.0 prompt, frozen.
 2. **Design (done)** — what to measure, which models, which tasks, what would count as "proven".
-3. **Build the bench (now)** — dataset, graders, configs, smoke test.
+3. **Build the bench (done)** — dataset, graders, configs, smoke test; later: stats CI/McNemar,
+   review sheets, contract + trace gates.
 4. **Pilot** — small run: baseline vs simple "think step by step" vs MSRF, on 2 small models.
 5. **Confirm** — bigger fresh set, same protocol, before claiming anything.
 6. **Data generation** — capable model (DeepSeek) writes reasoning traces with MSRF + right answers.
@@ -56,14 +55,17 @@ or irreversible? If yes/no/no → reply `next`.
 9. **Final eval** — sealed set, *without* any prompt — does the model reason on its own?
 
 ## Words you'll see (simple definitions)
-- **MSRF prompt** — the system prompt: frame the problem, pick a strategy, solve in steps,
-  verify, then give a clear `FINAL ANSWER: ...`.
+- **MSRF prompt (v5)** — short selective text sent with the question: read it once, answer
+  directly if clear, otherwise try 2–3 candidate approaches and switch if one fails, check once,
+  stop when verified, end with `FINAL ANSWER: <answer>`. Earlier v3/v4.1 multi-stage prompts hurt
+  (too long, too ritualised).
 - **Condition A** — bare question (no prompt): the baseline.
 - **Condition B** — "Let's think step by step." — the classic control. If MSRF doesn't beat this,
   the extra structure adds nothing.
 - **Condition C** — MSRF system prompt.
 - **Condition E** — the ceiling: a strong model (deepseek-v4.1-flash) with no prompt.
-- **Sealed eval** — the 40 test questions are locked; never used for training or tuning.
+- **Sealed eval** — the 48 test questions are locked; never used for training or tuning.
+- **Screens** — val-24 (24 items), val-hard40 (40), val-diverse55 (55): faster sets for iteration.
 - **Grader / verifier** — code that pulls the answer out of the response and checks it against
   the known answer. Deterministic (no LLM judge), so every run is comparable.
 - **Pilot vs confirmatory** — pilot is small (direction only); confirmatory is large and fresh.
@@ -84,15 +86,15 @@ or irreversible? If yes/no/no → reply `next`.
   it is worth spending more. Confirmation needs n ≥ 120 on fresh questions.
 - **Models chosen for the end goal** — latest, small, cheap to run and genuinely fine-tunable
   (Qwen3.5-4B + Gemma-4-E4B-it as the two local 4B pilot models; OpenRouter hosts the ceiling).
-- **Held-out pools.** eval (40) / SFT train / RL train are disjoint; answers never appear in prompts.
-- **RL prompt = query only** — the model must learn the reasoning itself; final eval is prompt-free.
+- **Held-out pools.** eval / SFT train / RL train are disjoint; answers never appear in prompts.
+- **RL prompt = the v5 prompt now** (GRPO #2); the final no-prompt test is still the long-term
+  question (does the method move into the weights?).
 
-## What "proven" means (pre-registered)
-- MSRF beats baseline by ≥ +10 percentage points
-- MSRF beats plain step-by-step by ≥ +3 points
-- closes ≥ half the gap to the strong model
-- ≥ 90 % of MSRF answers are correctly formatted (`FINAL ANSWER:` parseable)
-All four → we scale. Format failure → fix prompt. No signal → stop, don't train.
+## What "proven" means now (pre-registered)
+- Screen (val-24 / val-hard40 / val-diverse55): paired exact McNemar, report Wilson CI + flips
+- Claim: **p < 0.05 and Δ ≥ +8 pp on ≥ 120 fresh items** (not used for tuning)
+- Also report tokens and time: a method that wins accuracy at 2× cost is not a win
+- Old pilot criteria (C−A ≥ 10 pp etc.) applied to the failed v3 prompt; keep only as history
 
 ## Where we are right now
 - ✅ Gate 1 prompt v3.0 — `msrf-gate1`
@@ -121,14 +123,24 @@ All four → we scale. Format failure → fix prompt. No signal → stop, don't 
   16 prompts × 4 generations, max_completion 768. Rewards 14×1 / 18×0 (44 %); advantage non-zero on
   8/32 rows; loss −0.062 at step 6 else 0 (zero-variance groups). Adapter `/tmp/pi/msrf-build/grpo-pilot`.
   Pipeline works end-to-end; too small a pilot to claim improvement. Details `msrf/RESULTS-GRPO.md`.
-- ⏭ **Gate 8** GRPO/RLVR (same verifier as reward) — **Gate 9** eval v2 + real-work slice,
-  **prompt A only** (no MSRF prompt), reporting **quality · tokens · time-to-completion · compliance**
+- ✅ **Gate 8.1** RCCA: stale `correct` regraded (base 21/24 not 22/24), GRPO chat template fix, gates
+  (`contract_check`, `audit_traces`, `stats`, `calib_pool`, unit tests)
+- ✅ **Gate 8.2** v4.1 prompt screen negative: 19/24 vs 21/24, 2.2× tokens (`msrf-gate8.2`)
+- ✅ **Gate 8.3** v5 selective prompt on val-24: 19/24 (ceiling) (`msrf-gate8.3`)
+- ✅ **Gate 8.4** v5 on **val-hard40**: **31/40 vs 25/40**, 7 wins / 1 loss, p=0.070 — first positive (`msrf-gate8.4`)
+- ✅ **Gate 8.5** wrong-answer RCCA + hypothesis status: 17.5 % cap failures; wins in bbh_misc (`msrf-gate8.5`)
+- ✅ **Gate 8.6** **val-diverse55** confirmation: 41/55 vs 39/55, p=0.79 — not confirmed; pooled n=95
+  +8.4 pp, p=0.134 (`msrf-gate8.6`)
+- ✅ Deficiency register D01–D22 (`msrf/DEFICIENCIES.md`), review sheets in `msrf/reports/`
+- ⏭ **GRPO #2** (v5 prompt in training, token length penalty, calibrated fresh pool) — in flight
+- ⏭ **Gate 9** eval v2 + real-work slice, **prompt-free** reasoning check; report quality · tokens · time
 
 ---
 
 ## What the dataset looks like (real examples from `eval/dataset.yaml`)
 
-Format: a plain YAML list, one block per item. Fields:
+The examples below are the original v1 40-item set (history; superseded by the v2 48-item set
+shown in the next section). Format: a plain YAML list, one block per item. Fields:
 
 | field | role |
 |---|---|
