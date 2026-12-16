@@ -26,6 +26,7 @@ python3 msrf/datagen/audit_traces.py msrf/datagen/data/train-v41.jsonl --min-swi
 
 ## Environment (MacBook Pro M4 Max, 128 GB)
 - **Use the 128 GB RAM.** Don't starve the GPU with one serial stream: raise `per_device_train_batch_size`, `num_generations` (e.g. 8→16–32), `max_seq_length`, run several model replicas/vLLM-style parallel sampling, or `batch_generate` for eval/calibration sweeps. Benchmark a small fixed workload first (throughput, not a guess), then scale. One GPU job at a time.
+- **Auto-size params from available VRAM.** Estimate the peak from the actual budget before a run: `python msrf/rl/mem_plan.py --model-gib 9 --seq 2048` prints recommended `batch × seq × num_gen` for the free unified memory (keep peak ≤ ~70 %). Record chosen batch/seq/gen and measured peak in the manifest; if peak is far below budget, scale up on the next run. Prefer more generations over longer sequences.
 - Metal blocked in bash → MLX train/eval only via the **process tool**, `HF_HOME=/tmp/pi/hf-cache HF_HUB_CACHE=/tmp/pi/hf-cache/hub`. One GPU job at a time; poll and report step/loss/reward/ETA.
 - oMLX `http://127.0.0.1:8000`; bearer = `~/.omlx/settings.json` auth.api_key; admin POST `/admin/api/models/<id>/unload|load`; Qwen3.5-4B `enable_thinking:false`.
 - Work dir `/tmp/pi/msrf-build/`; repo data `msrf/datagen/data/{train-v41,grader-v41}.jsonl`, `msrf/rl/rl-pool-band.jsonl`.
