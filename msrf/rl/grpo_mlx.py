@@ -47,7 +47,8 @@ STEP_STATS = []
 
 def reward_fn(prompts, completions, completion_ids=None, expected=None,
               expected_type=None, query=None, **kwargs):
-    out, lens, correct = [], [], []
+    out, lens, toks, correct, trunc = [], [], [], [], []
+    has_ids = completion_ids is not None and len(completion_ids) == len(completions)
     for i, comp in enumerate(completions):
         text = comp[0]['content'] if isinstance(comp, list) else str(comp)
         r = rw.is_correct(text, expected[i], expected_type[i], query[i])
@@ -55,17 +56,23 @@ def reward_fn(prompts, completions, completion_ids=None, expected=None,
         reward = 1.0 if is_right else 0.0
         if is_right and STRUCT and '[ROUTE]' in text and '[REOPEN]' in text and ('[Switching to' in text or '[Route confirmed' in text):
             reward += STRUCT
+        n_tokens = len(completion_ids[i]) if has_ids else max(1, len(text) // 4)
         if LEN_PEN:
-            reward -= LEN_PEN * len(text) / 1000.0
+            reward -= LEN_PEN * n_tokens / 1000.0
         out.append(reward)
         lens.append(len(text))
+        toks.append(n_tokens)
         correct.append(int(is_right))
+        trunc.append(int(n_tokens >= MAX_COMP))
     n = len(out)
     mean = sum(out) / n if n else 0.0
     variance = sum((value - mean) ** 2 for value in out) / n if n else 0.0
     STEP_STATS.append({'call': len(STEP_STATS), 'n': n, 'mean_reward': round(mean, 4),
                        'reward_std': round(variance ** 0.5, 4), 'correct': sum(correct),
                        'mean_chars': round(sum(lens) / n, 1) if n else 0.0,
+                       'mean_tokens': round(sum(toks) / n, 1) if n else 0.0,
+                       'capped': sum(trunc), 'token_ids_available': has_ids,
+                       'len_pen_per_1k_tokens': LEN_PEN,
                        'zero_variance': variance == 0.0, 'rewards': [round(x, 4) for x in out]})
     with open(OUT + '.rewards.json', 'w') as f:
         json.dump(STEP_STATS, f, indent=1)
