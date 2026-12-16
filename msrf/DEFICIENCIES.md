@@ -18,6 +18,7 @@ Status: FIXED (with gate/test) · PARTIAL · OPEN (tracked for later).
 | D09 | eval_method summary missing tokens/time → review sheet `?` | card showed `1285 → ?` | compute means from rows; eval_method writes them | **FIXED** |
 | D10 | Batch/seq/num_gen not sized from 128 GB RAM | 19 GB peak vs 128 GB | `mem_plan.py` + AGENTS rule | **FIXED (helper)** |
 | D11 | No per-eval visual review sheet | manual reading of JSON | `make_review.py` (diff, chips, charts, filters) + AGENTS rule 11 | **FIXED** |
+| D24 | Calibration ran with max_tokens default 1024 while eval/v5 answers average ~1355 tokens → 227/520 samples capped, 94 prompts had pass_rate None, band collapsed to 5 | this run | single cap source: `eval_config.json` max_tokens (3072); calib_batch/calib_pool read it by default; batch exits 2 if capped > 20% | **FIXED (this run)** |
 | D23 | Calibration via HTTP to oMLX is serial per request (~3.3 s/req → 28 min for 520 samples) | this run | `msrf/rl/calib_batch.py`: in-process `batch_generate` with G prompts × K in one batch → next calibration ~4× faster | **FIXED (script, use next time)** |
 | D22 | Calibration used default A_baseline template while GRPO #2 trains with the v5 prompt → band measured under wrong contract | this session | calibrate with `--template msrf/prompts/msrf-v5.md` (matches MSRF_TMPL) | **FIXED (this run)** |
 | D12 | Lint false-positive on `make_sampler(temp=)`; `eval_adapter` used `temp=` | lint failed | lint matches only non-sampler `temp=`; adapter uses `sampler=` | **FIXED** |

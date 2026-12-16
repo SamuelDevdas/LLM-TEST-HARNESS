@@ -85,7 +85,8 @@ def main() -> int:
     model = os.environ.get("MSRF_MODEL", "Qwen3.5-4B")
     key = os.environ.get("MSRF_API_KEY", "")
     temperature = float(os.environ.get("MSRF_TEMPERATURE", "0.8"))
-    max_tokens = int(os.environ.get("MSRF_MAX_TOKENS", "1024"))
+    _cfg = json.loads((REPO / "msrf/eval/eval_config.json").read_text())
+    max_tokens = int(os.environ.get("MSRF_MAX_TOKENS", _cfg.get("max_tokens", 3072)))
     template = Path(args.template).read_text()
 
     items = [json.loads(l) for l in open(args.src) if l.strip()]

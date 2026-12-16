@@ -1,5 +1,5 @@
 {
-  "max_tokens": 16384,
+  "max_tokens": 3072,
   "temperature": 0,
   "prompt_template": "prompts/A_baseline.txt",
   "val_set": "val-24.json"

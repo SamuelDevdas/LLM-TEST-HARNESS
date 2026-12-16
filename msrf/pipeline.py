@@ -55,7 +55,9 @@ def cmd_doctor(_a) -> int:
 def cmd_calib(a) -> int:
     gates()
     template = a.template or str(MSRF / "prompts/msrf-v5.md")
-    env = dict(os.environ, MSRF_MAX_TOKENS=str(a.max_tokens))
+    env = dict(os.environ)
+    if a.max_tokens:
+        env["MSRF_MAX_TOKENS"] = str(a.max_tokens)
     cmd = [PY, MSRF / "rl/calib_batch.py", "--src", a.src, "--out", a.out,
            "--template", template, "--k", str(a.k), "--batch", str(a.batch)]
     r = subprocess.run(cmd, env=env)
@@ -105,7 +107,7 @@ def main() -> int:
     p = sub.add_parser("calib")
     p.add_argument("--src", required=True); p.add_argument("--out", required=True)
     p.add_argument("--template", default=""); p.add_argument("--k", type=int, default=2)
-    p.add_argument("--batch", type=int, default=16); p.add_argument("--max-tokens", type=int, default=1024)
+    p.add_argument("--batch", type=int, default=16); p.add_argument("--max-tokens", type=int, default=0)
     p.set_defaults(fn=cmd_calib)
     p = sub.add_parser("eval")
     p.add_argument("--set", required=True); p.add_argument("--tag", required=True)

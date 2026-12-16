@@ -47,7 +47,8 @@ def main() -> int:
     ap.add_argument("--limit", type=int, default=0)
     a = ap.parse_args()
 
-    max_tokens = int(os.environ.get("MSRF_MAX_TOKENS", "1024"))
+    _cfg = json.loads((REPO / "msrf/eval/eval_config.json").read_text())
+    max_tokens = int(os.environ.get("MSRF_MAX_TOKENS", _cfg.get("max_tokens", 3072)))
     template = Path(a.template).read_text()
     items = [json.loads(l) for l in open(a.src) if l.strip()]
     if a.limit:
@@ -107,6 +108,12 @@ def main() -> int:
                 print(f"  {min(start + idx + 1, len(todo))}/{len(todo)} {it['id']} "
                       f"pass_rate={row['pass_rate']} capped={row['capped']}", flush=True)
             fout.flush()
+    rows = [json.loads(l) for l in open(a.out) if l.strip()]
+    if rows:
+        ratio = sum(r.get("capped", 0) for r in rows) / max(1, sum(r["n_samples"] for r in rows))
+        if ratio > 0.20:
+            print(f"WARNING: {ratio:.0%} of samples hit the cap — max_tokens={max_tokens} too small for this template; recalibrate with a larger cap", flush=True)
+            return 2
     print("done", flush=True)
     return 0
 
