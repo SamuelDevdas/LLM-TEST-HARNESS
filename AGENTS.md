@@ -33,6 +33,7 @@ python3 msrf/datagen/audit_traces.py msrf/datagen/data/train-v41.jsonl --min-swi
 - **Auto-size params from available VRAM.** Estimate the peak from the actual budget before a run: `python msrf/rl/mem_plan.py --model-gib 9 --seq 2048` prints recommended `batch × seq × num_gen` for the free unified memory (keep peak ≤ ~70 %). Record chosen batch/seq/gen and measured peak in the manifest; if peak is far below budget, scale up on the next run. Prefer more generations over longer sequences.
 - Metal blocked in bash → MLX train/eval only via the **process tool**, `HF_HOME=/tmp/pi/hf-cache HF_HUB_CACHE=/tmp/pi/hf-cache/hub`. One GPU job at a time; poll and report step/loss/reward/ETA.
 - oMLX `http://127.0.0.1:8000`; bearer = `~/.omlx/settings.json` auth.api_key; admin POST `/admin/api/models/<id>/unload|load`; Qwen3.5-4B `enable_thinking:false`.
+- Calibration: use `msrf/rl/calib_batch.py` (batched, ~4× faster) — the HTTP `calib_pool.py` is serial and takes ~28 min for 260×2.
 - Work dir `/tmp/pi/msrf-build/`; repo data `msrf/datagen/data/{train-v41,grader-v41}.jsonl`, `msrf/rl/rl-pool-band.jsonl`.
 
 ## Known negative results (do not repeat)
