@@ -25,6 +25,8 @@ python3 msrf/datagen/audit_traces.py msrf/datagen/data/train-v41.jsonl --min-swi
 10. **No scaling (data flywheel / long RL) before a clean aligned test shows a gain.** Also: don't parse rewards from truncated stdout — use the JSON dumps.
 11. **Every A/B eval gets a review sheet (each run).** `python msrf/reports/make_review.py --a <A.json> --b <B.json> --dataset <ds.json> --out msrf/reports/<name>.html` → commit it. Low-cognitive-load: expected answer, chips, extracted answers, line-diff of the traces, tokens/time, filters (wins/losses/both wrong), plus small charts (accuracy, tokens, time; training runs: reward/loss curves from the JSON dumps) each with a one-line plain-English caption saying which direction is better. The human must be able to judge from one screen.
 
+12. **Proceed when the gates are in place.** After a full RCCA round + fixes, the next step is the next empirical test, not another analysis round. Run a new RCCA only if a new failure class appears (zero-variance rewards, capped > 30 %, contract fail, stale metrics). Pre-register the criterion, then act.
+
 ## Environment (MacBook Pro M4 Max, 128 GB)
 - **Use the 128 GB RAM.** Don't starve the GPU with one serial stream: raise `per_device_train_batch_size`, `num_generations` (e.g. 8→16–32), `max_seq_length`, run several model replicas/vLLM-style parallel sampling, or `batch_generate` for eval/calibration sweeps. Benchmark a small fixed workload first (throughput, not a guess), then scale. One GPU job at a time.
 - **Auto-size params from available VRAM.** Estimate the peak from the actual budget before a run: `python msrf/rl/mem_plan.py --model-gib 9 --seq 2048` prints recommended `batch × seq × num_gen` for the free unified memory (keep peak ≤ ~70 %). Record chosen batch/seq/gen and measured peak in the manifest; if peak is far below budget, scale up on the next run. Prefer more generations over longer sequences.
@@ -41,7 +43,8 @@ python3 msrf/datagen/audit_traces.py msrf/datagen/data/train-v41.jsonl --min-swi
 - val-diverse55 (n=55, base 70.9 %): v5 41/55 vs 39/55, p=0.791 — **not confirmed**; pooled n=95: 72 vs 64, 15 wins/7 losses, p=0.134.
 - 16-step 13.3 % GRPO run invalid (chat template skipped).
 
-## Open next decision
-v5 pooled n=95 = +8.4 pp (p=0.134) — **needs more fresh hard items to confirm**.
-Next training run: GRPO from base with `MSRF_TMPL=msrf/prompts/msrf-v5.md`, token length
-penalty, batch/num_generations from `mem_plan.py` (16–32), fresh calibrated pool.
+## Open next decision (in flight)
+GRPO #2 (the fair test): from base, `MSRF_TMPL=msrf/prompts/msrf-v5.md`, reward = correctness +
+**token** length penalty (`MSRF_LEN_PEN=0.05`), `MSRF_BETA=0.02`, `MSRF_NUM_GEN=16`, 32 steps,
+fresh calibrated pool (`rl-pool-calib-fresh.jsonl`, K=2 capped-excluded) → eval val-hard40 +
+val-diverse55 with the v5 prompt (paired vs base-v5), pre-registered: ≥ +5 pp or p<0.05 else revert.
