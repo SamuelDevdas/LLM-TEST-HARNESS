@@ -18,7 +18,7 @@ os.environ.setdefault('HF_HOME', '/tmp/pi/hf-cache')
 os.environ.setdefault('HF_HUB_CACHE', '/tmp/pi/hf-cache/hub')
 REPO = '/Users/samue/Desktop/2-CODE-PROJECTS/Experiment-projects/Promptfoo-tests/LLM-TEST-HARNESS'
 sys.path.insert(0, REPO)
-from msrf.eval.provenance import build_manifest, sha256_file
+from msrf.eval.provenance import build_manifest, sha256_file, is_reserved_holdout
 spec = importlib.util.spec_from_file_location('rewards', f'{REPO}/msrf/rl/rewards.py')
 rw = importlib.util.module_from_spec(spec); spec.loader.exec_module(rw)
 from mlx_lm import load
@@ -34,10 +34,15 @@ MAX_NEW = int(os.environ.get('MSRF_MAX_TOKENS', _EVAL_CFG.get('screen_max_tokens
 BATCH = int(os.environ.get('MSRF_BATCH', '8'))
 LIMIT = int(os.environ.get('MSRF_LIMIT', '0'))
 TMPL_PATH = os.environ.get('MSRF_TMPL', f'{REPO}/msrf/eval/prompts/A_baseline.txt')
-OUT = f'/tmp/pi/msrf-build/evalr-{TAG}.json'
+PROMPT_ROLE = os.environ.get('MSRF_PROMPT_ROLE', 'user')
+if PROMPT_ROLE not in ('user', 'system'):
+    raise SystemExit('MSRF_PROMPT_ROLE must be user or system')
+OUT = os.environ.get('MSRF_OUT', f'/tmp/pi/msrf-build/evalr-{TAG}.json')
 
 TMPL = open(TMPL_PATH).read()
 items = json.load(open(EVAL_SET))
+if is_reserved_holdout(EVAL_SET):
+    print(f'[{TAG}] RESERVED HOLDOUT: confirmation only, never calibration/training', flush=True)
 TOKENIZER_CONFIG = Path(MODEL) / 'tokenizer_config.json'
 manifest = build_manifest(
     model_id=MODEL, adapter=ADAPTER, runner='mlx_lm.generate.batch_generate',
@@ -45,7 +50,7 @@ manifest = build_manifest(
     prompt_path=TMPL_PATH, prompt_text=TMPL,
     chat_template=TOKENIZER_CONFIG.read_text() if TOKENIZER_CONFIG.exists() else 'unknown',
     sampler={'temperature': 0.0, 'top_p': 0.0, 'top_k': 0},
-    max_tokens=MAX_NEW, thinking=False, prompt_role='user', batch_size=BATCH)
+    max_tokens=MAX_NEW, thinking=False, prompt_role=PROMPT_ROLE, batch_size=BATCH)
 
 if LIMIT:
     items = items[:LIMIT]
@@ -70,15 +75,16 @@ if todo:
         chunk = todo[start:start + BATCH]
         prompts = []
         for it in chunk:
-            content = TMPL.replace('{{query}}', it['query'])
+            if PROMPT_ROLE == 'system':
+                messages = [{'role': 'system', 'content': TMPL}, {'role': 'user', 'content': it['query']}]
+            else:
+                messages = [{'role': 'user', 'content': TMPL.replace('{{query}}', it['query'])}]
             try:
                 text = tokenizer.apply_chat_template(
-                    [{'role': 'user', 'content': content}], tokenize=False,
-                    add_generation_prompt=True, enable_thinking=False)
+                    messages, tokenize=False, add_generation_prompt=True, enable_thinking=False)
             except TypeError:
                 text = tokenizer.apply_chat_template(
-                    [{'role': 'user', 'content': content}], tokenize=False,
-                    add_generation_prompt=True)
+                    messages, tokenize=False, add_generation_prompt=True)
             prompts.append(tokenizer.encode(text))
         t1 = time.time()
         try:

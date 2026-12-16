@@ -12,7 +12,7 @@ os.environ.setdefault('HF_HOME', '/tmp/pi/hf-cache')
 os.environ.setdefault('HF_HUB_CACHE', '/tmp/pi/hf-cache/hub')
 REPO = '/Users/samue/Desktop/2-CODE-PROJECTS/Experiment-projects/Promptfoo-tests/LLM-TEST-HARNESS'
 sys.path.insert(0, REPO)
-from msrf.eval.provenance import build_manifest
+from msrf.eval.provenance import build_manifest, is_reserved_holdout
 spec = importlib.util.spec_from_file_location('rewards', f'{REPO}/msrf/rl/rewards.py')
 rw = importlib.util.module_from_spec(spec); spec.loader.exec_module(rw)
 from mlx_lm import load, generate
@@ -26,7 +26,12 @@ EVAL_SET = os.environ.get('MSRF_EVAL_SET', '/tmp/pi/msrf-build/val-24.json')
 OUT = f'/tmp/pi/msrf-build/evalr-{TAG}.json'
 items = json.load(open(EVAL_SET))
 PROMPT_FILE = sys.argv[3] if len(sys.argv) > 3 else f'{REPO}/msrf/prompts/msrf-v4.1.md'
+PROMPT_ROLE = os.environ.get('MSRF_PROMPT_ROLE', 'user')
+if PROMPT_ROLE not in ('user', 'system'):
+    raise SystemExit('MSRF_PROMPT_ROLE must be user or system')
 v41 = open(PROMPT_FILE).read()
+if is_reserved_holdout(EVAL_SET):
+    print(f'[{TAG}] RESERVED HOLDOUT: confirmation only, never calibration/training', flush=True)
 TOKENIZER_CONFIG = Path(MODEL) / 'tokenizer_config.json'
 manifest = build_manifest(
     model_id=MODEL, adapter=None, runner='mlx_lm.generate.serial',
@@ -34,7 +39,7 @@ manifest = build_manifest(
     prompt_path=PROMPT_FILE, prompt_text=v41,
     chat_template=TOKENIZER_CONFIG.read_text() if TOKENIZER_CONFIG.exists() else 'unknown',
     sampler={'temperature': 0.0, 'top_p': 0.0, 'top_k': 0},
-    max_tokens=MAX_NEW, thinking=False, prompt_role='user', batch_size=1)
+    max_tokens=MAX_NEW, thinking=False, prompt_role=PROMPT_ROLE, batch_size=1)
 
 done = {}
 if os.path.exists(OUT):
@@ -53,8 +58,10 @@ print(f'[{TAG}] n={len(items)} done={len(done)} todo={len(todo)} max_new={MAX_NE
 SAMPLER = make_sampler(temp=0.0)
 model, tokenizer = load(MODEL)
 for it in todo:
-    text = v41.replace('{{query}}', it['query'])
-    msgs = [{'role': 'user', 'content': text}]
+    if PROMPT_ROLE == 'system':
+        msgs = [{'role': 'system', 'content': v41}, {'role': 'user', 'content': it['query']}]
+    else:
+        msgs = [{'role': 'user', 'content': v41.replace('{{query}}', it['query'])}]
     try:
         prompt = tokenizer.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True, enable_thinking=False)
     except TypeError:

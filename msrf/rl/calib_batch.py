@@ -25,6 +25,9 @@ spec.loader.exec_module(rw)
 from mlx_lm import load
 from mlx_lm.generate import batch_generate
 from mlx_lm.sample_utils import make_sampler
+import sys as _sys
+_sys.path.insert(0, str(REPO))
+from msrf.eval.provenance import is_reserved_holdout
 
 MODEL = "/Users/samue/.omlx/models/unsloth/Qwen3.5-4B"
 
@@ -54,6 +57,10 @@ def main() -> int:
     _cfg = json.loads((REPO / "msrf/eval/eval_config.json").read_text())
     max_tokens = int(os.environ.get("MSRF_MAX_TOKENS", _cfg.get("screen_max_tokens", _cfg.get("max_tokens", 3072))))
     template = Path(a.template).read_text()
+    if is_reserved_holdout(a.src):
+        raise SystemExit("reserved confirmation holdout: calibration is forbidden")
+    if not is_reserved_holdout(a.src) and Path(a.src).name.startswith("holdout"):
+        raise SystemExit("holdout version not registered; refusing calibration")
     items = [json.loads(l) for l in open(a.src) if l.strip()]
     if a.limit:
         items = items[: a.limit]

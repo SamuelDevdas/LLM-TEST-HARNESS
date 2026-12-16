@@ -36,6 +36,18 @@ def sha256_path(path: str | Path | None) -> str | None:
     return h.hexdigest()
 
 
+def is_reserved_holdout(dataset_path: str | Path, reserved_path: str | Path | None = None) -> bool:
+    rp = Path(reserved_path) if reserved_path else Path(__file__).resolve().parent / "holdout_reserved.json"
+    if not rp.exists():
+        return False
+    reserved = json.loads(rp.read_text())
+    if Path(dataset_path).resolve() != Path(reserved["dataset"]).resolve():
+        return False
+    if sha256_file(dataset_path) != reserved["sha256"]:
+        raise RuntimeError("reserved holdout hash changed; refuse treating it as untouched")
+    return True
+
+
 def model_fingerprint(model_path: str | Path) -> str:
     """Fast file inventory fingerprint (names/sizes/mtime), avoiding hashing multi-GB weights."""
     p = Path(model_path)

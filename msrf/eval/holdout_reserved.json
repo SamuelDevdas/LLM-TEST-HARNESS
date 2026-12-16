@@ -1,0 +1,6 @@
+{
+  "dataset": "/Users/samue/Desktop/2-CODE-PROJECTS/Experiment-projects/Promptfoo-tests/LLM-TEST-HARNESS/msrf/eval/slices/holdout-v1.json",
+  "sha256": "2dd99fb5c9c8023acecbe76abded7774c9be8fa58be8406a305856f4e0f7a67b",
+  "n": 120,
+  "version": "holdout-v1"
+}

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "dataset": "/Users/samue/Desktop/2-CODE-PROJECTS/Experiment-projects/Promptfoo-tests/LLM-TEST-HARNESS/msrf/eval/slices/holdout-v1.json",
+  "n": 120,
+  "sha256": "2dd99fb5c9c8023acecbe76abded7774c9be8fa58be8406a305856f4e0f7a67b",
+  "seed": 90129,
+  "categories": {
+    "abductive_causal": 15,
+    "counting": 7,
+    "knowledge_mmlu_pro": 39,
+    "logic_deduction": 28,
+    "math_competition": 31
+  },
+  "selection": "source data only; no model pass-rate measurement",
+  "reserved": true,
+  "excluded_sources": [
+    "/Users/samue/Desktop/2-CODE-PROJECTS/Experiment-projects/Promptfoo-tests/LLM-TEST-HARNESS/msrf/datagen/data/grader-v41.jsonl",
+    "/Users/samue/Desktop/2-CODE-PROJECTS/Experiment-projects/Promptfoo-tests/LLM-TEST-HARNESS/msrf/eval/slices/val-hard40.json",
+    "/Users/samue/Desktop/2-CODE-PROJECTS/Experiment-projects/Promptfoo-tests/LLM-TEST-HARNESS/msrf/eval/slices/val-diverse55.json",
+    "/tmp/pi/msrf-build/val-24.json",
+    "/tmp/pi/msrf-build/fresh-pool-candidates.jsonl"
+  ],
+  "rule": "only after preregistration compare one prompt; never calibrate or train on this file"
+}

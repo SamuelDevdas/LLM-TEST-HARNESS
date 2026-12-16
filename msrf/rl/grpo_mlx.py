@@ -10,7 +10,7 @@ env: MSRF_MAX_STEPS (4), MSRF_NUM_GEN (4), MSRF_MAX_COMPLETION (384),
      MSRF_STRUCT (0), MSRF_LEN_PEN (0; per 1k tokens when completion_ids present),
      MSRF_BETA (0), MSRF_OUT, MSRF_LR (1e-5)
 """
-import hashlib, importlib.util, json, os, random, time
+import hashlib, importlib.util, json, os, random, sys, time
 os.environ.setdefault('HF_HOME', '/tmp/pi/hf-cache')
 os.environ.setdefault('HF_HUB_CACHE', '/tmp/pi/hf-cache/hub')
 
@@ -19,6 +19,8 @@ from unsloth_zoo.mlx.loader import FastMLXModel
 from unsloth_zoo.mlx.trainer import MLXGRPOTrainer, MLXGRPOConfig
 
 REPO = '/Users/samue/Desktop/2-CODE-PROJECTS/Experiment-projects/Promptfoo-tests/LLM-TEST-HARNESS'
+sys.path.insert(0, REPO)
+from msrf.eval.provenance import is_reserved_holdout
 spec = importlib.util.spec_from_file_location('rewards', f'{REPO}/msrf/rl/rewards.py')
 rw = importlib.util.module_from_spec(spec); spec.loader.exec_module(rw)
 
@@ -59,6 +61,8 @@ if os.environ.get('MSRF_REQUIRE_CALIB_MANIFEST') == '1' or 'band' in os.path.bas
 gl = [json.loads(line) for line in open(GR_FILE)]
 rng = random.Random(7); rng.shuffle(gl)
 rows = []
+if is_reserved_holdout(GR_FILE):
+    raise SystemExit('reserved confirmation holdout: GRPO training is forbidden')
 for g in gl[:N_PROMPTS]:
     q = g['query']
     rows.append({'id': g['id'], 'prompt': tmpl.replace('{{query}}', q), 'query': q,
