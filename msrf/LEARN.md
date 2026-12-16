@@ -11,6 +11,60 @@ If yes: turn that reasoning into weights (distillation + RL) so a small 4B model
 See `msrf/HYPOTHESIS-STATUS.md` (where the hypothesis stands) + `msrf/RCCA-FAILURES.md`
 (wrong-answer taxonomy: 17.5% cap/termination, wins concentrated in bbh_misc).
 
+## The whole process in plain words (start here)
+
+**The question.** Can we make a small 4B model reason better? Two ways: (a) tell it *how* to think
+with a prompt, or (b) bake that habit into its weights with fine-tuning / RL.
+
+**The cast.**
+- **Qwen3.5-4B** — the small model we run locally (oMLX / mlx_lm) on the M4 Max.
+- **Question** — from MATH / BBH / MMLU-Pro or our train pool. Answer is known (`expected`).
+- **Prompt template** — text that wraps the question. `A_baseline` = control (bare question +
+  “give FINAL ANSWER: …”); `msrf-v5.md` = the method (short selective reasoning). Same prompt is
+  always put in the **user message**; no extra system role; chat template applied with thinking off.
+- **Verifier** — `msrf/rl/rewards.py`, plain code: read the final `FINAL ANSWER:` line, compare to
+  `expected` → 1 or 0. Same function is the test score and the RL reward. No LLM judge.
+- **Screens** — small held-out sets used to iterate: `val-24` (fast, now at ceiling), `val-hard40`,
+  `val-diverse55` (harder, ~65–70 % base). They are direction only; claims need ≥120 fresh items.
+- **Teacher** — deepseek-v4.1-flash (OpenRouter) writes worked reasoning traces for SFT.
+- **Adapters (LoRA)** — small weight patches: SFT (imitate teacher traces) or GRPO (RL from the
+  verifier). The base model is never overwritten.
+
+**One experiment, step by step.**
+1. **Gates** — before any GPU: `python msrf/pipeline.py doctor` (lint, preflight, contract check,
+   unit tests). The contract check proves eval and training render the same chat prompt.
+2. **Baseline** — run the *stock* model on a screen with `A_baseline` → e.g. 25/40.
+3. **Change one thing** — e.g. put the v5 prompt on the same screen (`--template msrf-v5.md`),
+   same settings (thinking off, temp 0, max_tokens 3072).
+4. **Calibration** (for RL) — sample the policy K times per prompt at T=0.8, keep prompts where it
+   sometimes succeeds (pass rate 0.5 = band). Must use the *same* template as training.
+5. **Train** — SFT (show teacher traces) or GRPO (try K answers → reward → push toward the answers
+   above the group average). Use `mem_plan.py` for batch size; save `rewards.json`.
+6. **Eval** — same screen, same contract, paired: accuracy, Wilson CI, McNemar p, flips, tokens,
+   time, capped count. Batched runner (`eval_batch.py`) is ~4× faster than serial.
+7. **Review** — `make_review.py` builds an HTML sheet: expected vs both answers, pass/fail chips,
+   trace diff, tokens/time, charts, filters (wins / losses / both wrong).
+8. **Decide & record** — keep only if pre-registered (p<0.05 and Δ ≥ +8 pp on ≥120 fresh items);
+   update `EXPERIMENTS.md`, `HYPOTHESIS-STATUS.md`, `DEFICIENCIES.md`, `LEARN.md`; commit + tag.
+
+**How a single result is read.** `base 21/24 vs v5 19/24; 1 win / 3 losses; p=0.625; 1543 vs 704 tokens`
+— same questions both sides, so only the **flips** + **McNemar p** matter; always report tokens/time too.
+A change within ±2 items on 24 is noise (Wilson CI ~±13 pp).
+
+**What a command looks like** (use the pipeline, it runs the gates for you):
+```bash
+python msrf/pipeline.py eval --set val-hard40.json --tag v5hard \
+    --template msrf/prompts/msrf-v5.md --compare-with /tmp/pi/msrf-build/evalr-hbase.json
+python msrf/pipeline.py calib --src candidates.jsonl --out pool.jsonl \
+    --template msrf/prompts/msrf-v5.md      # writes pool-band.jsonl
+```
+
+**What we know today.** Base 87.5 % on val-24 (ceiling) → prompts looked negative there; on the
+harder screens v5 is **+15 pp (p=.070) on hard40**, **+3.6 pp (p=.79) on diverse55**, pooled n=95
+**+8.4 pp, p=.134** → suggestive, not confirmed. SFT-v4.1 = parity; corrected GRPO = 20/24 (negative,
+and it used the baseline prompt). Next: **GRPO #2** — v5 prompt in training, token length penalty,
+fresh calibrated pool; then eval with the v5 prompt against the stock-v5 baseline.
+
 ## How GRPO works (30 seconds, no jargon)
 
 ```
