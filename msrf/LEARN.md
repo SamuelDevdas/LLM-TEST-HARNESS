@@ -10,8 +10,9 @@ If yes: turn that reasoning into weights (distillation + RL) so a small 4B model
 
 ## Review pad (fast review + decisions)
 
-**Now:** Gate 3 (build the bench) is in progress — 40-item dataset built, promptfoo installed,
-the two local 4B models are downloading; next: grader + configs + preflight + smoke.
+**Now:** Trace → SFT → corrected GRPO experiments have been run. Strict val-24: base 21/24,
+SFT-v4.1 21/24, GRPO 20/24; no demonstrated accuracy or efficiency gain. See `msrf/RCCA-GRPO.md`.
+Do not scale the data flywheel until a clean test actually exposes the MSRF method.
 
 | # | Decision made | Choice | Why |
 |---|---|---|---|
@@ -24,10 +25,10 @@ the two local 4B models are downloading; next: grader + configs + preflight + sm
 | D7 | Training plan | SFT distillation → RL (GRPO) with the same verifier; disjoint pools | keeps the eval sealed; reward = what we measure |
 | D8 | Answer format | all conditions end with `FINAL ANSWER: <answer>` instruction | smoke showed naive "last number" grading mis-scored a correct baseline answer; equal format contract makes grading fair |
 
-**Your decision needed now:** none — direction chosen: **proceed to data generation + RL pilot**
-(the accuracy claim was falsified on 2026 4B models: A 94.8 % vs E 95.8 %, prompt *hurts* C 84.4 %).
-Rapid iteration loop now: Gate 6 teacher traces -> SFT -> GRPO -> eval with **multi-metrics**
-(quality + tokens + time-to-completion + compliance) on eval v2 **+ a real-work slice**.
+**Current decision:** the method is plausible but unproven. The corrected GRPO used the base model and
+A_baseline, not the MSRF prompt or SFT-v4.1 checkpoint, so it did not test the intended SFT→MSRF→RL
+chain. First run a small aligned prompt comparison; only continue to long RL if it clears the paired
+quality/cost criterion.
 
 **How to review a gate in 60 seconds:** (1) are the success criteria still the ones you agreed?
 (2) do the models/tasks match the end goal (distil/RL a 4B on M4 Max)? (3) is anything expensive
@@ -316,6 +317,21 @@ check **pixels** with PIL (screenshot doubles as evidence):
 
 Files: `visual_tasks.json`, `eval_visual.py` (generate base/sft responses), `visual_grade.py`
 (render → screenshot → pixel check; run via the process tool). Screenshots in `/tmp/pi/msrf-build/viz/<tag>/`.
+
+## Latest checkpoint — what the run taught us
+
+- The v4.1 trace set has all the requested sections, but only 21/263 traces show a strategy switch;
+  242/263 confirm the chosen route. Required markers are not evidence that the model learned when
+  to reason, switch, or stop.
+- SFT-v4.1 ties the base (21/24) and uses more tokens/time. The saved v4.1 training prompt contains
+  only the question; the teacher method instruction is not carried into the student row.
+- The first 16-step GRPO result is invalid for quality claims: its plain-string prompts skipped the
+  chat template used by eval. The corrected 32-step run had 156/256 correct training rollouts, but
+  held-out score was 20/24 vs strict-regraded base 21/24, with longer/slower answers.
+- A stale base result falsely marked a final `No` as correct because “Yes” appeared in its reasoning.
+  Always regrade raw outputs with the current verifier; never rely on cached correctness booleans.
+- A length penalty measured in characters did not produce shorter held-out outputs. If testing
+  thinking efficiency, measure generated tokens and preserve correctness as a constraint.
 
 ## Small jargon, decoded
 
