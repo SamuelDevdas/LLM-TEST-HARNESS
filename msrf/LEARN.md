@@ -364,3 +364,23 @@ Files: `visual_tasks.json`, `eval_visual.py` (generate base/sft responses), `vis
 - **preflight** — a script that checks the dataset/config/grader before spending any money on API calls.
 - **smoke test** — run 1 question through every condition to prove the wiring works before the full run.
 - **sealed** — the 48 eval questions are held out: never shown during prompt work, SFT or RL.
+- **chat template** — the text wrapper the model expects around a question (`<|im_start|>user … <|im_start|>assistant`). Training and eval must use the same wrapper; the 13.3 % GRPO run was invalid because training skipped it.
+- **enable_thinking** — a Qwen template switch. `False` = answer directly; `True` = write a long hidden reasoning block first. We keep it off (thinking-on was ~4× slower and often never reached the answer).
+- **contract check** — automated gate (`contract_check.py`) that proves eval and training render prompts identically. Must print `CONTRACT OK` before any GPU run.
+- **GRPO / RLVR** — RL where the model tries K answers per prompt, gets 1 for correct, and is nudged toward answers that beat the group average. RLVR = the reward is a code checker (no human or LLM judge).
+- **advantage** — in GRPO: (this answer's reward − group average) / spread. If all K answers are the same (all right or all wrong) advantage = 0 → nothing to learn.
+- **zero-variance group** — all K answers got the same reward (no advantage). Mixed groups (e.g. 5/8 right) are what teach.
+- **SFT** — supervised fine-tuning: show the model the teacher's worked traces. **LoRA** — a small trainable side-weight file (~0.7 % of params) so fine-tuning fits a Mac; the base model stays untouched.
+- **calibration** — sampling the model K times per prompt at temperature 0.8 to measure pass rate. Only prompts that are neither always solved nor always failed (the 30–70 % band) are useful for RL.
+- **capped / finish_reason=length** — the model hit the max-token limit before writing an answer. That is "didn't finish", not "wrong": excluded from calibration and reported separately (our 17.5 % cap problem).
+- **ceiling effect** — if the base already scores 87.5 % (val-24), only 3 items are left to win; a prompt test there can't see an improvement. Use a harder slice.
+- **val-24 / val-hard40 / val-diverse55** — 24 original quick-test items; 40 and 55 harder fresh items built from the train pool. These are screens; a claim needs ≥120 fresh items.
+- **Wilson 95 % CI** — the honest range around an accuracy: 21/24 = 87.5 % means the truth is likely between 69 % and 96 % → ±2 items is noise.
+- **paired McNemar test** — compares the same questions answer-by-answer: counts wins (A right, B wrong) and losses, and gives p. p < 0.05 = likely real; p = 0.07 is suggestive.
+- **reward shaping / length penalty** — extra reward for shorter answers; must be per **token** (not per character). The `MSRF_*` env vars set these.
+- **KL / beta** — a brake that stops the RL model drifting too far from its starting weights.
+- **batch_generate / continuous batching** — generate several prompts at once in MLX; gave ~4× faster evals (6–8 s per item vs 25 s).
+- **mem_plan** — estimates batch / sequence length / generations that fit the 128 GB RAM; e.g. batch 32 at seq 2048 ≈ 49 GB peak.
+- **RCCA / Five Whys** — root-cause analysis: keep asking why until a process flaw (not a person) is found; every layer gets a preventive gate.
+- **deficiency register** — `msrf/DEFICIENCIES.md`, IDs D01–D22 with evidence, status (open/partial/fixed) and fix so nothing is forgotten.
+- **review sheet** — HTML per eval (`make_review.py`) with expected answer, both answers, pass/fail chips, trace diff, tokens/time, charts and filters (wins/losses/both wrong).
