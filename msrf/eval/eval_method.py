@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Aligned method-prompt screen: val-24, thinking OFF, temp 0, temperature-matched baseline.
 
-usage: eval_method.py <tag> [max_new]
-Reads prompt from REPO/msrf/prompts/msrf-v4.1.md (only variable vs baseline = the method text).
+usage: eval_method.py <tag> [max_new] [prompt_file]
+Prompt defaults to REPO/msrf/prompts/msrf-v4.1.md (only variable vs baseline = the method text).
 Writes /tmp/pi/msrf-build/evalr-<tag>.json incrementally (resumable by item id).
 """
 import importlib.util, json, os, sys, time
@@ -21,7 +21,8 @@ MODEL = '/Users/samue/.omlx/models/unsloth/Qwen3.5-4B'
 EVAL_SET = os.environ.get('MSRF_EVAL_SET', '/tmp/pi/msrf-build/val-24.json')
 OUT = f'/tmp/pi/msrf-build/evalr-{TAG}.json'
 items = json.load(open(EVAL_SET))
-v41 = open(f'{REPO}/msrf/prompts/msrf-v4.1.md').read()
+PROMPT_FILE = sys.argv[3] if len(sys.argv) > 3 else f'{REPO}/msrf/prompts/msrf-v4.1.md'
+v41 = open(PROMPT_FILE).read()
 
 done = {}
 if os.path.exists(OUT):
