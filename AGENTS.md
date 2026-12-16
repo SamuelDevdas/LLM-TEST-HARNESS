@@ -33,7 +33,9 @@ python3 msrf/datagen/audit_traces.py msrf/datagen/data/train-v41.jsonl --min-swi
 - SFT v3/v4.1 = base parity (21/24), no token/time win.
 - Corrected GRPO from base (32 st) = 20/24 vs 21/24 (1 loss / 0 gains, p=1.0), +20 % tokens.
 - v4.1 prompt at inference = 19/24 vs 21/24 (p=0.625), 2.2× tokens/time.
+- v5 selective prompt = 19/24 vs 21/24 (p=0.625), 1.35× tokens/time (cheaper, still loses).
 - 16-step 13.3 % GRPO run invalid (chat template skipped).
 
 ## Open next decision
-v5 selective/short prompt (`msrf/prompts/msrf-v5.md`) vs base, val-24 temp 0 thinking off — one variable.
+val-24 base is 87.5 % → only 3 items of headroom. Build a **harder held-out slice** (base ~40–60 %)
+before any more prompt tests; the ceiling, not the prompt, may be hiding the signal.

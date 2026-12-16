@@ -32,6 +32,7 @@
 | GRPO feasibility (16 st × 8 gen × 1024) | RL on hard prompts, **pre chat-template fix** | 17/128 correct | 129,543 | 714 s | **INVALID as quality evidence**: train prompt lacked chat template; withdraw “data too hard” RCA |
 | GRPO corrected (32 st × 8 gen) | base + A_baseline; correctness − char penalty, β=0.02 | **20/24 strict** vs base **21/24**; 1 loss / 0 gains, McNemar p=1.0 | 844 vs 704 | 20.6 vs 14.1 s/item | no gain; +19.8% tokens / +46.1% time; not an MSRF-method test (no MSRF prompt, no SFT init) |
 | v4.1 method prompt, thinking off (val-24) | only change = prompt text (user msg = v4.1 template) | **19/24 strict** vs base **21/24**; 1 win / 3 losses, exact McNemar p=0.625 | **1543** vs 704 | **30.6** vs 14.1 s/item | negative screen: −8.3 pp, 2.2× tokens/time; v4.1 ritual prompt hurts |
+| v5 selective prompt, thinking off (val-24) | only change = prompt text (short selective template + stop rule) | **19/24 strict** vs base **21/24**; 1 win / 3 losses, exact McNemar p=0.625 | **949** vs 704 | **18.7** vs 14.1 s/item | negative screen: −8.3 pp, 1.35× tokens/time; cheaper than v4.1 but still below base |
 | thinking-on val-8 | enable_thinking=True (partial; stopped) | thinkA8 4/6 = **0.667** (wide CI; current run incomplete) | — | ~80 s/item | inconclusive; long reasoning/caps |
 
 ## Stats tooling (added)

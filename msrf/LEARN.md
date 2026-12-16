@@ -14,8 +14,10 @@ If yes: turn that reasoning into weights (distillation + RL) so a small 4B model
 SFT-v4.1 21/24, GRPO 20/24; the v4.1 method prompt at inference scores 19/24 with 2.2× tokens
 and 2.2× time. No demonstrated accuracy or efficiency gain. See `msrf/RCCA-GRPO.md`.
 Do not scale the data flywheel until a clean test actually exposes the MSRF method.
-Next variable: a **selective, short** method prompt (no mandatory stages, stop rule, expand only
-on ambiguity/stuck route) — v5 — tested the same way (val-24, temp 0, thinking off).
+The v5 selective/short prompt also scored **19/24** vs base 21/24 (1 win / 3 losses, p=0.625;
+949 vs 704 tokens, 18.7 vs 14.1 s/item) — cheaper than v4.1 but still below base.
+**Ceiling caveat:** base already gets 21/24 (87.5%) on val-24, only 3 items of headroom; a
+harder held-out slice is needed before concluding anything about prompts.
 
 | # | Decision made | Choice | Why |
 |---|---|---|---|
@@ -337,7 +339,10 @@ Files: `visual_tasks.json`, `eval_visual.py` (generate base/sft responses), `vis
   thinking efficiency, measure generated tokens and preserve correctness as a constraint.
 - The v4.1 method prompt as a system/user message (thinking off, temp 0) scored 19/24 vs base
   21/24 (McNemar p=0.625; 1 win, 3 losses) at 1,543 vs 704 tokens and 30.6 vs 14.1 s per item.
-  The mandatory FRAME/ROUTE/REOPEN ritual is a net negative; next prompt must be selective.
+  The mandatory FRAME/ROUTE/REOPEN ritual is a net negative.
+- The v5 selective prompt also scored 19/24 vs base 21/24 (same p, 1 win / 3 losses) at 949
+  tokens / 18.7 s — cheaper than v4.1, still worse than base. Both prompt variants lose.
+  val-24 base = 87.5%, so only 3 items of headroom — need a harder held-out slice to test prompts.
 
 ## Small jargon, decoded
 
