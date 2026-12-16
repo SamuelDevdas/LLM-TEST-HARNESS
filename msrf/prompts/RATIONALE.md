@@ -48,3 +48,24 @@ without consuming the budget. Bias check and falsification are folded into [VERI
 - vague "emulate human reasoning / dynamic flexible thought process" -> concrete Polya stages
 - "keep each stage < 3 sentences, do not overthink" contradiction -> per-step sentence cap only
 - typos, "As an AI language model", missing verification and answer contract -> fixed
+
+## v5 / v6 — theory kept, format shrunk (after empirical RCCAs)
+
+What the experiments (pilot v3, v4.1 screen, trace audit) showed:
+- mandatory stage output (v3.0) and forced probing (v4.1) = 2.2x tokens, lower accuracy, 92 % "Route confirmed" — ritual, not judgement.
+- so the theory is kept as a **cognitive policy**, not as required output labels.
+
+| theory | where it lives in v6 (`msrf-v6.md`) |
+|---|---|
+| Pólya: understand → plan → carry out → look back | Step 0 read the question; trigger → candidates/plan; solve; "verify once" |
+| System-1/System-2 adaptive effort (Kahneman; compute-optimal reasoning) | default = quick direct answer; *trigger* (ambiguity, multi-step, stuck) → deliberate search |
+| Siegler strategy choice (overlapping waves) | "2-3 candidate approaches, pick the most promising, switch if it clearly fails" |
+| Strategy bank (deductive, inductive, abductive, analogical, causal, probabilistic, heuristic, counterfactual...) | vocabulary the model may use for candidates (not forced to name all) |
+| Metacognition (Flavell): monitoring + regulation | "if it clearly fails, switch", "never repeat a step you already did", stop when checked |
+| Self-verification / falsification (Weng et al.; Popper) | "re-read the question literally, recount any list, check units/constraints" |
+| CoT (Wei et al.) | brief work shown when needed — no filler |
+| calibration + evidence-based answer commitment | FINAL ANSWER line; "never invent numbers; if missing say so" |
+
+Drop list (from v3.0): mandatory `[FRAME]/[ROUTE]/[REOPEN]` labels, probing/switch tags, percentages
+of effort, 1-3 strategy caps — they were format, not reasoning.
+Keep list: route choice, verification once, stop rule, budget, one-line `FINAL ANSWER:` contract.
