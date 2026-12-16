@@ -25,6 +25,7 @@ python3 msrf/datagen/audit_traces.py msrf/datagen/data/train-v41.jsonl --min-swi
 10. **No scaling (data flywheel / long RL) before a clean aligned test shows a gain.** Also: don't parse rewards from truncated stdout — use the JSON dumps.
 
 ## Environment (MacBook Pro M4 Max, 128 GB)
+- **Use the 128 GB RAM.** Don't starve the GPU with one serial stream: raise `per_device_train_batch_size`, `num_generations` (e.g. 8→16–32), `max_seq_length`, run several model replicas/vLLM-style parallel sampling, or `batch_generate` for eval/calibration sweeps. Benchmark a small fixed workload first (throughput, not a guess), then scale. One GPU job at a time.
 - Metal blocked in bash → MLX train/eval only via the **process tool**, `HF_HOME=/tmp/pi/hf-cache HF_HUB_CACHE=/tmp/pi/hf-cache/hub`. One GPU job at a time; poll and report step/loss/reward/ETA.
 - oMLX `http://127.0.0.1:8000`; bearer = `~/.omlx/settings.json` auth.api_key; admin POST `/admin/api/models/<id>/unload|load`; Qwen3.5-4B `enable_thinking:false`.
 - Work dir `/tmp/pi/msrf-build/`; repo data `msrf/datagen/data/{train-v41,grader-v41}.jsonl`, `msrf/rl/rl-pool-band.jsonl`.
