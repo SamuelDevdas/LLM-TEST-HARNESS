@@ -47,11 +47,12 @@ python3 msrf/datagen/audit_traces.py msrf/datagen/data/train-v41.jsonl --min-swi
 - v4.1 prompt at inference = 19/24 vs 21/24 (p=0.625), 2.2× tokens/time.
 - v5 selective prompt on val-24 = 19/24 vs 21/24 (p=0.625) — but val-24 is at ceiling (base 87.5 %).
 - **On val-hard40 (n=40, base 62.5 %): v5 = 31/40 (77.5 %) vs base 25/40 (62.5 %), 7 wins / 1 loss, p=0.070 — first positive signal.**
+- GRPO #2 (base + v5 prompt, 16 st × 8 gen, token len-pen): hard40 32/40 vs stock-v5 31/40 (+1, p=1.0), diverse55 39/55 vs 41/55 (−2, p=.625) → **no gain from RL at this scale**.
 - val-diverse55 (n=55, base 70.9 %): v5 41/55 vs 39/55, p=0.791 — **not confirmed**; pooled n=95: 72 vs 64, 15 wins/7 losses, p=0.134.
 - 16-step 13.3 % GRPO run invalid (chat template skipped).
 
-## Open next decision (in flight)
-GRPO #2 (the fair test): from base, `MSRF_TMPL=msrf/prompts/msrf-v5.md`, reward = correctness +
-**token** length penalty (`MSRF_LEN_PEN=0.05`), `MSRF_BETA=0.02`, `MSRF_NUM_GEN=16`, 32 steps,
-fresh calibrated pool (`rl-pool-calib-fresh.jsonl`, K=2 capped-excluded) → eval val-hard40 +
-val-diverse55 with the v5 prompt (paired vs base-v5), pre-registered: ≥ +5 pp or p<0.05 else revert.
+## Open next decision
+Screen **v6.1 prompt** (`msrf/prompts/msrf-v6.1.md`: trigger toolkit + budget + verify) vs v5 on
+val-hard40 + val-diverse55; if ≥, recalibrate with the v6.1 template and generate v6.1 teacher
+traces for SFT. GRPO at this scale (16×8, 11 prompts) gave no gain — scaling RL needs more data
+and `num_iterations`/`prefix_grouper`/`zero_variance_exclude` knobs from Unsloth.
