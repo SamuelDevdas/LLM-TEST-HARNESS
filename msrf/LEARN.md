@@ -11,6 +11,50 @@ If yes: turn that reasoning into weights (distillation + RL) so a small 4B model
 See `msrf/HYPOTHESIS-STATUS.md` (where the hypothesis stands) + `msrf/RCCA-FAILURES.md`
 (wrong-answer taxonomy: 17.5% cap/termination, wins concentrated in bbh_misc).
 
+## How GRPO works (30 seconds, no jargon)
+
+```
+   prompt ──▶ K answers (same model, T=0.8) ──▶ grade each: right=1, wrong=0
+                                              │
+                                              ▼
+                         compare each to the group average
+                         (advantage = what beats the average)
+                                              │
+                                              ▼
+                    nudge the model toward the better answers (LoRA)
+```
+
+1. **Try several answers to the same question.** K=8 or 16, sampled at temperature 0.8 so they differ.
+2. **Grade each with code** (the same verifier as the test — no human, no LLM judge). Reward = 1 if
+   right, 0 if wrong; optional small penalty per 1k tokens so shorter answers are preferred.
+3. **Find what was better than average** — the *advantage*: `(reward − group mean) / spread`.
+   If all 8 are right, or all 8 wrong, there is no spread → advantage 0 → **no learning**.
+   That is why we calibrate prompts to a 30–70 % pass band and why the calibration model
+   **must be the policy itself** (Qwen3.5-4B, same template).
+4. **Take one small gradient step** that makes the better answers more likely and the worse answers
+   less likely. `beta` (KL) is a brake that keeps the model close to its starting point.
+5. Repeat 32 steps → **evaluate on unseen questions**: does the score actually go up? If not, revert.
+
+## Our method — the whole loop in one picture
+
+```
+  question ──▶ [ prompt: A_baseline | v5 ] ──▶ Qwen3.5-4B ──▶ answer ──▶ verifier (code) ──▶ score
+                    │                                                     │
+                    │            same chat template, thinking OFF  ◀──────┘  (contract check)
+                    ▼
+            teacher traces (DeepSeek) ──▶ audit (switch rate!) ──▶ SFT ──▶ GRPO ──▶ sealed eval
+```
+
+- **Step 1 — prompt:** does a short selective prompt help? Screens: val-24 → val-hard40 → val-diverse55.
+- **Step 2 — traces:** teacher writes worked reasoning; audit that it shows choices, not ritual;
+  filter with the verifier.
+- **Step 3 — SFT:** show the traces to the 4B (LoRA) — does the reasoning move into the weights?
+- **Step 4 — GRPO:** let the model solve prompts itself, reward correct answers, penalise length.
+- **Step 5 — eval:** same contract, unseen items; report accuracy + tokens + time + capped; claim
+  only if paired McNemar p<0.05 on ≥120 fresh items (Wilson CI always).
+- **Every run:** gates first (lint, preflight, contract, trace audit, unit tests) → then GPU →
+  then regrade raw outputs (`stats.py`) → then an HTML **review sheet** (`make_review.py`).
+
 ## Review pad (fast review + decisions)
 
 **Now:** the v5 selective prompt is the only variant with any positive signal — **pooled over
