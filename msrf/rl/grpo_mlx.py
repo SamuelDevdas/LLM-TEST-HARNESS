@@ -85,11 +85,11 @@ def reward_fn(prompts, completions, completion_ids=None, expected=None,
                        'zero_variance': variance == 0.0, 'rewards': [round(x, 4) for x in out]})
     with open(OUT + '.rewards.json', 'w') as f:
         json.dump(STEP_STATS, f, indent=1)
-    if len(STEP_STATS) == 1:
+    if len(STEP_STATS) <= 6:
         cap_ratio = sum(trunc) / max(1, n)
         limit = float(os.environ.get('MSRF_ABORT_CAP', '0.3'))
         if cap_ratio > limit:
-            raise SystemExit(f'ABORT step1: {cap_ratio:.0%} of rollouts capped at {MAX_COMP} tokens (limit {limit:.0%}) — raise cap or fix prompt/data')
+            raise SystemExit(f'ABORT step {len(STEP_STATS)}: {cap_ratio:.0%} of rollouts capped at {MAX_COMP} tokens (limit {limit:.0%}) — raise cap or fix prompt/data')
     return out
 
 
