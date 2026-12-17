@@ -494,3 +494,11 @@ Files: `visual_tasks.json`, `eval_visual.py` (generate base/sft responses), `vis
 - **RCCA / Five Whys** — root-cause analysis: keep asking why until a process flaw (not a person) is found; every layer gets a preventive gate.
 - **deficiency register** — `msrf/DEFICIENCIES.md`, IDs D01–D22 with evidence, status (open/partial/fixed) and fix so nothing is forgotten.
 - **review sheet** — HTML per eval (`make_review.py`) with expected answer, both answers, pass/fail chips, trace diff, tokens/time, charts and filters (wins/losses/both wrong).
+
+## Matched A/B log (batched runner, temp 0, thinking off, cap 3072)
+
+- **v6.1 vs A_baseline on val-diverse55**: raw 38/55 vs 38/55; cap-safe regrade **38/55 vs 38/55**
+  (baseline capped 5, v6.1 capped 9), 6 wins / 6 losses, exact McNemar **p=1.000**; v6.1 mean 1412
+  tokens vs baseline 1059. **No gain, more tokens.** The v6.1 row's raw cached 0.7091 (39/55) dropped to
+  38/55 on regrade — a capped-without-final answer; always regrade.
+  Sheet: `msrf/reports/diverse55-baseline-v6.1.html`.
