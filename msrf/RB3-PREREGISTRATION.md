@@ -3,13 +3,13 @@
 Status: draft to freeze before any sealed evaluation. Written after RB1/RB2/Phase 2
 (Review Bench v1 is development evidence only and is **not** reused as sealed data).
 
-**Dev pilot (2026-12-22):** the 8 dev families (24 rows, one per domain, small predicate
-functions) scored **24/24 exact plain** on ThinkingCap in 21.7 s (`rb3-dev-smoke-20261222`).
-That is a ceiling: trivial single-function predicates are too easy. Before freezing the
-sealed set, families must be hardened to multi-step/multi-function candidates with state,
-ordering and edge semantics so that plain accuracy has headroom (target roughly 50–80 %
-on dev; a sealed set at ceiling cannot detect an 8 pp effect). The dev pilot validates
-the executable-oracle pipeline only.
+**Dev pilot (2026-12-22):** the 8 trivial predicate families scored **24/24 exact plain**
+on ThinkingCap in 21.7 s (`rb3-dev-smoke-20261222`) — at ceiling, unusable for effect
+detection. **Hardened pilot:** 8 multi-step families (state/order/rollback/cache/cycle
+semantics, `families_hard.py`) scored **14/24 exact (58.3%)**, 24/24 verdicts, 130/144
+probe bits, 4 verdict-trace contradictions, complete, 22.5 s (`rb3-hard-smoke-20261222`).
+Headroom target (50–80% on dev) is met; misses spread across 7 of 8 families. Sealed
+families must have comparable hardness; no sealed data has been generated yet.
 
 ## Question
 

@@ -47,9 +47,12 @@ GUIDE_COMPONENTS = {
 }
 
 
-def run_variant(code, fn_name, probes, timeout=5):
-    """Execute authored candidate code on probes in a subprocess; return bool list."""
-    payload = {"code": code, "fn": fn_name, "probes": probes}
+def run_variant(code, fn_name, probes, single_arg=False, timeout=5):
+    """Execute authored candidate code on probes in a subprocess; return bool list.
+    single_arg=True: each probe is passed as one argument f(probe);
+    otherwise each probe is an argument list f(*probe)."""
+    payload = {"code": code, "fn": fn_name, "probes": probes,
+               "single_arg": single_arg}
     harness = (
         "import json,sys\n"
         "d=json.load(sys.stdin)\n"
@@ -58,7 +61,7 @@ def run_variant(code, fn_name, probes, timeout=5):
         "f=ns[d['fn']]\n"
         "out=[]\n"
         "for p in d['probes']:\n"
-        "    r=f(*p) if isinstance(p,list) else f(p)\n"
+        "    r=f(p) if d['single_arg'] else f(*p)\n"
         "    out.append(1 if r else 0)\n"
         "print(json.dumps(out))\n")
     cp = subprocess.run([sys.executable, "-I", "-c", harness],
@@ -75,7 +78,8 @@ def run_variant(code, fn_name, probes, timeout=5):
 def family_key(family):
     codes = []
     for v in family["variants"]:
-        bits = run_variant(v["code"], v["fn"], family["probes"])
+        bits = run_variant(v["code"], v["fn"], family["probes"],
+                           family.get("single_arg", False))
         codes.append("".join(str(b) for b in bits))
     if len(set(codes)) != 3:
         raise ValueError(f"family {family['id']} traces not distinguishable: {codes}")
@@ -100,7 +104,8 @@ def validate_families(families):
         if len(fam["probes"]) != 6:
             raise ValueError(f"{fam['id']}: need 6 probes")
         for v in fam["variants"]:
-            run_variant(v["code"], v["fn"], fam["probes"])
+            run_variant(v["code"], v["fn"], fam["probes"],
+                        fam.get("single_arg", False))
         family_key(fam)
 
 

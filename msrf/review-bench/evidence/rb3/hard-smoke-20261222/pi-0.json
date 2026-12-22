@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 0,
+  "arm": "plain",
+  "sha256": "48cd8089162faa2cbf8bb2ba6d1f63c976838a7def624b66a693d5ee0e0fff96",
+  "seconds": 22.51,
+  "exit": 0,
+  "text": "C755 FAIL 101110 | acks>=2 | [[1,1,2]] | threshold\nC607 FAIL 110111 | no prefix | [[1,1,3],[1,2,1],[1,3,3]] | missing prefix\nC288 PASS 100110 | control | none | none\nC454 FAIL 001110 | del bypasses txn | [[[\"set\",\"a\",1],[\"begin\"],[\"del\",\"a\"],[\"commit\"]],\"a\",1] | txn deletes\nC566 FAIL 001101 | no txn | [[[\"set\",\"a\",1],[\"begin\"],[\"set\",\"a\",2],[\"rollback\"]],\"a\",1] | no buffering\nC547 PASS 011111 | control | none | none\nC160 FAIL 111011 | no watermark | [[6,1],[3,1]] | lateness unmodeled\nC111 PASS 100111 | control | none | none\nC959 FAIL 101111 | t<=10 | [[1,1],[10,1]] | off-by-one\nC423 FAIL 110111 | no ascending check | [[\"acq\",1,3],[\"acq\",1,2]] | ordering\nC513 FAIL 011111 | release any holder | [[\"acq\",1,2],[\"rel\",2,2]] | ownership\nC797 PASS 000111 | control | none | none\nC670 PASS 100101 | control | none | none\nC897 FAIL 001010 | blocks redundancy | [[\"api\",\"core\"],[\"core\",\"db\"],[\"api\",\"db\"]] | over-strict\nC649 FAIL 111011 | no cycle check | [[\"core\",\"db\"]]... [[\"api\",\"core\"],[\"core\",\"api\"]] | cycles\nC853 FAIL 101101 | no fsync | [[\"stage\",\"b1\",\"v1\"],[\"rename\",\"a\",\"b1\"]],\"a\",\"v1\" | durability\nC729 FAIL 111101 | ignores manifest | [[\"stage\",\"b2\",\"v2\"],[\"fsync\",\"b2\"],[\"rename\",\"a\",\"b1\"]],\"a\",\"v2\" | mapping\nC343 PASS 100101 | control | none | none\nC928 PASS 001100 | control | none | none\nC653 FAIL 101100 | no rate limit | 3rd POST | limiting\nC227 FAIL 000100 | body on GET | [[\"GET\",\"/a\",false,true]] | method check\nC491 FAIL 111111 | no key check | z.k overlay | partial writes\nC874 PASS 011100 | control | none | none\nC440 FAIL 111111 | creates intermediates | [[\"a.x.z\",3]] | phantom paths"
+}
