@@ -41,6 +41,15 @@
 | thinking-on val-8 | enable_thinking=True (partial; stopped) | thinkA8 4/6 = **0.667** (wide CI; current run incomplete) | — | ~80 s/item | inconclusive; long reasoning/caps |
 | **v6.1 vs A_baseline, matched batch** (val-diverse55) | prompt only; same runner/model/sampler/cap 3072, batch 8, temp 0, thinking off | raw 38/55 vs 38/55; cap-safe **38/55 vs 38/55** (capped 5 vs 9); 6 wins / 6 losses, exact McNemar **p=1.000** | 1412 vs 1059 mean tokens | batched ~9.4 s/item | **no gain**; regrade 39→38 (1 cap-without-final flipped); sheet `msrf/reports/diverse55-baseline-v6.1.html` |
 
+## Review Bench follow-up
+
+[One local pair](REVIEW-BENCH.md) motivates these Gate 9 tasks. Treat v1 as development evidence only.
+
+- [ ] **RB1. Check repeatability.** In SD-PersonalToolbox run `make review-bench PROVIDER=omlx MODEL=ThinkingCap-Qwen4-35B-A3B-MLX-4bit ROUNDS=4`. Compare paired plain and guided rounds 0–3, keeping the earlier smoke pair separate. Report each round's exact reviews, missed defects, false alarms, contradictions and elapsed time. Compare Swift and NemoChonk separately under the same protocol.
+- [ ] **RB2. Check explanations and reward quality.** Blind the reviewer identity and guide condition. For each error and a sample of passes, require the cited input to demonstrate the stated violation. Use C569 and C835 as regression cases for conflicting verdicts and incorrect explanations. Keep that assessment separate from executable accuracy.
+- [ ] **RB3. Test generalization.** Before tuning, reserve fresh independent cases split by defect mechanism, including multi-file changes and recovery after interruption. Use development data to plan power and headroom for at least 120 sealed items. Freeze the guide, a single primary model and one matched contrast. Record model, runner, template, sampler, cap, grader, tokens and finish status. Use the MSRF gates and review sheet. Require at least +8 percentage points in exact reviews and paired p < .05 with no increase in false clearances.
+- [ ] **RB4. Test transfer only after confirmation.** Train on disjoint, verified examples. Compare the unguided fine-tuned model with the unguided base on fresh cases. Consider RL only after that comparison, using a separate training pool and the audited verifier. Stop if extra credit can be earned by guessing labels or contradicting the evidence.
+
 ## Stats tooling (added)
 - `msrf/eval/stats.py`: requires canonical dataset, regrades raw outputs, rejects incompatible run manifests, and counts capped outputs without explicit final/boxed answer as no-answer. Cached `correct` is never trusted. Legacy serial outputs need `--allow-legacy --max-tokens 3072` and are exploratory only.
   Claim rule: report p, CI, cap count, and runner; small n is screening only.

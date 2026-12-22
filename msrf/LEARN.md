@@ -404,6 +404,10 @@ and compares it to `expected` — `D` == `D` → pass.
   (~50 % drop), then a flat 0.45–0.55 band
 - sparkline from the log: `▅█▄▆▆▇▂▂▁▁ ▁▁` (each block = one optimizer step)
 
+## Local code review research
+
+[Review Bench v1](REVIEW-BENCH.md) recorded 11/15 exact reviews plain and 15/15 guided on one ThinkingCap Qwen4 35B pair. Only one verdict changed. [RB1–RB4](EXPERIMENTS.md#review-bench-follow-up) cover repetition, explanation quality, fresh cases and conditional transfer into weights.
+
 ## Real-work eval (`eval/realwork/`) — 10 concrete developer tasks
 
 Puzzle benchmarks saturated (A 94.8 % vs E 95.8 %); real work gives range + intuitive interpretation

@@ -49,6 +49,7 @@ Review this register at every gate.
 | D34 | SFT-v4.1 parity was overgeneralised to the method | wrong trace style + ceiling set; v5 traces never distilled | Do not infer v5-SFT result from v4.1; test only after prompt confirmation | OPEN |
 | D35 | GRPO-v5d is too small to establish RL efficacy | 11 unique prompts, 16 steps × 8; 84/128 rollout correctness, 14 capped, no reward trend | Call it feasibility; scale only after clean prompt/holdout result and with >100 trainer-calibrated prompts | OPEN |
 | D36 | Research citations were treated as evidence of prompt efficacy | Pólya/CoT/metacognition motivate components but do not guarantee prompting works | Literature is rationale, not proof; empirical tests decide | FIXED (interpretation corrected) |
+| D37 | Review accuracy can reward the wrong explanation | [C835](REVIEW-BENCH.md#what-changed) scored exactly despite reversing the Boolean rule | [RB2](EXPERIMENTS.md#review-bench-follow-up) checks the claimed violation against a concrete input before using the verifier for training | OPEN |
 
 ## Standing systemic controls
 
