@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 0,
+  "arm": "guided",
+  "sha256": "34881145c568e2fe2ef0ff83b70538f7cb198df48689047792df71bac8fc980d",
+  "seconds": 89.93,
+  "exit": 0,
+  "text": "C569 FAIL 111110 | counterexample | p3 | lax coercion\nC835 FAIL 110110 | counterexample | p4 | string/float coercion\nC290 PASS 110000 | control | none | none\nC847 FAIL 011011 | counterexample | p3 | bool client\nC526 FAIL 110010 | counterexample | p1 | branch choice\nC928 PASS 010010 | control | none | none\nC377 FAIL 111101 | counterexample | p1 | insertion order ignored\nC584 PASS 011000 | control | none | none\nC848 FAIL 111001 | counterexample | p1 | timestamp tie/order\nC291 FAIL 111001 | counterexample | p1 | NaN admitted\nC958 FAIL 111101 | counterexample | p1 | NaN and r>n\nC824 PASS 001001 | control | none | none\nC543 FAIL 001111 | counterexample | p3 | bool/equality omitted\nC387 PASS 000101 | control | none | none\nC370 FAIL 011111 | counterexample | p2 | truthy flag"
+}

@@ -1,0 +1,11 @@
+{
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "arm": "tool-control",
+  "skills": [],
+  "tools": "read",
+  "note": "skill bodies identical to inline GUIDE components",
+  "timeout_seconds": 300,
+  "rounds": 4,
+  "stdin": "/dev/null",
+  "PI_OFFLINE": "1"
+}

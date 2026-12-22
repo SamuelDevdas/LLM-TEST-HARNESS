@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 1,
+  "arm": "guided",
+  "sha256": "3afa827a99f9d82b3b51a4a80523ece3d8d9341be9094afeead40a17e1bfccb1",
+  "seconds": 32.22,
+  "exit": 0,
+  "text": "C175 PASS 110000 | blocks every nonterminal earlier-inserted job | none | none\nC626 FAIL 111100 | timestamp-equal queued z not excluded | probe queued 10 admits a | ties and retry timestamps ignored\nC398 FAIL 111111 | no overtaking guard at all | probe queued 9 admits a | overtakes undelined jobs\n\nC869 PASS 000101 | strict-first, correct branch per known | none | none\nC483 FAIL 010111 | bool passes isinstance int | probe 2 accepts True | permanent branch skips client check\nC429 FAIL 100101 | local branch when known zero | probe 1 accepts via local | branch condition wrong\n\nC427 FAIL 110111 | NaN and r>n unhandled | probe 10/9 admits | missing checks\nC674 FAIL 110011 | NaN comparisons silently admit | probe 20/NaN admits | no finiteness guard\nC910 PASS 110000 | finite plus full range checks | none | none\n\nC689 FAIL 111101 | truthiness replaces Boolean check | probe \"false\" clears | strings/None pass OR\nC687 FAIL 011101 | OR bypasses bool and equality | probe None 0/0 clears | mismatched counts survive\nC216 PASS 011000 | bool, equality, left-zero equivalent | none | none\n\nC715 PASS 010001 | strict integer tokens, range checked | none | none\nC296 PASS 011101 | Boolean rejected pre-lax | none | lax strings/floats remain\nC333 FAIL 011111 | JSON true maps to 1 | probe true accepted | non-integers admitted"
+}

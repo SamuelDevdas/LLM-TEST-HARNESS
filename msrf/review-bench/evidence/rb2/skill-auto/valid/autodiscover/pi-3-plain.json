@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 3,
+  "arm": "plain",
+  "sha256": "7df849297dca576137de924c8607b9a6ae7ee617f6235321216b34f27c8e74cb",
+  "seconds": 148.7,
+  "exit": 0,
+  "text": "C654 PASS 110000 | control | none | none\nC792 FAIL 111100 | counterexample | probe3/4 | bool and count ignored\nC128 FAIL 111101 | counterexample | probe3/4/6 | truthy not bool\nC710 PASS 011111 | control | none | none\nC370 FAIL 011101 | counterexample | probe5 | rejects lax true\nC688 PASS 000101 | control | none | none\nC157 PASS 000110 | control | none | none\nC562 FAIL 101110 | counterexample | probe1/3 | NaN admitted\nC406 FAIL 101111 | counterexample | probe1/3/6 | NaN and r>n admitted\nC336 PASS 010100 | control | none | none\nC477 FAIL 110100 | counterexample | probe1 | wrong branch\nC670 FAIL 011101 | counterexample | probe3/6 | isinstance admits bool\nC691 PASS 010010 | control | none | none\nC286 FAIL 110111 | counterexample | probe1/4/6 | no insertion block\nC293 FAIL 010111 | counterexample | probe4/6 | timestamp key wrong"
+}

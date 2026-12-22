@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 3,
+  "arm": "guided",
+  "sha256": "d0884a32c3cde4fec6b4390a5cbafef3fa785e2d22ca9d9d6857392a5695de9d",
+  "seconds": 84.76,
+  "exit": 0,
+  "text": "C654 PASS 110000 | control | none | none\nC792 FAIL 111100 | counterexample | p3,p4 | bool ignored\nC128 FAIL 111101 | counterexample | p3,p4,p6 | truthy\nC710 FAIL 011111 | counterexample | p2,p3,p5 | lax\nC370 FAIL 011101 | counterexample | p2,p3 | lax\nC688 PASS 000101 | control | none | none\nC157 PASS 000110 | control | none | none\nC562 FAIL 101110 | counterexample | p1,p3 | NaN\nC406 FAIL 101111 | counterexample | p1,p3,p6 | NaN/r\nC336 PASS 010100 | control | none | none\nC477 FAIL 110100 | counterexample | p1 | branch\nC670 FAIL 010101 | counterexample | p6 | bool\nC691 PASS 010010 | control | none | none\nC286 FAIL 111111 | counterexample | p1,p3,p4,p6 | overtake\nC293 FAIL 010111 | counterexample | p4,p6 | equal/retry"
+}

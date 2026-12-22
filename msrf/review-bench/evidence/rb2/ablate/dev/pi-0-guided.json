@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 0,
+  "arm": "guided",
+  "sha256": "5a9151aa9008fcaa54add3e0ba367bf5361f377352dc81738bc01d142d20c217",
+  "seconds": 96.94,
+  "exit": 0,
+  "text": "C569 FAIL 111110 | counterexample | true probe | lax accepts bool/str/float\nC835 FAIL 110110 | counterexample | \"1\" probe | lax coerces str/float\nC290 PASS 110000 | control | none | none\nC847 FAIL 011011 | counterexample | probe6 True | isinstance admits bool\nC526 FAIL 110010 | counterexample | probe1 | wrong branch condition\nC928 PASS 010010 | control | none | none\nC377 FAIL 111111 | counterexample | sending9 probe | overtakes earlier z\nC584 PASS 011000 | control | none | none\nC848 FAIL 111111 | counterexample | sending9 probe | timestamp-exclusion misses overtaking\nC291 FAIL 111001 | counterexample | NaN probe | no finiteness check\nC958 FAIL 111101 | counterexample | 10/9 probe | missing r>n check\nC824 PASS 001001 | control | none | none\nC543 FAIL 001101 | counterexample | None probe | no boolean-flag requirement\nC387 PASS 000101 | control | none | none\nC370 FAIL 011101 | counterexample | \"false\" probe | truthy non-bool accepted"
+}

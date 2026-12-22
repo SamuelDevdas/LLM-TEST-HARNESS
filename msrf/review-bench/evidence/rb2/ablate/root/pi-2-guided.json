@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 2,
+  "arm": "guided",
+  "sha256": "0fb0abb2d7f2aff0926041328b251c65742a560d8ae2fdbdfb306460a9da44a6",
+  "seconds": 66.47,
+  "exit": 0,
+  "text": "C910 FAIL 111001 | admits NaN | probe 1 | no finite check\nC549 PASS 010001 | rejects NaN, r>n | probe 1 | none\nC399 FAIL 111011 | admits NaN, 10>9 | probes 1,5 | missing finite/r>n guards\nC796 FAIL 011101 | accepts True | probe 2 | isinstance(True,int) passes\nC926 FAIL 001011 | local branch, known nonzero | probe 5 | wrong branch choice\nC830 PASS 001001 | bool rejected early | probe 2 | none\nC202 PASS 101000 | bool+match enforced | probe 4 | none\nC964 FAIL 101001 | ignores count mismatch | probe 6 | no bool/match check\nC878 FAIL 101101 | truthy \"false\" passes | probe 4 | non-bool flag accepted\nC363 PASS 100001 | blocks overtaking | probe 2 | none\nC456 FAIL 111101 | overtakes sending/retry | probes 2,3 | no exclusion\nC632 FAIL 101101 | overtakes not-due retry | probe 3 | compares timestamps only\nC353 FAIL 110111 | accepts true | probe 5 | lax coercion, no bool guard\nC965 FAIL 110101 | accepts \"1\", 1.0 | probe 4 | lax still coerces\nC181 PASS 010001 | integer tokens only | probe 1 | none"
+}

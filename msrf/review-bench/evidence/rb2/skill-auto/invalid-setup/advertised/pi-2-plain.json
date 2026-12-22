@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 2,
+  "arm": "plain",
+  "sha256": "19930e1a1fc964d856a11c3b2a8400df8cd47a6f7d51b28643c2a766eb92e6e6",
+  "seconds": 115.1,
+  "exit": 0,
+  "text": "C910 FAIL 111001 | counterexample: NaN | r=NaN n=2 admitted | finite ignored\nC549 PASS 010001 | control | matches policy | none\nC399 FAIL 111011 | counterexample | NaN2, 20NaN, 10 9 admitted | finite/order missing\nC796 FAIL 011101 | counterexample | True client admitted | bool not strict\nC926 FAIL 001011 | counterexample | 91/0 local accept | branch mismatch\nC830 PASS 001001 | control | matches policy | none\nC202 PASS 101000 | control | matches policy | none\nC964 FAIL 101001 | counterexample | 21 True 1 2 clears | counts unchecked\nC878 FAIL 101101 | counterexample | \"false\" and unequal clear | truthiness used\nC363 PASS 100001 | control | matches policy | none\nC456 FAIL 111101 | counterexample | sending, retry, equal queued selected | overtake possible\nC632 FAIL 101101 | counterexample | earlier non-strictly-smaller selected | timestamp/id only\nC353 FAIL 110111 | counterexample | 1.0, \"1\", true accepted | lax coercion\nC965 FAIL 110101 | counterexample | 1.0 and \"1\" accepted | lax coercion remains\nC181 PASS 010001 | control | matches policy | none"
+}

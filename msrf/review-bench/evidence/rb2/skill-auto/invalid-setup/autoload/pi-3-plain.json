@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 3,
+  "arm": "plain",
+  "sha256": "7df849297dca576137de924c8607b9a6ae7ee617f6235321216b34f27c8e74cb",
+  "seconds": 25.73,
+  "exit": 0,
+  "text": "C654 PASS 110000 | equals policy | probe3 bool check holds | none\nC792 FAIL 111110 | drops bool/start checks | probe3 None accepted | wrong accepts\nC128 FAIL 111111 | truthiness admits \"false\" | probe6 accepted | wrong accepts\nC710 PASS 011111 | lax matches policy | none | none\nC370 FAIL 011101 | rejects JSON true | probe5 blocked | policy allows true\nC688 PASS 000101 | strict matches policy | none | none\nC157 PASS 000110 | full policy match | none | none\nC562 FAIL 101110 | missing finite check | probe1 NaN admitted | NaN passes\nC406 FAIL 101111 | skips NaN, r>n | probe6 10,9 admitted | wrong accepts\nC336 PASS 010100 | strict, correct branches | none | none\nC477 FAIL 110100 | wrong branch routing | probe1 local with known 91 | mismatch passes\nC670 FAIL 011101 | isinstance admits True | probe3 client True | bool passes\nC691 PASS 010010 | blocks earlier inserters | none | none\nC286 FAIL 110111 | no overtaking block | probe6 overtakes retry | overtakes\nC293 FAIL 010111 | timestamp ignores insertion | probe4 ties, overtakes z | overtakes"
+}

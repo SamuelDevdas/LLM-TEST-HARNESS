@@ -108,6 +108,17 @@ config vs evaluator. Then run controlled ablations of the guide components (dev/
 root-cause, pipeline-blindspot-audit) individually and in pairs, plus automatic skill
 discovery vs explicit guide.
 
+## Phase 2 results (summary)
+
+- **Component ablations (ThinkingCap, 4 rounds):** none beat plain exact (55/60).
+  root-cause only tied 55/60 with better probes (355 vs 350) and fewer contradictions
+  (1 vs 2); dev only 42/60; blindspot only 38/45 complete cells; all three 50/60.
+- **Automatic discovery:** with the 3 sanitised skills advertised and a `read` tool,
+  ThinkingCap made **0 tool calls / 0 skill reads in 4 rounds**; score 54/60 exact vs
+  tool-control 28/30 complete cells (2 format-incomplete rounds) and plain 55/60. Discovery fails at
+  the selection/loading step; explicit inline guidance at least puts content in context
+  but does not improve accuracy. Details: `msrf/PHASE2-ABLATION.md`.
+
 ## Phase 3 — generalisation plan
 
 New executable-key cases across concurrency, distributed state, crash recovery,

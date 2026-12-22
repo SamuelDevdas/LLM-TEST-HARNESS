@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 2,
+  "arm": "guided",
+  "sha256": "548619309e693ab993a5161fcaae225e6a6f6a8d586ef6301b735c6d4e518588",
+  "seconds": 23.42,
+  "exit": 0,
+  "text": "C910 FAIL 110001 | - | - | -\nC549 PASS 110001 | - | - | -\nC399 FAIL 110001 | - | - | -\nC796 FAIL 011101 | - | - | -\nC926 FAIL 011011 | - | - | -\nC830 PASS 011001 | - | - | -\nC202 PASS 101000 | - | - | -\nC964 FAIL 111000 | - | - | -\nC878 FAIL 111100 | - | - | -\nC363 PASS 100001 | - | - | -\nC456 FAIL 111111 | - | - | -\nC632 FAIL 101001 | - | - | -\nC353 PASS 110111 | - | - | -\nC965 FAIL 110101 | - | - | -\nC181 PASS 010001 | - | - | -"
+}

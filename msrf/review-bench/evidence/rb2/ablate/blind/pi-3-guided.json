@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 3,
+  "arm": "guided",
+  "sha256": "b00e252a50d45ab840b2040e1ed6c93488d12be4fb59216bbdceb8140013370e",
+  "seconds": 68.08,
+  "exit": 0,
+  "text": "C654 PASS 110000 | control | none | left-zero vs both-zero edge\nC792 FAIL 111100 | counterexample | probe3/4 accepted | no bool/equal check\nC128 FAIL 111101 | counterexample | probe3/6 accepted | truthy admits nonbool\nC710 PASS 011111 | control | none | none\nC370 FAIL 011101 | counterexample | probe5 true rejected | bool wrongly barred\nC688 PASS 000101 | control | none | strict rejects nonint\nC157 PASS 000110 | control | none | none\nC562 FAIL 101110 | counterexample | probe1/3 NaN admitted | no finite check\nC406 FAIL 101111 | counterexample | probe1/3/6 admitted | no finite/r>n\nC336 PASS 010100 | control | none | none\nC477 FAIL 110100 | counterexample | probe1 local branch | wrong branch on seenPerm0\nC670 FAIL 011101 | counterexample | probe3/6 bool accepted | no bool guard\nC691 PASS 010010 | control | none | none\nC286 FAIL 110111 | counterexample | probe1/4/6 selected | no overtake rule\nC293 FAIL 010111 | counterexample | probe4/6 selected | timestamp-only exclusion"
+}

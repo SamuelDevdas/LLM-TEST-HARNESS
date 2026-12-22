@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 0,
+  "arm": "plain",
+  "sha256": "e2a9476fed3ca3d156010e3adff80300e321cdad681de16873af59c15f9673d4",
+  "seconds": 39.96,
+  "exit": 0,
+  "text": "C847 FAIL 011011 | p6 | True==1 | bool\nC526 FAIL 110010 | p1 | 91,0 | branch\nC928 PASS 010010 | - | - | -\nC377 FAIL 111101 | p1 | retry25 | skip\nC584 PASS 011000 | - | - | -\nC848 FAIL 111001 | p6 | tie | skip\nC291 FAIL 111001 | p1 | NaN | admit\nC958 FAIL 111101 | p4 | 10,9 | admit\nC824 PASS 001001 | - | - | -\nC543 PASS 000101 | - | - | -\nC387 PASS 000101 | - | - | -\nC370 FAIL 011101 | p3 | None | clear"
+}

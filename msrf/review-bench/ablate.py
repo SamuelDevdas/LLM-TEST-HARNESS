@@ -148,9 +148,10 @@ def selftest():
 
 def run_ablation(args):
     """Run one guide-component arm over rounds 0..R-1 on the frozen cases."""
+    import time
+    import tempfile
     from run_with_metrics import bearer, diff, snapshot
     import bench
-    from collect import record
 
     os.umask(0o077)
     n24 = Path.home() / ".nvm/versions/node/v24.15.0/bin"
@@ -185,12 +186,24 @@ def run_ablation(args):
             _m.update(before=before, after=after, delta=diff(before, after))
             return code, reply
 
-        status = record(out, "pi", provider + "/" + model, rnd, "guided", invoke)
+        # Reserve the receipt before dispatch; send OUR custom-guided packet.
         dest = out / f"pi-{rnd}-guided.json"
-        receipt = json.loads(dest.read_text())
-        # build_packet takes the custom guide; verify the sha matches our packet
-        receipt["sha256"] = digest(text)
-        dest.write_text(json.dumps(receipt, indent=2) + "\n")
+        with dest.open("x") as fh:
+            info = dict(client="pi", model=provider + "/" + model, round=rnd,
+                        arm="guided", sha256=digest(text))
+            t0 = time.monotonic()
+            status = 1
+            reply = ""
+            with tempfile.TemporaryDirectory(prefix="review-") as folder:
+                try:
+                    status, reply = invoke(text, Path(folder))
+                except Exception:
+                    status, reply = 70, ""
+            info.update(seconds=round(time.monotonic() - t0, 2), exit=status,
+                        text=reply)
+            json.dump(info, fh, indent=2)
+            fh.write("\n")
+        receipt = info
         res = evaluate_packet(receipt, text, layout)
         records.append((receipt, res))
         side = {"round": rnd, "components": comps, "seconds": receipt["seconds"],
@@ -224,6 +237,6 @@ if __name__ == "__main__":
         ap.add_argument("--timeout", type=int, default=300)
         ap.add_argument("--allow-incomplete", action="store_true")
         ap.add_argument("--output", type=Path, required=True)
-        raise SystemExit(run_ablation(ap.parse_args()))
+        raise SystemExit(run_ablation(ap.parse_args(sys.argv[2:])))
     else:
         print(__doc__)

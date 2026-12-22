@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 3,
+  "arm": "plain",
+  "sha256": "7df849297dca576137de924c8607b9a6ae7ee617f6235321216b34f27c8e74cb",
+  "seconds": 18.42,
+  "exit": 0,
+  "text": "C654 FAIL 1 1 0 0 1 0 | missing start>20 | probe5 start20 | bool/equality fine\nC792 FAIL 1 1 1 1 1 0 | no bool, no equality | probes 3,4 | start ignored\nC128 FAIL 1 1 1 1 1 1 | truthy \"false\" | probe6 | start ignored\nC710 PASS 0 1 1 1 1 1 | lax per policy | none | whole floats\nC370 FAIL 0 1 1 1 0 1 | rejects true | probe5 | lax maps true\u21921\nC688 PASS 0 0 0 1 0 1 | integer tokens only | none | mode reading assumed\nC157 PASS 0 0 0 1 1 0 | covers NaN, r>n | none | none\nC562 FAIL 1 0 1 1 1 0 | skips nonfinite | probes 1,3 | none\nC406 FAIL 0 0 1 1 1 1 | skips NaN, r>n | probes 3,6 | none\nC336 PASS 0 1 0 1 0 0 | known-zero local branch | none | none\nC477 FAIL 1 1 0 1 0 0 | both-nonzero branch rule | probe1 | none\nC670 FAIL 0 1 1 1 0 1 | isinstance lets True pass | probes 3,6 | none"
+}

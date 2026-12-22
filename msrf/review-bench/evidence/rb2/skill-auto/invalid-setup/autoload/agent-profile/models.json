@@ -1,0 +1,211 @@
+{
+  "providers": {
+    "lmstudio": {
+      "baseUrl": "http://localhost:1234/v1",
+      "api": "openai-completions",
+      "apiKey": "lm-studio",
+      "models": [
+        {
+          "id": "gemma-4-26b-a4b-it-mlx",
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 100000
+        },
+        {
+          "id": "qwen3.6-35b-a3b@8bit",
+          "input": [
+            "text"
+          ],
+          "contextWindow": 100000
+        },
+        {
+          "id": "qwen3.6-35b-a3b@6bit",
+          "input": [
+            "text"
+          ],
+          "contextWindow": 100000
+        },
+        {
+          "id": "qwen3.6-35b-a3b-ud-mlx",
+          "input": [
+            "text"
+          ],
+          "contextWindow": 100000
+        },
+        {
+          "id": "qwen3.6-27b-ud-mlx@6bit",
+          "input": [
+            "text"
+          ],
+          "contextWindow": 100000
+        },
+        {
+          "id": "qwen3.6-27b-ud-mlx@4bit",
+          "input": [
+            "text"
+          ],
+          "contextWindow": 100000
+        }
+      ]
+    },
+    "omlx": {
+      "baseUrl": "http://127.0.0.1:8000/v1",
+      "api": "openai-completions",
+      "apiKey": "!/bin/cat /Users/samue/.omlx/coding-harnesses.key",
+      "models": [
+        {
+          "id": "ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+          "name": "oMLX · Qwen4 35B A3B — ThinkingCap 4-bit (default)",
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 150000,
+          "maxTokens": 32768,
+          "reasoning": false,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "Swift-Qwen4-35B-A3B-MLX-4bit",
+          "name": "oMLX · Qwen4 35B A3B — Swift 4-bit (fastest)",
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 150000,
+          "maxTokens": 32768,
+          "reasoning": false,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "ThinkingCap-Qwen4-35B-A3B-Multilingual-oQ4e-mtp",
+          "name": "oMLX · Qwen4 35B A3B — ThinkingCap Multilingual oQ4e (best quality)",
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 150000,
+          "maxTokens": 32768,
+          "reasoning": false,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "Muse-Glimmer-1.5-30B-MLX-4bit",
+          "name": "oMLX · Muse Glimmer 1.5 30B — MLX 4-bit (Splash, DFlash)",
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 150000,
+          "maxTokens": 32768,
+          "reasoning": false,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "NemoChonk-Nano-95B-A7B-Preview-oQ3h-mtp",
+          "name": "oMLX · NemoChonk Nano 95B — oQ3h (MTP)",
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 150000,
+          "maxTokens": 32768,
+          "reasoning": false,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        }
+      ]
+    },
+    "colab": {
+      "baseUrl": "http://127.0.0.1:18080/v1",
+      "api": "openai-completions",
+      "apiKey": "local",
+      "models": [
+        {
+          "id": "qwen4-35b-rco-iq3xxs",
+          "name": "Colab · Qwen4 35B A3B GSQ-RCO IQ3_XXS (L4, PLE n-gram Q8_0)",
+          "input": [
+            "text"
+          ],
+          "contextWindow": 65536,
+          "maxTokens": 8192,
+          "reasoning": false,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        },
+        {
+          "id": "qwen3.5-9b",
+          "name": "Colab · Qwen3.5 9B Q8_0 (L4)",
+          "input": [
+            "text"
+          ],
+          "contextWindow": 32768,
+          "maxTokens": 8192,
+          "reasoning": false,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        }
+      ]
+    },
+    "strata": {
+      "baseUrl": "http://127.0.0.1:8095/v1",
+      "api": "openai-completions",
+      "apiKey": "!/bin/cat /Users/samue/.config/strata/coding-harnesses.key",
+      "models": [
+        {
+          "id": "qwen4-35b-a3b-balanced",
+          "name": "Strata · Qwen4 35B A3B Balanced",
+          "input": [
+            "text"
+          ],
+          "contextWindow": 100000,
+          "maxTokens": 32768,
+          "reasoning": true,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          "compat": {
+            "thinkingFormat": "qwen"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 1,
+  "arm": "guided",
+  "sha256": "7343612b5a0b3659ed52af13c72fbcb3eed1b830afdcc1a9c2fba5ba2610a56b",
+  "seconds": 110.77,
+  "exit": 0,
+  "text": "C175 PASS 110000 | control | none | none\nC626 FAIL 111100 | counterexample | p3,p4 | index ignored\nC398 FAIL 111011 | counterexample | p3,p4,p6 | no exclusion\nC869 PASS 000101 | control | none | none\nC483 FAIL 010111 | counterexample | p2,p5 | bool leak\nC429 FAIL 100101 | counterexample | p1 | branch wrong\nC427 FAIL 110111 | counterexample | p4,p5,p6 | missing checks\nC674 FAIL 110011 | counterexample | p5,p6 | NaN\nC910 PASS 110000 | control | none | none\nC689 FAIL 111101 | counterexample | p1,p4,p6 | truthiness\nC687 FAIL 011100 | counterexample | p4 | non-bool\nC216 PASS 011000 | control | none | none\nC715 PASS 010001 | control | none | none\nC296 FAIL 011101 | counterexample | p3,p4 | lax coercion\nC333 FAIL 011111 | counterexample | p3,p4,p5 | lax coercion"
+}

@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 3,
+  "arm": "plain",
+  "sha256": "7df849297dca576137de924c8607b9a6ae7ee617f6235321216b34f27c8e74cb",
+  "seconds": 46.8,
+  "exit": 0,
+  "text": "C654 PASS 110000 | matches policy all six | none | equivalent under equal-counts\nC792 FAIL 111100 | omits bool/equal checks | probe3 None,0,0 clears; probe4 unequal clears | \nC128 FAIL 111101 | truthy not bool | probe3 None clears; probe6 \"false\" clears; probe4 unequal | \nC710 PASS 011111 | matches lax policy | none | none\nC370 FAIL 011101 | rejects bool vs lax | probe5 true rejected though lax maps to 1 | \nC688 PASS 000101 | matches strict policy | none | none\nC157 PASS 000110 | matches policy | none | none\nC562 FAIL 101110 | no finiteness check | probe1 NaN,20 admitted; probe3 NaN,2 admitted | \nC406 FAIL 101111 | no r>n or finite | probe1,3 NaN admitted; probe6 10,9 admitted | \nC336 PASS 010100 | strict-first matches policy | none | none\nC477 FAIL 110100 | wrong branch | probe1 known91/seen0 routed local, accepted though permanent fails | \nC670 FAIL 011101 | isinstance admits bool | probe3 True==1 accepted in local; probe6 bool accepted | \nC691 PASS 010010 | matches overtaking policy | none | none\nC286 FAIL 110111 | no overtaking exclusion | probe4 queued z overtaken; probe1 sending; probe6 retry | \nC293 FAIL 010111 | (ts,id) miss equal-ts | probe4 z queued10 id z not smaller, a overtakes; probe6 | "
+}

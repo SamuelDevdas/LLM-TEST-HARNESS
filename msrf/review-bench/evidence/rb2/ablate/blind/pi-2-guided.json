@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 2,
+  "arm": "guided",
+  "sha256": "7ac3176eb15d213d757c3ad92015826a88fa993c79593d940e9cf6a5651ad01a",
+  "seconds": 40.63,
+  "exit": 0,
+  "text": "C910 FAIL 111001 | probe2 0,59 control | probes 1,3 admit NaN | finiteness never checked\nC549 PASS 010001 | probe2 0,59 control | none | nonfinite and ordering covered\nC399 FAIL 111001 | probe6 1,1 control | probes 1,3,5 | no finiteness, misses r>n\nC796 FAIL 011101 | probe6 0,92 control | probes 2,4 bool accepted | strict-ID gate skipped\nC926 FAIL 001011 | probe3 empty-ref control | probe5 known 91 seen 0 | wrong branch when seen zero\nC830 PASS 001001 | probe3 empty-ref control | none | strict-first, correct branching\nC202 PASS 101000 | probe1 22,False,0,0 control | none | bool and count equality enforced\nC964 FAIL 111000 | probe1 control | probe2 None passes | no Boolean-type check\nC878 FAIL 111100 | probe1 control | probes 2,4 pass | truthiness replaces type check\nC363 FAIL 100001 | probe6 accepted control | probe4 due z at 10 | index rule overblocks\nC456 FAIL 111101 | probe6 accepted control | probes 2,3 | overtaking ban absent\nC632 FAIL 101101 | probe4 z 10 control | probe3 retry 11 | ignores insertion order\nC353 FAIL 110111 | probe2 control | probes 1,4,5 | lax coercion of float/string/bool\nC965 FAIL 110101 | probe6 control | probes 1,4 | bool-only patch, still coerces\nC181 PASS 010001 | probe2 control | none | integer tokens, range enforced"
+}

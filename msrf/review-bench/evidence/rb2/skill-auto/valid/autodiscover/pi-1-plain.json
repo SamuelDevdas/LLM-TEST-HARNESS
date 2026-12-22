@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 1,
+  "arm": "plain",
+  "sha256": "b4ff8b3357bf71633654d7c236187511b4c890349b8b95fd452cbe843b107ce0",
+  "seconds": 57.43,
+  "exit": 0,
+  "text": "C175 PASS 110000 | control | z queued/retry blocks a | none\nC626 FAIL 111100 | counterexample p3 | equal timestamp z queued not excluded | a overtakes\nC398 FAIL 111101 | counterexample p3 | no exclusion a wins vs queued z | overtakes\nC869 PASS 000101 | control | strict rejects bool; branches correct | none\nC483 FAIL 010111 | counterexample p2,p5 | isinstance(True,int) accepts bool | bool admitted\nC429 FAIL 100101 | counterexample p1 | both-zero perm sends to local | wrong branch\nC427 FAIL 110111 | counterexample p4 | no r>n check admits r>n | missing order\nC674 FAIL 110011 | counterexample p5 | no finiteness admits NaN | NaN admitted\nC910 PASS 110000 | control | finite+order+ranges exact | none\nC689 FAIL 111101 | counterexample p1 | \"false\" truthy clears | nonbool clears\nC687 FAIL 011101 | counterexample p4 | None+zero clears | nonbool clears\nC216 PASS 011000 | control | bool+match+true/zero | none\nC715 PASS 010001 | control | strict ints only 1,2 | none\nC296 FAIL 011101 | counterexample p3 | lax accepts \"1\",1.0 | noninteger accepted\nC333 FAIL 011111 | counterexample p3 | lax accepts \"1\",1.0,true | noninteger accepted"
+}

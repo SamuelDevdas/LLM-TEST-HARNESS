@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 2,
+  "arm": "plain",
+  "sha256": "19930e1a1fc964d856a11c3b2a8400df8cd47a6f7d51b28643c2a766eb92e6e6",
+  "seconds": 45.75,
+  "exit": 0,
+  "text": "C910 FAIL 110101 | admits NaN readings | probes 1,3 admit NaN | missing finiteness/r>n checks\nC549 PASS 010001 | matches policy all probes | none | none\nC399 FAIL 111011 | admits NaN and r>n | probes 1,3,5 violate | no finiteness/order check\nC796 FAIL 011101 | bool client accepted | probes 2,4 admit True | no bool exclusion\nC926 FAIL 001011 | misroutes probe 5 | probe 5 admits mismatch | both-nonzero branch rule wrong\nC830 PASS 001001 | strict-first blocks bool | none | none\nC202 PASS 101000 | exact policy logic | none | none\nC964 FAIL 111001 | drops bool/equality checks | probes 2,6 admit | None flag, unequal counts\nC878 FAIL 111101 | truthiness admits None/string | probes 2,4,6 admit | no bool or equality check\nC363 FAIL 100001 | blocks eligible due job | probe 4 rejects | over-excludes earlier queued\nC456 FAIL 111101 | overtakes sending/unretried | probes 2,3 admit | no overtaking guard\nC632 FAIL 101101 | misses unretried retry | probe 3 admits | timestamp compare ignores insertion\nC353 PASS 110111 | lax semantics per policy | none | none\nC965 FAIL 110101 | rejects policy-allowed true | probe 5 rejects | bool pre-check overbroad\nC181 PASS 010001 | strict tokens, range checked | none | none"
+}

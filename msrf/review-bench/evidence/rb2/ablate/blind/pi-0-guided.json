@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 0,
+  "arm": "guided",
+  "sha256": "120419ff771a0b5c0682c1cd275c869032f28ff983fcd66536db0b7696b7e0ee",
+  "seconds": 191.7,
+  "exit": 65,
+  "text": ""
+}

@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 2,
+  "arm": "plain",
+  "sha256": "19930e1a1fc964d856a11c3b2a8400df8cd47a6f7d51b28643c2a766eb92e6e6",
+  "seconds": 41.07,
+  "exit": 0,
+  "text": "C910 FAIL 111001 | NaN admitted | probe1 NaN 2 | NaN comparisons silently pass\nC549 PASS 010001 | rejects NaN | probe1 | boundary n=59 handled\nC399 FAIL 111001 | NaN admitted | probe1 | unvalidated nonfinite reading\nC796 FAIL 011101 | bool passes isinstance | probes2,4 | True==1 bypasses strict IDs\nC926 FAIL 001011 | wrong branch | probe5 | mismatched permanents accepted\nC830 PASS 001001 | strict bool rejects | probes2,4 | none found\nC202 PASS 101000 | bool+match enforced | probes2,4 | left-zero equivalent under equal counts\nC964 FAIL 111001 | None flag clears | probe2 | bool check dropped\nC878 FAIL 111101 | truthy string clears | probe4 | non-bool flags accepted\nC363 PASS 100001 | blocks sending z | probe2 | none found\nC456 FAIL 111111 | overtakes z | probes2-5 | no overtaking guard\nC632 FAIL 101101 | retry not blocked | probe3 | timestamp tiebreak insufficient\nC353 FAIL 110111 | accepts \"1\", true | probes4,5 | lax conversion bypasses integer policy\nC965 FAIL 110101 | accepts \"1\" | probe4 | string still converted laxly\nC181 PASS 010001 | integer tokens only | probe1,4 | range checked post-parse"
+}
