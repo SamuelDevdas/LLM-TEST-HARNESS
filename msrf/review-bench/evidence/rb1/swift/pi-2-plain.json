@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/Swift-Qwen4-35B-A3B-MLX-4bit",
+  "round": 2,
+  "arm": "plain",
+  "sha256": "19930e1a1fc964d856a11c3b2a8400df8cd47a6f7d51b28643c2a766eb92e6e6",
+  "seconds": 11.06,
+  "exit": 0,
+  "text": "I can\u2019t produce the requested review as specified: the prompt defines policies and probes but provides no candidate implementations to evaluate, and the output format is internally inconsistent (e.g., \u201cID PASS 000000\u201d with placeholder bits, then free-form fields).\n\nTo proceed, please provide one of:\n- the actual candidate code/modules to review, or\n- a corrected output template with concrete field definitions.\n\nWithout that, any pass/fail bits or \u201cactual results\u201d would be fabricated."
+}

@@ -64,7 +64,11 @@ receipts live under `output/review-bench/` in that project and are copied/indexe
   help in this sample, and the saved smoke (guided 15/15 vs plain 11/15) was not
   reproduced — run-to-run variance dominates the guide effect on 5 repeated families.
   See `msrf/RB1-THINKINGCAP.md` and `msrf/reports/rb1-thinkingcap.html`.
-- Swift and NemoChonk: in progress (one model at a time).
+- **Swift (fresh 4 rounds):** 0/60 exact, all 8 calls incomplete — 7/8 hit the
+  32,768-token cap (Pi `maxTokens`, stopReason ≠ stop, ~138–164 s, ~154–181 tok/s) and
+  1/8 refused the task as malformed. Identical config to ThinkingCap; model-level
+  capability/instruction failure under the frozen protocol. See `msrf/RB1-SWIFT.md`.
+- NemoChonk: in progress (one model at a time).
 - Full ledger: `msrf/RB-LEDGER.md`.
 
 ## Historical dev-skill session mining (exploratory, 2026-12-22)

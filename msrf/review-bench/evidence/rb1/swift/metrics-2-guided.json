@@ -1,0 +1,56 @@
+{
+  "round": 2,
+  "arm": "guided",
+  "model": "omlx/Swift-Qwen4-35B-A3B-MLX-4bit",
+  "seconds": 137.85,
+  "exit": 65,
+  "receipt": "pi-2-guided.json",
+  "before": {
+    "t": 1797950470.19488,
+    "stats": {
+      "total_tokens_served": 2618822,
+      "total_cached_tokens": 2028146,
+      "total_prompt_tokens": 2312722,
+      "total_completion_tokens": 306100,
+      "total_requests": 80,
+      "avg_prefill_tps": 680.3,
+      "avg_generation_tps": 169.9
+    },
+    "health": {
+      "default_model": "ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+      "loaded_count": 1,
+      "current_model_memory": 27625682349,
+      "final_ceiling": 115942854280,
+      "pid": 76517
+    }
+  },
+  "after": {
+    "t": 1797950608.03665,
+    "stats": {
+      "total_tokens_served": 2653251,
+      "total_cached_tokens": 2028658,
+      "total_prompt_tokens": 2314383,
+      "total_completion_tokens": 338868,
+      "total_requests": 81,
+      "avg_prefill_tps": 681.9,
+      "avg_generation_tps": 174.8
+    },
+    "health": {
+      "default_model": "ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+      "loaded_count": 1,
+      "current_model_memory": 27625682349,
+      "final_ceiling": 115942854280,
+      "pid": 76517
+    }
+  },
+  "delta": {
+    "total_tokens_served": 34429,
+    "total_cached_tokens": 512,
+    "total_prompt_tokens": 1661,
+    "total_completion_tokens": 32768,
+    "total_requests": 1,
+    "avg_prefill_tps": 1.6000000000000227,
+    "avg_generation_tps": 4.900000000000006
+  },
+  "invoked_at": 1797950608.03666
+}

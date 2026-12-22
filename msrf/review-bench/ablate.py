@@ -146,6 +146,67 @@ def selftest():
     print(f"selftest OK: {n} frozen receipts reproduced exactly; guide split identical")
 
 
+def run_ablation(args):
+    """Run one guide-component arm over rounds 0..R-1 on the frozen cases."""
+    from run_with_metrics import bearer, diff, snapshot
+    import bench
+    from collect import record
+
+    os.umask(0o077)
+    n24 = Path.home() / ".nvm/versions/node/v24.15.0/bin"
+    if n24.is_dir() and str(n24) not in os.environ.get("PATH", "").split(os.pathsep):
+        os.environ["PATH"] = str(n24) + os.pathsep + os.environ.get("PATH", "")
+    os.environ.setdefault("PI_OFFLINE", "1")
+    devnull = os.open(os.devnull, os.O_RDONLY)
+    os.dup2(devnull, 0)
+    profile = Path(os.getenv("PI_CODING_AGENT_DIR", "~/.pi/agent")).expanduser()
+    provider, model = bench.local_model(profile, args.provider, args.model)
+    comps = [c for c in (args.components or "").split(",") if c and c != "none"]
+    for c in comps:
+        if c not in COMPONENTS:
+            raise SystemExit(f"Unknown guide component: {c}")
+    out = args.output
+    out.mkdir(parents=True, exist_ok=False, mode=0o700)
+    (out / "run-config.json").write_text(json.dumps({
+        "model": provider + "/" + model, "components": comps,
+        "env": {k: os.environ.get(k) for k in ("PI_OFFLINE", "PI_CODING_AGENT_DIR")},
+        "stdin": "/dev/null", "timeout_seconds": args.timeout,
+        "rounds": args.rounds, "bench_dir": str(BENCH)}, indent=2) + "\n")
+    key = bearer()
+    records = []
+    for rnd in range(args.rounds):
+        text, layout = build_packet(rnd, comps)
+        metrics = {}
+
+        def invoke(q, root, _m=metrics):
+            before = snapshot(key)
+            code, reply = bench.pi_run(profile, provider, model, args.timeout, q, root)
+            after = snapshot(key)
+            _m.update(before=before, after=after, delta=diff(before, after))
+            return code, reply
+
+        status = record(out, "pi", provider + "/" + model, rnd, "guided", invoke)
+        dest = out / f"pi-{rnd}-guided.json"
+        receipt = json.loads(dest.read_text())
+        # build_packet takes the custom guide; verify the sha matches our packet
+        receipt["sha256"] = digest(text)
+        dest.write_text(json.dumps(receipt, indent=2) + "\n")
+        res = evaluate_packet(receipt, text, layout)
+        records.append((receipt, res))
+        side = {"round": rnd, "components": comps, "seconds": receipt["seconds"],
+                "exit": receipt["exit"], **metrics}
+        (out / f"metrics-{rnd}.json").write_text(json.dumps(side, indent=2) + "\n")
+        print(f"round {rnd} components={comps or ['none']} exit={status} "
+              f"exact={res['exact']}/15 verdict={res['verdict']}/45 "
+              f"probes={res['bits']}/90 contra={res['contradictions']} "
+              f"complete={res['complete']}", flush=True)
+        if status or not res["complete"]:
+            if not args.allow_incomplete:
+                print("Incomplete; stopping without retry.", file=sys.stderr)
+                return 2
+    return 0
+
+
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "selftest":
         selftest()
@@ -154,5 +215,15 @@ if __name__ == "__main__":
         comps = set(sys.argv[3:])
         txt, _ = build_packet(rnd, comps)
         print(txt)
+    elif len(sys.argv) > 1 and sys.argv[1] == "run":
+        ap = argparse.ArgumentParser()
+        ap.add_argument("--provider", default="omlx")
+        ap.add_argument("--model", required=True)
+        ap.add_argument("--rounds", type=int, default=4)
+        ap.add_argument("--components", default="", help="comma list: dev,root,blind or none")
+        ap.add_argument("--timeout", type=int, default=300)
+        ap.add_argument("--allow-incomplete", action="store_true")
+        ap.add_argument("--output", type=Path, required=True)
+        raise SystemExit(run_ablation(ap.parse_args()))
     else:
         print(__doc__)

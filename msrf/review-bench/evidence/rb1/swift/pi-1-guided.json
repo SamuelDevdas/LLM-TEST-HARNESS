@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/Swift-Qwen4-35B-A3B-MLX-4bit",
+  "round": 1,
+  "arm": "guided",
+  "sha256": "b6785c81f28563f5a4e1ef10f0b4f4f68c847e3df34514916cc1acb83a483ffa",
+  "seconds": 142.87,
+  "exit": 65,
+  "text": ""
+}
