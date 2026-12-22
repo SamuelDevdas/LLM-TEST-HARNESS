@@ -3,6 +3,14 @@
 Status: draft to freeze before any sealed evaluation. Written after RB1/RB2/Phase 2
 (Review Bench v1 is development evidence only and is **not** reused as sealed data).
 
+**Dev pilot (2026-12-22):** the 8 dev families (24 rows, one per domain, small predicate
+functions) scored **24/24 exact plain** on ThinkingCap in 21.7 s (`rb3-dev-smoke-20261222`).
+That is a ceiling: trivial single-function predicates are too easy. Before freezing the
+sealed set, families must be hardened to multi-step/multi-function candidates with state,
+ordering and edge semantics so that plain accuracy has headroom (target roughly 50–80 %
+on dev; a sealed set at ceiling cannot detect an 8 pp effect). The dev pilot validates
+the executable-oracle pipeline only.
+
 ## Question
 
 Does the best-supported skill guidance improve local-model review accuracy on fresh,

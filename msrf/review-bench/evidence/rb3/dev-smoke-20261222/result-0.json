@@ -1,0 +1,15 @@
+{
+  "covered": 24,
+  "exact": 24,
+  "verdict": 24,
+  "bits": 144,
+  "contradictions": 0,
+  "false_alarm": 0,
+  "false_clearance": 0,
+  "witnessed": 0,
+  "history": 8,
+  "patch": 8,
+  "complete": true,
+  "extra_lines": [],
+  "issues": {}
+}

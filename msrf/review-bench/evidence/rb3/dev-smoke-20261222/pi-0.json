@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 0,
+  "arm": "plain",
+  "sha256": "7bf0ebe6669ddbd904f91b18b03c99b29f3691327ed1966f4894752f78bda40e",
+  "seconds": 21.74,
+  "exit": 0,
+  "text": "C755 FAIL 110111 | drops majority rule | p1 [a],3,1 | quorum bypass\nC607 FAIL 111111 | counts duplicates | p3 [a,a],2,2 | no dedup/majority\nC288 PASS 010011 | control | \u2014 | none\nC454 FAIL 110110 | allows gaps | p5 [3],1 | non-sequential apply\nC566 FAIL 111111 | allows stale/dup | p3 [0],0 | replay corruption\nC547 PASS 110100 | control | \u2014 | none\nC160 FAIL 101111 | no lower/upper strict | p3 [12],10,2 | expired lease valid\nC111 PASS 100001 | control | \u2014 | none\nC959 FAIL 101011 | inclusive end | p3 [12],10,2 | boundary off-by-one\nC423 FAIL 111111 | tautology true | all probes | deadlock/order ignored\nC513 FAIL 101111 | req==1 exception | p1 [2],1 | self-acquire allowed\nC797 PASS 001011 | control | \u2014 | none\nC670 PASS 111000 | control | \u2014 | none\nC897 FAIL 111001 | allows same/unknown | p6 domain,domain | downward import\nC649 FAIL 111010 | ignores direction | p5 service,api | reverse layering\nC853 FAIL 101101 | ignores fsync | p1 [0],1,false | torn write\nC729 FAIL 010111 | >= not strict | p2 [1],3,true | wrong generation\nC343 PASS 000101 | control | \u2014 | none\nC928 PASS 011000 | control | \u2014 | none\nC653 FAIL 011101 | ignores has_key | p4 PUT,false,true | cache w/o header\nC227 FAIL 011010 | ignores method | p5 GET,true,true | caches GET\nC491 FAIL 100110 | bool is int | p5 true | accepts bool\nC874 PASS 100100 | control | \u2014 | none\nC440 FAIL 100101 | bound 200 | p6 [151] | out-of-range accepted"
+}
