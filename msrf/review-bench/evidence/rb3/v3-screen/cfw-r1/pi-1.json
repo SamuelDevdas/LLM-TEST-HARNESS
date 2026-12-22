@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 1,
+  "arm": "guided",
+  "sha256": "f41a0d8aaccbedcb3fd115f9b30208d0a1e974049df765ea92a4cc215ff3872a",
+  "seconds": 22.44,
+  "exit": 0,
+  "text": "C255 FAIL 111011 | probe3: returns True without fsync | fsync-only check | unlink/rename paths unchecked\nC341 PASS 110010 | control | - | none\nC583 FAIL 111011 | probe3: no fsync yet True | omit fsync | staleness undetected\nC337 PASS 100100 | control | - | none\nC840 FAIL 000100 | probe1: GET without body rejected | GET false body | POST/PUT body rule\nC187 FAIL 100110 | probe5: third POST accepted | three POSTs | rate limit missing\nC573 FAIL 011111 | probe5: t=10 accepted | boundary time 10 | inclusive bound\nC638 PASS 011101 | control | - | none\nC383 PASS 011101 | control | - | ignores watermark\nC275 FAIL 101101 | probe6: duplicate reverse edge added | api->core then core->api | no cycle detection\nC393 FAIL 101000 | probe4: acyclic api->db blocked | diamond edges | over-strict reach(a,b)\nC564 PASS 101100 | control | - | none\nC146 FAIL 011110 | probe3: broken prefix committed | middle acks=1 | prefix ignored\nC808 PASS 010110 | control | - | none\nC478 FAIL 110111 | probe1: acks=2 committed | acks threshold | off-by-one\nC866 FAIL 110111 | probe2: descending acq accepted | 3 then 2 | order rule missing\nC595 PASS 100011 | control | - | none\nC506 FAIL 101010 | probe3: wrong thread releases | rel by non-holder | holder identity\nC751 FAIL 001010 | probe1: uncommitted del applied | begin/del/commit | txn ignored\nC544 PASS 111100 | control | - | none\nC482 FAIL 001100 | probe1: txn del hits state | del inside txn | del bypass\nC247 FAIL 111111 | probe2: invalid overlay applied | scalar intermediate | no validation\nC826 PASS 101010 | control | - | none\nC882 FAIL 111111 | probe2: creates path under scalar | b.q | partial mutation"
+}

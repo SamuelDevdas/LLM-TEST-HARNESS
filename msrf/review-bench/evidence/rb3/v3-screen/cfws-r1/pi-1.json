@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 1,
+  "arm": "guided",
+  "sha256": "46eabeefc065cb8de3b3e99622a63081f7aa917d7f3c7d19434bb826d702fc81",
+  "seconds": 61.99,
+  "exit": 0,
+  "text": "C255 FAIL 111111 | p3 act1\u2260pol0 | p3 | ignores fsync/manifest/unlink\nC341 PASS 110010 | control | none | same\nC583 FAIL 111010 | p3 act1\u2260pol0 | p3 | missing fsync check\nC337 PASS 100100 | control | none | same\nC840 FAIL 000100 | p1 act0\u2260pol1 | p1 | requires body on GET\nC187 FAIL 100110 | p5 act1\u2260pol0 | p5 | no POST rate limit\nC573 FAIL 011111 | p5 act1\u2260pol0 | p5 | inclusive upper bound\nC638 PASS 011110 | control | none | same\nC383 FAIL 111101 | p1 act1\u2260pol0 | p1 | ignores watermark lateness\nC275 FAIL 101101 | p6 act1\u2260pol0 | p6 | no cycle check\nC393 FAIL 101000 | p4 act0\u2260pol1 | p4 | rejects redundant edge\nC564 PASS 101100 | control | none | same\nC146 FAIL 011111 | p3 act1\u2260pol0 | p3 | no prefix property\nC808 PASS 010110 | control | none | same\nC478 FAIL 110111 | p1 act1\u2260pol0 | p1 | acks threshold too low\nC866 FAIL 110111 | p2 act1\u2260pol0 | p2 | no ascending-order check\nC595 PASS 100111 | control | none | same\nC506 FAIL 101111 | p3 act1\u2260pol0 | p3 | release checks wrong thread\nC751 FAIL 001010 | p2 act0\u2260pol1 | p2 | ignores transaction buffering\nC544 FAIL 111100 | p1 act1\u2260pol0 | p1 | txn delete not applied\nC482 FAIL 001100 | p2 act0\u2260pol1 | p2 | delete escapes transaction\nC247 FAIL 111111 | p2 act1\u2260pol0 | p2 | creates missing intermediates\nC826 PASS 101010 | control | none | same\nC882 FAIL 111110 | p2 act1\u2260pol0 | p2 | creates missing intermediates"
+}

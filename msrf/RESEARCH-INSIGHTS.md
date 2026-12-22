@@ -22,6 +22,17 @@ ablations/discovery, RB3 dev/sealed executable-oracle results, and MSRF lessons.
   right skills advertised and a read tool). Any real skill use needs explicit
   injection or a forced router; do not count on model-initiated skill loading.
 
+## 1b. First multi-round prompt gain (v3)
+
+Adding the `state` rule (simulate literally in printed probe order, track state, judge
+actual not intent, report FINAL state, re-check boundaries) to consistency+format+witness
+gave **84/96 exact vs plain 73/96 (+11.5 pp)** over 4 paired rounds at normal settings;
+probes 563 vs 539/576, contradictions 5 vs 6, complete 4/4 vs 3/4, per-round
+[18,22,22,22] vs [14,15,22,22]. Safety flag: 3 false clearances (all round 0) vs 0
+plain. Replication on rounds 4–7 pending before any sealed set. This matches the
+sealed-error analysis: the model's weakness is literal state/edge simulation, so a
+simulation-discipline rule — not a knowledge guide — moves accuracy.
+
 ## 2. Error taxonomy (where plain ThinkingCap actually misses)
 
 - **RB3 sealed plain: 112/120 exact; 8/8 misses are wrong probe bits, 0 wrong

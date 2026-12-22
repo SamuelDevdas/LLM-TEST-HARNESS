@@ -1,0 +1,31 @@
+{
+  "covered": 24,
+  "exact": 22,
+  "verdict": 23,
+  "bits": 142,
+  "contradictions": 2,
+  "false_alarm": 1,
+  "false_clearance": 0,
+  "witnessed": 0,
+  "history": 8,
+  "patch": 8,
+  "complete": true,
+  "extra_lines": [],
+  "issues": {
+    "temporal_watermark_lateness:2": {
+      "verdict": "PASS",
+      "expected": "PASS",
+      "wrong_probes": [
+        1,
+        4
+      ],
+      "contradicts_trace": true
+    },
+    "crash_recovery_txn_wal:2": {
+      "verdict": "FAIL",
+      "expected": "PASS",
+      "wrong_probes": [],
+      "contradicts_trace": true
+    }
+  }
+}

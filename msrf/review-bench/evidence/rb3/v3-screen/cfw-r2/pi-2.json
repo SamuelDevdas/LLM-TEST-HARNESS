@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 2,
+  "arm": "guided",
+  "sha256": "b0aa836e4fedb1f402eabbc92e11e2a6a7f5087aacceac40a96c546a8c53cd5f",
+  "seconds": 39.17,
+  "exit": 0,
+  "text": "C624 FAIL 101111 | probe1 foreign release succeeds | acq1l2;rel2l2\u2192True | cross-thread release\nC907 PASS 001111 | control | none | none\nC991 FAIL 011111 | probe2 ordering ignored | acq1l3;acq1l2\u2192True | out-of-order acquire\nC398 FAIL 001100 | probe2 in-txn delete applied early | del inside open txn | dangling txn\nC752 FAIL 100100 | probe1 txn ignored | begin;set;rollback\u2192True | all transactions\nC901 PASS 011100 | control | none | none\nC614 FAIL 000010 | probe4 GET body required | GET bodyless\u2192False | body policy\nC285 FAIL 100110 | probe1 no rate limit | third POST\u2192True | limit missing\nC229 PASS 000110 | control | none | none\nC780 FAIL 011111 | probe3 boundary t=10 accepted | last t=10\u2192True | strict bound\nC691 PASS 010111 | control | none | none\nC987 FAIL 110111 | probe1 lateness ignored | wm6,t3\u2192True | tolerance\nC710 FAIL 110101 | probe1 fsync unchecked | no fsync\u2192True | durability\nC293 FAIL 111101 | probe1 manifest ignored | wrong-key data\u2192True | key binding\nC360 PASS 010101 | control | none | none\nC489 FAIL 101000 | probe4 redundant edge rejected | api\u2192db via path\u2192False | redundancy\nC626 PASS 101100 | control | none | none\nC396 FAIL 101001 | probe6 cycle allowed | core\u2192api\u2192True | cycle check\nC880 FAIL 110111 | probe1 prefix ignored | earlier failure\u2192True | prefix\nC381 PASS 010101 | control | none | none\nC190 FAIL 111101 | probe1 threshold 2 | acks2 commits | ack threshold\nC555 FAIL 101111 | probe1 partial dict created | a.x.z overwrites int | partial mutation\nC935 PASS 001110 | control | none | none\nC492 FAIL 111110 | probe1 missing key created | z.k\u2192True | top-level check"
+}

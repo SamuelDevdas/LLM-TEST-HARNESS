@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 0,
+  "arm": "guided",
+  "sha256": "d663ceeaafe6322efad4c466476f8174532d353f69aac39a6ed25dabf8f76ed1",
+  "seconds": 26.44,
+  "exit": 0,
+  "text": "C755 FAIL 101111 | probe 3 acks=2 commits | require acks>=3 | wrong threshold\nC607 FAIL 110111 | probe 2 ignores prefix | break prefix chain | no prefix check\nC288 PASS 100110 | control | none | none\nC454 FAIL 000110 | probe 3 del applies pre-commit | rollback discards del | txn del leaks\nC566 FAIL 000011 | probe 3 ignores transactions | buffered writes | no txn support\nC547 PASS 001110 | control | none | none\nC160 PASS 101011 | control (lateness untested) | add late event | no watermark check\nC111 PASS 101011 | control | none | none\nC959 FAIL 101111 | probe 4 t=10 accepted | exclusive upper bound | <= vs <\nC423 FAIL 110111 | probe 1 ascending order unchecked | descending acquires | missing order rule\nC513 FAIL 011111 | probe 3 releases other thread's lock | per-thread release | release owner check\nC797 PASS 010111 | control | none | none\nC670 PASS 101010 | control | none | none\nC897 PASS 101010 | control | none | redundant check\nC649 FAIL 111010 | probe 2 cycle core->api added | cycle rejection | no graph check\nC853 PASS 100101 | control (fsync untested) | unfynced case | no fsync check\nC729 FAIL 111101 | probe 2 unrelated durable value | manifest+fsync required | value search\nC343 PASS 100101 | control | none | none\nC928 PASS 001100 | control | none | none\nC653 FAIL 101100 | probe 1 third POST accepted | POST rate cap | no limit\nC227 FAIL 000100 | probe 3 bodyless GET rejected | GET needs no body | over-strict\nC491 FAIL 111111 | probe 1 creates missing top key | invalid overlay skipped | creates paths\nC874 PASS 011100 | control | none | none\nC440 FAIL 011111 | probe 5 creates non-dict intermediate | existing dicts only | mutates scalars"
+}

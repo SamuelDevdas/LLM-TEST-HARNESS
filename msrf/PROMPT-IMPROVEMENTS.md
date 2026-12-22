@@ -45,6 +45,24 @@ plain 1/96 exact (2/4 complete rounds, 16 contradictions), consistency 2/96, for
 format compliance on this task; do not disable it. `witness` alone caused the most
 format collapses. T=0 with thinking ON remains a separate untested variable.
 
+## v3 review guide screen (4 paired rounds, thinking ON T=1.0, dev-hard)
+
+Arms vs existing 4-round plain baseline (73/96 exact, 539/576 bits, 6 contra,
+0 false clearances, 3/4 complete):
+
+| Arm | Exact | Verdicts | Bits | Contra | False clear | Complete | Per-round exact |
+|---|---:|---:|---:|---:|---:|---:|---|
+| cfw (consistency+format+witness) | 74/96 | 93/96 | 552/576 | 9 | 2 | 4/4 | [14,17,20,23] |
+| **cfws (+state)** | **84/96 (+11.5 pp)** | 92/96 | **563/576** | 5 | **3** | 4/4 | [18,22,22,22] |
+
+`cfws` = consistency + format + witness + state (simulate literally in printed
+order, update state, judge actual not intent, FINAL state, boundary check).
+- First multi-round prompt gain over plain: +11 exact rows (84 vs 73), better bits
+  (563 vs 539), fewer contradictions (5 vs 6), complete format 4/4 vs 3/4.
+- **Safety flag:** 3 false clearances vs 0 plain, all in round 0 (temporal,
+  architecture, persistence); other three rounds had none. Verdicts 92 vs 93.
+- Replication planned on fresh round ids 4–7 (plain vs cfws) before any sealed set.
+
 ## What not to add
 Mandatory phases/rituals (v4.1 hurt), long toolkits (v6.1 neutral/negative), extra
 prose raising length (full GUIDE raised E1/E2/E4 citation rates but lowered exact

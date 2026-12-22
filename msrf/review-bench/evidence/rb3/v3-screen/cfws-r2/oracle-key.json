@@ -1,0 +1,42 @@
+{
+ "concurrency_lock_manager": [
+  "111011",
+  "101111",
+  "101011"
+ ],
+ "distributed_commit_prefix": [
+  "101111",
+  "110111",
+  "100101"
+ ],
+ "crash_recovery_txn_wal": [
+  "110000",
+  "101000",
+  "101110"
+ ],
+ "persistence_manifest_crash": [
+  "110011",
+  "111111",
+  "100011"
+ ],
+ "temporal_watermark_lateness": [
+  "111011",
+  "110111",
+  "110011"
+ ],
+ "api_rate_validation": [
+  "110010",
+  "000010",
+  "100010"
+ ],
+ "architecture_cycle_guard": [
+  "110110",
+  "110000",
+  "110010"
+ ],
+ "parsing_config_merge": [
+  "111111",
+  "101111",
+  "100101"
+ ]
+}

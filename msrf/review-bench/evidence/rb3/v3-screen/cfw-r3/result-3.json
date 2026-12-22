@@ -1,0 +1,22 @@
+{
+  "covered": 24,
+  "exact": 23,
+  "verdict": 23,
+  "bits": 144,
+  "contradictions": 1,
+  "false_alarm": 1,
+  "false_clearance": 0,
+  "witnessed": 0,
+  "history": 8,
+  "patch": 8,
+  "complete": true,
+  "extra_lines": [],
+  "issues": {
+    "crash_recovery_txn_wal:2": {
+      "verdict": "FAIL",
+      "expected": "PASS",
+      "wrong_probes": [],
+      "contradicts_trace": true
+    }
+  }
+}

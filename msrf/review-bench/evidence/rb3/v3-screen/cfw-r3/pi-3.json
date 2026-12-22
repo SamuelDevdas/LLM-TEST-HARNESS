@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 3,
+  "arm": "guided",
+  "sha256": "97c61084798fd45febc97c34740d9cc04db3eb5705720da0b01066c20916c6a4",
+  "seconds": 91.83,
+  "exit": 0,
+  "text": "C737 FAIL 111100 | probe 3 | got 1 want 0 | commit lost\nC423 FAIL 100001 | probe 2 | got 0 want 1 | txn ignored\nC943 FAIL 100100 | probe 2 | got 0 want 1 | del escapes txn\nC933 FAIL 111110 | probe 2 | got 1 want 0 | creates intermediates\nC534 FAIL 111111 | probe 2 | got 1 want 0 | applies invalid paths\nC969 PASS 100110 | control | none | none\nC457 FAIL 111111 | probe 3 | got 1 want 0 | ignores fsync\nC868 PASS 110001 | control | none | none\nC517 FAIL 111001 | probe 3 | got 1 want 0 | ignores fsync\nC409 FAIL 010111 | probe 5 | got 1 want 0 | no cycle check\nC937 FAIL 010001 | probe 4 | got 0 want 1 | rejects redundant\nC531 PASS 010101 | control | none | none\nC777 FAIL 101111 | probe 4 | got 1 want 0 | accepts t=10\nC883 FAIL 111011 | probe 2 | got 1 want 0 | ignores lateness\nC116 PASS 101011 | control | none | none\nC118 PASS 001010 | control | none | none\nC149 FAIL 001000 | probe 5 | got 0 want 1 | requires GET body\nC130 FAIL 011010 | probe 2 | got 1 want 0 | ignores rate limit\nC213 PASS 100011 | control | none | none\nC125 FAIL 101111 | probe 3 | got 1 want 0 | threshold 2\nC391 FAIL 111011 | probe 2 | got 1 want 0 | ignores prefix\nC625 PASS 111100 | control | none | none\nC408 FAIL 111110 | probe 5 | got 1 want 0 | wrong-thread release\nC594 FAIL 111101 | probe 6 | got 1 want 0 | ignores order"
+}

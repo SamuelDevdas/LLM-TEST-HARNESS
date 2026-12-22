@@ -1,0 +1,48 @@
+{
+  "covered": 24,
+  "exact": 20,
+  "verdict": 24,
+  "bits": 140,
+  "contradictions": 1,
+  "false_alarm": 0,
+  "false_clearance": 0,
+  "witnessed": 0,
+  "history": 6,
+  "patch": 7,
+  "complete": true,
+  "extra_lines": [],
+  "issues": {
+    "crash_recovery_txn_wal:2": {
+      "verdict": "PASS",
+      "expected": "PASS",
+      "wrong_probes": [
+        4
+      ],
+      "contradicts_trace": true
+    },
+    "persistence_manifest_crash:1": {
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "wrong_probes": [
+        3
+      ],
+      "contradicts_trace": false
+    },
+    "architecture_cycle_guard:0": {
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "wrong_probes": [
+        5
+      ],
+      "contradicts_trace": false
+    },
+    "parsing_config_merge:0": {
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "wrong_probes": [
+        3
+      ],
+      "contradicts_trace": false
+    }
+  }
+}

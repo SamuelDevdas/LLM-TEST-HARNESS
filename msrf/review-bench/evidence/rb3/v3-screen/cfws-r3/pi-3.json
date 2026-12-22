@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 3,
+  "arm": "guided",
+  "sha256": "489b14639498a39d64655aa03d75c6e1dfec5f32fe65864f39fa488591638268",
+  "seconds": 62.88,
+  "exit": 0,
+  "text": "C737 PASS 111100 | control | none | none\nC423 FAIL 100001 | probe2 | txn ignored | del/commit\nC943 FAIL 100100 | probe2 | del bypasses txn | del path\nC933 FAIL 111110 | probe2 | creates intermediates | bounds\nC534 FAIL 111111 | probe2 | no top check | creates keys\nC969 PASS 100110 | control | none | none\nC457 FAIL 111011 | probe3 | ignores manifest/fsync | any data\nC868 PASS 111001 | control | none | none\nC517 FAIL 111001 | probe3 | no fsync check | synced\nC409 FAIL 010111 | probe5 | no cycle guard | cycles\nC937 FAIL 010001 | probe4 | overstrict reach | redundant\nC531 PASS 010101 | control | none | none\nC777 FAIL 101111 | probe4 | <=10 boundary | inclusivity\nC883 FAIL 111011 | probe2 | no lateness | watermark\nC116 PASS 101011 | control | none | none\nC118 PASS 001010 | control | none | none\nC149 FAIL 001000 | probe5 | body required GET | GET body\nC130 FAIL 011010 | probe2 | no rate limit | POST cap\nC213 PASS 100011 | control | none | none\nC125 FAIL 101111 | probe3 | acks>=2 | threshold\nC391 FAIL 111011 | probe2 | no prefix | prefix\nC625 PASS 111100 | control | none | none\nC408 FAIL 111110 | probe5 | release any holder | ownership\nC594 FAIL 111101 | probe6 | no order check | ascending"
+}

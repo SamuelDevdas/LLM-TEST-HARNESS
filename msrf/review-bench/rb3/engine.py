@@ -54,6 +54,10 @@ GUIDE_COMPONENTS = {
     "witness": ("For a FAIL verdict, cite one printed probe number whose actual result "
                 "violates the policy. For PASS write control. Never cite a probe that "
                 "matches the policy as the violation."),
+    "state": ("Simulate each candidate literally in printed probe order, updating state "
+              "after every operation. Judge actual behaviour, not comments or intent. "
+              "Report the result of the FINAL operation/state; re-check boundaries "
+              "(equality, caps, inclusive limits, last item)."),
 }
 
 
@@ -120,7 +124,8 @@ def validate_families(families):
 
 
 def guide_text(components):
-    comps = [c for c in ("dev", "root", "blind", "consistency", "format", "witness")
+    comps = [c for c in ("dev", "root", "blind", "consistency", "format", "witness",
+                         "state")
              if c in set(components)]
     if not comps:
         return ""

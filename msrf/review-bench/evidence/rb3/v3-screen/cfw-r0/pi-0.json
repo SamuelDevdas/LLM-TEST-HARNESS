@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 0,
+  "arm": "guided",
+  "sha256": "735687bc24c541d5aaf005c4d19345813a9aa03e49554285583bdec8a101a17d",
+  "seconds": 22.8,
+  "exit": 0,
+  "text": "C755 FAIL 101111 | probe6 acks2 wrongly commits | two acks, last True | threshold drift\nC607 FAIL 110111 | probe2 breaks prefix, last True | acks 3 after failed prefix | no prefix tracking\nC288 PASS 101110 | control | none needed | empty-log edge\nC454 FAIL 000110 | probe3 deletes outside txn | set,begin,del uncommitted | del not buffered\nC566 FAIL 000101 | probe3 applies delete | set a=1,begin,del | ignores transactions\nC547 PASS 001110 | control | none | none\nC160 FAIL 111011 | probe2 late event accepted | times 6 then 3 | no watermark\nC111 PASS 101001 | control | none | none\nC959 FAIL 101101 | probe4 t=10 accepted | event 10 after 1 | inclusive bound\nC423 FAIL 110111 | probe1 descending acquire | acq 3 then 2 | missing ordering rule\nC513 PASS 010111 | control | none | none\nC797 PASS 010111 | control | none | none\nC670 PASS 101010 | control | none | none\nC897 FAIL 101010 | probe1 rejects redundant edge | api\u2192core then api\u2192db | bans duplicates\nC649 FAIL 111011 | probe2 cycle added | core\u2192api back edge | no cycle check\nC853 FAIL 101101 | probe3 unfsynced counted | rename without fsync | ignores fsync\nC729 FAIL 111101 | probe1 unrelated durable value | any data matches | ignores manifest\nC343 PASS 101001 | control | none | none\nC928 PASS 010100 | control | none | none\nC653 FAIL 101100 | probe1 third POST accepted | three POSTs | no rate limit\nC227 FAIL 000100 | probe3 bodyless GET rejected | GET no body | body required universally\nC491 FAIL 111111 | probe1 creates unknown key | overlay z.k absent | no existence check\nC874 PASS 011100 | control | none | none\nC440 FAIL 011111 | probe5 clobbers scalar | a.x.z over int | partial writes"
+}
