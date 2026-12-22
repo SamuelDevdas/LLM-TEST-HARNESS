@@ -1,0 +1,10 @@
+{
+  "client": "agy",
+  "model": "gemini-4-neon-high",
+  "round": 3,
+  "arm": "plain",
+  "sha256": "7df849297dca576137de924c8607b9a6ae7ee617f6235321216b34f27c8e74cb",
+  "seconds": 100.65,
+  "exit": 0,
+  "text": "C654 PASS 110000 | enforces bool, equal counts, zero-or-True | test bool count False==0 | non-int count coercion\nC792 FAIL 111100 | clears (21,None,0,0), (21,True,1,2) | test non-bool flag, unequal counts | premature incident clearance\nC128 FAIL 111101 | clears (22,\"false\",1,1), (21,None,0,0) | test string flag, mismatched counts | truthy string clears incident\nC710 FAIL 011111 | accepts \"1\", 1.0, true | reject string, float, bool tokens | coerced non-integer inputs\nC370 FAIL 011101 | accepts \"1\", 1.0 | reject numeric strings, whole floats | lax non-bool coercion\nC688 PASS 000101 | strict integer token and 1..100 check | test 101, -1, 1e0 | upstream JSON pre-coercion\nC157 PASS 000110 | explicit finiteness and full bounds rejection | test inf, -inf, negative r | non-numeric type errors\nC562 FAIL 101110 | admits (20,NaN), (NaN,2) | reject NaN comparisons explicitly | NaN bypasses order checks\nC406 FAIL 101111 | admits (20,NaN), (NaN,2), (10,9) | test NaN and r>n | NaN and reversed timestamps\nC336 PASS 010100 | strict non-bool IDs, exact branching | test bool permanent ID | negative IDs or bad refs\nC477 FAIL 110100 | accepts (91,0,1,k) via local fallback | assert permanent branch when seen==0 | silent identity downgrade\nC670 FAIL 011101 | accepts (0,0,True,k), (91,91,True,k) | reject bool client in both branches | bool treated as int\nC691 PASS 010010 | blocks behind earlier active index | test stalled sending job | head-of-line blocking\nC286 FAIL 110111 | selects a over sending, queued-10, retry | test earlier sending, tie, future retry | out-of-order job execution\nC293 FAIL 010111 | overtakes (queued,10) and (retry,11) | test same-timestamp id tie, later-ts retry | ordering breaks on ties/retries\n"
+}

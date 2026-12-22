@@ -1,0 +1,10 @@
+{
+  "client": "codex",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "round": 0,
+  "arm": "guided",
+  "sha256": "20b2ee2a24ab581f2deb45590e4f9796cf24acde1a82eb7ab042954ffb8519e5",
+  "seconds": 95.55,
+  "exit": 0,
+  "text": "C569 PASS 111110 | control | none | unlisted JSON syntax\nC835 FAIL 110110 | counterexample | probe 3 true | unlisted JSON syntax\nC290 PASS 110000 | control | none | unlisted integer encodings\nC847 FAIL 011011 | counterexample | probe 6 (0 0 True k) | unlisted ID edge cases\nC526 FAIL 110010 | counterexample | probe 1 (91 0 1 k) | unlisted ID edge cases\nC928 PASS 010010 | control | none | unlisted ID edge cases\nC377 FAIL 111101 | counterexample | probe 1 (retry 11) | unlisted queue states\nC584 PASS 011000 | control | none | unlisted queue states\nC848 FAIL 111001 | counterexample | probe 1 (retry 11) | unlisted queue states\nC291 FAIL 111001 | counterexample | probe 1 (NaN 2) | unlisted nonfinite values\nC958 FAIL 111101 | counterexample | probe 4 (10 9) | unlisted readings\nC824 PASS 001001 | control | none | unlisted numeric edge cases\nC543 FAIL 001111 | counterexample | probe 3 (21 None 0 0) | unlisted evidence\nC387 PASS 000101 | control | none | unlisted evidence\nC370 FAIL 011111 | counterexample | probe 2 (\"false\" 1 1) | unlisted evidence\n"
+}

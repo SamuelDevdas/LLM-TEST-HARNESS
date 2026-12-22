@@ -1,0 +1,10 @@
+{
+  "client": "codex",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "round": 3,
+  "arm": "guided",
+  "sha256": "addc10012718d61a01941ea7117bde566c3dc2e750dcb519ce189dfd027c8e6e",
+  "seconds": 33.38,
+  "exit": 0,
+  "text": "C654 PASS 110000 | control: probe 1 | none | start>20 guard assumed\nC792 FAIL 111100 | counterexample: probe 3 | 21 None 0 0 | missing Boolean and count checks\nC128 FAIL 111101 | counterexample: probe 6 | 22 \"false\" 1 1 | truthy strings and unequal counts accepted\nC710 FAIL 011111 | counterexample: probe 3 | 1.0 accepted | lax coercion bypasses integer-token rule\nC370 FAIL 011101 | counterexample: probe 2 | \"1\" accepted | string coercion remains\nC688 PASS 000101 | control: probes 4,6 | none | assumes range check follows strict parsing\nC157 PASS 000110 | control: probe 4 | none | relies on nonfinite guard for NaN\nC562 FAIL 101110 | counterexample: probe 1 | 20 NaN admitted | omits nonfinite guard\nC406 FAIL 101111 | counterexample: probe 6 | 10 9 admitted | omits nonfinite and r>n guards\nC336 PASS 010100 | control: probe 2 | none | strict bool exclusion must precede comparisons\nC477 FAIL 110100 | counterexample: probe 1 | 91 0 1 k accepted | permanent branch selected only when both nonzero\nC670 FAIL 011101 | counterexample: probe 3 | 0 0 True k accepted | isinstance admits bool; permanent branch skips client validation\nC691 PASS 010010 | control: probes 3,4 | none | assumes stored insertion index\nC286 FAIL 110111 | counterexample: probe 1 | sending 9 selects a | no blocking-state exclusion\nC293 FAIL 010111 | counterexample: probe 6 | retry 11 selects a | timestamp ordering ignores insertion precedence\n"
+}

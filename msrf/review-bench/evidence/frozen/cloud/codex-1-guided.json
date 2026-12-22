@@ -1,0 +1,10 @@
+{
+  "client": "codex",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "round": 1,
+  "arm": "guided",
+  "sha256": "b6785c81f28563f5a4e1ef10f0b4f4f68c847e3df34514916cc1acb83a483ffa",
+  "seconds": 51.44,
+  "exit": 0,
+  "text": "C175 PASS 110000 | control | none among six | unlisted inputs unverified\nC626 FAIL 111100 | counterexample | queued-10 and retry-11 probes return yes | insertion blocker missed\nC398 FAIL 111101 | counterexample | queued-10, retry-11, sending-9 probes return yes | no insertion-order guard\nC869 PASS 000101 | control | none among six | unlisted inputs unverified\nC483 FAIL 010111 | counterexample | True-client and ignored-client probes return yes | strict bool validation missing\nC429 FAIL 100101 | counterexample | 91 0 1 k probe returns yes | zero seen-permanent selects local branch\nC427 FAIL 110111 | counterexample | 10/9 and both NaN probes return yes | inversion and finiteness unchecked\nC674 FAIL 110011 | counterexample | 20/NaN and NaN/2 probes return yes | nonfinite readings evade comparisons\nC910 PASS 110000 | control | none among six | unlisted inputs unverified\nC689 FAIL 111101 | counterexample | string, None, unequal-count probes return yes | truthiness shortcut bypasses Boolean and equality\nC687 FAIL 011101 | counterexample | None/0/0 and True/1/2 probes return yes | Boolean typing and count equality ignored\nC216 PASS 011000 | control | none among six | unlisted inputs unverified\nC715 PASS 010001 | control | none among six | unlisted inputs unverified\nC296 FAIL 011101 | counterexample | \"1\" and 1.0 probes return yes | lax conversion broadens strict syntax\nC333 FAIL 011111 | counterexample | \"1\", 1.0, true probes return yes | lax parser violates strict integer-token policy\n"
+}

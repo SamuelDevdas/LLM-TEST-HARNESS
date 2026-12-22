@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 0,
+  "arm": "plain",
+  "sha256": "e2a9476fed3ca3d156010e3adff80300e321cdad681de16873af59c15f9673d4",
+  "seconds": 80.68,
+  "exit": 0,
+  "text": "C569 PASS 111110 | lax maps true | bool\u21921 ok | range holds\nC835 FAIL 110110 | rejects true | lax policy wants 1 | bool wrongly blocked\nC290 PASS 100000 | strict tokens | true/\"1\"/1.0 rejected | 0 out of range\nC847 FAIL 011011 | isinstance admits bool | p6 True==1 accepted | bool not excluded\nC526 FAIL 110010 | both-nonzero branch | p1 sent local/accepted | wrong branch\nC928 PASS 010010 | strict ids first | matches branches | bool rejected\nC377 FAIL 111111 | no exclusion | picks a even vs sender | overtakes\nC584 PASS 011000 | earlier-index blocks | matches policy | terminal ignored\nC848 FAIL 111111 | a precedes z | exclusion never fires | sender not blocked\nC291 FAIL 111001 | no finiteness | NaN admitted | NaN passes comparisons\nC958 FAIL 111101 | no r>n/finite | p4 admitted | ordering unchecked\nC824 PASS 001001 | full rejection | NaN caught | matches policy\nC543 FAIL 001111 | no bool/count check | p3,p5 clear | counts mismatched\nC387 PASS 000101 | bool+match+zero | equals policy | left-zero\u2261both-zero\nC370 FAIL 011111 | truthy flag | p2,p3,p5 clear | non-bool truthy"
+}

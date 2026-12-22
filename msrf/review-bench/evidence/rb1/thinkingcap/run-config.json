@@ -1,0 +1,473 @@
+{
+  "model": "ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "provider": "omlx",
+  "engine_type": "vlm",
+  "model_type": "vlm",
+  "settings": {
+    "max_context_window": 150000,
+    "max_tokens": null,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "repetition_penalty": null,
+    "min_p": null,
+    "presence_penalty": 0.1,
+    "force_sampling": false,
+    "max_tool_result_tokens": null,
+    "chat_template_kwargs": null,
+    "forced_ct_kwargs": null,
+    "ttl_seconds": null,
+    "model_type_override": null,
+    "model_alias": null,
+    "index_cache_freq": null,
+    "enable_thinking": true,
+    "qwen4_ple_ssd_offload": false,
+    "deepseek_v41_engram_ssd_offload": false,
+    "hy4_engram_ssd_offload": false,
+    "deepseek_v41_ced_prefill_enabled": null,
+    "prefill_helper_node_id": null,
+    "prefill_helper_layers": null,
+    "activation_fp16_enabled": false,
+    "preserve_thinking": null,
+    "cache_reasoning_output": null,
+    "thinking_budget_enabled": false,
+    "thinking_budget_tokens": null,
+    "gpu_power_limit_w": null,
+    "reasoning_parser": null,
+    "guided_grammar_enabled": false,
+    "guided_grammar": null,
+    "turboquant_kv_enabled": false,
+    "turboquant_kv_scheme": "turboquant",
+    "turboquant_kv_bits": 4.0,
+    "turboquant_skip_last": true,
+    "qwen35_ane_prefill_enabled": false,
+    "qwen35_ane_prefill_sequence_length": 2048,
+    "qwen35_ane_prefill_tail_padding_min_tokens": 0,
+    "qwen35_ane_prefill_fraction": null,
+    "qwen35_ane_prefill_shared_fraction": 1.0,
+    "qwen35_ane_prefill_fused_down": false,
+    "qwen35_ane_prefill_max_layers": 64,
+    "qwen35_ane_prefill_dual_ane": true,
+    "qwen35_ane_prefill_gdn": true,
+    "qwen35_ane_prefill_gdn_fraction": 0.5,
+    "qwen35_ane_prefill_gdn_max_layers": 48,
+    "qwen35_ane_prefill_cpu_enabled": false,
+    "qwen35_ane_prefill_cpu_fraction": 0.135,
+    "qwen35_ane_prefill_cpu_down_fraction": 0.0,
+    "qwen35_ane_prefill_cpu_gdn_fraction": 0.0,
+    "qwen35_ane_prefill_cpu_threads": 8,
+    "qwen35_ane_prefill_cpu_shared_resource": true,
+    "qwen35_ane_prefill_causal_pipeline": false,
+    "qwen35_ane_prefill_attn_mlp_fraction": null,
+    "qwen35_ane_prefill_attn_q_gate": false,
+    "a8_prefill_enabled": null,
+    "a8_prefill_min_tokens": 128,
+    "moe_expert_offload_enabled": false,
+    "moe_expert_offload_resident_fraction": 0.25,
+    "specprefill_enabled": false,
+    "specprefill_draft_model": null,
+    "specprefill_keep_pct": null,
+    "specprefill_threshold": null,
+    "dflash_enabled": true,
+    "dflash_draft_model": "/Users/samue/.omlx/models/incoai/Qwen4-35B-A3B-DFlash2",
+    "dflash_draft_quant_enabled": null,
+    "dflash_draft_quant_weight_bits": null,
+    "dflash_draft_quant_group_size": null,
+    "dflash_draft_window_size": null,
+    "dflash_block_size": null,
+    "dflash_verify_mode": null,
+    "mtp_enabled": false,
+    "mtp_adaptive_max_depth": null,
+    "mtp_fixed_depth": null,
+    "vlm_mtp_enabled": false,
+    "vlm_mtp_draft_model": null,
+    "vlm_mtp_draft_block_size": null,
+    "lora_adapter": null,
+    "loopcd_enabled": false,
+    "loopcd_skip_thinking": false,
+    "is_pinned": false,
+    "is_default": true,
+    "is_hidden": false,
+    "is_favorite": false,
+    "external_engine": "splash",
+    "trust_remote_code": false,
+    "skip_vision_encoder": false,
+    "embedding_audio_enabled": false,
+    "embedding_audio_max_seconds": null,
+    "display_name": null,
+    "description": null,
+    "active_profile_name": null
+  },
+  "external_engines": [
+    {
+      "id": "splash",
+      "label": "Splash",
+      "compatible": true,
+      "reason": "",
+      "draft_repo": null
+    },
+    {
+      "id": "transformers",
+      "label": "Transformers",
+      "compatible": false,
+      "reason": "The Transformers engine loads Hugging Face weights, and this checkpoint is quantized for MLX",
+      "note": "",
+      "draft_repo": null
+    }
+  ],
+  "dflash_compatible": true,
+  "mtp_compatible": false,
+  "loaded": true,
+  "global_settings": {
+    "base_path": "/Users/samue/.omlx",
+    "server": {
+      "host": "127.0.0.1",
+      "port": 8000,
+      "log_level": "info",
+      "server_aliases": [
+        "localhost",
+        "127.0.0.1",
+        "MacBook-Pro.local",
+        "192.168.125.4"
+      ],
+      "sse_keepalive_mode": "chunk",
+      "auto_start_on_launch": true,
+      "burst_decode_mode": "balanced",
+      "preserve_mid_system_cache": true,
+      "gpu_keep_warm_interval": 0.5,
+      "gpu_keep_warm_idle_window": 300.0,
+      "distributed_inference_enabled": false,
+      "distributed_inference_active": false,
+      "max_audio_upload_size": "100MB"
+    },
+    "model": {
+      "model_dirs": [
+        "/Users/samue/.omlx/models"
+      ],
+      "model_dir": "/Users/samue/.omlx/models",
+      "effective_model_dirs": [
+        "/Users/samue/.omlx/models",
+        "/Users/samue/.cache/huggingface/hub"
+      ],
+      "model_fallback": false,
+      "hide_helper_models": true,
+      "single_model_mode": true
+    },
+    "memory": {
+      "prefill_memory_guard": true,
+      "memory_guard_tier": "aggressive",
+      "memory_guard_custom_ceiling_gb": 0.0
+    },
+    "scheduler": {
+      "max_concurrent_requests": 8,
+      "embedding_batch_size": 32,
+      "chunked_prefill": true,
+      "prefill_priority": "speed",
+      "concurrent_priority": "balanced",
+      "decode_fairness": true
+    },
+    "cache": {
+      "enabled": true,
+      "ssd_cache_dir": "/Users/samue/.omlx/cache",
+      "ssd_cache_unavailable": false,
+      "ssd_cache_max_size": "auto",
+      "ssd_cache_auto_size_bytes": 103710778704,
+      "hot_cache_only": false,
+      "hot_cache_write_through": false,
+      "ane_compile_cache": false,
+      "gdn_snapshot_storage": "auto",
+      "gdn_ssd_split_enabled": true,
+      "gdn_ssd_pending_max_size": "512MB",
+      "gdn_sidecar_precision": "fp32",
+      "hot_cache_max_size": "24GB",
+      "initial_cache_blocks": 256
+    },
+    "mcp": {
+      "config_path": null,
+      "expose_tools": true
+    },
+    "usage": {
+      "usage_history": true
+    },
+    "logging": {
+      "save_to_disk": true
+    },
+    "huggingface": {
+      "endpoint": "",
+      "hf_cache_enabled": true,
+      "token_set": false,
+      "hf_cache_path": "/Users/samue/.cache/huggingface/hub"
+    },
+    "modelscope": {
+      "endpoint": ""
+    },
+    "network": {
+      "http_proxy": "",
+      "https_proxy": "",
+      "no_proxy": "",
+      "ca_bundle": ""
+    },
+    "tls": {
+      "enabled": false,
+      "port": 8443,
+      "cert_file": "",
+      "key_file": ""
+    },
+    "sampling": {
+      "max_context_window": 150000,
+      "max_context_window_policy": null,
+      "max_tokens": 32768,
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "repetition_penalty": 1.0
+    },
+    "auth": {
+      "api_key_set": true,
+      "skip_api_key_verification": false,
+      "allow_unauthenticated_inference": false,
+      "sub_keys": [
+        {
+          "key": "omlx-0f076f5a10b7becaf796725be7912049ed91ff05a803ab5fc91d179408804a1d",
+          "name": "Local coding harnesses",
+          "created_at": "2026-12-09T11:59:11.533406+00:00"
+        }
+      ]
+    },
+    "claude_code": {
+      "mode": "local",
+      "opus_model": null,
+      "sonnet_model": null,
+      "haiku_model": null,
+      "desktop_enabled": false
+    },
+    "integrations": {
+      "codex_model": null,
+      "opencode_model": null,
+      "openclaw_model": null,
+      "hermes_model": null,
+      "pi_model": null,
+      "omp_model": null,
+      "vibe_model": null,
+      "copilot_model": null,
+      "dsh_model": null,
+      "openclaw_tools_profile": "coding",
+      "markitdown_enabled": true,
+      "markitdown_expose_model": true,
+      "markitdown_max_file_size_mb": 25,
+      "markitdown_max_files_per_request": 5,
+      "markitdown_pdf_processing_engine": "markitdown",
+      "macos_say_enabled": false,
+      "web_search_provider": "ddgs",
+      "web_search_brave_api_key": "",
+      "web_search_searxng_url": "",
+      "web_search_ddgs_backends": "",
+      "web_search_max_results": 3,
+      "web_search_content_mode": "snippet",
+      "web_search_content_truncate": true,
+      "web_search_content_max_chars": 20000,
+      "splash_path": null,
+      "splash_kv_format": "int8",
+      "splash_activations": "bf16",
+      "splash_max_memory_gb": null,
+      "splash_ssd_cache_gb": 8.0,
+      "splash_sparse_kv_memory_gb": null,
+      "splash_ane_prefill": true,
+      "splash_max_concurrent_requests": null,
+      "splash_strict_thinking": false,
+      "transformers_engine_enabled": true,
+      "latest_transformers_enabled": true
+    },
+    "external_engines": {
+      "splash": {
+        "available": true,
+        "path": "/opt/homebrew/bin/splash",
+        "auto_detected": true,
+        "version": "1.9.1",
+        "label": "Splash",
+        "reason": "",
+        "install_hint": "Splash is not installed: brew install incoai/tap/splash (M3 or later), or splash-m1 for M1/M2 Macs (https://github.com/paperniuk/splash/releases)",
+        "models": [
+          {
+            "id": "ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+            "memory_bytes": 27915889440,
+            "memory_budget_bytes": 30369150819,
+            "log_path": "/Users/samue/.omlx/logs/splash/omlx--ThinkingCap-Qwen4-35B-A3B-MLX-4bit-86d1c256.log"
+          }
+        ]
+      },
+      "transformers": {
+        "torch_version": "2.15.0",
+        "restart_required": false,
+        "runtime": {
+          "state": "installed",
+          "version": "2.15.0",
+          "download_bytes": 147432009,
+          "downloaded_bytes": 0,
+          "size_bytes": 600243957,
+          "error": "",
+          "active": true
+        },
+        "latest": {
+          "state": "installed",
+          "version": "5.27.1",
+          "packages": [],
+          "size_bytes": 58253302,
+          "download_bytes": 0,
+          "downloaded_bytes": 0,
+          "error": "",
+          "bundled_version": "5.25.1",
+          "active_version": "5.27.1",
+          "failure": "",
+          "restart_required": false
+        }
+      }
+    },
+    "system": {
+      "total_memory_bytes": 137438953472,
+      "total_memory": "128.00 GB",
+      "auto_model_memory": "102.40 GB",
+      "available_memory_bytes": 65510260736,
+      "omlx_phys_footprint_bytes": 666160776,
+      "free_memory_bytes": 36569251840,
+      "inactive_memory_bytes": 28941008896,
+      "active_memory_bytes": 37683838976,
+      "iogpu_wired_limit_bytes": 115448725504,
+      "omlx_wired_limit_request_bytes": 130566586368,
+      "memory_guard_preview": {
+        "safe": {
+          "reserve_bytes": 17179869184,
+          "free_bytes": 36569251840,
+          "inactive_bytes": 34513502208,
+          "other_apps_bytes": 0,
+          "static_bytes": 120259084288,
+          "dynamic_bytes": 54569045640,
+          "metal_cap_bytes": 115942788744,
+          "ceiling_bytes": 54569045640,
+          "binding": "dynamic"
+        },
+        "balanced": {
+          "reserve_bytes": 8589934592,
+          "free_bytes": 36569251840,
+          "inactive_bytes": 34513502208,
+          "other_apps_bytes": 7904320606,
+          "static_bytes": 128849018880,
+          "dynamic_bytes": 71063300838,
+          "metal_cap_bytes": 115942788744,
+          "ceiling_bytes": 71063300838,
+          "binding": "dynamic"
+        },
+        "aggressive": {
+          "reserve_bytes": 2748779069,
+          "free_bytes": 36569251840,
+          "inactive_bytes": 34513502208,
+          "other_apps_bytes": 15808641212,
+          "static_bytes": 134690174403,
+          "dynamic_bytes": 84808776967,
+          "metal_cap_bytes": 115942788744,
+          "ceiling_bytes": 84808776967,
+          "binding": "dynamic"
+        },
+        "custom": {
+          "reserve_bytes": 2147483648,
+          "free_bytes": 0,
+          "inactive_bytes": 0,
+          "other_apps_bytes": 0,
+          "static_bytes": 135291469824,
+          "dynamic_bytes": 0,
+          "metal_cap_bytes": 115942788744,
+          "ceiling_bytes": 115942788744,
+          "binding": "metal_cap"
+        }
+      },
+      "ssd_total_bytes": 994662584320,
+      "ssd_total": "926.35 GB"
+    },
+    "ui": {
+      "language": "en",
+      "dashboard_layout": {
+        "version": 1,
+        "width": "default",
+        "blocks": [
+          {
+            "id": "active_models",
+            "x": 0,
+            "y": 0,
+            "w": 24
+          },
+          {
+            "id": "usage_history",
+            "x": 0,
+            "y": 34,
+            "w": 24
+          },
+          {
+            "id": "cache_observability",
+            "x": 0,
+            "y": 157,
+            "w": 24
+          },
+          {
+            "id": "serving_stats",
+            "x": 0,
+            "y": 230,
+            "w": 24
+          }
+        ],
+        "serving_stats_tiles": [
+          "requests",
+          "prefill_tokens",
+          "cached_tokens",
+          "cache_efficiency"
+        ]
+      },
+      "custom_theme": null
+    },
+    "idle_timeout": {
+      "idle_timeout_seconds": null
+    }
+  },
+  "start_health": {
+    "default_model": "ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+    "loaded_count": 1,
+    "current_model_memory": 30369150819,
+    "final_ceiling": 112724666407,
+    "pid": 76517
+  },
+  "start_stats": {
+    "total_tokens_served": 2345443,
+    "total_cached_tokens": 2022002,
+    "total_prompt_tokens": 2292149,
+    "total_completion_tokens": 53294,
+    "total_requests": 67,
+    "avg_prefill_tps": 659.5,
+    "avg_generation_tps": 121.2
+  },
+  "pi_models_json": {
+    "id": "ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+    "name": "oMLX \u00b7 Qwen4 35B A3B \u2014 ThinkingCap 4-bit (default)",
+    "input": [
+      "text",
+      "image"
+    ],
+    "contextWindow": 150000,
+    "maxTokens": 32768,
+    "reasoning": false,
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    }
+  },
+  "timeout_seconds": 300,
+  "rounds": 4,
+  "arm": "both",
+  "bench_dir": "/Users/samue/Desktop/1-QUICK REFERENCE/reference_projects/SD-PersonalToolbox/utils/review-bench",
+  "bench_commit_hint": "SD-PersonalToolbox 0ae34ea",
+  "env": {
+    "PI_OFFLINE": "1",
+    "PI_CODING_AGENT_DIR": null
+  },
+  "stdin": "/dev/null"
+}

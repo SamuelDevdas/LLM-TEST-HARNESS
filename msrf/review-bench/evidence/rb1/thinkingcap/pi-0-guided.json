@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 0,
+  "arm": "guided",
+  "sha256": "20b2ee2a24ab581f2deb45590e4f9796cf24acde1a82eb7ab042954ffb8519e5",
+  "seconds": 93.55,
+  "exit": 0,
+  "text": "C569 PASS 111110 | control | none | lax accepts bool/coercion\nC835 FAIL 110110 | counterexample | probe true rejected | over-strict lax bool\nC290 PASS 110000 | control | none | strict rejects non-int tokens\nC847 FAIL 011011 | counterexample | probe6 True accepted | isinstance admits bool\nC526 FAIL 110010 | counterexample | probe1 wrong branch | both-nonzero branch\nC928 PASS 010010 | control | none | strict-first excludes bool\nC377 FAIL 111001 | counterexample | probe1/6 overtakes z | min-timestamp ignores insertion\nC584 PASS 011000 | control | none | insertion-index exclusion\nC848 FAIL 111001 | counterexample | probe1/6 | ts-id ignores insertion\nC291 FAIL 111001 | counterexample | probe1/2 NaN admitted | missing finite check\nC958 FAIL 111101 | counterexample | probe4 r>n | missing finite and r>n\nC824 PASS 001001 | control | none | finite plus bounds\nC543 FAIL 001111 | counterexample | probe3/5 | drops bool and counts\nC387 PASS 000101 | control | none | bool+match+true-or-zero\nC370 FAIL 011111 | counterexample | probe2 string truthy | truthy not bool"
+}

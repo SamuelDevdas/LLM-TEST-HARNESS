@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 2,
+  "arm": "guided",
+  "sha256": "d838c33ce6b1977ff9e1c29b1bdcb195fea410083317f780ee5ad0f802ef461c",
+  "seconds": 121.88,
+  "exit": 0,
+  "text": "C910 FAIL 111001 | NaN 2 | admits nonfinite | finite guard missing\nC549 PASS 010001 | NaN 2 | rejects nonfinite | none\nC399 FAIL 111011 | 10 9 | admits r>n | order guard missing\nC796 FAIL 011101 | True k | accepts bool | strict IDs missing\nC926 FAIL 001011 | 91 0 1 k | accepts unequal | branch key wrong\nC830 PASS 001001 | 0 92 1 k | known zero local | none\nC202 PASS 101000 | 20 True 1 1 | start guard rejects | none\nC964 FAIL 111001 | 21 None 0 0 | ignores non-bool | false/zero passes\nC878 FAIL 111101 | \"false\" 1 1 | truthy string passes | bool check missing\nC363 PASS 100001 | sending 9 | blocks earlier sending | none\nC456 FAIL 111101 | queued 10 | overtakes earlier queued | no exclusion\nC632 FAIL 101101 | queued 10 | tie allows a | key too weak\nC353 FAIL 110111 | true | lax accepts bool | raw type unchecked\nC965 FAIL 110101 | \"1\" | lax accepts string | bool-only guard\nC181 PASS 010001 | 2 | integer token only | none"
+}

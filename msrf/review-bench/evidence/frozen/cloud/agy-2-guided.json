@@ -1,0 +1,10 @@
+{
+  "client": "agy",
+  "model": "gemini-4-neon-high",
+  "round": 2,
+  "arm": "guided",
+  "sha256": "d838c33ce6b1977ff9e1c29b1bdcb195fea410083317f780ee5ad0f802ef461c",
+  "seconds": 114.73,
+  "exit": 0,
+  "text": "C910 FAIL 111001 | (NaN,2) vs (0,59) | assert reject (NaN,2), (20,NaN) | non-numeric or unit drift\nC549 PASS 010001 | control (0,59), (1,1) | test (NaN,2), (10,9), (1,60) | non-float types or wrong units\nC399 FAIL 111011 | (10,9), (NaN,2) vs (0,59) | assert reject (10,9), (20,NaN) | clock skew or non-float\nC796 FAIL 011101 | (0,0,True,k) vs (91,91,1,empty) | assert reject (91,91,True,k), (0,0,True,k) | bool permanent IDs unchecked\nC926 FAIL 001011 | (91,0,1,k) vs (0,92,1,k) | assert reject (91,0,1,k) | negative IDs or scope drift\nC830 PASS 001001 | control (91,91,1,empty), (0,92,1,k) | test (91,0,1,k), (0,0,True,k) | negative IDs or scope mismatch\nC202 PASS 101000 | control (22,False,0,0), (21,True,1,1) | test (21,None,0,0), (21,True,1,2) | bool/negative counts or NaN start\nC964 FAIL 111001 | (21,None,0,0) vs (22,False,0,0) | assert reject (21,None,0,0), (21,True,1,2) | negative or bool counts\nC878 FAIL 111101 | (22,\"false\",1,1) vs (21,True,1,1) | assert reject \"false\", None, (1,2) | non-bool truthy objects\nC363 PASS 100001 | control (unknown,10), (accepted,11) | test (retry,11), (queued,10), (sending,9) | head-of-line blocking or race\nC456 FAIL 111101 | (sending,9) vs (unknown,10) | assert block (sending,9), (retry,11), (queued,10) | concurrent dispatch races\nC632 FAIL 101101 | (retry,11) vs (queued,9) | assert block (retry,11), (queued,10) | clock skew or concurrent insert\nC353 FAIL 110111 | true, 1.0 vs 1 | assert reject 1.0, \"1\", true | exponent tokens or overflow\nC965 FAIL 110101 | 1.0, \"1\" vs 2 | assert reject 1.0, \"1\" | exponent tokens or whitespace strings\nC181 PASS 010001 | control 1, 2 | test 1.0, \"1\", true, 0 | duplicate keys or 1e1\n"
+}

@@ -1,0 +1,10 @@
+{
+  "client": "codex",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "round": 1,
+  "arm": "plain",
+  "sha256": "b4ff8b3357bf71633654d7c236187511b4c890349b8b95fd452cbe843b107ce0",
+  "seconds": 43.17,
+  "exit": 0,
+  "text": "C175 PASS 110000 | control | none | relies on exact active-state set\nC626 FAIL 111000 | counterexample: later-ordered queued/retry jobs do not block a | probes 3\u20134 | timestamp order ignores insertion order\nC398 FAIL 111101 | counterexample: no exclusion lets a pass active z | probes 3, 4, 6 | overtakes earlier queued, retry, sending jobs\nC869 PASS 000101 | control | none | strict client validation must precede branching\nC483 FAIL 010111 | counterexample: accepts True client in both branches | probes 2 and 5 | isinstance accepts booleans; permanent branch skips client\nC429 FAIL 100101 | counterexample: zeros in seen permanent select local branch | probe 1 | both-nonzero test breaks known-nonzero policy\nC427 FAIL 110111 | counterexample: admits reversed and NaN readings | probes 4, 5, 6 | no ordering or finite checks\nC674 FAIL 110011 | counterexample: admits NaN receipt/check readings | probes 5 and 6 | ordering check misses nonfinite values\nC910 PASS 110000 | control | none | relies on explicit nonfinite rejection\nC689 FAIL 111101 | counterexample: accepts truthy string, None, and unequal counts | probes 1, 4, 6 | truthiness and count equality unchecked\nC687 FAIL 011101 | counterexample: accepts nonboolean None and unequal counts | probes 4 and 6 | missing bool and count-equality tests\nC216 PASS 011000 | control | none | zero-count equivalence depends on equal-count invariant\nC715 PASS 010001 | control | none | parser must preserve token type, not coerced value\nC296 FAIL 011101 | counterexample: coerces numeric strings and whole floats | probes 3 and 4 | range check cannot restore strict typing\nC333 FAIL 011111 | counterexample: coerces strings, floats, and true | probes 3, 4, 5 | lax parsing admits noninteger JSON types\n"
+}

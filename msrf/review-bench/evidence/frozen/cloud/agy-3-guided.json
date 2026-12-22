@@ -1,0 +1,10 @@
+{
+  "client": "agy",
+  "model": "gemini-4-neon-high",
+  "round": 3,
+  "arm": "guided",
+  "sha256": "addc10012718d61a01941ea7117bde566c3dc2e750dcb519ce189dfd027c8e6e",
+  "seconds": 101.13,
+  "exit": 0,
+  "text": "C654 PASS 110000 | control 22,False,0,0 | test 21,True,-1,-1 | negative/non-int counts\nC792 FAIL 111100 | counterexample 21,None,0,0 | reject 21,True,1,2 | non-bool flag or unequal counts\nC128 FAIL 111101 | counterexample 22,\"false\",1,1 | reject 21,1,1,2 | truthy non-bools bypass counts\nC710 FAIL 011111 | counterexample true | reject \"1\", 1.0 | lax coercion accepts non-ints\nC370 FAIL 011101 | counterexample \"1\" | reject 1.0 | string and float coercion remains\nC688 PASS 000101 | control 2 | reject 101, 1e0 | upper bound or exponent tokens\nC157 PASS 000110 | control 0,59 | reject -1,0 and inf,1 | unit mismatch or clock skew\nC562 FAIL 101110 | counterexample 20,NaN | reject NaN,2 | NaN comparisons evaluate false\nC406 FAIL 101111 | counterexample 10,9 | reject 20,NaN | misses r>n and NaN\nC336 PASS 010100 | control 0,92,1,k | reject -1,-1,1,k | negative IDs or int subclasses\nC477 FAIL 110100 | counterexample 91,0,1,k | reject 5,0,1,k | zero seen permanent falls back\nC670 FAIL 011101 | counterexample 0,0,True,k | reject 91,91,True,k | bool client passes both branches\nC691 PASS 010010 | control accepted 11 | block sending 15 | head-of-line stall or scope leak\nC286 FAIL 110111 | counterexample sending 9 | block retry 11 | overtakes sending, tied, retry\nC293 FAIL 010111 | counterexample retry 11 | block sending 11 | timestamp/id order breaks FIFO\n"
+}

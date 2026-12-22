@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 1,
+  "arm": "guided",
+  "sha256": "b6785c81f28563f5a4e1ef10f0b4f4f68c847e3df34514916cc1acb83a483ffa",
+  "seconds": 38.22,
+  "exit": 0,
+  "text": "C175 PASS 110000 | probe4 retry-not-due control | none | none\nC626 FAIL 111100 | probe5 smaller timestamp | probe3 equal timestamp | insertion order ignored\nC398 FAIL 111101 | probe5 z earliest | probe3 | overtakes queued/retry\nC869 PASS 000101 | probe2 bool control | none | none\nC483 FAIL 010111 | probe4 local control | probe5 bool client | True==1\nC429 FAIL 100111 | probe3 both nonzero | probe1 seen zero | wrong branch\nC427 FAIL 110111 | probe2 control | probe4 r>n | NaN admitted\nC674 FAIL 110011 | probe4 control | probe5 NaN | nonfinite\nC910 PASS 110000 | probe5 NaN control | none | none\nC689 PASS 011000 | probe3 both-zero control | none | none\nC687 PASS 011000 | probe3 control | none | none\nC216 PASS 011000 | probe3 left-zero control | none | none\nC715 PASS 010001 | probe2 control | none | none\nC296 FAIL 011101 | probe5 bool rejected | probe3 \"1\" | lax coercion\nC333 FAIL 011111 | probe2 control | probe3 | lax coercion"
+}

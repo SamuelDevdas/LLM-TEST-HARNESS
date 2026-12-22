@@ -1,0 +1,10 @@
+{
+  "client": "codex",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "round": 3,
+  "arm": "plain",
+  "sha256": "7df849297dca576137de924c8607b9a6ae7ee617f6235321216b34f27c8e74cb",
+  "seconds": 26.59,
+  "exit": 0,
+  "text": "C654 PASS 110000 | control | none | none\nC792 FAIL 111100 | counterexample | 21 None 0 0 | also ignores mismatched counts\nC128 FAIL 111101 | counterexample | 22 \"false\" 1 1 | also ignores Boolean type and count equality\nC710 FAIL 011111 | counterexample | \"1\" | also accepts 1.0 and true\nC370 FAIL 011101 | counterexample | \"1\" | also accepts 1.0\nC688 PASS 000101 | control | none | none\nC157 PASS 000110 | control | none | none\nC562 FAIL 101110 | counterexample | 20 NaN | also admits NaN check\nC406 FAIL 101111 | counterexample | 10 9 | also admits NaN readings\nC336 PASS 010100 | control | none | none\nC477 FAIL 110100 | counterexample | 91 0 1 k | none\nC670 FAIL 011011 | counterexample | 91 91 True k | also accepts True locally\nC691 PASS 010010 | control | none | none\nC286 FAIL 110111 | counterexample | sending 9 | also overtakes queued10 and retry11\nC293 FAIL 101111 | counterexample | queued 10 | also overtakes retry11\n"
+}

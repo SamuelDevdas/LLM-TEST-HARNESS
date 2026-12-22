@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 3,
+  "arm": "guided",
+  "sha256": "addc10012718d61a01941ea7117bde566c3dc2e750dcb519ce189dfd027c8e6e",
+  "seconds": 42.91,
+  "exit": 0,
+  "text": "C654 PASS 110000 | control; bool, count-equality, start gates match policy | none | untested coercion paths\nC792 FAIL 111110 | counterexample; skips bool check and count equality | probe3 21 None 0 0 wrongly accepted | bool subclass trap\nC128 FAIL 111111 | counterexample; truthiness admits None, \"false\", mismatched counts | probe6 22 \"false\" 1 1 accepted | none\nC710 PASS 011111 | control; lax maps true\u21921, strings/floats; range enforced | none | strict-mode divergence untested\nC370 FAIL 011011 | counterexample; pre-parser bool reject drops lax true | probe5 true rejected | none\nC688 PASS 000101 | control; integer tokens only, range enforced | none | none\nC157 PASS 000110 | control; nonfinite, bounds, and ordering rejections complete | none | NaN comparison order sound\nC562 FAIL 101110 | counterexample; missing finiteness check | probe1 20 NaN admitted | none\nC406 FAIL 101111 | counterexample; missing finiteness and r>n checks | probe1 20 NaN and probe6 10 9 admitted | none\nC336 PASS 010100 | control; strict-first bool exclusion, known-zero branching | none | ref token typing assumed\nC477 FAIL 110100 | counterexample; wrong branch when only known nonzero | probe1 91 0 1 k accepted | none\nC670 FAIL 011001 | counterexample; isinstance(True,int) admits bool; skips client check | probe3 0 0 True k accepted | bool subclass\nC691 PASS 010010 | control; insertion-index exclusion blocks overtaking, even not-due | none | none\nC286 FAIL 110111 | counterexample; no overtaking guard | probe1 sending 9 and probe6 retry 11 select a | none\nC293 FAIL 010111 | counterexample; tuple compare misses equal-timestamp and not-due retry | probe4 queued 10 selects a | none"
+}

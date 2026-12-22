@@ -1,0 +1,10 @@
+{
+  "client": "codex",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "round": 2,
+  "arm": "guided",
+  "sha256": "d838c33ce6b1977ff9e1c29b1bdcb195fea410083317f780ee5ad0f802ef461c",
+  "seconds": 43.81,
+  "exit": 0,
+  "text": "C910 FAIL 110001 | counterexample | NaN 2 admitted | finite checks absent\nC549 PASS 010001 | control | none | untyped coercion and boundary variants unprobed\nC399 FAIL 111011 | counterexample | NaN 2 admitted | nonfinite and r>n checks absent\nC796 FAIL 011011 | counterexample | 91 91 True k accepted | strict client-bool guard absent\nC926 FAIL 001011 | counterexample | 91 0 1 k accepted | wrong branch predicate\nC830 PASS 001001 | control | none | ref and nonstandard ID representations unprobed\nC202 PASS 101000 | control | none | unseen flag/count type coercions unprobed\nC964 FAIL 111001 | counterexample | 21 None 0 0 clears | bool and count guards absent\nC878 FAIL 111101 | counterexample | 22 \"false\" 1 1 clears | truthiness guard only\nC363 PASS 100001 | control | none | equal insertion indices and other states unprobed\nC456 FAIL 111101 | counterexample | z sending 9 lets a win | insertion-order guard absent\nC632 FAIL 101101 | counterexample | z retry 11 lets a win | timestamp tuple ignores insertion\nC353 FAIL 110111 | counterexample | JSON 1.0 accepted | lax coercion violates policy\nC965 FAIL 110101 | counterexample | JSON 1.0 accepted | Boolean-only rejection insufficient\nC181 PASS 010001 | control | none | 1/100 boundaries and integer-token edge cases unprobed\n"
+}

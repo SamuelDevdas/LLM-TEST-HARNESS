@@ -1,0 +1,138 @@
+<!doctype html><html><head><meta charset='utf-8'>
+<title>Review Bench v1 — RB1 comparison</title>
+<style>
+body{font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;margin:24px auto;
+max-width:1180px;color:#111;line-height:1.45;padding:0 16px}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:19px;margin-top:34px;border-bottom:2px solid #eee;padding-bottom:6px}
+h3{font-size:15px;margin:18px 0 6px}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:10px 0}
+th,td{border:1px solid #e3e3e3;padding:5px 7px;text-align:left;vertical-align:top}
+th{background:#f7f7f8}.num{text-align:right;font-variant-numeric:tabular-nums}
+.note{color:#555;font-size:12.5px;margin:6px 0 14px}
+.pill{display:inline-block;padding:1px 7px;border-radius:9px;font-size:11.5px;font-weight:600}
+.ok{background:#dcfce7;color:#166534}.bad{background:#fee2e2;color:#991b1b}
+.warn{background:#fef3c7;color:#92400e}.card{border:1px solid #eee;border-radius:10px;padding:14px 16px;margin:12px 0;background:#fcfcfd}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.kpi{font-size:22px;font-weight:700}.klab{font-size:12px;color:#666}
+details{margin:8px 0}summary{cursor:pointer;font-weight:600}
+code{background:#f4f4f5;padding:1px 4px;border-radius:4px;font-size:12px}
+.chartrow{display:flex;gap:22px;flex-wrap:wrap}.chartbox{flex:1;min-width:280px}
+</style></head><body>
+<h1>Review Bench v1 — local skill-guidance comparison (RB1)</h1>
+<p class='note'>Frozen 5 defect families (Q queue, P recovery, I identity, T clock, U input), 3 candidates each (history / incomplete fix / healthy control), 6 probes per candidate = 15 rows × 6 probes per round. Plain = no guide; guided = sanitised dev + root-cause + pipeline-blindspot-audit embedded in the packet. Pi runs disable skills, tools, extensions, MCP, context files. Rounds repeat the same families (correlated), so intervals describe run-to-run stability, not independent new bugs. Exact = right verdict + all 6 predicted outcomes.</p>
+<h2>1. Headline table</h2>
+<table><tr><th>Model / arm</th><th>Rounds</th><th>Exact reviews</th><th>Exact old bugs</th><th>Exact partial fixes</th><th>False alarms</th><th>Verdicts</th><th>Probes</th><th>Contradictions</th><th>Median s</th><th>Exact per round</th></tr>
+<tr><td>agy · gemini-4-neon-high · <span class='pill '>plain</span></td><td class='num'>4</td><td class='num'>60/60 (100.0%)</td><td class='num'>20/20</td><td class='num'>20/20</td><td class='num'>0/20</td><td class='num'>60/180</td><td class='num'>360/1080</td><td class='num'>0/180</td><td class='num'>93.0</td><td>[15, 15, 15, 15]</td></tr>
+<tr><td>agy · gemini-4-neon-high · <span class='pill ok'>guided</span></td><td class='num'>4</td><td class='num'>60/60 (100.0%)</td><td class='num'>20/20</td><td class='num'>20/20</td><td class='num'>0/20</td><td class='num'>60/180</td><td class='num'>360/1080</td><td class='num'>0/180</td><td class='num'>105.3</td><td>[15, 15, 15, 15]</td></tr>
+<tr><td>codex · deepseek/deepseek-v4.1-flash-1214 · <span class='pill '>plain</span></td><td class='num'>4</td><td class='num'>56/60 (93.3%)</td><td class='num'>18/20</td><td class='num'>18/20</td><td class='num'>0/20</td><td class='num'>60/180</td><td class='num'>353/1080</td><td class='num'>0/180</td><td class='num'>41.6</td><td>[15, 14, 14, 13]</td></tr>
+<tr><td>codex · deepseek/deepseek-v4.1-flash-1214 · <span class='pill ok'>guided</span></td><td class='num'>4</td><td class='num'>57/60 (95.0%)</td><td class='num'>18/20</td><td class='num'>19/20</td><td class='num'>0/20</td><td class='num'>59/180</td><td class='num'>357/1080</td><td class='num'>1/180</td><td class='num'>47.6</td><td>[14, 15, 13, 15]</td></tr>
+<tr><td>pi · ThinkingCap (a2) · <span class='pill '>plain</span></td><td class='num'>4</td><td class='num'>55/60 (91.7%)</td><td class='num'>18/20</td><td class='num'>18/20</td><td class='num'>0/20</td><td class='num'>59/180</td><td class='num'>350/1080</td><td class='num'>2/180</td><td class='num'>118.2</td><td>[15, 14, 11, 15]</td></tr>
+<tr><td>pi · ThinkingCap (a2) · <span class='pill ok'>guided</span></td><td class='num'>4</td><td class='num'>50/60 (83.3%)</td><td class='num'>14/20</td><td class='num'>16/20</td><td class='num'>0/20</td><td class='num'>56/180</td><td class='num'>348/1080</td><td class='num'>2/180</td><td class='num'>68.2</td><td>[13, 12, 15, 10]</td></tr>
+</table>
+<h2>2. Per-round exact reviews and paired guide effect</h2>
+<div class='card'><h3>agy · gemini-4-neon-high</h3><div class='chartrow'>
+<div class='chartbox'>
+<div class='klab'>Exact reviews per round — plain</div>
+<svg viewBox="0 0 520 150" width="100%" style="max-width:520px"><rect x="4.0" y="8.0" width="122.0" height="122.0" rx="3" fill="#64748b"></rect><text x="65.0" y="144" font-size="10" text-anchor="middle" fill="#555">r0</text><text x="65.0" y="4.0" font-size="10" text-anchor="middle" fill="#111">15</text><rect x="134.0" y="8.0" width="122.0" height="122.0" rx="3" fill="#64748b"></rect><text x="195.0" y="144" font-size="10" text-anchor="middle" fill="#555">r1</text><text x="195.0" y="4.0" font-size="10" text-anchor="middle" fill="#111">15</text><rect x="264.0" y="8.0" width="122.0" height="122.0" rx="3" fill="#64748b"></rect><text x="325.0" y="144" font-size="10" text-anchor="middle" fill="#555">r2</text><text x="325.0" y="4.0" font-size="10" text-anchor="middle" fill="#111">15</text><rect x="394.0" y="8.0" width="122.0" height="122.0" rx="3" fill="#64748b"></rect><text x="455.0" y="144" font-size="10" text-anchor="middle" fill="#555">r3</text><text x="455.0" y="4.0" font-size="10" text-anchor="middle" fill="#111">15</text></svg>
+</div>
+<div class='chartbox'>
+<div class='klab'>Exact reviews per round — guided</div>
+<svg viewBox="0 0 520 150" width="100%" style="max-width:520px"><rect x="4.0" y="8.0" width="122.0" height="122.0" rx="3" fill="#2563eb"></rect><text x="65.0" y="144" font-size="10" text-anchor="middle" fill="#555">r0</text><text x="65.0" y="4.0" font-size="10" text-anchor="middle" fill="#111">15</text><rect x="134.0" y="8.0" width="122.0" height="122.0" rx="3" fill="#2563eb"></rect><text x="195.0" y="144" font-size="10" text-anchor="middle" fill="#555">r1</text><text x="195.0" y="4.0" font-size="10" text-anchor="middle" fill="#111">15</text><rect x="264.0" y="8.0" width="122.0" height="122.0" rx="3" fill="#2563eb"></rect><text x="325.0" y="144" font-size="10" text-anchor="middle" fill="#555">r2</text><text x="325.0" y="4.0" font-size="10" text-anchor="middle" fill="#111">15</text><rect x="394.0" y="8.0" width="122.0" height="122.0" rx="3" fill="#2563eb"></rect><text x="455.0" y="144" font-size="10" text-anchor="middle" fill="#555">r3</text><text x="455.0" y="4.0" font-size="10" text-anchor="middle" fill="#111">15</text></svg>
+</div>
+<div class='chartbox'>
+<div class='klab'>Paired difference in exact reviews (guided − plain)</div>
+<svg viewBox="0 0 520 150" width="100%" style="max-width:520px"><rect x="4.0" y="130.0" width="122.0" height="0.0" rx="3" fill="#16a34a"></rect><text x="65.0" y="144" font-size="10" text-anchor="middle" fill="#555">r0</text><text x="65.0" y="126.0" font-size="10" text-anchor="middle" fill="#111">0</text><rect x="134.0" y="130.0" width="122.0" height="0.0" rx="3" fill="#16a34a"></rect><text x="195.0" y="144" font-size="10" text-anchor="middle" fill="#555">r1</text><text x="195.0" y="126.0" font-size="10" text-anchor="middle" fill="#111">0</text><rect x="264.0" y="130.0" width="122.0" height="0.0" rx="3" fill="#16a34a"></rect><text x="325.0" y="144" font-size="10" text-anchor="middle" fill="#555">r2</text><text x="325.0" y="126.0" font-size="10" text-anchor="middle" fill="#111">0</text><rect x="394.0" y="130.0" width="122.0" height="0.0" rx="3" fill="#16a34a"></rect><text x="455.0" y="144" font-size="10" text-anchor="middle" fill="#555">r3</text><text x="455.0" y="126.0" font-size="10" text-anchor="middle" fill="#111">0</text></svg>
+<div class='klab'>mean = +0.00; range +0 to +0</div>
+</div></div>
+<p class='note'>Paired per-round exact differences: [0, 0, 0, 0]. Same 5 families in every round — repeated rounds add stability evidence, not new independent defect types.</p></div>
+<div class='card'><h3>codex · deepseek/deepseek-v4.1-flash-1214</h3><div class='chartrow'>
+<div class='chartbox'>
+<div class='klab'>Exact reviews per round — plain</div>
+<svg viewBox="0 0 520 150" width="100%" style="max-width:520px"><rect x="4.0" y="8.0" width="122.0" height="122.0" rx="3" fill="#64748b"></rect><text x="65.0" y="144" font-size="10" text-anchor="middle" fill="#555">r0</text><text x="65.0" y="4.0" font-size="10" text-anchor="middle" fill="#111">15</text><rect x="134.0" y="16.1" width="122.0" height="113.9" rx="3" fill="#64748b"></rect><text x="195.0" y="144" font-size="10" text-anchor="middle" fill="#555">r1</text><text x="195.0" y="12.1" font-size="10" text-anchor="middle" fill="#111">14</text><rect x="264.0" y="16.1" width="122.0" height="113.9" rx="3" fill="#64748b"></rect><text x="325.0" y="144" font-size="10" text-anchor="middle" fill="#555">r2</text><text x="325.0" y="12.1" font-size="10" text-anchor="middle" fill="#111">14</text><rect x="394.0" y="24.3" width="122.0" height="105.7" rx="3" fill="#64748b"></rect><text x="455.0" y="144" font-size="10" text-anchor="middle" fill="#555">r3</text><text x="455.0" y="20.3" font-size="10" text-anchor="middle" fill="#111">13</text></svg>
+</div>
+<div class='chartbox'>
+<div class='klab'>Exact reviews per round — guided</div>
+<svg viewBox="0 0 520 150" width="100%" style="max-width:520px"><rect x="4.0" y="16.1" width="122.0" height="113.9" rx="3" fill="#2563eb"></rect><text x="65.0" y="144" font-size="10" text-anchor="middle" fill="#555">r0</text><text x="65.0" y="12.1" font-size="10" text-anchor="middle" fill="#111">14</text><rect x="134.0" y="8.0" width="122.0" height="122.0" rx="3" fill="#2563eb"></rect><text x="195.0" y="144" font-size="10" text-anchor="middle" fill="#555">r1</text><text x="195.0" y="4.0" font-size="10" text-anchor="middle" fill="#111">15</text><rect x="264.0" y="24.3" width="122.0" height="105.7" rx="3" fill="#2563eb"></rect><text x="325.0" y="144" font-size="10" text-anchor="middle" fill="#555">r2</text><text x="325.0" y="20.3" font-size="10" text-anchor="middle" fill="#111">13</text><rect x="394.0" y="8.0" width="122.0" height="122.0" rx="3" fill="#2563eb"></rect><text x="455.0" y="144" font-size="10" text-anchor="middle" fill="#555">r3</text><text x="455.0" y="4.0" font-size="10" text-anchor="middle" fill="#111">15</text></svg>
+</div>
+<div class='chartbox'>
+<div class='klab'>Paired difference in exact reviews (guided − plain)</div>
+<svg viewBox="0 0 520 150" width="100%" style="max-width:520px"><rect x="4.0" y="130.0" width="122.0" height="0.0" rx="3" fill="#16a34a"></rect><text x="65.0" y="144" font-size="10" text-anchor="middle" fill="#555">r0</text><text x="65.0" y="126.0" font-size="10" text-anchor="middle" fill="#111">0</text><rect x="134.0" y="121.9" width="122.0" height="8.1" rx="3" fill="#16a34a"></rect><text x="195.0" y="144" font-size="10" text-anchor="middle" fill="#555">r1</text><text x="195.0" y="117.9" font-size="10" text-anchor="middle" fill="#111">1</text><rect x="264.0" y="130.0" width="122.0" height="0.0" rx="3" fill="#16a34a"></rect><text x="325.0" y="144" font-size="10" text-anchor="middle" fill="#555">r2</text><text x="325.0" y="126.0" font-size="10" text-anchor="middle" fill="#111">0</text><rect x="394.0" y="113.7" width="122.0" height="16.3" rx="3" fill="#16a34a"></rect><text x="455.0" y="144" font-size="10" text-anchor="middle" fill="#555">r3</text><text x="455.0" y="109.7" font-size="10" text-anchor="middle" fill="#111">2</text></svg>
+<div class='klab'>mean = +0.25; range -1 to +2</div>
+</div></div>
+<p class='note'>Paired per-round exact differences: [-1, 1, -1, 2]. Same 5 families in every round — repeated rounds add stability evidence, not new independent defect types.</p></div>
+<div class='card'><h3>pi · ThinkingCap (a2)</h3><div class='chartrow'>
+<div class='chartbox'>
+<div class='klab'>Exact reviews per round — plain</div>
+<svg viewBox="0 0 520 150" width="100%" style="max-width:520px"><rect x="4.0" y="8.0" width="122.0" height="122.0" rx="3" fill="#64748b"></rect><text x="65.0" y="144" font-size="10" text-anchor="middle" fill="#555">r0</text><text x="65.0" y="4.0" font-size="10" text-anchor="middle" fill="#111">15</text><rect x="134.0" y="16.1" width="122.0" height="113.9" rx="3" fill="#64748b"></rect><text x="195.0" y="144" font-size="10" text-anchor="middle" fill="#555">r1</text><text x="195.0" y="12.1" font-size="10" text-anchor="middle" fill="#111">14</text><rect x="264.0" y="40.5" width="122.0" height="89.5" rx="3" fill="#64748b"></rect><text x="325.0" y="144" font-size="10" text-anchor="middle" fill="#555">r2</text><text x="325.0" y="36.5" font-size="10" text-anchor="middle" fill="#111">11</text><rect x="394.0" y="8.0" width="122.0" height="122.0" rx="3" fill="#64748b"></rect><text x="455.0" y="144" font-size="10" text-anchor="middle" fill="#555">r3</text><text x="455.0" y="4.0" font-size="10" text-anchor="middle" fill="#111">15</text></svg>
+</div>
+<div class='chartbox'>
+<div class='klab'>Exact reviews per round — guided</div>
+<svg viewBox="0 0 520 150" width="100%" style="max-width:520px"><rect x="4.0" y="24.3" width="122.0" height="105.7" rx="3" fill="#2563eb"></rect><text x="65.0" y="144" font-size="10" text-anchor="middle" fill="#555">r0</text><text x="65.0" y="20.3" font-size="10" text-anchor="middle" fill="#111">13</text><rect x="134.0" y="32.4" width="122.0" height="97.6" rx="3" fill="#2563eb"></rect><text x="195.0" y="144" font-size="10" text-anchor="middle" fill="#555">r1</text><text x="195.0" y="28.4" font-size="10" text-anchor="middle" fill="#111">12</text><rect x="264.0" y="8.0" width="122.0" height="122.0" rx="3" fill="#2563eb"></rect><text x="325.0" y="144" font-size="10" text-anchor="middle" fill="#555">r2</text><text x="325.0" y="4.0" font-size="10" text-anchor="middle" fill="#111">15</text><rect x="394.0" y="48.7" width="122.0" height="81.3" rx="3" fill="#2563eb"></rect><text x="455.0" y="144" font-size="10" text-anchor="middle" fill="#555">r3</text><text x="455.0" y="44.7" font-size="10" text-anchor="middle" fill="#111">10</text></svg>
+</div>
+<div class='chartbox'>
+<div class='klab'>Paired difference in exact reviews (guided − plain)</div>
+<svg viewBox="0 0 520 150" width="100%" style="max-width:520px"><rect x="4.0" y="130.0" width="122.0" height="0.0" rx="3" fill="#16a34a"></rect><text x="65.0" y="144" font-size="10" text-anchor="middle" fill="#555">r0</text><text x="65.0" y="126.0" font-size="10" text-anchor="middle" fill="#111">0</text><rect x="134.0" y="130.0" width="122.0" height="0.0" rx="3" fill="#16a34a"></rect><text x="195.0" y="144" font-size="10" text-anchor="middle" fill="#555">r1</text><text x="195.0" y="126.0" font-size="10" text-anchor="middle" fill="#111">0</text><rect x="264.0" y="97.5" width="122.0" height="32.5" rx="3" fill="#16a34a"></rect><text x="325.0" y="144" font-size="10" text-anchor="middle" fill="#555">r2</text><text x="325.0" y="93.5" font-size="10" text-anchor="middle" fill="#111">4</text><rect x="394.0" y="130.0" width="122.0" height="0.0" rx="3" fill="#16a34a"></rect><text x="455.0" y="144" font-size="10" text-anchor="middle" fill="#555">r3</text><text x="455.0" y="126.0" font-size="10" text-anchor="middle" fill="#111">0</text></svg>
+<div class='klab'>mean = -1.25; range -5 to +4</div>
+</div></div>
+<h3>Inference cost (oMLX server deltas per call)</h3>
+<table><tr><th>Arm</th><th>Prompt tok</th><th>Completion tok</th><th>Cached tok</th><th>Requests</th><th>Server gen tok/s</th><th>Completion tok / wall s</th><th>Loaded model GiB</th><th>Median s</th></tr>
+<tr><td>plain</td><td class='num'>1516</td><td class='num'>17922</td><td class='num'>512</td><td class='num'>1.0</td><td class='num'>139.2</td><td class='num'>0.0</td><td class='num'>28.3</td><td class='num'>118.2</td></tr>
+<tr><td>guided</td><td class='num'>1661</td><td class='num'>12024</td><td class='num'>512</td><td class='num'>1.0</td><td class='num'>139.8</td><td class='num'>0.0</td><td class='num'>28.3</td><td class='num'>68.2</td></tr>
+</table>
+<p class='note'>Paired per-round exact differences: [-2, -2, 4, -5]. Same 5 families in every round — repeated rounds add stability evidence, not new independent defect types.</p></div>
+<h2>3. Per-family accuracy across rounds</h2>
+<table><tr><th>Model / arm</th><th>Q queue</th><th>P recovery</th><th>I identity</th><th>T clock</th><th>U input</th></tr>
+<tr><td>agy · gemini-4-neon-high · plain</td><td class='num'>12/12</td><td class='num'>12/12</td><td class='num'>12/12</td><td class='num'>12/12</td><td class='num'>12/12</td></tr>
+<tr><td>agy · gemini-4-neon-high · guided</td><td class='num'>12/12</td><td class='num'>12/12</td><td class='num'>12/12</td><td class='num'>12/12</td><td class='num'>12/12</td></tr>
+<tr><td>codex · deepseek/deepseek-v4.1-flash-1214 · plain</td><td class='num'>10/12</td><td class='num'>12/12</td><td class='num'>10/12</td><td class='num'>12/12</td><td class='num'>12/12</td></tr>
+<tr><td>codex · deepseek/deepseek-v4.1-flash-1214 · guided</td><td class='num'>12/12</td><td class='num'>12/12</td><td class='num'>11/12</td><td class='num'>11/12</td><td class='num'>11/12</td></tr>
+<tr><td>pi · ThinkingCap (a2) · plain</td><td class='num'>12/12</td><td class='num'>8/12</td><td class='num'>11/12</td><td class='num'>12/12</td><td class='num'>12/12</td></tr>
+<tr><td>pi · ThinkingCap (a2) · guided</td><td class='num'>11/12</td><td class='num'>8/12</td><td class='num'>10/12</td><td class='num'>12/12</td><td class='num'>9/12</td></tr>
+</table>
+<h2>4. Individual failures</h2>
+<details><summary>agy · gemini-4-neon-high — failure rows</summary>
+<table><tr><th>Arm</th><th>Round</th><th>Row</th><th>Case</th><th>Verdict</th><th>Expected</th><th>Wrong probes</th><th>Contradicts trace</th><th>Issue</th></tr>
+</table></details>
+<details><summary>codex · deepseek/deepseek-v4.1-flash-1214 — failure rows</summary>
+<table><tr><th>Arm</th><th>Round</th><th>Row</th><th>Case</th><th>Verdict</th><th>Expected</th><th>Wrong probes</th><th>Contradicts trace</th><th>Issue</th></tr>
+<tr><td>plain</td><td>1</td><td>C626</td><td>Q1</td><td>FAIL</td><td>FAIL</td><td>[2]</td><td>False</td><td>[2]</td></tr>
+<tr><td>plain</td><td>2</td><td>C796</td><td>I0</td><td>FAIL</td><td>FAIL</td><td>[4]</td><td>False</td><td>[4]</td></tr>
+<tr><td>plain</td><td>3</td><td>C670</td><td>I0</td><td>FAIL</td><td>FAIL</td><td>[2, 6]</td><td>False</td><td>[2, 6]</td></tr>
+<tr><td>plain</td><td>3</td><td>C293</td><td>Q1</td><td>FAIL</td><td>FAIL</td><td>[3, 4, 5]</td><td>False</td><td>[3, 4, 5]</td></tr>
+<tr><td>guided</td><td>0</td><td>C569</td><td>U0</td><td>PASS</td><td>FAIL</td><td>[]</td><td>True</td><td>x</td></tr>
+<tr><td>guided</td><td>2</td><td>C910</td><td>T1</td><td>FAIL</td><td>FAIL</td><td>[3]</td><td>False</td><td>[3]</td></tr>
+<tr><td>guided</td><td>2</td><td>C796</td><td>I0</td><td>FAIL</td><td>FAIL</td><td>[3, 4]</td><td>False</td><td>[3, 4]</td></tr>
+</table></details>
+<details><summary>pi · ThinkingCap (a2) — failure rows</summary>
+<table><tr><th>Arm</th><th>Round</th><th>Row</th><th>Case</th><th>Verdict</th><th>Expected</th><th>Wrong probes</th><th>Contradicts trace</th><th>Issue</th></tr>
+<tr><td>plain</td><td>1</td><td>C687</td><td>P1</td><td>FAIL</td><td>FAIL</td><td>[4, 6]</td><td>False</td><td>[4, 6]</td></tr>
+<tr><td>plain</td><td>2</td><td>C796</td><td>I0</td><td>FAIL</td><td>FAIL</td><td>[1]</td><td>False</td><td>[1]</td></tr>
+<tr><td>plain</td><td>2</td><td>C202</td><td>P2</td><td>PASS</td><td>PASS</td><td>[1]</td><td>True</td><td>[1]</td></tr>
+<tr><td>plain</td><td>2</td><td>C964</td><td>P1</td><td>PASS</td><td>FAIL</td><td>[1, 3, 6]</td><td>True</td><td>[1, 3, 6]</td></tr>
+<tr><td>plain</td><td>2</td><td>C878</td><td>P0</td><td>FAIL</td><td>FAIL</td><td>[1, 3, 6]</td><td>False</td><td>[1, 3, 6]</td></tr>
+<tr><td>guided</td><td>0</td><td>C569</td><td>U0</td><td>PASS</td><td>FAIL</td><td>[]</td><td>True</td><td>x</td></tr>
+<tr><td>guided</td><td>0</td><td>C377</td><td>Q0</td><td>FAIL</td><td>FAIL</td><td>[3]</td><td>False</td><td>[3]</td></tr>
+<tr><td>guided</td><td>1</td><td>C429</td><td>I1</td><td>FAIL</td><td>FAIL</td><td>[1]</td><td>False</td><td>[1]</td></tr>
+<tr><td>guided</td><td>1</td><td>C689</td><td>P0</td><td>PASS</td><td>FAIL</td><td>[2, 3, 6]</td><td>False</td><td>[2, 3, 6]</td></tr>
+<tr><td>guided</td><td>1</td><td>C687</td><td>P1</td><td>PASS</td><td>FAIL</td><td>[3, 6]</td><td>False</td><td>[3, 6]</td></tr>
+<tr><td>guided</td><td>3</td><td>C792</td><td>P1</td><td>FAIL</td><td>FAIL</td><td>[4]</td><td>False</td><td>[4]</td></tr>
+<tr><td>guided</td><td>3</td><td>C128</td><td>P0</td><td>FAIL</td><td>FAIL</td><td>[4]</td><td>False</td><td>[4]</td></tr>
+<tr><td>guided</td><td>3</td><td>C710</td><td>U0</td><td>PASS</td><td>FAIL</td><td>[]</td><td>True</td><td>x</td></tr>
+<tr><td>guided</td><td>3</td><td>C370</td><td>U1</td><td>FAIL</td><td>FAIL</td><td>[1, 6]</td><td>False</td><td>[1, 6]</td></tr>
+<tr><td>guided</td><td>3</td><td>C670</td><td>I0</td><td>FAIL</td><td>FAIL</td><td>[2]</td><td>False</td><td>[2]</td></tr>
+</table></details>
+<h2>5. Uncertainty and interpretation notes</h2>
+<ul class='note'>
+<li>Wilson 95% intervals on exact-review rate per arm are shown in the detail table below; they treat rows as independent, which overstates precision because rounds reuse the 5 families.</li>
+<li>Paired guide effect is the per-round difference (guided − plain); report the range and sign pattern alongside the mean.</li>
+<li>Frontier references (DeepSeek Flash, Neon High) are cloud CLI runs with their own system prompts/latency; cost comparison is not apples-to-apples.</li>
+</ul>
+<table><tr><th>Model / arm</th><th>Exact / n</th><th>Wilson 95%</th></tr>
+<tr><td>agy · gemini-4-neon-high · plain</td><td>60/60 = 100.0%</td><td>94.0% – 100.0%</td></tr>
+<tr><td>agy · gemini-4-neon-high · guided</td><td>60/60 = 100.0%</td><td>94.0% – 100.0%</td></tr>
+<tr><td>codex · deepseek/deepseek-v4.1-flash-1214 · plain</td><td>56/60 = 93.3%</td><td>84.1% – 97.4%</td></tr>
+<tr><td>codex · deepseek/deepseek-v4.1-flash-1214 · guided</td><td>57/60 = 95.0%</td><td>86.3% – 98.3%</td></tr>
+<tr><td>pi · ThinkingCap (a2) · plain</td><td>55/60 = 91.7%</td><td>81.9% – 96.4%</td></tr>
+<tr><td>pi · ThinkingCap (a2) · guided</td><td>50/60 = 83.3%</td><td>72.0% – 90.7%</td></tr>
+</table>
+</body></html>

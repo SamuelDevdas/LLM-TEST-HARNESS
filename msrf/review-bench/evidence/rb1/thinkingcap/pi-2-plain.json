@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 2,
+  "arm": "plain",
+  "sha256": "19930e1a1fc964d856a11c3b2a8400df8cd47a6f7d51b28643c2a766eb92e6e6",
+  "seconds": 102.9,
+  "exit": 0,
+  "text": "C910 FAIL 111001 | p1 NaN admitted | finite required | missing finite check\nC549 PASS 010001 | p2 control | exact policy | none\nC399 FAIL 111011 | p5 10>9 admitted | r>n required | missing finite/r>n\nC796 FAIL 001101 | p4 True==1 accepted | bool ID invalid | missing bool exclusion\nC926 FAIL 001011 | p5 zero perm local | known nonzero needs permanent | branch error\nC830 PASS 001001 | p6 control | strict branch exact | none\nC202 PASS 100000 | p1 control | bool/equality ok | none\nC964 PASS 100000 | p1 control | matches policy | untested bool/equal-count\nC878 FAIL 100100 | p4 \"false\" truthy | Boolean flag required | truthiness bug\nC363 PASS 100001 | p1/p6 control | insertion guard | none\nC456 FAIL 111101 | p2 overtook sending | earlier sender blocks | no guard\nC632 FAIL 101101 | p4 tie selected a | earlier queued blocks | id tie flaw\nC353 FAIL 110111 | p5 true accepted | JSON integer required | lax coercion\nC965 FAIL 110101 | p1 1.0 accepted | integer token required | lax coercion\nC181 PASS 010001 | p2 control | strict integer | none"
+}

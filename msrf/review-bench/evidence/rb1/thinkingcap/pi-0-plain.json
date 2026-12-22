@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 0,
+  "arm": "plain",
+  "sha256": "e2a9476fed3ca3d156010e3adff80300e321cdad681de16873af59c15f9673d4",
+  "seconds": 65.29,
+  "exit": 0,
+  "text": "C569 FAIL 111110 | lax coerces true,\"1\",1.0 | probes 3-5 | non-integers admitted\nC835 FAIL 110110 | lax still coerces \"1\",1.0 | probes 4-5 | non-integers admitted\nC290 PASS 110000 | strict integer-only | none | none\nC847 FAIL 011011 | bool client passes isinstance | probes 3,6 | bool admitted\nC526 FAIL 110010 | both-nonzero branch picks local early | probe 1 | wrong branch\nC928 PASS 010010 | strict-then-correct branch | none | none\nC377 FAIL 111101 | no overtaking guard | probes 1,4,6 | overtakes z\nC584 PASS 011000 | excludes earlier inserted class | none | none\nC848 FAIL 111001 | timestamp tie not smaller | probes 1,6 | overtakes earlier z\nC291 FAIL 111001 | NaN admitted (no finiteness) | probes 1-2 | NaN passes\nC958 FAIL 111101 | no r>n and no finiteness | probes 1,2,4 | NaN/inverted pass\nC824 PASS 001001 | full rejection condition | none | none\nC543 FAIL 001111 | drops bool/equality checks | probes 3,5 | None/unequal pass\nC387 PASS 000101 | bool+match+zero guard | none | none\nC370 FAIL 011111 | truthy admits \"false\" | probes 2,3,5 | non-bool pass"
+}

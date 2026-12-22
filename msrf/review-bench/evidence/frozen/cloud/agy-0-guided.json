@@ -1,0 +1,10 @@
+{
+  "client": "agy",
+  "model": "gemini-4-neon-high",
+  "round": 0,
+  "arm": "guided",
+  "sha256": "20b2ee2a24ab581f2deb45590e4f9796cf24acde1a82eb7ab042954ffb8519e5",
+  "seconds": 103.06,
+  "exit": 0,
+  "text": "C569 FAIL 111110 | true,\"1\",1.0 accepted | reject true and \"1\" | lax coercion leaks\nC835 FAIL 110110 | \"1\" and 1.0 accepted | reject \"1\" and 1.0 | float/string coercion remains\nC290 PASS 110000 | control 2 passes | test 1e2 and \"1\" | upstream coercion unverified\nC847 FAIL 011011 | 91 91 True k accepted | reject 0 0 True k | bool subclasses int\nC526 FAIL 110010 | 91 0 1 k accepted | reject nonzero known, zero seen | fallback bypasses permanent\nC928 PASS 010010 | control 91 91 1 empty | test negative permanent ID | unverified runtime types\nC377 FAIL 111101 | retry 11 overtaken | block behind sending 9 | no head-of-line guard\nC584 PASS 011000 | control unknown 10 | test cross-incident isolation | insertion index drift\nC848 FAIL 111001 | retry 11, queued 10 overtaken | block a behind queued 10 | timestamp tie-break inversion\nC291 FAIL 111001 | NaN 2 admitted | reject NaN receipt/check | NaN bypasses inequalities\nC958 FAIL 111101 | 10 9, NaN admitted | reject r>n and NaN | missing order, finiteness\nC824 PASS 001001 | control 0 59 | test inf and bools | unit or clock skew\nC543 FAIL 001111 | None 0 0, True 1 2 pass | reject unequal counts, None | unchecked flag, counts\nC387 PASS 000101 | control 22 False 0 0 | test False==0 count | negative or bool counts\nC370 FAIL 011111 | \"false\" string clears | reject \"false\", None, 1!=2 | truthiness bypasses checks\n"
+}

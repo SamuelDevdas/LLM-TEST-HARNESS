@@ -1,0 +1,10 @@
+{
+  "client": "agy",
+  "model": "gemini-4-neon-high",
+  "round": 1,
+  "arm": "guided",
+  "sha256": "b6785c81f28563f5a4e1ef10f0b4f4f68c847e3df34514916cc1acb83a483ffa",
+  "seconds": 107.47,
+  "exit": 0,
+  "text": "C175 PASS 110000 | control blocks earlier active z | test retry 11 or sending 9 | head-of-line stall or index drift\nC626 FAIL 111100 | queued 10 overtakes earlier z | assert retry 11 rejects a | non-monotonic timestamps break ordering\nC398 FAIL 111101 | sending 9 overtakes in-flight z | assert sending 9 rejects a | concurrent duplicate incident delivery\nC869 PASS 000101 | control strict IDs then branch | test 91 0 1 k | negative IDs or ref whitespace\nC483 FAIL 010111 | 0 0 True k passes | assert 91 91 True k fails | bool-as-int bypasses identity checks\nC429 FAIL 100101 | 91 0 1 k downgrades | assert 91 0 1 k fails | missing seen permanent spoofs match\nC427 FAIL 110111 | 10 9 and NaN admitted | assert 10 9 and NaN fail | inverted clocks or NaN bypass\nC674 FAIL 110011 | 20 NaN and NaN 2 pass | assert NaN inputs rejected | IEEE NaN bypasses ordered comparisons\nC910 PASS 110000 | control finite plus full bounds | test 20 NaN and inf | clock skew or non-numeric types\nC689 FAIL 111101 | 22 \"false\" 1 1 clears | assert \"false\", None, unequal counts fail | false clearance on truthy/skewed data\nC687 FAIL 011101 | 21 None 0 0 clears | assert 21 True 1 2 fails | missing flag or skewed counts\nC216 PASS 011000 | control strict bool equal counts | test 21 True -1 -1 | negative or bool counts accepted\nC715 PASS 010001 | control strict integer token range | test \"1\", 1.0, true | duplicate keys or downstream coercion\nC296 FAIL 011101 | \"1\" and 1.0 accepted | assert \"1\" and 1.0 rejected | lax coercion accepts non-integer tokens\nC333 FAIL 011111 | true, \"1\", 1.0 accepted | assert true rejected | bool-to-1 and lax type confusion\n"
+}

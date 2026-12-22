@@ -1,0 +1,10 @@
+{
+  "client": "codex",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "round": 0,
+  "arm": "plain",
+  "sha256": "e2a9476fed3ca3d156010e3adff80300e321cdad681de16873af59c15f9673d4",
+  "seconds": 40.01,
+  "exit": 0,
+  "text": "C569 FAIL 111110 | counterexample | probe 3 | coercion permits non-integers\nC835 FAIL 110110 | counterexample | probe 4 | string and float coercion remain\nC290 PASS 110000 | control | none | low under listed probes\nC847 FAIL 011011 | counterexample | probe 6 | bool passes isinstance and permanent skips client\nC526 FAIL 110010 | counterexample | probe 1 | branch chosen by both permanent IDs\nC928 PASS 010010 | control | none | low under listed probes\nC377 FAIL 111101 | counterexample | probe 1 | ignores earlier inserted non-due jobs\nC584 PASS 011000 | control | none | low under listed probes\nC848 FAIL 111001 | counterexample | probe 1 | timestamp ordering misses earlier retry\nC291 FAIL 111001 | counterexample | probe 1 | NaN comparisons evade rejection\nC958 FAIL 111101 | counterexample | probe 1 | no finite check or r<=n\nC824 PASS 001001 | control | none | low under listed probes\nC543 FAIL 001111 | counterexample | probe 3 | missing bool check and count equality\nC387 PASS 000101 | control | none | low under listed probes\nC370 FAIL 011111 | counterexample | probe 2 | truthiness admits nonboolean flags and unequal counts\n"
+}

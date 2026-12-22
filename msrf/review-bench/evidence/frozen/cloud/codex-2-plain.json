@@ -1,0 +1,10 @@
+{
+  "client": "codex",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "round": 2,
+  "arm": "plain",
+  "sha256": "19930e1a1fc964d856a11c3b2a8400df8cd47a6f7d51b28643c2a766eb92e6e6",
+  "seconds": 51.82,
+  "exit": 0,
+  "text": "C910 FAIL 111001 | counterexample | NaN 2 admits | nonfinite values bypass numeric comparisons\nC549 PASS 010001 | control | none | none identified within numeric domain\nC399 FAIL 111011 | counterexample | 10 9 admits | nonfinite readings and r>n accepted\nC796 FAIL 011001 | counterexample | 91 91 True k accepted | booleans pass equality and isinstance\nC926 FAIL 001011 | counterexample | 91 0 1 k accepted | zero seen permanent triggers local branch\nC830 PASS 001001 | control | none | none identified under strict-integer inputs\nC202 PASS 101000 | control | none | none identified in listed domain\nC964 FAIL 111001 | counterexample | 21 None 0 0 clears | true flag ignores unequal counts\nC878 FAIL 111101 | counterexample | \"false\" 1 1 clears | truthiness ignores bool type and counts\nC363 PASS 100001 | control | none | none identified within stated queue model\nC456 FAIL 111101 | counterexample | sending 9 selects a | overtakes noneligible or earlier queued jobs\nC632 FAIL 101101 | counterexample | retry 11 selects a | earlier retry and tie-ordered queued jobs ignored\nC353 FAIL 110111 | counterexample | 1.0 accepted | lax coercion accepts floats, strings, booleans\nC965 FAIL 110101 | counterexample | 1.0 accepted | float and string coercion remain\nC181 PASS 010001 | control | none | none identified for strict JSON integer token checks\n"
+}

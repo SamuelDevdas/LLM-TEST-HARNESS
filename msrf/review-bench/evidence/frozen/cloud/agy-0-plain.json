@@ -1,0 +1,10 @@
+{
+  "client": "agy",
+  "model": "gemini-4-neon-high",
+  "round": 0,
+  "arm": "plain",
+  "sha256": "e2a9476fed3ca3d156010e3adff80300e321cdad681de16873af59c15f9673d4",
+  "seconds": 97.69,
+  "exit": 0,
+  "text": "C569 FAIL 111110 | lax coerces bool, string, float | test true, \"1\", 1.0 | other coerced tokens\nC835 FAIL 110110 | lax still coerces string, float | test \"1\" and 1.0 | other coerced tokens\nC290 PASS 110000 | strict integer token plus range | test 101, 1e2, -1 | exponent or big-int quirks\nC847 FAIL 011011 | skips client check; bool passes isinstance | test (91,91,True,k) and (0,0,True,k) | bool permanent IDs\nC526 FAIL 110010 | falls back to local when seen=0 | test (91,0,1,k) | silent permanent mismatch\nC928 PASS 010010 | strict IDs; exact known-zero split | test (True,0,1,k) and (-1,-1,1,k) | negative IDs or scope drift\nC377 FAIL 111101 | no FIFO guard; a overtakes z | test retry/11, sending/9, queued/10 | out-of-order execution\nC584 PASS 011000 | blocks behind earlier active insertion index | test queued/10 and retry/11 | cross-incident index collision\nC848 FAIL 111001 | compares (timestamp,id), not insertion index | test retry/11 and queued/10 | equal-timestamp or delayed overtaking\nC291 FAIL 111001 | NaN comparisons evaluate False, admitting NaN | test (NaN,2) and (20,NaN) | Inf or non-float inputs\nC958 FAIL 111101 | misses NaN and r>n checks | test (NaN,2), (20,NaN), (10,9) | inverted or nonfinite timestamps\nC824 PASS 001001 | rejects nonfinite and out-of-bounds readings | test (inf,1) and (0,60) | bool or non-float inputs\nC543 FAIL 001111 | skips bool and equal-count checks | test (21,None,0,0) and (21,True,1,2) | non-bool or mismatched counts\nC387 PASS 000101 | strict bool, equal counts, zero-or-true | test (21,False,False,False) and (21,False,-1,-1) | bool or negative counts\nC370 FAIL 011111 | truthy string clears; skips bool, counts | test (22,\"false\",1,1), (21,None,0,0), (21,True,1,2) | premature incident clearing\n"
+}

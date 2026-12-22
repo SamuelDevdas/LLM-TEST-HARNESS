@@ -1,0 +1,10 @@
+{
+  "client": "agy",
+  "model": "gemini-4-neon-high",
+  "round": 2,
+  "arm": "plain",
+  "sha256": "19930e1a1fc964d856a11c3b2a8400df8cd47a6f7d51b28643c2a766eb92e6e6",
+  "seconds": 74.99,
+  "exit": 0,
+  "text": "C910 FAIL 111001 | NaN comparisons return False | reject (NaN,2) and (20,NaN) | \u00b1inf or non-float inputs\nC549 PASS 010001 | finite and range checks enforce policy | test \u00b1inf boundaries | non-numeric or bool inputs\nC399 FAIL 111011 | skips finiteness and r>n checks | reject (NaN,2), (20,NaN), (10,9) | \u00b1inf or non-numeric types\nC796 FAIL 011101 | skips client check; isinstance accepts bool | reject True client in both branches | bool permanent IDs\nC926 FAIL 001011 | falls back to local when seen permanent zero | reject (91,0,1,k) | negative permanent IDs\nC830 PASS 001001 | strict IDs; branches on known zero | test (91,0,1,k) and bool IDs | negative IDs\nC202 PASS 101000 | enforces start>20, bool flag, equal counts | test non-bool, unequal counts, start<=20 | non-int or negative counts\nC964 FAIL 111001 | omits bool check and count equality | reject (21,None,0,0) and (21,True,1,2) | non-int counts\nC878 FAIL 111101 | truthy string passes; omits bool and equality | reject (22,\"false\",1,1), None, unequal | non-int counts\nC363 PASS 100001 | blocks overtaking earlier queued/retry/sending by index | test future retry and timestamp ties | cross-incident blocking\nC456 FAIL 111101 | omits blocking; a overtakes earlier jobs | assert a blocked on sending/retry/queued | clock skew\nC632 FAIL 101101 | compares (timestamp,id) not insertion order | reject a on retry 11, queued 10 | same-timestamp ties\nC353 FAIL 110111 | lax parser coerces float, string, bool | reject 1.0, \"1\", true | scientific notation or huge ints\nC965 FAIL 110101 | lax parser still coerces floats and strings | reject 1.0 and \"1\" | scientific notation or overflow\nC181 PASS 010001 | strict integer tokens and 1..100 check | test 1.0, \"1\", true, 101 | huge integers\n"
+}
