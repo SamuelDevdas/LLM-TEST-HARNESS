@@ -1,0 +1,98 @@
+{
+  "X01": {
+    "id": "sample_591",
+    "pred": "([0, 0, 0, 0, 0, 0, 0, 0, 0], [3, 4, 6, 7, 8, 9])",
+    "expected": "([0, 0, 0, 0, 0, 0, 0, 0, 0], [3, 4, 6, 7, 8, 9])",
+    "ok": true
+  },
+  "X02": {
+    "id": "sample_616",
+    "pred": "'[\\n][\\n][y][\\n]'",
+    "expected": "'[\\n][\\n][y]\\n'",
+    "ok": false
+  },
+  "X03": {
+    "id": "sample_580",
+    "pred": "[0, 1]",
+    "expected": "[0, 1]",
+    "ok": true
+  },
+  "X04": {
+    "id": "sample_638",
+    "pred": "'aba'",
+    "expected": "'ababa'",
+    "ok": false
+  },
+  "X05": {
+    "id": "sample_620",
+    "pred": "'3ihoxmqdn and trel'",
+    "expected": "'3 i h o x m q d n   a n d   t r e l'",
+    "ok": false
+  },
+  "X06": {
+    "id": "sample_538",
+    "pred": "'zz0574zzz'",
+    "expected": "'zzz0574zz'",
+    "ok": false
+  },
+  "X07": {
+    "id": "sample_516",
+    "pred": "[]",
+    "expected": "[]",
+    "ok": true
+  },
+  "X08": {
+    "id": "sample_639",
+    "pred": "'yes '",
+    "expected": "'yes '",
+    "ok": true
+  },
+  "X09": {
+    "id": "sample_631",
+    "pred": "'********'",
+    "expected": "'*'",
+    "ok": false
+  },
+  "X10": {
+    "id": "sample_540",
+    "pred": "[5, 5, 5, 5, 5, 5, 6, 4, 9, 5]",
+    "expected": "[5, 5, 5, 5, 5, 5, 6, 4, 9, 5]",
+    "ok": true
+  },
+  "X11": {
+    "id": "sample_623",
+    "pred": "'HI~'",
+    "expected": "'HI~'",
+    "ok": true
+  },
+  "X12": {
+    "id": "sample_524",
+    "pred": "{2: 1, 4: 3, 3: 2, 1: 0, 5: 1}",
+    "expected": "{2: 1, 4: 3, 3: 2, 1: 0, 5: 1}",
+    "ok": true
+  },
+  "X13": {
+    "id": "sample_514",
+    "pred": "'stew---corn-and-beans-in soup-.'",
+    "expected": "'stew---corn-and-beans-in soup-.'",
+    "ok": true
+  },
+  "X14": {
+    "id": "sample_622",
+    "pred": "', g, a, l, g, u, '",
+    "expected": "', g, a, l, g, u, '",
+    "ok": true
+  },
+  "X15": {
+    "id": "sample_613",
+    "pred": "'e!t!'",
+    "expected": "'e!t!'",
+    "ok": true
+  },
+  "X16": {
+    "id": "sample_572",
+    "pred": "[(2, 10), (3, 1), ((3, 1), None), ((2, 10), None)]",
+    "expected": "[(2, 10), (3, 1), ((3, 1), None), ((2, 10), None)]",
+    "ok": true
+  }
+}

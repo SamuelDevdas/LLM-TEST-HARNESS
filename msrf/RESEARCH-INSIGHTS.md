@@ -47,6 +47,18 @@ counter, Raft vote, outbox recovery, percent-path) **did not replicate**: plain 
 set was also near ceiling (plain 92%), so it lacks power — but there is no gain and
 safety is worse. v4 is dev-family-specific; do not claim general effect.
 
+## 1d. External-suite replication on CRUXEval (hard slice) — positive
+
+Full CRUXEval output-prediction scan (800 items, 1 round plain): 723/800 = 90.4%,
+77 failures (all literal simulation/order/arithmetic errors). On those 77 hard items
+over 3 paired rounds (231 rows): **plain 125/231 (54.1%) vs adapted-v4 148/231 (64.1%)
+= +9.96 pp; v4 wins 50 / plain 27; exact McNemar p=0.0117**; per-round plain
+[39,43,43] vs v4 [48,52,48]; all parsed, all packets complete. This is the first
+unseen *external* suite gain; caveats: hard slice selected from plain failures via a
+single screening round (prompt not tuned on CRUXEval), one model, no sham rule yet,
+public benchmark contamination risk. Needs sham control, second model and fresh
+sealed confirmation (e.g., split-half hard selection).
+
 ## 2. Error taxonomy (where plain ThinkingCap actually misses)
 
 - **RB3 sealed plain: 112/120 exact; 8/8 misses are wrong probe bits, 0 wrong

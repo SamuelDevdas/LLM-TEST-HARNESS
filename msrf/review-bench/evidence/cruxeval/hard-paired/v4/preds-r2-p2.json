@@ -1,0 +1,98 @@
+{
+  "X01": {
+    "id": "sample_375",
+    "pred": "'izamiziz'",
+    "expected": "'sieriizzizam'",
+    "ok": false
+  },
+  "X02": {
+    "id": "sample_393",
+    "pred": "'c---l---s'",
+    "expected": "'a---c---s'",
+    "ok": false
+  },
+  "X03": {
+    "id": "sample_419",
+    "pred": "'mmfb'",
+    "expected": "'mmfb'",
+    "ok": true
+  },
+  "X04": {
+    "id": "sample_317",
+    "pred": "' vap a zwwo oihee amawaaw! '",
+    "expected": "' vap a zwwo oihee amawaaw! '",
+    "ok": true
+  },
+  "X05": {
+    "id": "sample_448",
+    "pred": "False",
+    "expected": "False",
+    "ok": true
+  },
+  "X06": {
+    "id": "sample_438",
+    "pred": "'1' + 29 spaces + '3' \u2192 '1                             3'",
+    "expected": "'1                             3'",
+    "ok": false
+  },
+  "X07": {
+    "id": "sample_427",
+    "pred": "''",
+    "expected": "''",
+    "ok": true
+  },
+  "X08": {
+    "id": "sample_501",
+    "pred": "'jqjfj zm'",
+    "expected": "'jqjfj zm'",
+    "ok": true
+  },
+  "X09": {
+    "id": "sample_307",
+    "pred": "'px|||||cznyf'",
+    "expected": "'px|||||cznyf'",
+    "ok": true
+  },
+  "X10": {
+    "id": "sample_498",
+    "pred": "[2, 2, 3, 2, 3, 3]",
+    "expected": "[2, 2, 3, 2, 3, 3]",
+    "ok": true
+  },
+  "X11": {
+    "id": "sample_286",
+    "pred": "[1, 2, 3, 4, 11, 6, 7, 8, 9, 10]",
+    "expected": "[1, 2, 3, 4, 11, 6, 7, 8, 9, 10]",
+    "ok": true
+  },
+  "X12": {
+    "id": "sample_293",
+    "pred": "'no'",
+    "expected": "'no'",
+    "ok": true
+  },
+  "X13": {
+    "id": "sample_462",
+    "pred": "'oooooooooo'",
+    "expected": "'oooooooo'",
+    "ok": false
+  },
+  "X14": {
+    "id": "sample_472",
+    "pred": "['x', 'y', 'z', '5', 'c']",
+    "expected": "[1, 1, 1, 1, 1]",
+    "ok": false
+  },
+  "X15": {
+    "id": "sample_412",
+    "pred": "8",
+    "expected": "8",
+    "ok": true
+  },
+  "X16": {
+    "id": "sample_437",
+    "pred": "{'d': None, 'o': None, 'e': None}",
+    "expected": "{'d': None, 'o': None, 'e': None}",
+    "ok": true
+  }
+}

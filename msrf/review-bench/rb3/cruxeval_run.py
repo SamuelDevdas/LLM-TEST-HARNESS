@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import random
 import re
+import subprocess
 import sys
 import time
 
@@ -30,29 +31,45 @@ RULES = (
     "calls or expressions).\n")
 
 
-def load_items(n, seed=7):
+def load_items(n, seed=7, subset=None):
     items = [json.loads(l) for l in DATA.read_text().splitlines() if l.strip()]
-    rng = random.Random(seed)
-    idx = sorted(rng.sample(range(len(items)), n))
+    if subset:
+        idx = json.loads(Path(subset).read_text())
+        idx = sorted(set(int(x) for x in idx))
+    else:
+        rng = random.Random(seed)
+        idx = sorted(rng.sample(range(len(items)), min(n, len(items))))
     return [items[i] for i in idx], idx
 
 
-def build_packet(items, packet_items, round_id, arm):
+def build_packet(items, packet_items, round_id, arm, mode="output"):
     rng = random.Random(2026 + round_id * 31 + sum(ord(c) for c in arm))
     order = rng.sample(packet_items, len(packet_items))
-    lines = [
-        "Compute the exact output when executing each Python function on its given input. "
-        "The code may be incorrect or unusual. Do not include explanation.",
-        "Output exactly one line per ID in the format: ID: <output literal>",
-    ]
+    if mode == "output":
+        lines = [
+            "Compute the exact output when executing each Python function on its given input. "
+            "The code may be incorrect or unusual. Do not include explanation.",
+            "Output exactly one line per ID in the format: ID: <output literal>",
+        ]
+    else:
+        lines = [
+            "Find any input such that executing the given Python function on it returns the "
+            "given output. The code may be unusual. Do not include explanation.",
+            "Output exactly one line per ID in the format: ID: <comma-separated Python "
+            "literal arguments, e.g. 5 or 1, 'a'>",
+        ]
     if arm == "v4":
         lines.append(RULES)
     layout = {}
     for i, it in enumerate(order):
         cid = f"X{i+1:02d}"
         layout[cid] = it
-        lines.append(f"--- {cid}\n```python\n{it['code'].strip()}\n```\n"
-                     f"assert f({it['input']}) == ?")
+        if mode == "output":
+            lines.append(f"--- {cid}\n```python\n{it['code'].strip()}\n```\n"
+                         f"assert f({it['input']}) == ?")
+        else:
+            lines.append(f"--- {cid}\n```python\n{it['code'].strip()}\n```\n"
+                         f"assert f(??) == {it['output']}")
     return "\n\n".join(lines), layout
 
 
@@ -74,6 +91,29 @@ def same_value(pred, expected):
         return re.sub(r'\s+', '', p) == re.sub(r'\s+', '', e)
 
 
+def verify_input(code, pred, expected):
+    """Safe: parse model input as literal; execute trusted dataset code in subprocess."""
+    try:
+        args = ast.literal_eval(f"({pred},)")
+        exp = ast.literal_eval(expected)
+    except Exception:
+        return False
+    payload = json.dumps({"code": code, "args": list(args), "expected": exp})
+    harness = (
+        "import json,sys\n"
+        "d=json.load(sys.stdin)\n"
+        "ns={}\n"
+        "exec(d['code'], ns)\n"
+        "r=ns['f'](*d['args'])\n"
+        "print(json.dumps(r == d['expected']))\n")
+    try:
+        cp = subprocess.run([sys.executable, "-I", "-c", harness], input=payload,
+                            capture_output=True, text=True, timeout=5)
+        return cp.returncode == 0 and cp.stdout.strip() == "true"
+    except Exception:
+        return False
+
+
 def parse_reply(text, layout):
     found = {}
     for line in text.splitlines():
@@ -91,6 +131,8 @@ def main():
     ap.add_argument("--packet-size", type=int, default=6)
     ap.add_argument("--rounds", type=int, default=4)
     ap.add_argument("--arm", choices=["plain", "v4"], required=True)
+    ap.add_argument("--mode", choices=["output", "input"], default="output")
+    ap.add_argument("--subset", default=None, help="JSON list of dataset indices")
     ap.add_argument("--timeout", type=int, default=300)
     ap.add_argument("--output", type=Path, required=True)
     args = ap.parse_args()
@@ -101,11 +143,11 @@ def main():
     os.environ["PI_OFFLINE"] = "1"
     devnull = os.open(os.devnull, os.O_RDONLY)
     os.dup2(devnull, 0)
-    items, idx = load_items(args.n_items)
+    items, idx = load_items(args.n_items, subset=args.subset)
     out = args.output
     out.mkdir(parents=True, exist_ok=False, mode=0o700)
     (out / "run-config.json").write_text(json.dumps({
-        "model": args.model, "arm": args.arm, "n_items": len(items),
+        "model": args.model, "arm": args.arm, "mode": args.mode, "n_items": len(items),
         "indices": idx, "data_sha256": hashlib.sha256(DATA.read_bytes()).hexdigest(),
         "packet_size": args.packet_size, "rounds": args.rounds,
         "env": {"PI_OFFLINE": "1", "stdin": "/dev/null"}}, indent=2) + "\n")
@@ -116,7 +158,7 @@ def main():
         round_exact = 0
         round_rows = 0
         for pidx, pitems in enumerate(packets):
-            text, layout = build_packet(items, pitems, rnd * 10 + pidx, args.arm)
+            text, layout = build_packet(items, pitems, rnd * 10 + pidx, args.arm, args.mode)
             receipt, metrics = engine.run_round(args.provider, args.model, text,
                                                 args.timeout, arm="plain")
             receipt["round"] = rnd
@@ -127,9 +169,13 @@ def main():
             for cid, it in layout.items():
                 totals["rows"] += 1
                 round_rows += 1
-                totality = cid in parsed and same_value(parsed[cid], it["output"])
                 if cid in parsed:
                     totals["parsed"] += 1
+                    totality = (verify_input(it["code"], parsed[cid], it["output"])
+                                if args.mode == "input"
+                                else same_value(parsed[cid], it["output"]))
+                else:
+                    totality = False
                 if totality:
                     exact += 1
                     totals["exact"] += 1
@@ -141,8 +187,12 @@ def main():
             rec.write_text(json.dumps(receipt, indent=2) + "\n")
             (out / f"metrics-r{rnd}-p{pidx}.json").write_text(json.dumps(
                 {"round": rnd, "packet": pidx, **metrics}, indent=2) + "\n")
-            preds = {cid: {"pred": parsed.get(cid), "expected": it["output"],
-                           "ok": cid in parsed and same_value(parsed[cid], it["output"])}
+            preds = {cid: {"id": it.get("id"), "pred": parsed.get(cid),
+                           "expected": it["output"],
+                           "ok": bool(cid in parsed and (
+                               verify_input(it["code"], parsed[cid], it["output"])
+                               if args.mode == "input"
+                               else same_value(parsed[cid], it["output"])))}
                      for cid, it in layout.items()}
             (out / f"preds-r{rnd}-p{pidx}.json").write_text(json.dumps(preds, indent=2) + "\n")
             print(f"r{rnd} p{pidx} arm={args.arm} exit={receipt['exit']} "

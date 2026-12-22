@@ -1,0 +1,80 @@
+{
+  "X01": {
+    "id": "sample_671",
+    "pred": "'gwrioad gmf rwdo sggoa'",
+    "expected": "'gwrioad gmf rwdo sggoa'",
+    "ok": true
+  },
+  "X02": {
+    "id": "sample_763",
+    "pred": "'yCxpg2C2Pn'",
+    "expected": "'yCxpg2C2Pny'",
+    "ok": false
+  },
+  "X03": {
+    "id": "sample_784",
+    "pred": "TypeError: popitem() takes no arguments (1 given)",
+    "expected": "('read', 'Is')",
+    "ok": false
+  },
+  "X04": {
+    "id": "sample_768",
+    "pred": "'bababba'",
+    "expected": "'bababba'",
+    "ok": true
+  },
+  "X05": {
+    "id": "sample_640",
+    "pred": "18",
+    "expected": "18",
+    "ok": true
+  },
+  "X06": {
+    "id": "sample_778",
+    "pred": "'mjsmjqwmjsqjwisojqwiso'",
+    "expected": "'mjsmjqwmjsqjwisojqwiso'",
+    "ok": true
+  },
+  "X07": {
+    "id": "sample_685",
+    "pred": "-2",
+    "expected": "-2",
+    "ok": true
+  },
+  "X08": {
+    "id": "sample_766",
+    "pred": "{'0': 117, '3': 117, '03': 351}",
+    "expected": "{'0': 117, '3': 117, '03': 351}",
+    "ok": true
+  },
+  "X09": {
+    "id": "sample_724",
+    "pred": "[3]",
+    "expected": "[3]",
+    "ok": true
+  },
+  "X10": {
+    "id": "sample_731",
+    "pred": "'Chris requires  ride to the iport on Fridy.'",
+    "expected": "'Chris requires  ride to the irport on Fridy.'",
+    "ok": false
+  },
+  "X11": {
+    "id": "sample_719",
+    "pred": "'i f (x) {y = 1;} else {z = 1;}'",
+    "expected": "'i f (x) {y = 1;} else {z = 1;}'",
+    "ok": true
+  },
+  "X12": {
+    "id": "sample_698",
+    "pred": "'(((((((((((d.((((('",
+    "expected": "'(((((((((((d.((((('",
+    "ok": true
+  },
+  "X13": {
+    "id": "sample_729",
+    "pred": "[10]",
+    "expected": "[10, 2]",
+    "ok": false
+  }
+}

@@ -114,6 +114,14 @@ Rule families with examples/status:
   `persistence_manifest_crash:1`, wrong probe in 7/8 plain rounds; `crash_recovery_txn_wal:2`
   5/8), check the item/policy/oracle for ambiguity before adding prompt rules.
 
+## 5a. External CRUXEval result (positive)
+
+Full 800-item plain scan: 723/800 (90.4%) → 77 hard items. On hard slice, 3 paired
+rounds (231 rows): plain 125/231 (54.1%) vs adapted v4 148/231 (64.1%), +9.96 pp,
+v4 wins 50 / plain 27, McNemar p=0.0117; per-round plain [39,43,43] vs v4 [48,52,48].
+This is the first external unseen-suite gain; still needs sham control, second model,
+and fresh sealed split-half confirmation before a general claim.
+
 ## 5b. Fresh-family results (ceiling problem)
 
 - 4 new mechanisms (`families_fresh.py`): plain 44/48 (91.7%) vs v4 42/48 (87.5%) —
