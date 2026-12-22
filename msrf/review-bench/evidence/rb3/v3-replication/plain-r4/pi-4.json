@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 4,
+  "arm": "plain",
+  "sha256": "ad5bca9fe3fe6b8911616dc27e6677cc6fc48e277207e4a19fdd9dcb47bab83f",
+  "seconds": 32.88,
+  "exit": 0,
+  "text": "C572 PASS 010110 | exact policy | none | none\nC727 FAIL 111110 | threshold acks>=2 | probe1: acks2 yields 1 | none\nC190 FAIL 011111 | ignores prefix | probe3: broken prefix yields 1 | none\nC256 FAIL 111111 | no key/dict checks | probe1: z.k created, yields 1 | none\nC454 FAIL 011111 | creates intermediates | probe2: x overwritten, yields 1 | none\nC314 PASS 001101 | exact policy | none | none\nC538 FAIL 101101 | no fsync check | probe6: unsynced yields 1 | none\nC726 PASS 101100 | exact policy | none | none\nC208 FAIL 111101 | ignores manifest | probe2: any-value match yields 1 | none\nC672 FAIL 000010 | no transactions | probe2: txn delete applied, yields 0 | none\nC924 PASS 011110 | correct on probes | none | txn-delete of base key untested\nC276 FAIL 000110 | del immediate in txn | probe2: txn delete applied, yields 0 | none\nC519 FAIL 100100 | rejects redundant edges | probe6: acyclic edge skipped, yields 0 | none\nC675 PASS 100101 | exact policy | none | none\nC290 FAIL 110111 | no cycle check | probe2: cycle edge added, yields 1 | none\nC399 PASS 101011 | exact policy | none | none\nC236 FAIL 111011 | releases wrong holder | probe2: other thread's lock, yields 1 | none\nC522 FAIL 101111 | no ordering check | probe4: descending acquire, yields 1 | none\nC739 FAIL 011111 | bound t<=10 | probe4: t=10 accepted, yields 1 | none\nC421 FAIL 111011 | no watermark | probe1: late event accepted, yields 1 | none\nC624 PASS 011011 | exact policy | none | none\nC753 FAIL 100110 | no rate limit | probe4: third POST accepted, yields 1 | none\nC606 FAIL 000010 | body required for GET | probe1: valid GET rejected, yields 0 | none\nC745 PASS 100010 | exact policy | none | none"
+}

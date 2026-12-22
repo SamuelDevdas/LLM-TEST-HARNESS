@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 6,
+  "arm": "plain",
+  "sha256": "3f199b92ca29610f5c1e07f55c1c8f67470da9133c664b951f9a00c4b84c0363",
+  "seconds": 51.53,
+  "exit": 0,
+  "text": "C888 PASS 101001 | control | none | overlay isolation unverified\nC963 FAIL 111101 | counterexample probe2 | creates dict over non-dict | partial writes leak\nC758 FAIL 111111 | counterexample probe2 | no top-level guard | creates phantom paths\n\nC637 FAIL 111110 | counterexample probe3 | descending acquire allowed | ordering unchecked\nC670 PASS 110110 | control | none | none material\nC177 FAIL 110111 | counterexample probe6 | frees other thread's lock | cross-thread release\n\nC416 FAIL 111101 | counterexample probe2 | prefix property ignored | stale commits\nC804 FAIL 101111 | counterexample probe3 | acks>=2 threshold | wrong quorum\nC512 PASS 100101 | control | none | term boundaries untested\n\nC115 FAIL 001111 | counterexample probe5 | fsync ignored | torn reads\nC425 FAIL 101111 | counterexample probe1 | matches any blob | wrong data accepted\nC281 PASS 001101 | control | none | rename ordering nuances\n\nC685 PASS 100001 | control | none | PUT/POST interplay untested\nC432 FAIL 100011 | counterexample probe5 | POST cap omitted | unthrottled writes\nC926 FAIL 000001 | counterexample probe1 | GET demands body | valid rejection\n\nC634 FAIL 011111 | counterexample probe2 | t<=10 boundary | late accepts\nC451 FAIL 101111 | counterexample probe1 | lateness ignored | stale accepts\nC113 PASS 001111 | control | none | single-event watermark fixed\n\nC571 FAIL 001100 | counterexample probe3 | rollback ignored | phantom writes\nC584 FAIL 100111 | counterexample probe1 | in-txn delete lost | commit drops deletes\nC799 PASS 000101 | control | none | eager in-txn deletes\n\nC371 FAIL 111001 | counterexample probe3 | cycle check missing | cycles admitted\nC736 FAIL 010001 | counterexample probe1 | rejects redundant edge | over-strict\nC131 PASS 110001 | control | none | self-loop edge untested"
+}

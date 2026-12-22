@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 7,
+  "arm": "guided",
+  "sha256": "384dc02e6abebcd0253d93d62a0c6e5708723a6ec1f4f8a4055ff0455d5c2713",
+  "seconds": 37.42,
+  "exit": 0,
+  "text": "C122 FAIL 110101 | probe4 | unfsynced physical reported durable | ignores fsync\nC644 FAIL 110111 | probe4 | value match without manifest or fsync | ignores manifest\nC262 PASS 110001 | control | none | none\nC260 FAIL 101111 | probe4 | other thread releases lock | cross-thread release\nC151 PASS 101011 | control | none | none\nC342 FAIL 110011 | probe2 | descending acquire accepted | ignores ordering\nC642 PASS 011001 | control | none | none\nC861 FAIL 011011 | probe5 | cycle api\u2192core\u2192api added | no cycle check\nC349 PASS 011001 | control | none | rejects redundant edges\nC411 FAIL 111101 | probe6 | t=10 accepted | inclusive bound\nC417 PASS 111100 | control | none | none\nC938 FAIL 111110 | probe5 | late event accepted | ignores watermark\nC801 FAIL 111110 | probe3 | broken prefix still commits | acks only\nC418 PASS 110010 | control | none | none\nC656 FAIL 110111 | probe4 | acks>=2 quorum | wrong threshold\nC930 FAIL 000011 | probe1 | pending del applied immediately | del bypasses txn\nC958 PASS 100111 | control | none | none\nC105 FAIL 010010 | probe1 | rollback ignored | no txn state\nC625 PASS 010011 | control | none | none\nC540 FAIL 111111 | probe1 | invents missing z.k | creates paths\nC144 FAIL 011111 | probe3 | overwrites non-dict b | partial mutation\nC197 PASS 010010 | control | none | none\nC285 FAIL 000010 | probe2 | GET requires body | over-strict body\nC810 FAIL 011010 | probe3 | third POST accepted | no rate limit"
+}

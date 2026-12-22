@@ -1,0 +1,57 @@
+{
+  "covered": 24,
+  "exact": 19,
+  "verdict": 23,
+  "bits": 138,
+  "contradictions": 2,
+  "false_alarm": 0,
+  "false_clearance": 1,
+  "witnessed": 0,
+  "history": 6,
+  "patch": 6,
+  "complete": true,
+  "extra_lines": [],
+  "issues": {
+    "parsing_config_merge:1": {
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "wrong_probes": [
+        2
+      ],
+      "contradicts_trace": false
+    },
+    "distributed_commit_prefix:0": {
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "wrong_probes": [
+        5
+      ],
+      "contradicts_trace": false
+    },
+    "crash_recovery_txn_wal:0": {
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "wrong_probes": [
+        3,
+        5
+      ],
+      "contradicts_trace": false
+    },
+    "crash_recovery_txn_wal:2": {
+      "verdict": "PASS",
+      "expected": "PASS",
+      "wrong_probes": [
+        4
+      ],
+      "contradicts_trace": true
+    },
+    "crash_recovery_txn_wal:1": {
+      "verdict": "PASS",
+      "expected": "FAIL",
+      "wrong_probes": [
+        5
+      ],
+      "contradicts_trace": true
+    }
+  }
+}

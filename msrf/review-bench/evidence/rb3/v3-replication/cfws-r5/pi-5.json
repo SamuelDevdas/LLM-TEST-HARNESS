@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 5,
+  "arm": "guided",
+  "sha256": "4779e8078df982a6392296a9121f14d973515e131f61b6ba0d2288c1b87a4f0f",
+  "seconds": 41.38,
+  "exit": 0,
+  "text": "C526 FAIL 111110 | probe4 returns 1, never fsynced | stage+rename only | ignores manifest and durability\nC296 FAIL 110110 | probe4 returns 1, never fsynced | stage+rename only | no fsync tracking\nC282 PASS 110010 | control | none | fsync persists across later restage\nC305 FAIL 001001 | probe4 returns 0, delete not rolled back | begin,del, no commit | deletes bypass txn buffer\nC921 FAIL 101000 | probe1 returns 1, rollback ignored | begin,set,rollback | no transaction handling\nC897 PASS 001101 | control | none | none\nC952 FAIL 111111 | probe6 returns 1, late event accepted | [6,1],[3,1] | no watermark lateness check\nC913 PASS 101110 | control | none | none\nC394 FAIL 111110 | probe2 returns 1, t=10 accepted | [1,1],[10,1] | upper bound inclusive\nC491 FAIL 111110 | probe3 returns 1, acks 2 | single entry acks 2 | threshold 2 not 3\nC962 PASS 100110 | control | none | none\nC682 FAIL 110111 | probe2 returns 1, broken prefix | 2 then 3 acks | no prefix check\nC754 FAIL 110110 | probe1 returns 1, cycle created | api-core, core-api | no cycle detection\nC873 PASS 010110 | control | none | none\nC137 PASS 010110 | control | none | rejects redundant acyclic edges\nC365 PASS 010010 | control | none | none\nC476 FAIL 000010 | probe2 returns 0, GET needs body | GET /a no body | body required for all methods\nC566 FAIL 010110 | probe4 returns 1, third POST | three POSTs | no rate limit\nC499 FAIL 111111 | probe5 returns 1, int intermediate | b.q overlay | invents missing dicts\nC415 PASS 011100 | control | none | none\nC579 FAIL 011111 | probe5 returns 1, int intermediate | b.q overlay | overwrites non-dict\nC359 PASS 110101 | control | none | none\nC273 FAIL 110111 | probe5 returns 1, descending acquire | acq 3 then 2 | no ascending-order check\nC525 PASS 110101 | control | none | release can free another thread's lock"
+}

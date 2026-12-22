@@ -22,16 +22,18 @@ ablations/discovery, RB3 dev/sealed executable-oracle results, and MSRF lessons.
   right skills advertised and a read tool). Any real skill use needs explicit
   injection or a forced router; do not count on model-initiated skill loading.
 
-## 1b. First multi-round prompt gain (v3)
+## 1b. v3 (state rule) gain did NOT replicate
 
-Adding the `state` rule (simulate literally in printed probe order, track state, judge
-actual not intent, report FINAL state, re-check boundaries) to consistency+format+witness
-gave **84/96 exact vs plain 73/96 (+11.5 pp)** over 4 paired rounds at normal settings;
-probes 563 vs 539/576, contradictions 5 vs 6, complete 4/4 vs 3/4, per-round
-[18,22,22,22] vs [14,15,22,22]. Safety flag: 3 false clearances (all round 0) vs 0
-plain. Replication on rounds 4–7 pending before any sealed set. This matches the
-sealed-error analysis: the model's weakness is literal state/edge simulation, so a
-simulation-discipline rule — not a knowledge guide — moves accuracy.
+Adding `state` (simulate literally in printed probe order, track state, judge actual not
+intent, report FINAL state, re-check boundaries) to consistency+format+witness gave
+84/96 vs plain 73/96 on rounds 0–3, but on fresh seeds 4–7 plain 79/96 vs cfws 76/96.
+Per-round diffs cfws−plain across 8 rounds: [+4,+7,0,0,−4,0,−2,+3]. Combined: plain
+152/192 vs cfws 160/192 (+4.1 pp) but false clearances 3 vs 8. **Rejected.**
+
+Lesson: even 4 paired rounds on 8 repeated families is underpowered; half-sample
+selection produces apparent +11 pp. Also, state simulation rules alone cannot fix
+errors where the model's simulated bits are themselves wrong (false clearances). No
+prompt has yet passed a confirmed, safety-clean gate.
 
 ## 2. Error taxonomy (where plain ThinkingCap actually misses)
 

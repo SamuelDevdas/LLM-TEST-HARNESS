@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 5,
+  "arm": "plain",
+  "sha256": "bbcf8464f8448b3b34a77a06a42e8d72068e8352407ce903efb411917c73931f",
+  "seconds": 27.64,
+  "exit": 0,
+  "text": "C526 FAIL 111111 | counter | p3 | manifest/fsync ignored\nC296 FAIL 110110 | counter | p4 | fsync ignored\nC282 PASS 110010 | control | \u2014 | none\nC305 PASS 001101 | control | \u2014 | none\nC921 FAIL 101000 | counter | p4 | txn ignored\nC897 PASS 001101 | control | \u2014 | none\nC952 FAIL 101111 | counter | p6 | lateness ignored\nC913 PASS 101110 | control | \u2014 | none\nC394 FAIL 111110 | counter | p2 | bound <=10\nC491 FAIL 111110 | counter | p2 | acks>=2\nC962 PASS 100110 | control | \u2014 | none\nC682 FAIL 110111 | counter | p6 | prefix ignored\nC754 FAIL 110110 | counter | p1 | cycle ignored\nC873 PASS 010110 | control | \u2014 | none\nC137 FAIL 000110 | counter | p2 | redundant rejected\nC365 PASS 010010 | control | \u2014 | none\nC476 FAIL 000010 | counter | p2 | body required GET\nC566 FAIL 010110 | counter | p4 | rate ignored\nC499 FAIL 111111 | counter | p1 | key existence ignored\nC415 PASS 011100 | control | \u2014 | none\nC579 FAIL 111111 | counter | p5 | dict check skipped\nC359 PASS 110100 | control | \u2014 | none\nC273 FAIL 110111 | counter | p5 | ordering ignored\nC525 PASS 110100 | control | \u2014 | cross-thread release"
+}

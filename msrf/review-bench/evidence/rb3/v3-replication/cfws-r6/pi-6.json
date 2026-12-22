@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 6,
+  "arm": "guided",
+  "sha256": "d20ba7ee04b487488575d6ed2c5aa14ee3521503bd6668a2d99fce35b982ed3b",
+  "seconds": 37.43,
+  "exit": 0,
+  "text": "C888 PASS 101001 | control | n/a | invalid overlays skipped atomically\nC963 FAIL 111111 | probe 2 creates a.x | a.x.z resolves 3 | n/a\nC758 FAIL 111111 | probe 2 partial dict written | a.x.z yields 3 | n/a\nC637 FAIL 111110 | probe 3 order ignored | acq 1,2 after 1,3 succeeds | n/a\nC670 PASS 110110 | control | n/a | n/a\nC177 FAIL 110111 | probe 6 foreign release | thread 2 frees lock 2 | n/a\nC416 FAIL 110101 | probe 2 prefix ignored | mid entry acks 1 | n/a\nC804 FAIL 101111 | probe 3 threshold 2 | acks 2 commits | n/a\nC512 PASS 100101 | control | n/a | n/a\nC115 FAIL 001111 | probe 5 fsync ignored | unfsynced b1 accepted | n/a\nC425 FAIL 111111 | probe 1 manifest ignored | stray v2 matches | n/a\nC281 PASS 001101 | control | n/a | n/a\nC685 PASS 100001 | control | n/a | n/a\nC432 FAIL 100011 | probe 5 uncapped | third POST accepted | n/a\nC926 FAIL 000001 | probe 1 body required | GET /a rejected | n/a\nC634 FAIL 011111 | probe 2 bound inclusive | time 10 accepted | n/a\nC451 FAIL 101111 | probe 1 watermark ignored | late 3 after 6 | n/a\nC113 PASS 001111 | control | n/a | n/a\nC571 FAIL 001111 | probe 3 rollback ignored | discarded a=2 kept | n/a\nC584 PASS 000111 | control | n/a | n/a\nC799 PASS 000111 | control | n/a | in-txn del untested\nC371 FAIL 111001 | probe 3 no cycle check | core\u2192api added | n/a\nC736 FAIL 010001 | probe 1 over-restrictive | redundant api\u2192db blocked | n/a\nC131 PASS 110001 | control | n/a | n/a"
+}

@@ -61,7 +61,12 @@ order, update state, judge actual not intent, FINAL state, boundary check).
   (563 vs 539), fewer contradictions (5 vs 6), complete format 4/4 vs 3/4.
 - **Safety flag:** 3 false clearances vs 0 plain, all in round 0 (temporal,
   architecture, persistence); other three rounds had none. Verdicts 92 vs 93.
-- Replication planned on fresh round ids 4–7 (plain vs cfws) before any sealed set.
+- **Replication r4–7 FAILED to confirm:** plain 79/96 exact (3/4 complete) vs cfws
+  76/96 (3/4 complete); bits 545 vs 552, contradictions 6 vs 6, false clearances 3 vs 5.
+  Per-round diffs cfws−plain across rounds 0–7: [+4,+7,0,0,−4,0,−2,+3].
+- Combined 8 rounds: plain 152/192 (79.2%) vs cfws 160/192 (83.3%), +4.1 pp, but
+  false clearances 3 vs 8 (safety regression). **Reject cfws as-is**; do not build a
+  sealed set for it. The r0–3 +11.5 pp was half-sample noise.
 
 ## What not to add
 Mandatory phases/rituals (v4.1 hurt), long toolkits (v6.1 neutral/negative), extra

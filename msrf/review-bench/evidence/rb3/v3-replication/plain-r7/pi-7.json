@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 7,
+  "arm": "plain",
+  "sha256": "09054595e855cc5eb62e319832cb298743e0d0a6c47ce7f806513128d8c2d98a",
+  "seconds": 36.87,
+  "exit": 0,
+  "text": "C122 FAIL 110101 | probe4 | unsynced b1 accepted | fsync state never tracked\nC644 FAIL 110111 | probes4,5 | wrong key accepted | manifest, fsync, unlink ignored\nC262 PASS 110001 | control | none | re-stage after fsync not modeled\nC260 FAIL 101111 | probe4 | releases another thread's lock | cross-thread release\nC151 PASS 101011 | control | none | owner check global only\nC342 FAIL 111011 | probe2 | descending acquire allowed | ordering rule absent\nC642 PASS 011001 | control | none | reach uses DFS stack\nC861 FAIL 011011 | probe5 | cycle core->api added | no cycle detection\nC349 FAIL 010001 | probe3 | valid redundant edge rejected | extra reach(b,a) check\nC411 FAIL 111101 | probe6 | t=10 accepted | bound off by one\nC417 PASS 111100 | control | none | \nC938 FAIL 111110 | probe5 | late event accepted | watermark unused\nC801 FAIL 111110 | probes3,4 | prefix gaps ignored | only last entry checked\nC418 PASS 110010 | control | none | \nC656 FAIL 110110 | probe4 | acks=2 commits | threshold wrong\nC930 FAIL 000011 | probes1,4 | in-transaction del applied | del not buffered\nC958 PASS 100111 | control | none | nested begin unhandled\nC105 FAIL 010011 | probe2 | rollback ignored | no transaction state\nC625 PASS 010011 | control | none | \nC540 FAIL 111111 | probes1,3 | creates missing keys | no validation\nC144 FAIL 011111 | probes3,4 | overwrites non-dict | intermediate coercion\nC197 PASS 010010 | control | none | PUT body unchecked\nC285 FAIL 000010 | probe2 | bodyless GET rejected | body required universally\nC810 FAIL 011010 | probe3 | third POST accepted | rate limit absent"
+}
