@@ -72,7 +72,7 @@ Equivalently, a rule only counts as proven when all of these hold:
 | `cf+witness` (cfw) | — | 74/96 vs 73; bits 552 vs 539; contra 9 vs 6, fc 2 vs 0 | rejected as-is |
 | `cfw+state` (v3) | literal simulation, final state, boundaries | r0–3 84 vs 73; r4–7 76 vs 79; 8-round +4.1 pp but fc 8 vs 3 | rejected (no replication, safety) |
 | T=0 + thinking off | config | 1–9/96 exact across arms; format collapse | rejected (thinking required) |
-| `cfw+state+literal` (v4) | adds explicit return-expression evaluation | **8 paired rounds: 175/192 (91.1%) vs plain 152/192 (79.2%), +12.0 pp, exact McNemar p=0.00007, v4 wins 28 / plain 5; bits 1139 vs 1084; contra 5 vs 12; false clearances 3 vs 3; false alarms 5 vs 2; complete 8/8 vs 6/8; per-round [20,23,23,23,23,21,20,22] vs [14,15,22,22,21,19,21,18]** | promising dev result; fresh-unseen-family test running; needs fresh sealed v2 + multi-suite/model |
+| `cfw+state+literal` (v4) | adds explicit return-expression evaluation | dev-hard 8 rounds: **175/192 vs plain 152/192 (+12.0 pp, McNemar p=0.00007)**; **fresh unseen families 42/48 (87.5%) vs plain 44/48 (91.7%) — did not generalize**, contra 2 vs 0, fc 1 vs 0 | reject as general rule; dev-fit only |
 
 ## 4. Generalisation battery (to prove a rule, not just fit 8 dev families)
 

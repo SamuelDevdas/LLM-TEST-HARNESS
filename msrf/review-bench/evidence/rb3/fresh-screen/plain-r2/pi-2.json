@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 2,
+  "arm": "plain",
+  "sha256": "83dc7da2921677d07e7964b9d5049885271e0298d1a665d79c9007e63fae6a99",
+  "seconds": 23.49,
+  "exit": 0,
+  "text": "C624 PASS 011010 | correct | none | none\nC907 FAIL 000010 | too strict | p2,p3 | denies valid same-term votes\nC991 FAIL 011101 | ignores term | p4 | grants stale/lower terms\nC398 FAIL 111111 | no decode | p5,p6 | accepts decoded traversal\nC752 PASS 110100 | correct | none | none\nC901 FAIL 000100 | rejects % | p1 | rejects valid escapes\nC614 FAIL 010111 | always ok | p4,p5,p6 | false successes\nC285 FAIL 110000 | ignores acked | p1 | re-adds acked id\nC229 PASS 010000 | correct | none | none\nC780 FAIL 010001 | flush zeroes | p3 | loses committed\nC691 FAIL 100111 | ignores flush | p1 | counts pending\nC987 PASS 011111 | correct | none | none"
+}

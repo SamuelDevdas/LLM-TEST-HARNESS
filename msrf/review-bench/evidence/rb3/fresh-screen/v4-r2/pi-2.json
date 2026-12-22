@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 2,
+  "arm": "guided",
+  "sha256": "b299a3068dccc360056bc13a05aa107aaedfad300c1f6107759ef31e64da5149",
+  "seconds": 15.22,
+  "exit": 0,
+  "text": "C624 PASS 011010 | control | probe 2 same-term None vote grants | none\nC907 FAIL 000010 | probe 2 actual 0, policy 1 | probe 2 [2,2,null,\"A\"] expect 1 | same-term votes always denied\nC991 FAIL 011101 | probe 4 actual 1, policy 0 | probe 4 [1,2,null,\"A\"] expect 0 | lower-term request granted\nC398 FAIL 110111 | probe 5 actual 1, policy 0 | probe 5 \"/data/%2e%2e/y\" expect 0 | never checks dot segments\nC752 PASS 110100 | control | probe 5 decoded \"..\" rejected | none\nC901 FAIL 000100 | probe 1 actual 0, policy 1 | probe 1 \"/data/a%2fb\" expect 1 | rejects valid escapes\nC614 FAIL 010111 | probe 4 actual 1, policy 0 | probe 4 second ack expect 0 | ack unconditional, crash true\nC285 FAIL 110000 | probe 1 actual 1, policy 0 | probe 1 re-add after ack expect 0 | ignores acked set\nC229 PASS 001000 | control | probe 3 duplicate add denied | none\nC780 FAIL 010001 | probe 3 actual 0, policy 1 | probe 3 flush then target 2 expect 1 | flush zeroes committed\nC691 FAIL 100111 | probe 1 actual 1, policy 0 | probe 1 unflushed inc expect 0 | ignores pending/flush\nC987 PASS 011111 | control | probe 3 flush commits both incs | none"
+}

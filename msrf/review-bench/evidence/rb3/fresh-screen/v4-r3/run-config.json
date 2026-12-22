@@ -1,0 +1,24 @@
+{
+  "model": "ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "families_module": "families_fresh",
+  "family_ids": [
+    "concurrency_sharded_counter",
+    "distributed_raft_vote",
+    "crash_recovery_outbox",
+    "parsing_percent_path"
+  ],
+  "components": [
+    "consistency",
+    "format",
+    "witness",
+    "state",
+    "literal"
+  ],
+  "rounds": 1,
+  "timeout_seconds": 300,
+  "env": {
+    "PI_OFFLINE": "1",
+    "stdin": "/dev/null"
+  },
+  "oracle": "executed candidate variants on probes; key file in this dir"
+}

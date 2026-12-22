@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 1,
+  "arm": "guided",
+  "sha256": "1e61eee3b8aa262c51b9933d4e310fdf6abd93681198effbd4e1c2fac3f05c63",
+  "seconds": 10.3,
+  "exit": 0,
+  "text": "C255 PASS 111011 | control | none | none\nC341 FAIL 101110 | probe 2 | rerun p2 | none\nC583 FAIL 110000 | probe 3 | rerun p3 | none\nC337 PASS 010000 | control | none | none\nC840 FAIL 010001 | probe 6 | rerun p6 | none\nC187 FAIL 110111 | probe 1 | rerun p1 | none\nC573 PASS 011001 | control | none | none\nC638 PASS 011001 | control | none | none\nC383 FAIL 011110 | probe 4 | rerun p4 | none\nC275 FAIL 101111 | probe 1 | rerun p1 | none\nC393 PASS 001011 | control | none | none\nC564 FAIL 000101 | probe 3 | rerun p3 | none"
+}

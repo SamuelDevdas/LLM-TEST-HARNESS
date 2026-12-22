@@ -1,0 +1,34 @@
+{
+  "covered": 12,
+  "exact": 10,
+  "verdict": 12,
+  "bits": 68,
+  "contradictions": 0,
+  "false_alarm": 0,
+  "false_clearance": 0,
+  "witnessed": 0,
+  "history": 3,
+  "patch": 3,
+  "complete": true,
+  "extra_lines": [],
+  "issues": {
+    "concurrency_sharded_counter:0": {
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "wrong_probes": [
+        3,
+        6
+      ],
+      "contradicts_trace": false
+    },
+    "crash_recovery_outbox:1": {
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "wrong_probes": [
+        4,
+        6
+      ],
+      "contradicts_trace": false
+    }
+  }
+}

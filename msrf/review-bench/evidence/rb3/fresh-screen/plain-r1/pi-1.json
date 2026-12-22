@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 1,
+  "arm": "plain",
+  "sha256": "0cadf56d814a9cebc5c36fb005ec07d1ae35461c547c67d4545630dd3486de6d",
+  "seconds": 11.12,
+  "exit": 0,
+  "text": "C255 PASS 111011 | control | probe2 flush semantics | none\nC341 FAIL 101110 | counterexample | probe6 counts unflushed inc | ignores flush\nC583 FAIL 110000 | counterexample | probe3 drops committed | flush zeroes total\nC337 PASS 010000 | control | probe6 re-add after ack | none\nC840 FAIL 010001 | counterexample | probe6 re-add after ack | ignores acked set\nC187 FAIL 110101 | counterexample | probe5 ack without add | crash/ack always succeed\nC573 FAIL 000001 | counterexample | probe2 same-term re-vote | ignores voted_for\nC638 PASS 011001 | control | probe4 lower term | none\nC383 FAIL 011110 | counterexample | probe4 stale term | ignores term\nC275 FAIL 101111 | counterexample | probe1 literal dotdot | no decode/dotdot check\nC393 PASS 001011 | control | probe5 encoded non-dotdot | none\nC564 FAIL 000001 | counterexample | probe3 %2f decode | rejects valid escapes"
+}

@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 0,
+  "arm": "plain",
+  "sha256": "e4a9e091ae2fa0f162c53a268e1239b922d52c94c4a5c62d0884fb078e80cccd",
+  "seconds": 22.27,
+  "exit": 0,
+  "text": "C755 PASS 011010 | correct | none | none\nC607 FAIL 001111 | ignores terms | probe2 [3,2,A,B] should grant | stale-term vote\nC288 FAIL 010000 | drops same-term | probe3 [2,2,null,A] should grant | denies valid vote\nC566 FAIL 001001 | add ignores acked | probe3 re-add x post-ack | duplicate accepted\nC454 FAIL 100111 | ack/crash forced ok | probe1 second ack | false success\nC547 PASS 000001 | correct | none | none\nC160 FAIL 110000 | flush zeroes committed | probe3 flush should total2 | lost counts\nC111 FAIL 011101 | ignores flush | probe1 unflushed inc | counts pending\nC959 PASS 111110 | correct | none | none\nC423 FAIL 100000 | rejects any % | probe4 %2e encodes dot | blocks valid path\nC513 PASS 100110 | correct | none | none\nC797 FAIL 111110 | skips dot check | probe2 /data/../x | traversal allowed"
+}

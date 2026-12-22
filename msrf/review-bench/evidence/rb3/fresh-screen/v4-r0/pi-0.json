@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 0,
+  "arm": "guided",
+  "sha256": "ddddf6d33f97e85c6111d648beadac2c4261819fb2346b27d6e24b9cf5930c00",
+  "seconds": 17.15,
+  "exit": 0,
+  "text": "C755 PASS 011010 | control | none | none\nC607 FAIL 001111 | probe 2 grants stale-term vote | [3,2,\"A\",\"B\"] | ignores term checks\nC288 FAIL 010000 | probe 3 denies equal-term regrant | [2,2,null,\"A\"] | missing equality branch\nC454 FAIL 101111 | probe 1 duplicate ack succeeds | [add,ack,ack] | ack/crash always succeed\nC566 FAIL 001001 | probe 3 re-add after ack succeeds | [add,ack,add] | ignores acked set\nC547 PASS 000000 | control | none | none\nC160 FAIL 110000 | probe 3 flush zeroes committed | [inc,inc,flush],2 | flush resets instead of commits\nC111 FAIL 011101 | probe 1 pending inc counts | [inc],0 | ignores flush semantics\nC959 PASS 111110 | control | none | none\nC423 FAIL 100000 | probe 4 rejects valid escape | /data/x%2e%2e/y | blanket % rejection\nC513 PASS 100110 | control | none | none\nC797 FAIL 111110 | probe 2 accepts traversal | /data/../x | no '..' segment check"
+}

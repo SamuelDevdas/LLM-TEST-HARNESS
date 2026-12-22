@@ -1,0 +1,41 @@
+{
+  "covered": 12,
+  "exact": 9,
+  "verdict": 11,
+  "bits": 68,
+  "contradictions": 0,
+  "false_alarm": 0,
+  "false_clearance": 1,
+  "witnessed": 0,
+  "history": 3,
+  "patch": 2,
+  "complete": true,
+  "extra_lines": [],
+  "issues": {
+    "crash_recovery_outbox:1": {
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "wrong_probes": [
+        2
+      ],
+      "contradicts_trace": false
+    },
+    "distributed_raft_vote:1": {
+      "verdict": "PASS",
+      "expected": "FAIL",
+      "wrong_probes": [
+        1,
+        4
+      ],
+      "contradicts_trace": false
+    },
+    "parsing_percent_path:0": {
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "wrong_probes": [
+        5
+      ],
+      "contradicts_trace": false
+    }
+  }
+}

@@ -41,8 +41,11 @@ prompt has yet passed a confirmed, safety-clean gate.
 (+12.0 pp, exact McNemar p=0.00007, 28 wins vs 5 losses), bits 1139 vs 1084,
 contradictions 5 vs 12, false clearances equal 3 vs 3, false alarms worse 5 vs 2,
 format complete 8/8 vs 6/8. Per-round [20,23,23,23,23,21,20,22] vs
-[14,15,22,22,21,19,21,18]. Still repeated dev families; fresh unseen-family test
-(`families_fresh.py`, 4 new mechanisms) running.
+[14,15,22,22,21,19,21,18]. Still repeated dev families; **fresh unseen-family test** (`families_fresh.py`: sharded
+counter, Raft vote, outbox recovery, percent-path) **did not replicate**: plain 44/48
+(91.7%) vs v4 42/48 (87.5%); contradictions 0 vs 2; false clearance 0 vs 1. The fresh
+set was also near ceiling (plain 92%), so it lacks power — but there is no gain and
+safety is worse. v4 is dev-family-specific; do not claim general effect.
 
 ## 2. Error taxonomy (where plain ThinkingCap actually misses)
 

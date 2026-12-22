@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 3,
+  "arm": "guided",
+  "sha256": "6fc367e2b9154b37fbc07a8ec4005dcd72fba234772e00cdf6f9e24d05621491",
+  "seconds": 14.66,
+  "exit": 0,
+  "text": "C737 FAIL 100111 | ignores flush/pending | probe 2: pending unflushed counts | committed vs pending conflated\nC423 FAIL 010100 | flush zeroes committed | probe 1: committed stays 0 | committed never accumulates\nC943 PASS 111101 | control | n/a | none noted\nC933 PASS 001011 | control | n/a | none noted\nC534 FAIL 101111 | no segment check | probe 1: '..' accepted | decoded traversal unchecked\nC969 FAIL 000001 | rejects any '%' | probe 3: valid %2e rejected | over-broad escape rejection\nC457 PASS 100000 | control | n/a | none noted\nC868 FAIL 101000 | add ignores acked | probe 3: re-add after ack succeeds | acked set unused\nC517 FAIL 100111 | ack/crash always True | probe 4: double ack succeeds | results forced True\nC409 FAIL 000001 | ignores voted_for | probe 1: equal-term vote denied | term-only comparison\nC937 PASS 101001 | control | n/a | none noted\nC531 FAIL 111010 | ignores cand_term | probe 2: stale term granted | vote-for-only check"
+}

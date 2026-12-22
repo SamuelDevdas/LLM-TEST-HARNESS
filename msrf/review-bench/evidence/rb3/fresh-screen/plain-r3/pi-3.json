@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 3,
+  "arm": "plain",
+  "sha256": "7790219430a02f81eb9c5d461b6d49f0e55d2cc822d39341ee0b2599417c765b",
+  "seconds": 19.01,
+  "exit": 0,
+  "text": "C737 FAIL 111111 | counts pending incs | p5 inc\u2192True | ignores flush\nC423 FAIL 010100 | flush zeroes committed | p1 inc,flush\u2192False | never commits\nC943 PASS 111101 | control | none | none\nC933 PASS 001011 | control | none | none\nC534 FAIL 101111 | ignores decoded dotdot | p1 /data/../x\u2192True | no segment check\nC969 FAIL 000001 | rejects all percent | p3 %2e\u2192False | blocks valid escapes\nC457 PASS 100000 | control | none | none\nC868 FAIL 101000 | add ignores acked | p3 re-add x\u2192True | dup after ack\nC517 FAIL 100100 | ack/crash always ok | p4 second ack\u2192True | masks failures\nC409 FAIL 000001 | ignores equal-term votes | p1 equal A\u2192False | lacks tiebreak\nC937 PASS 101001 | control | none | none\nC531 FAIL 111010 | ignores term | p2 lower term\u2192True | grants stale"
+}

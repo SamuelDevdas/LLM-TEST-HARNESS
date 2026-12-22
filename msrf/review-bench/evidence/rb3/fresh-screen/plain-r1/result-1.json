@@ -1,0 +1,25 @@
+{
+  "covered": 12,
+  "exact": 11,
+  "verdict": 12,
+  "bits": 70,
+  "contradictions": 0,
+  "false_alarm": 0,
+  "false_clearance": 0,
+  "witnessed": 0,
+  "history": 4,
+  "patch": 3,
+  "complete": true,
+  "extra_lines": [],
+  "issues": {
+    "crash_recovery_outbox:1": {
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "wrong_probes": [
+        2,
+        6
+      ],
+      "contradicts_trace": false
+    }
+  }
+}
