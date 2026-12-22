@@ -122,6 +122,14 @@ v4 wins 50 / plain 27, McNemar p=0.0117; per-round plain [39,43,43] vs v4 [48,52
 This is the first external unseen-suite gain; still needs sham control, second model,
 and fresh sealed split-half confirmation before a general claim.
 
+## 5a-bis. Second-model check (NemoChonk)
+
+On a 32-item subset of the CRUXEval hard slice, NemoChonk plain scored 47/48 parsed
+(97.9%) with one 300 s timeout; v4's first packet also timed out (300 s). Nemo is at
+ceiling here (no headroom) and ~200–300 s per 16-item packet, so this check is
+uninformative for rule efficacy. A mid-capability second model (e.g. Muse-Glimmer) and
+smaller packets (4–8 items) are needed.
+
 ## 5b. Fresh-family results (ceiling problem)
 
 - 4 new mechanisms (`families_fresh.py`): plain 44/48 (91.7%) vs v4 42/48 (87.5%) —
