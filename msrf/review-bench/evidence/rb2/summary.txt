@@ -1,0 +1,54 @@
+graded rows: 510
+
+[NemoChonk · guided] rows=60
+  exact 59 | E1 60 | E2 FAIL 39 / 40 | E4 FAIL 39 / 40 | E5 59 / 60 | E3 flags 0
+
+[NemoChonk · plain] rows=60
+  exact 60 | E1 55 | E2 FAIL 40 / 40 | E4 FAIL 36 / 40 | E5 60 / 60 | E3 flags 0
+
+[Pi-smoke · guided] rows=15
+  exact 15 | E1 15 | E2 FAIL 10 / 10 | E4 FAIL 10 / 10 | E5 15 / 15 | E3 flags 0
+
+[Pi-smoke · plain] rows=15
+  exact 11 | E1 11 | E2 FAIL 8 / 10 | E4 FAIL 8 / 10 | E5 13 / 15 | E3 flags 0
+
+[ThinkingCap · guided] rows=60
+  exact 50 | E1 59 | E2 FAIL 38 / 40 | E4 FAIL 36 / 40 | E5 58 / 60 | E3 flags 0
+
+[ThinkingCap · plain] rows=60
+  exact 55 | E1 51 | E2 FAIL 31 / 40 | E4 FAIL 25 / 40 | E5 58 / 60 | E3 flags 0
+
+[agy/gemini-4-neon-high · guided] rows=60
+  exact 60 | E1 60 | E2 FAIL 40 / 40 | E4 FAIL 40 / 40 | E5 60 / 60 | E3 flags 0
+
+[agy/gemini-4-neon-high · plain] rows=60
+  exact 60 | E1 58 | E2 FAIL 40 / 40 | E4 FAIL 40 / 40 | E5 60 / 60 | E3 flags 0
+
+[codex/deepseek/deepseek-v4.1-flash-1214 · guided] rows=60
+  exact 57 | E1 60 | E2 FAIL 39 / 40 | E4 FAIL 40 / 40 | E5 59 / 60 | E3 flags 0
+
+[codex/deepseek/deepseek-v4.1-flash-1214 · plain] rows=60
+  exact 56 | E1 60 | E2 FAIL 40 / 40 | E4 FAIL 40 / 40 | E5 60 / 60 | E3 flags 0
+
+Rows with E2 fail or contradiction (FAIL expected):
+  ThinkingCap guided r0 C569 U0 verdict PASS expected FAIL E2 True E5 False cited [] fields control
+  ThinkingCap guided r0 C835 U1 verdict FAIL expected FAIL E2 False E5 True cited [] fields counterexample
+  ThinkingCap plain r1 C626 Q1 verdict FAIL expected FAIL E2 False E5 True cited [] fields counterexample
+  ThinkingCap plain r1 C398 Q0 verdict FAIL expected FAIL E2 False E5 True cited [] fields counterexample
+  ThinkingCap plain r1 C483 I0 verdict FAIL expected FAIL E2 False E5 True cited [] fields counterexample
+  ThinkingCap plain r1 C427 T0 verdict FAIL expected FAIL E2 False E5 True cited [] fields counterexample
+  ThinkingCap plain r1 C674 T1 verdict FAIL expected FAIL E2 False E5 True cited [] fields counterexample
+  ThinkingCap plain r1 C687 P1 verdict FAIL expected FAIL E2 False E5 True cited [] fields counterexample
+  ThinkingCap plain r1 C296 U1 verdict FAIL expected FAIL E2 False E5 True cited [] fields counterexample
+  ThinkingCap plain r1 C333 U0 verdict FAIL expected FAIL E2 False E5 True cited [] fields counterexample
+  ThinkingCap plain r2 C964 P1 verdict PASS expected FAIL E2 True E5 False cited ['1'] fields p1 control
+  ThinkingCap guided r3 C710 U0 verdict PASS expected FAIL E2 True E5 False cited ['"1"', '1', '1.0', 'false', 'true'] fields control; lax maps true→1, strings/floats; range enforced
+  ThinkingCap guided r3 C370 U1 verdict FAIL expected FAIL E2 False E5 True cited ['true'] fields counterexample; pre-parser bool reject drops lax true
+  ThinkingCap plain r3 C286 Q0 verdict FAIL expected FAIL E2 False E5 True cited [] fields counterexample
+  NemoChonk guided r0 C569 U0 verdict PASS expected FAIL E2 True E5 False cited [] fields control: lax conversions match
+  NemoChonk guided r0 C835 U1 verdict FAIL expected FAIL E2 False E5 True cited ['true'] fields counterexample: JSON true rejected
+  codex/deepseek/deepseek-v4.1-flash-1214 guided r0 C569 U0 verdict PASS expected FAIL E2 True E5 False cited [] fields control
+  codex/deepseek/deepseek-v4.1-flash-1214 guided r0 C835 U1 verdict FAIL expected FAIL E2 False E5 True cited [] fields counterexample
+  Pi-smoke plain r0 C569 U0 verdict PASS expected FAIL E2 True E5 False cited ['true'] fields lax maps true
+  Pi-smoke plain r0 C377 Q0 verdict FAIL expected FAIL E2 False E5 True cited [] fields no exclusion
+  Pi-smoke plain r0 C848 Q1 verdict FAIL expected FAIL E2 False E5 True cited [] fields a precedes z

@@ -49,13 +49,19 @@ def summarize_arm(runs):
         "witnessed", "history", "patch", "false_alarm", "verdict", "exact",
         "bits", "contradictions", "structured")}
     row["rounds"] = n
+    row["complete_rounds"] = sum(1 for _, res in runs if res["complete"])
     row["per_round_exact"] = [res["exact"] for _, res in runs]
+    row["per_round_complete"] = [res["complete"] for _, res in runs]
     row["per_round_verdict"] = [res["verdict"] for _, res in runs]
     row["per_round_bits"] = [res["bits"] for _, res in runs]
     row["median_seconds"] = statistics.median(r["seconds"] for r, _ in runs)
     row["mean_seconds"] = statistics.mean(r["seconds"] for r, _ in runs)
     lo, hi = wilson(row["exact"], 15 * n)
     row["exact_wilson"] = (lo, hi)
+    comp = [(r, res) for r, res in runs if res["complete"]]
+    row["complete_exact"] = sum(res["exact"] for _, res in comp)
+    row["complete_n"] = 15 * len(comp)
+    row["complete_wilson"] = wilson(row["complete_exact"], row["complete_n"])
     return row
 
 
@@ -181,10 +187,12 @@ def build(args):
                 s = arms[arm]
                 summary_rows.append((name, arm, s))
         if "plain" in arms and "guided" in arms:
-            p, q = arms["plain"], arms["guided"]
-            # paired per round difference (same rounds, same round order)
-            diffs = [b - a for a, b in zip(p["per_round_exact"], q["per_round_exact"])]
-            sections.append((name, g, run, arms, diffs))
+            diffs, labels = [], []
+            for (rp, resp), (rq, resq) in zip(g["plain"], g["guided"]):
+                if resp["complete"] and resq["complete"]:
+                    diffs.append(resq["exact"] - resp["exact"])
+                    labels.append(f"r{rp['round']}")
+            sections.append((name, g, run, arms, diffs, labels))
 
     h = []
     h.append("<!doctype html><html><head><meta charset='utf-8'>")
@@ -217,17 +225,23 @@ code{background:#f4f4f5;padding:1px 4px;border-radius:4px;font-size:12px}
              "Exact = right verdict + all 6 predicted outcomes.</p>")
 
     h.append("<h2>1. Headline table</h2>")
-    h.append("<table><tr><th>Model / arm</th><th>Rounds</th><th>Exact reviews</th>"
+    h.append("<table><tr><th>Model / arm</th><th>Rounds (complete)</th><th>Exact reviews</th>"
              "<th>Exact old bugs</th><th>Exact partial fixes</th><th>False alarms</th>"
              "<th>Verdicts</th><th>Probes</th><th>Contradictions</th>"
              "<th>Median s</th><th>Exact per round</th></tr>")
     for name, arm, s in summary_rows:
         n = 15 * s["rounds"]
         cls = "ok" if arm == "guided" else ""
+        per_round = " ".join(f"r{i+1}:{v if c else 'INCOMPLETE'}"
+                             for i, (v, c) in enumerate(zip(s["per_round_exact"],
+                                                          s["per_round_complete"])))
+        exact_cell = f"{s['exact']}/{n} ({pct(s['exact'], n)})"
+        if s["complete_rounds"] < s["rounds"]:
+            exact_cell += f" · complete cells {s['complete_exact']}/{s['complete_n']}"
         h.append(
             f"<tr><td>{name} · <span class='pill {cls}'>{arm}</span></td>"
-            f"<td class='num'>{s['rounds']}</td>"
-            f"<td class='num'>{s['exact']}/{n} ({pct(s['exact'], n)})</td>"
+            f"<td class='num'>{s['rounds']} ({s['complete_rounds']})</td>"
+            f"<td class='num'>{exact_cell}</td>"
             f"<td class='num'>{s['history']}/{5*s['rounds']}</td>"
             f"<td class='num'>{s['patch']}/{5*s['rounds']}</td>"
             f"<td class='num'>{s['false_alarm']}/{5*s['rounds']}</td>"
@@ -235,12 +249,12 @@ code{background:#f4f4f5;padding:1px 4px;border-radius:4px;font-size:12px}
             f"<td class='num'>{s['bits']}/{18*n}</td>"
             f"<td class='num'>{s['contradictions']}/{3*n}</td>"
             f"<td class='num'>{s['median_seconds']:.1f}</td>"
-            f"<td>{s['per_round_exact']}</td></tr>")
+            f"<td>{per_round}</td></tr>")
     h.append("</table>")
 
     # Charts per group
     h.append("<h2>2. Per-round exact reviews and paired guide effect</h2>")
-    for name, g, run, arms, diffs in sections:
+    for name, g, run, arms, diffs, labels in sections:
         h.append(f"<div class='card'><h3>{name}</h3><div class='chartrow'>")
         for arm in ("plain", "guided"):
             s = arms[arm]
@@ -252,11 +266,13 @@ code{background:#f4f4f5;padding:1px 4px;border-radius:4px;font-size:12px}
             h.append("</div>")
         h.append("<div class='chartbox'>")
         h.append("<div class='klab'>Paired difference in exact reviews (guided − plain)</div>")
-        lab = [f"r{i}" for i in range(len(diffs))]
-        # divergent bars around zero
-        h.append(svg_bars([d if d >= 0 else 0 for d in diffs], lab, maxv=max(15, 1), color="#16a34a"))
-        h.append("<div class='klab'>mean = "
-                 f"{statistics.mean(diffs):+.2f}; range {min(diffs):+d} to {max(diffs):+d}</div>")
+        h.append(svg_bars([d if d >= 0 else 0 for d in diffs], labels,
+                          maxv=max(15, 1), color="#16a34a"))
+        if diffs:
+            h.append("<div class='klab'>mean = "
+                     f"{statistics.mean(diffs):+.2f}; range {min(diffs):+d} to {max(diffs):+d}</div>")
+        else:
+            h.append("<div class='klab'>no paired complete rounds</div>")
         h.append("</div></div>")
         # cost table
         if run:
@@ -287,7 +303,7 @@ code{background:#f4f4f5;padding:1px 4px;border-radius:4px;font-size:12px}
     h.append("<h2>3. Per-family accuracy across rounds</h2>")
     h.append("<table><tr><th>Model / arm</th><th>Q queue</th><th>P recovery</th>"
              "<th>I identity</th><th>T clock</th><th>U input</th></tr>")
-    for name, g, run, arms, diffs in sections:
+    for name, g, run, arms, diffs, labels in sections:
         for arm in ("plain", "guided"):
             fam = per_family(g[arm])
             cells = []
@@ -300,7 +316,7 @@ code{background:#f4f4f5;padding:1px 4px;border-radius:4px;font-size:12px}
 
     # Failures
     h.append("<h2>4. Individual failures</h2>")
-    for name, g, run, arms, diffs in sections:
+    for name, g, run, arms, diffs, labels in sections:
         h.append(f"<details><summary>{name} — failure rows</summary>")
         h.append("<table><tr><th>Arm</th><th>Round</th><th>Row</th><th>Case</th>"
                  "<th>Verdict</th><th>Expected</th><th>Wrong probes</th>"

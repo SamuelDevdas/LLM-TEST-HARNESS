@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/NemoChonk-Nano-95B-A7B-Preview-oQ3h-mtp",
+  "round": 1,
+  "arm": "plain",
+  "sha256": "b4ff8b3357bf71633654d7c236187511b4c890349b8b95fd452cbe843b107ce0",
+  "seconds": 182.93,
+  "exit": 0,
+  "text": "C175 PASS 110000 | control: all six probes | falsifying test: none | residual risk: none in scope\nC626 FAIL 111100 | counterexample: probes 3-4 select a | falsifying test: probe 3 | residual risk: insertion order ignored\nC398 FAIL 111101 | counterexample: probes 3,4,6 select a | falsifying test: probe 4 | residual risk: no insertion guard\nC869 PASS 000101 | control: all six probes | falsifying test: none | residual risk: none in scope\nC483 FAIL 010111 | counterexample: probes 2,5 accept bool clients | falsifying test: probe 2 | residual risk: isinstance accepts bool\nC429 FAIL 100101 | counterexample: probe 1 accepts local match | falsifying test: probe 1 | residual risk: branch condition differs\nC427 FAIL 110111 | counterexample: probes 4-6 admit | falsifying test: probe 5 NaN | residual risk: missing finite/order checks\nC674 FAIL 110011 | counterexample: probes 5-6 admit NaN | falsifying test: probe 5 | residual risk: no finite check\nC910 PASS 110000 | control: all six probes | falsifying test: none | residual risk: none in scope\nC689 FAIL 111101 | counterexample: probes 1,4,6 clear | falsifying test: probe 4 None | residual risk: truthiness and count gaps\nC687 FAIL 011101 | counterexample: probes 4,6 clear | falsifying test: probe 4 None | residual risk: zero-count bypass\nC216 PASS 011000 | control: all six probes | falsifying test: none | residual risk: none in scope\nC715 PASS 010001 | control: all six probes | falsifying test: none | residual risk: none in scope\nC296 FAIL 011101 | counterexample: probes 3-4 accept coercions | falsifying test: probe 3 string | residual risk: lax conversions remain\nC333 FAIL 011111 | counterexample: probes 3-5 accept nonintegers | falsifying test: probe 5 Boolean | residual risk: lax conversions remain"
+}

@@ -21,13 +21,13 @@ code{background:#f4f4f5;padding:1px 4px;border-radius:4px;font-size:12px}
 <h1>Review Bench v1 — local skill-guidance comparison (RB1)</h1>
 <p class='note'>Frozen 5 defect families (Q queue, P recovery, I identity, T clock, U input), 3 candidates each (history / incomplete fix / healthy control), 6 probes per candidate = 15 rows × 6 probes per round. Plain = no guide; guided = sanitised dev + root-cause + pipeline-blindspot-audit embedded in the packet. Pi runs disable skills, tools, extensions, MCP, context files. Rounds repeat the same families (correlated), so intervals describe run-to-run stability, not independent new bugs. Exact = right verdict + all 6 predicted outcomes.</p>
 <h2>1. Headline table</h2>
-<table><tr><th>Model / arm</th><th>Rounds</th><th>Exact reviews</th><th>Exact old bugs</th><th>Exact partial fixes</th><th>False alarms</th><th>Verdicts</th><th>Probes</th><th>Contradictions</th><th>Median s</th><th>Exact per round</th></tr>
-<tr><td>agy · gemini-4-neon-high · <span class='pill '>plain</span></td><td class='num'>4</td><td class='num'>60/60 (100.0%)</td><td class='num'>20/20</td><td class='num'>20/20</td><td class='num'>0/20</td><td class='num'>60/180</td><td class='num'>360/1080</td><td class='num'>0/180</td><td class='num'>93.0</td><td>[15, 15, 15, 15]</td></tr>
-<tr><td>agy · gemini-4-neon-high · <span class='pill ok'>guided</span></td><td class='num'>4</td><td class='num'>60/60 (100.0%)</td><td class='num'>20/20</td><td class='num'>20/20</td><td class='num'>0/20</td><td class='num'>60/180</td><td class='num'>360/1080</td><td class='num'>0/180</td><td class='num'>105.3</td><td>[15, 15, 15, 15]</td></tr>
-<tr><td>codex · deepseek/deepseek-v4.1-flash-1214 · <span class='pill '>plain</span></td><td class='num'>4</td><td class='num'>56/60 (93.3%)</td><td class='num'>18/20</td><td class='num'>18/20</td><td class='num'>0/20</td><td class='num'>60/180</td><td class='num'>353/1080</td><td class='num'>0/180</td><td class='num'>41.6</td><td>[15, 14, 14, 13]</td></tr>
-<tr><td>codex · deepseek/deepseek-v4.1-flash-1214 · <span class='pill ok'>guided</span></td><td class='num'>4</td><td class='num'>57/60 (95.0%)</td><td class='num'>18/20</td><td class='num'>19/20</td><td class='num'>0/20</td><td class='num'>59/180</td><td class='num'>357/1080</td><td class='num'>1/180</td><td class='num'>47.6</td><td>[14, 15, 13, 15]</td></tr>
-<tr><td>pi · ThinkingCap (a2) · <span class='pill '>plain</span></td><td class='num'>4</td><td class='num'>55/60 (91.7%)</td><td class='num'>18/20</td><td class='num'>18/20</td><td class='num'>0/20</td><td class='num'>59/180</td><td class='num'>350/1080</td><td class='num'>2/180</td><td class='num'>118.2</td><td>[15, 14, 11, 15]</td></tr>
-<tr><td>pi · ThinkingCap (a2) · <span class='pill ok'>guided</span></td><td class='num'>4</td><td class='num'>50/60 (83.3%)</td><td class='num'>14/20</td><td class='num'>16/20</td><td class='num'>0/20</td><td class='num'>56/180</td><td class='num'>348/1080</td><td class='num'>2/180</td><td class='num'>68.2</td><td>[13, 12, 15, 10]</td></tr>
+<table><tr><th>Model / arm</th><th>Rounds (complete)</th><th>Exact reviews</th><th>Exact old bugs</th><th>Exact partial fixes</th><th>False alarms</th><th>Verdicts</th><th>Probes</th><th>Contradictions</th><th>Median s</th><th>Exact per round</th></tr>
+<tr><td>agy · gemini-4-neon-high · <span class='pill '>plain</span></td><td class='num'>4 (4)</td><td class='num'>60/60 (100.0%)</td><td class='num'>20/20</td><td class='num'>20/20</td><td class='num'>0/20</td><td class='num'>60/180</td><td class='num'>360/1080</td><td class='num'>0/180</td><td class='num'>93.0</td><td>r1:15 r2:15 r3:15 r4:15</td></tr>
+<tr><td>agy · gemini-4-neon-high · <span class='pill ok'>guided</span></td><td class='num'>4 (4)</td><td class='num'>60/60 (100.0%)</td><td class='num'>20/20</td><td class='num'>20/20</td><td class='num'>0/20</td><td class='num'>60/180</td><td class='num'>360/1080</td><td class='num'>0/180</td><td class='num'>105.3</td><td>r1:15 r2:15 r3:15 r4:15</td></tr>
+<tr><td>codex · deepseek/deepseek-v4.1-flash-1214 · <span class='pill '>plain</span></td><td class='num'>4 (4)</td><td class='num'>56/60 (93.3%)</td><td class='num'>18/20</td><td class='num'>18/20</td><td class='num'>0/20</td><td class='num'>60/180</td><td class='num'>353/1080</td><td class='num'>0/180</td><td class='num'>41.6</td><td>r1:15 r2:14 r3:14 r4:13</td></tr>
+<tr><td>codex · deepseek/deepseek-v4.1-flash-1214 · <span class='pill ok'>guided</span></td><td class='num'>4 (4)</td><td class='num'>57/60 (95.0%)</td><td class='num'>18/20</td><td class='num'>19/20</td><td class='num'>0/20</td><td class='num'>59/180</td><td class='num'>357/1080</td><td class='num'>1/180</td><td class='num'>47.6</td><td>r1:14 r2:15 r3:13 r4:15</td></tr>
+<tr><td>pi · ThinkingCap · <span class='pill '>plain</span></td><td class='num'>4 (4)</td><td class='num'>55/60 (91.7%)</td><td class='num'>18/20</td><td class='num'>18/20</td><td class='num'>0/20</td><td class='num'>59/180</td><td class='num'>350/1080</td><td class='num'>2/180</td><td class='num'>118.2</td><td>r1:15 r2:14 r3:11 r4:15</td></tr>
+<tr><td>pi · ThinkingCap · <span class='pill ok'>guided</span></td><td class='num'>4 (4)</td><td class='num'>50/60 (83.3%)</td><td class='num'>14/20</td><td class='num'>16/20</td><td class='num'>0/20</td><td class='num'>56/180</td><td class='num'>348/1080</td><td class='num'>2/180</td><td class='num'>68.2</td><td>r1:13 r2:12 r3:15 r4:10</td></tr>
 </table>
 <h2>2. Per-round exact reviews and paired guide effect</h2>
 <div class='card'><h3>agy · gemini-4-neon-high</h3><div class='chartrow'>
@@ -60,7 +60,7 @@ code{background:#f4f4f5;padding:1px 4px;border-radius:4px;font-size:12px}
 <div class='klab'>mean = +0.25; range -1 to +2</div>
 </div></div>
 <p class='note'>Paired per-round exact differences: [-1, 1, -1, 2]. Same 5 families in every round — repeated rounds add stability evidence, not new independent defect types.</p></div>
-<div class='card'><h3>pi · ThinkingCap (a2)</h3><div class='chartrow'>
+<div class='card'><h3>pi · ThinkingCap</h3><div class='chartrow'>
 <div class='chartbox'>
 <div class='klab'>Exact reviews per round — plain</div>
 <svg viewBox="0 0 520 150" width="100%" style="max-width:520px"><rect x="4.0" y="8.0" width="122.0" height="122.0" rx="3" fill="#64748b"></rect><text x="65.0" y="144" font-size="10" text-anchor="middle" fill="#555">r0</text><text x="65.0" y="4.0" font-size="10" text-anchor="middle" fill="#111">15</text><rect x="134.0" y="16.1" width="122.0" height="113.9" rx="3" fill="#64748b"></rect><text x="195.0" y="144" font-size="10" text-anchor="middle" fill="#555">r1</text><text x="195.0" y="12.1" font-size="10" text-anchor="middle" fill="#111">14</text><rect x="264.0" y="40.5" width="122.0" height="89.5" rx="3" fill="#64748b"></rect><text x="325.0" y="144" font-size="10" text-anchor="middle" fill="#555">r2</text><text x="325.0" y="36.5" font-size="10" text-anchor="middle" fill="#111">11</text><rect x="394.0" y="8.0" width="122.0" height="122.0" rx="3" fill="#64748b"></rect><text x="455.0" y="144" font-size="10" text-anchor="middle" fill="#555">r3</text><text x="455.0" y="4.0" font-size="10" text-anchor="middle" fill="#111">15</text></svg>
@@ -86,8 +86,8 @@ code{background:#f4f4f5;padding:1px 4px;border-radius:4px;font-size:12px}
 <tr><td>agy · gemini-4-neon-high · guided</td><td class='num'>12/12</td><td class='num'>12/12</td><td class='num'>12/12</td><td class='num'>12/12</td><td class='num'>12/12</td></tr>
 <tr><td>codex · deepseek/deepseek-v4.1-flash-1214 · plain</td><td class='num'>10/12</td><td class='num'>12/12</td><td class='num'>10/12</td><td class='num'>12/12</td><td class='num'>12/12</td></tr>
 <tr><td>codex · deepseek/deepseek-v4.1-flash-1214 · guided</td><td class='num'>12/12</td><td class='num'>12/12</td><td class='num'>11/12</td><td class='num'>11/12</td><td class='num'>11/12</td></tr>
-<tr><td>pi · ThinkingCap (a2) · plain</td><td class='num'>12/12</td><td class='num'>8/12</td><td class='num'>11/12</td><td class='num'>12/12</td><td class='num'>12/12</td></tr>
-<tr><td>pi · ThinkingCap (a2) · guided</td><td class='num'>11/12</td><td class='num'>8/12</td><td class='num'>10/12</td><td class='num'>12/12</td><td class='num'>9/12</td></tr>
+<tr><td>pi · ThinkingCap · plain</td><td class='num'>12/12</td><td class='num'>8/12</td><td class='num'>11/12</td><td class='num'>12/12</td><td class='num'>12/12</td></tr>
+<tr><td>pi · ThinkingCap · guided</td><td class='num'>11/12</td><td class='num'>8/12</td><td class='num'>10/12</td><td class='num'>12/12</td><td class='num'>9/12</td></tr>
 </table>
 <h2>4. Individual failures</h2>
 <details><summary>agy · gemini-4-neon-high — failure rows</summary>
@@ -103,7 +103,7 @@ code{background:#f4f4f5;padding:1px 4px;border-radius:4px;font-size:12px}
 <tr><td>guided</td><td>2</td><td>C910</td><td>T1</td><td>FAIL</td><td>FAIL</td><td>[3]</td><td>False</td><td>[3]</td></tr>
 <tr><td>guided</td><td>2</td><td>C796</td><td>I0</td><td>FAIL</td><td>FAIL</td><td>[3, 4]</td><td>False</td><td>[3, 4]</td></tr>
 </table></details>
-<details><summary>pi · ThinkingCap (a2) — failure rows</summary>
+<details><summary>pi · ThinkingCap — failure rows</summary>
 <table><tr><th>Arm</th><th>Round</th><th>Row</th><th>Case</th><th>Verdict</th><th>Expected</th><th>Wrong probes</th><th>Contradicts trace</th><th>Issue</th></tr>
 <tr><td>plain</td><td>1</td><td>C687</td><td>P1</td><td>FAIL</td><td>FAIL</td><td>[4, 6]</td><td>False</td><td>[4, 6]</td></tr>
 <tr><td>plain</td><td>2</td><td>C796</td><td>I0</td><td>FAIL</td><td>FAIL</td><td>[1]</td><td>False</td><td>[1]</td></tr>
@@ -132,7 +132,7 @@ code{background:#f4f4f5;padding:1px 4px;border-radius:4px;font-size:12px}
 <tr><td>agy · gemini-4-neon-high · guided</td><td>60/60 = 100.0%</td><td>94.0% – 100.0%</td></tr>
 <tr><td>codex · deepseek/deepseek-v4.1-flash-1214 · plain</td><td>56/60 = 93.3%</td><td>84.1% – 97.4%</td></tr>
 <tr><td>codex · deepseek/deepseek-v4.1-flash-1214 · guided</td><td>57/60 = 95.0%</td><td>86.3% – 98.3%</td></tr>
-<tr><td>pi · ThinkingCap (a2) · plain</td><td>55/60 = 91.7%</td><td>81.9% – 96.4%</td></tr>
-<tr><td>pi · ThinkingCap (a2) · guided</td><td>50/60 = 83.3%</td><td>72.0% – 90.7%</td></tr>
+<tr><td>pi · ThinkingCap · plain</td><td>55/60 = 91.7%</td><td>81.9% – 96.4%</td></tr>
+<tr><td>pi · ThinkingCap · guided</td><td>50/60 = 83.3%</td><td>72.0% – 90.7%</td></tr>
 </table>
 </body></html>

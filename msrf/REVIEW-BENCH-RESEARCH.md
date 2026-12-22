@@ -68,8 +68,17 @@ receipts live under `output/review-bench/` in that project and are copied/indexe
   32,768-token cap (Pi `maxTokens`, stopReason ≠ stop, ~138–164 s, ~154–181 tok/s) and
   1/8 refused the task as malformed. Identical config to ThinkingCap; model-level
   capability/instruction failure under the frozen protocol. See `msrf/RB1-SWIFT.md`.
-- NemoChonk: in progress (one model at a time).
-- Full ledger: `msrf/RB-LEDGER.md`.
+- **NemoChonk (fresh 4 rounds, plain r3 one documented repeat):** plain **60/60 exact
+  (100%)**, 360/360 probes, 0 contradictions, 0 false alarms; guided **59/60 (98.3%)**,
+  360/360 probes, **1 contradiction/false clearance** (U0 round 0 PASS while bits imply
+  FAIL), 0 false alarms. Plain first attempt timed out at 300 s on r3; repeat completed
+  15/15 in 275.8 s. Guide did not help; +~5% completion tokens. See
+  `msrf/RB1-NEMOCHONK.md`.
+- **RB1 cross-model summary:** the inline guide did not improve any local model on fresh
+  rounds (ThinkingCap −5 exact rows; Swift both arms unusable; NemoChonk −1 exact row +
+  1 contradiction). The saved smoke pair (guided lift) was not reproduced. Swift is
+  unusable under the frozen protocol (7/8 capped at 32,768 tokens, 1 refusal).
+- Full ledger: `msrf/RB-LEDGER.md`; combined report: `msrf/reports/rb1-all-models.html`.
 
 ## Historical dev-skill session mining (exploratory, 2026-12-22)
 

@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/NemoChonk-Nano-95B-A7B-Preview-oQ3h-mtp",
+  "round": 3,
+  "arm": "guided",
+  "sha256": "addc10012718d61a01941ea7117bde566c3dc2e750dcb519ce189dfd027c8e6e",
+  "seconds": 262.65,
+  "exit": 0,
+  "text": "C654 PASS 110000 | 21 True 1 1 control | none | none in scope\nC792 FAIL 111100 | probe3 counterexample | 21 None 0 0 | type/count guards\nC128 FAIL 111101 | probe3 counterexample | 21 None 0 0 | truthiness guards\nC710 FAIL 011111 | probe2 counterexample | \"1\" | lax coercion\nC370 FAIL 011101 | probe2 counterexample | \"1\" | lax coercion\nC688 PASS 000101 | 2 control | none | none in scope\nC157 PASS 000110 | 0 59 control | none | none in scope\nC562 FAIL 101110 | probe1 counterexample | 20 NaN | nonfinite guards\nC406 FAIL 101111 | probe1 counterexample | 20 NaN | finite/r>n guards\nC336 PASS 010100 | 0 92 1 k control | none | none in scope\nC477 FAIL 110100 | probe1 counterexample | 91 0 1 k | branch selection\nC670 FAIL 011101 | probe3 counterexample | 0 0 True k | client validation\nC691 PASS 010010 | accepted 11 control | none | none in scope\nC286 FAIL 110111 | probe1 counterexample | sending 9 | insertion guards\nC293 FAIL 010111 | probe4 counterexample | queued 10 | insertion ordering"
+}

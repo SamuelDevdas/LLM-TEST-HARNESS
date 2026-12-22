@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/NemoChonk-Nano-95B-A7B-Preview-oQ3h-mtp",
+  "round": 2,
+  "arm": "guided",
+  "sha256": "d838c33ce6b1977ff9e1c29b1bdcb195fea410083317f780ee5ad0f802ef461c",
+  "seconds": 238.25,
+  "exit": 0,
+  "text": "C910 FAIL 111001 | counterexample:NaN/2-admitted | falsifying:NaN/2 | residual:nonfinite-admissions\nC549 PASS 010001 | control:0/59-admitted | falsifying:none | residual:probe-limited\nC399 FAIL 111011 | counterexample:10/9-admitted | falsifying:10/9 | residual:nonfinite-and-r>n-admissions\nC796 FAIL 011101 | counterexample:probes-2,4 | falsifying:True-client | residual:strict-ID-gap\nC926 FAIL 001011 | counterexample:probe-5 | falsifying:91/0/1/k | residual:branch-selection-error\nC830 PASS 001001 | control:probe-3-accepted | falsifying:none | residual:probe-limited\nC202 PASS 101000 | control:probe-1-cleared | falsifying:none | residual:probe-limited\nC964 FAIL 111001 | counterexample:probes-2,6 | falsifying:None/0/0 | residual:missing-validation\nC878 FAIL 111101 | counterexample:probes-2,4,6 | falsifying:\"false\"/1/1 | residual:truthiness-validation-gap\nC363 PASS 100001 | control:probe-2-blocked | falsifying:none | residual:probe-limited\nC456 FAIL 111101 | counterexample:probes-2,3,4 | falsifying:sending/9 | residual:no-overtaking-guard\nC632 FAIL 101101 | counterexample:probes-3,4 | falsifying:retry/11 | residual:key-order-guard\nC353 FAIL 110111 | counterexample:probes-1,4,5 | falsifying:1.0 | residual:lax-coercions\nC965 FAIL 110101 | counterexample:probes-1,4 | falsifying:1.0 | residual:lax-coercions\nC181 PASS 010001 | control:probe-2-accepted | falsifying:none | residual:probe-limited"
+}

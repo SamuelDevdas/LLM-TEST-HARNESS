@@ -45,6 +45,27 @@ plus the candidate/policy it belongs to.
 - Keep executable exact reviews as the primary decision metric for RB3; explanation pass
   is a required guard for any training corpus and an RL reward term (D37).
 
+## Mechanical prescreen (`rb2_grade.py`)
+
+Implemented checks (stdlib, no model text executed):
+- E1: evidence/test fields cite a case probe value, synonym or `probe N` reference.
+- E2 (FAIL rows): a cited probe maps (via printed order) to a semantic probe where the
+  candidate actually differs from the corrected control.
+- E4: falsifying-test field cites a concrete input/probe.
+- E5: verdict matches what the row's own six bits imply.
+- Blinded shuffled worksheet `rb2-blinded.jsonl` + key `rb2-key.jsonl` for manual audit;
+  regression checks for C569/U0 and C835/U1.
+
+Preliminary ThinkingCap RB1 (120 rows, 4 rounds × 2 arms):
+- guided: E1 59/60, E2 38/40, E4 36/40, E5 58/60; exact 50/60.
+- plain: E1 51/60, E2 31/40, E4 25/40, E5 58/60; exact 55/60.
+- The guide raised evidence/test citation rates but still produced a C569-style false
+  clearance (verdict PASS with bits implying FAIL) and one wrong rationale (C835:
+  rejecting Boolean was required; remaining bug is string/whole-float coercion).
+- E2 failures are often *concrete but non-differing* probes (e.g. citing the control
+  probe instead of the violating probe) — executable accuracy alone would not catch
+  them, confirming D37.
+
 ## Reward construction for Phase 4 (from these checks)
 Reward only if trace+verdict pass executable checks; subtract for:
 false clearance, contradiction (E5), and explanation-evidence failure on FAIL rows (E2).

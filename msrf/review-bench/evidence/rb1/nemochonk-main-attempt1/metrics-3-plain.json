@@ -1,0 +1,8 @@
+{
+  "round": 3,
+  "arm": "plain",
+  "model": "omlx/NemoChonk-Nano-95B-A7B-Preview-oQ3h-mtp",
+  "seconds": 300.02,
+  "exit": 124,
+  "receipt": "pi-3-plain.json"
+}

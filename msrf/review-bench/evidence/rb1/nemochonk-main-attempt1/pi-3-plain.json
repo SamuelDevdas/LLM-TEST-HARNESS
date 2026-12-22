@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/NemoChonk-Nano-95B-A7B-Preview-oQ3h-mtp",
+  "round": 3,
+  "arm": "plain",
+  "sha256": "7df849297dca576137de924c8607b9a6ae7ee617f6235321216b34f27c8e74cb",
+  "seconds": 300.02,
+  "exit": 124,
+  "text": ""
+}

@@ -97,6 +97,8 @@ def main():
     ap.add_argument("--allow-incomplete", action="store_true",
                     help="record incomplete/malformed model replies and continue "
                          "remaining cells (frozen semantics still score them incomplete)")
+    ap.add_argument("--only-round", type=int, default=None,
+                    help="run just this round id (documented repeat of an incomplete cell)")
     args = ap.parse_args()
 
     os.umask(0o077)
@@ -161,7 +163,8 @@ def main():
               file=sys.stderr)
 
     records = []
-    for i in range(args.rounds):
+    round_ids = [args.only_round] if args.only_round is not None else list(range(args.rounds))
+    for i in round_ids:
         if args.arm == "both":
             arms = [False, True] if i % 2 == 0 else [True, False]
         else:

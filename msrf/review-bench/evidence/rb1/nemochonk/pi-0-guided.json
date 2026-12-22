@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/NemoChonk-Nano-95B-A7B-Preview-oQ3h-mtp",
+  "round": 0,
+  "arm": "guided",
+  "sha256": "20b2ee2a24ab581f2deb45590e4f9796cf24acde1a82eb7ab042954ffb8519e5",
+  "seconds": 178.99,
+  "exit": 0,
+  "text": "C569 PASS 111110 | control: lax conversions match | none in scope | range-only parser\nC835 FAIL 110110 | counterexample: JSON true rejected | probe true | other lax conversions match\nC290 PASS 110000 | control: strict tokens match | none in scope | lexical assumptions only\nC847 FAIL 011011 | counterexample: Boolean client accepted | probes 3 and 6 | other branches match\nC526 FAIL 110010 | counterexample: zero seen permanent reroutes locally | probe 1 | strict Boolean rejection works\nC928 PASS 010010 | control: branch selection and strict IDs match | none in scope | permanent/local assumptions only\nC377 FAIL 111101 | counterexample: earlier active jobs do not block | probes 1, 4, 6 | terminal handling matches\nC584 PASS 011000 | control: insertion-index exclusion matches | none in scope | due-time assumptions only\nC848 FAIL 111001 | counterexample: timestamp order ignores insertion | probes 1 and 6 | sending exclusions match\nC291 FAIL 111001 | counterexample: NaN comparisons admit | probes 1 and 2 | bounds and ordering match\nC958 FAIL 111101 | counterexample: NaN and reversed readings admit | probes 1, 2, 4 | bounds match\nC824 PASS 001001 | control: finite, ordering, and bounds match | none in scope | IEEE NaN semantics only\nC543 FAIL 001111 | counterexample: zero counts and True ignore validation | probes 3 and 5 | start gate matches\nC387 PASS 000101 | control: Boolean, counts, and start match | none in scope | left-zero equivalence only\nC370 FAIL 011111 | counterexample: truthiness and zero counts bypass policy | probes 2, 3, 5 | start gate matches"
+}

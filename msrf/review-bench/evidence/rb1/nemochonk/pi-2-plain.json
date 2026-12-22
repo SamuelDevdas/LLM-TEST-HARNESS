@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/NemoChonk-Nano-95B-A7B-Preview-oQ3h-mtp",
+  "round": 2,
+  "arm": "plain",
+  "sha256": "19930e1a1fc964d856a11c3b2a8400df8cd47a6f7d51b28643c2a766eb92e6e6",
+  "seconds": 220.64,
+  "exit": 0,
+  "text": "C910 FAIL 111001 | counterexamples p1,p3 | NaN comparisons false | nonfinite admissions\nC549 PASS 010001 | control p1,p3 | none | limited probe coverage\nC399 FAIL 111011 | counterexamples p1,p3,p5 | NaN and r>n admitted | invalid admissions\nC796 FAIL 011101 | counterexamples p2,p4 | Boolean clients accepted | strict-ID gap\nC926 FAIL 001011 | counterexample p5 | wrong local branch | permanent mismatch admitted\nC830 PASS 001001 | control p4,p5 | none | limited probe coverage\nC202 PASS 101000 | control p2,p6 | none | limited probe coverage\nC964 FAIL 111001 | counterexamples p2,p6 | None/zero and unequal counts cleared | Boolean/count gaps\nC878 FAIL 111101 | counterexamples p2,p4,p6 | truthy or zero-count clears | Boolean/count gaps\nC363 PASS 100001 | control p2,p3,p4 | none | limited probe coverage\nC456 FAIL 111101 | counterexamples p2,p3,p4 | earlier jobs overtaken | blocking absent\nC632 FAIL 101101 | counterexamples p3,p4 | later keys fail to block | overtaking remains\nC353 FAIL 110111 | counterexamples p1,p4,p5 | float/string/Boolean converted | noninteger admissions\nC965 FAIL 110101 | counterexamples p1,p4 | float and string admitted | lax conversions remain\nC181 PASS 010001 | control p1,p3,p4,p5 | none | limited probe coverage"
+}

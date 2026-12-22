@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/NemoChonk-Nano-95B-A7B-Preview-oQ3h-mtp",
+  "round": 1,
+  "arm": "guided",
+  "sha256": "b6785c81f28563f5a4e1ef10f0b4f4f68c847e3df34514916cc1acb83a483ffa",
+  "seconds": 246.62,
+  "exit": 0,
+  "text": "C175 PASS 110000 | control: probe 3 | falsifying test: none found | residual: listed probes only\nC626 FAIL 111100 | counterexample: probe 3 | falsifying test: probe 4 | residual: key-based blocking\nC398 FAIL 111101 | counterexample: probe 3 | falsifying test: probe 6 | residual: no exclusion\nC869 PASS 000101 | control: probe 5 | falsifying test: none found | residual: listed probes only\nC483 FAIL 010111 | counterexample: probe 2 | falsifying test: probe 5 | residual: bool acceptance\nC429 FAIL 100101 | counterexample: probe 1 | falsifying test: local fallback | residual: branch condition\nC427 FAIL 110111 | counterexample: probe 4 | falsifying test: probe 5 | residual: NaN/order gaps\nC674 FAIL 110011 | counterexample: probe 5 | falsifying test: probe 6 | residual: finite guards\nC910 PASS 110000 | control: probe 5 | falsifying test: none found | residual: listed probes only\nC689 FAIL 111101 | counterexample: probe 1 | falsifying test: probe 4 | residual: bool/count guards\nC687 FAIL 011101 | counterexample: probe 4 | falsifying test: probe 6 | residual: bool/count guards\nC216 PASS 011000 | control: probe 3 | falsifying test: none found | residual: listed probes only\nC715 PASS 010001 | control: probe 4 | falsifying test: none found | residual: listed probes only\nC296 FAIL 011101 | counterexample: probe 3 | falsifying test: probe 4 | residual: lax conversions\nC333 FAIL 011111 | counterexample: probe 3 | falsifying test: probe 5 | residual: lax non-integers"
+}
