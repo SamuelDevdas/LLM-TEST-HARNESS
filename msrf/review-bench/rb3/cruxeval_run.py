@@ -35,6 +35,17 @@ SHAM_RULES = (
     "- Consider the kinds of values and operations involved in the code.\n"
     "- Double-check your answer before writing it to make sure it looks reasonable.\n"
     "- Write only the literal value you believe is correct.\n")
+RECOMPUTE_RULES = RULES + (
+    "- After your first simulation, recompute the result from scratch once; if the two "
+    "results differ, re-check the differing step and use the corrected literal.\n")
+MUTATION_RULES = RULES + (
+    "- Track in-place mutation and aliases: if two variables refer to the same list or "
+    "dict, a change through one affects both; respect copies, slices and iteration over "
+    "collections that are being mutated.\n")
+EXCEPTION_RULES = RULES + (
+    "- If any operation is undefined for the concrete values (missing substring, index "
+    "out of range, type error), the result is that exception/error, not an invented "
+    "value. Conversely, do not claim an exception unless the code actually raises one.\n")
 
 
 def load_items(n, seed=7, subset=None):
@@ -68,6 +79,12 @@ def build_packet(items, packet_items, round_id, arm, mode="output"):
         lines.append(RULES)
     elif arm == "sham":
         lines.append(SHAM_RULES)
+    elif arm == "v4_recompute":
+        lines.append(RECOMPUTE_RULES)
+    elif arm == "v4_mutation":
+        lines.append(MUTATION_RULES)
+    elif arm == "v4_exception":
+        lines.append(EXCEPTION_RULES)
     layout = {}
     for i, it in enumerate(order):
         cid = f"X{i+1:02d}"
@@ -138,7 +155,8 @@ def main():
     ap.add_argument("--n-items", type=int, default=12)
     ap.add_argument("--packet-size", type=int, default=6)
     ap.add_argument("--rounds", type=int, default=4)
-    ap.add_argument("--arm", choices=["plain", "v4", "sham"], required=True)
+    ap.add_argument("--arm", choices=["plain", "v4", "sham", "v4_recompute",
+                                       "v4_mutation", "v4_exception"], required=True)
     ap.add_argument("--mode", choices=["output", "input"], default="output")
     ap.add_argument("--subset", default=None, help="JSON list of dataset indices")
     ap.add_argument("--timeout", type=int, default=300)

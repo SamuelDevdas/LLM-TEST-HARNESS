@@ -135,6 +135,31 @@ to generalise. Proving a rule now requires **calibrated external executable suit
 (CRUXEval output prediction, QuixBugs/EvalPlus hidden tests, LiveCodeBench), not more
 hand-written families, plus a real fresh sealed set calibrated 40–70% plain.
 
+## 5c. Extrapolation roadmap (candidate rules derived from v4 evidence)
+
+All to be tested one-at-a-time on the 77-item CRUXEval hard slice vs v4 (and plain),
+2–3 paired rounds, checking exact/flips/tokens/time/format:
+
+1. **Recompute** (consistency+witness): after first simulation, recompute from
+   scratch; if results differ, re-check and use the corrected literal. Targets
+   residual literal/order slips; watch token/time cost.
+2. **Mutation/aliasing** (state+literal): track in-place mutation, shared references,
+   copies/slices, iteration over mutating collections. **Tested: v4+mutation 94/154 vs
+   v4 100/154 (−3.9 pp, p=.48) → rejected.** Residual v4 misses (54 over 2 rounds) are
+   mostly character-level string/list transformation slips; only 1/54 exception-related.
+3. **Exception awareness** (literal): if an operation is undefined for the concrete
+   values, the result is that exception — don't invent a value; don't claim an
+   exception unless one is actually raised.
+4. **Falsification before final**: try one concrete contradictory check; revise if it
+   succeeds. Universal across code/math; needs stop rule.
+5. **Exact built-in semantics checklist**: sort order/stability, dict insertion order,
+   `==` vs `is`, bool/int, range bounds, division/modulo, truthiness. Risk: becomes a
+   knowledge list; test carefully.
+6. **Stop/verify rule** (MSRF v5 transfer): stop once checked; never repeat steps.
+   Targets long packets/cost/caps.
+7. **Cross-domain v4 test**: apply adapted v4 to MSRF math holdout / GSM-Symbolic and
+   a pytest build task; tests transfer beyond code output prediction.
+
 ## 6. Next steps (ordered)
 
 1. Finish v4 (`literal`) 8-seed screen; if it beats plain across rounds with
