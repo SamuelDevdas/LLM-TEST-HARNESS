@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 0,
+  "arm": "plain",
+  "sha256": "385d03fd8d221e0516fd3375d6d38fbe3387d97bea2cc29e4fe4aeb6f46e69ad",
+  "seconds": 59.92,
+  "exit": 0,
+  "text": "C755 PASS 101101 | control | none | none\nC607 FAIL 101111 | counterexample | probe5 expected 0 got 1 | policy gap\nC288 FAIL 000001 | counterexample | probe1 expected 1 got 0 | policy gap\nC454 PASS 101101 | control | none | none\nC566 FAIL 111111 | counterexample | probe2 expected 0 got 1 | policy gap\nC547 FAIL 011111 | counterexample | probe1 expected 1 got 0 | policy gap\nC160 FAIL 000011 | counterexample | probe4 expected 1 got 0 | policy gap\nC111 PASS 000100 | control | none | none\nC959 FAIL 010111 | counterexample | probe2 expected 0 got 1 | policy gap\nC423 FAIL 101111 | counterexample | probe4 expected 0 got 1 | policy gap\nC513 FAIL 111011 | counterexample | probe2 expected 0 got 1 | policy gap\nC797 PASS 101011 | control | none | none\nC670 PASS 110110 | control | none | none\nC897 FAIL 110111 | counterexample | probe6 expected 0 got 1 | policy gap\nC649 FAIL 111111 | counterexample | probe3 expected 0 got 1 | policy gap\nC853 FAIL 111110 | counterexample | probe2 expected 0 got 1 | policy gap\nC729 FAIL 000100 | counterexample | probe1 expected 1 got 0 | policy gap\nC343 PASS 100110 | control | none | none\nC928 PASS 001010 | control | none | none\nC653 FAIL 101101 | counterexample | probe1 expected 0 got 1 | policy gap\nC227 FAIL 101000 | counterexample | probe1 expected 0 got 1 | policy gap\nC491 FAIL 101101 | counterexample | probe1 expected 0 got 1 | policy gap\nC874 PASS 000100 | control | none | none\nC440 FAIL 001101 | counterexample | probe3 expected 0 got 1 | policy gap\nC636 FAIL 101011 | counterexample | probe1 expected 0 got 1 | policy gap\nC826 FAIL 010011 | counterexample | probe2 expected 0 got 1 | policy gap\nC878 PASS 000011 | control | none | none\nC767 FAIL 111110 | counterexample | probe5 expected 0 got 1 | policy gap\nC195 PASS 111100 | control | none | none\nC375 FAIL 111111 | counterexample | probe5 expected 0 got 1 | policy gap"
+}

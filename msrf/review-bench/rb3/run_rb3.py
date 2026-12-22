@@ -24,9 +24,13 @@ def main():
     ap.add_argument("--provider", default="omlx")
     ap.add_argument("--model", required=True)
     ap.add_argument("--families", default="families_dev")
+    ap.add_argument("--packet", type=int, default=None,
+                    help="run families[packet::n_packets] (frozen sealed split)")
+    ap.add_argument("--n-packets", type=int, default=4)
     ap.add_argument("--rounds", type=int, default=1)
     ap.add_argument("--components", default="", help="dev,root,blind or empty")
     ap.add_argument("--timeout", type=int, default=300)
+    ap.add_argument("--allow-incomplete", action="store_true")
     ap.add_argument("--output", type=Path, required=True)
     args = ap.parse_args()
     os.umask(0o077)
@@ -39,6 +43,8 @@ def main():
     os.dup2(devnull, 0)
     mod = importlib.import_module(args.families)
     families = mod.FAMILIES
+    if args.packet is not None:
+        families = families[args.packet::args.n_packets]
     engine.validate_families(families)
     key = engine.oracle_key(families)
     comps = [c for c in args.components.split(",") if c]
@@ -70,8 +76,9 @@ def main():
               f"complete={res['complete']}", flush=True)
         (out / f"result-{rnd}.json").write_text(json.dumps(res, indent=2) + "\n")
         if receipt["exit"] or not res["complete"]:
-            print("Incomplete response; stopping (keep receipt).", file=sys.stderr)
-            return 2
+            print("Incomplete response; keep receipt.", file=sys.stderr)
+            if not args.allow_incomplete:
+                return 2
     return 0
 
 

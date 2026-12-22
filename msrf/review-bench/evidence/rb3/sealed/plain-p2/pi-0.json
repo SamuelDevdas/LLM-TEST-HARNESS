@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 0,
+  "arm": "plain",
+  "sha256": "527ba1218b8f8e02608fff6c80273048b7cb17e86dbe84cef64864bd187e8056",
+  "seconds": 41.49,
+  "exit": 0,
+  "text": "C755 PASS 010111 | control index-compare | falsifying none | residual missing-key KeyError\nC607 FAIL 111111 | always True | probe1 | ignores edges\nC288 FAIL 110000 | reversed inequality | probe1 | wrong direction\nC454 PASS 101000 | control CAS | falsifying none | residual none\nC566 FAIL 101001 | mutates on fail | probe6 | state drift\nC547 FAIL 111111 | always ok | probe2 | ignores state\nC160 FAIL 010101 | no cap | probe3 | over-delay\nC111 PASS 011101 | control capped min | falsifying none | residual none\nC959 FAIL 000000 | off-by-one exponent | probe2 | wrong delay\nC423 FAIL 111100 | ignores watermark | probe4 | stale kept\nC513 FAIL 111010 | None skips not deletes | probe5 | delete lost\nC797 PASS 111000 | control filter+delete | falsifying none | residual none\nC670 PASS 011001 | control major+minor | falsifying none | residual none\nC897 FAIL 011100 | reversed minor cmp | probe4 | accepts old\nC649 FAIL 110010 | drops major check | probe1 | mismatch major\nC853 FAIL 000100 | no NFC | probe1 | decomposed miss\nC729 FAIL 000110 | lower no NFC | probe1 | case/combining\nC343 PASS 101101 | control NFC | falsifying none | residual none\nC928 PASS 001111 | control strict > | falsifying none | residual none\nC653 FAIL 111111 | always True | probe1 | no truncate\nC227 FAIL 101111 | >= boundary | probe1 | keeps checkpoint\nC491 FAIL 101111 | no prefix/bound | probe1 | invalid accepted\nC874 PASS 000110 | control bounds | falsifying none | residual int parse err\nC440 FAIL 101110 | no upper bound | probe1 | past-end page\nC636 FAIL 111111 | always ok | probe2 | ignores base\nC826 FAIL 100001 | bumps on fail | probe3 | version drift\nC878 PASS 101001 | control CAS | falsifying none | residual none\nC767 FAIL 101100 | ignores charged set | probe1 | double charge\nC195 PASS 001100 | control once-only | falsifying none | residual none\nC375 FAIL 000011 | adds on fail | probe3 | retry blocked"
+}

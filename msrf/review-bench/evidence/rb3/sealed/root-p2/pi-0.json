@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 0,
+  "arm": "guided",
+  "sha256": "0ec4e9dc7bae12e228dbd0e2002f60828380ff556ac49fb131b35d4f5e234e5a",
+  "seconds": 33.64,
+  "exit": 0,
+  "text": "C755 PASS 010111 control\nC607 FAIL 111111 probe1\nC288 FAIL 110000 probe4\nC454 PASS 101000 control\nC566 FAIL 101001 probe6\nC547 FAIL 111111 probe2\nC160 FAIL 010101 probe3\nC111 PASS 011101 control\nC959 FAIL 000000 probe2\nC423 FAIL 111100 probe4\nC513 FAIL 111010 probe5\nC797 PASS 111000 control\nC670 PASS 011001 control\nC897 FAIL 011100 probe4\nC649 FAIL 110010 probe1\nC853 FAIL 000100 probe1\nC729 FAIL 000100 probe1\nC343 PASS 101101 control\nC928 PASS 001111 control\nC653 FAIL 111111 probe1\nC227 FAIL 101111 probe1\nC491 FAIL 101111 probe1\nC874 PASS 000110 control\nC440 FAIL 101110 probe1\nC636 FAIL 111111 probe2\nC826 FAIL 100001 probe3\nC878 PASS 101001 control\nC767 PASS 001100 probe1 hides dedupe risk\nC195 PASS 001100 control\nC375 FAIL 000011 probe3"
+}

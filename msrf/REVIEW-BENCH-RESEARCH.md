@@ -119,6 +119,23 @@ discovery vs explicit guide.
   the selection/loading step; explicit inline guidance at least puts content in context
   but does not improve accuracy. Details: `msrf/PHASE2-ABLATION.md`.
 
+## RB3 sealed confirmation result (2026-12-22) — GATE FAILED
+
+Frozen 40 hardened families / 120 rows (manifest `55e3b79f…`) on ThinkingCap:
+- **plain 112/120 exact (93.3%)**, 120/120 verdicts, 709/720 probes, 2 contradictions,
+  0 false alarms/clearances, 4/4 complete packets.
+- **root-cause-only 57/120 (47.5%)**, complete packets 57/90, 89/120 verdicts,
+  450/720 probes, 12 contradictions, 1 false alarm, 3/4 packets (one packet dropped the
+  pipe-delimited fields = full format collapse).
+- Paired exact: root wins 3, plain wins 58, exact McNemar p<0.0001, Δ−45.8 pp.
+
+**Decision:** gate failed → no RB4 training, no teacher-corpus generation from this
+method; retire the current-guide claim for this model/harness. The sealed v1 cases are
+spent and never enter training. A new hypothesis needs a materially different
+intervention plus a new sealed set; the sealed set also still sat high for plain (93%)
+vs dev hard (58%), so future sealed sets need calibration on a separate split. Details:
+`msrf/RB3-RESULT.md`.
+
 ## Phase 3 — generalisation plan
 
 New executable-key cases across concurrency, distributed state, crash recovery,

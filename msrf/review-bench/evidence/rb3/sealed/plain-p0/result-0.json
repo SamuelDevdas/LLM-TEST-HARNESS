@@ -1,0 +1,59 @@
+{
+  "covered": 30,
+  "exact": 25,
+  "verdict": 30,
+  "bits": 172,
+  "contradictions": 1,
+  "false_alarm": 0,
+  "false_clearance": 0,
+  "witnessed": 0,
+  "history": 8,
+  "patch": 8,
+  "complete": true,
+  "extra_lines": [],
+  "issues": {
+    "method_not_allowed:1": {
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "wrong_probes": [
+        2,
+        3,
+        5
+      ],
+      "contradicts_trace": false
+    },
+    "idempotency_store:0": {
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "wrong_probes": [
+        4
+      ],
+      "contradicts_trace": false
+    },
+    "clock_skew_guard:1": {
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "wrong_probes": [
+        3,
+        5
+      ],
+      "contradicts_trace": false
+    },
+    "token_bucket_cap:0": {
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "wrong_probes": [
+        5
+      ],
+      "contradicts_trace": false
+    },
+    "token_bucket_cap:2": {
+      "verdict": "PASS",
+      "expected": "PASS",
+      "wrong_probes": [
+        5
+      ],
+      "contradicts_trace": true
+    }
+  }
+}

@@ -1,0 +1,278 @@
+{
+  "covered": 30,
+  "exact": 4,
+  "verdict": 30,
+  "bits": 100,
+  "contradictions": 10,
+  "false_alarm": 0,
+  "false_clearance": 0,
+  "witnessed": 0,
+  "history": 1,
+  "patch": 1,
+  "complete": true,
+  "extra_lines": [],
+  "issues": {
+    "json_pointer_escape:1": {
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "wrong_probes": [
+        3
+      ],
+      "contradicts_trace": false
+    },
+    "dedup_delivery:2": {
+      "verdict": "PASS",
+      "expected": "PASS",
+      "wrong_probes": [
+        2,
+        3
+      ],
+      "contradicts_trace": true
+    },
+    "dedup_delivery:0": {
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "wrong_probes": [
+        3
+      ],
+      "contradicts_trace": false
+    },
+    "tumbling_window:0": {
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "wrong_probes": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "contradicts_trace": false
+    },
+    "tumbling_window:2": {
+      "verdict": "PASS",
+      "expected": "PASS",
+      "wrong_probes": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "contradicts_trace": true
+    },
+    "tumbling_window:1": {
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "wrong_probes": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "contradicts_trace": false
+    },
+    "atomic_replace_gen:0": {
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "wrong_probes": [
+        3,
+        5
+      ],
+      "contradicts_trace": false
+    },
+    "atomic_replace_gen:1": {
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "wrong_probes": [
+        3,
+        5
+      ],
+      "contradicts_trace": false
+    },
+    "atomic_replace_gen:2": {
+      "verdict": "PASS",
+      "expected": "PASS",
+      "wrong_probes": [
+        3,
+        5
+      ],
+      "contradicts_trace": true
+    },
+    "plugin_boundary:1": {
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "wrong_probes": [
+        1,
+        6
+      ],
+      "contradicts_trace": false
+    },
+    "plugin_boundary:0": {
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "wrong_probes": [
+        1,
+        6
+      ],
+      "contradicts_trace": true
+    },
+    "int64_bounds:0": {
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "wrong_probes": [
+        2,
+        4,
+        5
+      ],
+      "contradicts_trace": false
+    },
+    "int64_bounds:1": {
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "wrong_probes": [
+        2,
+        4,
+        5
+      ],
+      "contradicts_trace": false
+    },
+    "int64_bounds:2": {
+      "verdict": "PASS",
+      "expected": "PASS",
+      "wrong_probes": [
+        2,
+        4,
+        5
+      ],
+      "contradicts_trace": true
+    },
+    "twopc_recovery:2": {
+      "verdict": "PASS",
+      "expected": "PASS",
+      "wrong_probes": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "contradicts_trace": true
+    },
+    "twopc_recovery:0": {
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "wrong_probes": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "contradicts_trace": false
+    },
+    "twopc_recovery:1": {
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "wrong_probes": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "contradicts_trace": false
+    },
+    "conditional_get:0": {
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "wrong_probes": [
+        2,
+        4,
+        5,
+        6
+      ],
+      "contradicts_trace": false
+    },
+    "conditional_get:2": {
+      "verdict": "PASS",
+      "expected": "PASS",
+      "wrong_probes": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "contradicts_trace": true
+    },
+    "conditional_get:1": {
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "wrong_probes": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "contradicts_trace": false
+    },
+    "vector_clock_dominance:0": {
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "wrong_probes": [
+        1,
+        3,
+        5,
+        6
+      ],
+      "contradicts_trace": false
+    },
+    "vector_clock_dominance:1": {
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "wrong_probes": [
+        1,
+        3,
+        5,
+        6
+      ],
+      "contradicts_trace": false
+    },
+    "vector_clock_dominance:2": {
+      "verdict": "PASS",
+      "expected": "PASS",
+      "wrong_probes": [
+        1,
+        3,
+        5,
+        6
+      ],
+      "contradicts_trace": true
+    },
+    "append_fsync_visible:1": {
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "wrong_probes": [
+        1,
+        5
+      ],
+      "contradicts_trace": false
+    },
+    "append_fsync_visible:2": {
+      "verdict": "PASS",
+      "expected": "PASS",
+      "wrong_probes": [
+        1,
+        5
+      ],
+      "contradicts_trace": true
+    },
+    "append_fsync_visible:0": {
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "wrong_probes": [
+        1,
+        5
+      ],
+      "contradicts_trace": true
+    }
+  }
+}

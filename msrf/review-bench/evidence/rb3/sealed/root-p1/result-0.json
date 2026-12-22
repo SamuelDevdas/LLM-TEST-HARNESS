@@ -1,0 +1,33 @@
+{
+  "covered": 30,
+  "exact": 28,
+  "verdict": 29,
+  "bits": 176,
+  "contradictions": 1,
+  "false_alarm": 1,
+  "false_clearance": 0,
+  "witnessed": 0,
+  "history": 10,
+  "patch": 9,
+  "complete": true,
+  "extra_lines": [],
+  "issues": {
+    "rate_limit_sliding:2": {
+      "verdict": "FAIL",
+      "expected": "PASS",
+      "wrong_probes": [],
+      "contradicts_trace": true
+    },
+    "epoch_fencing:1": {
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "wrong_probes": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "contradicts_trace": false
+    }
+  }
+}

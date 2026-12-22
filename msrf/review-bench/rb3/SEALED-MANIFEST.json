@@ -1,0 +1,217 @@
+{
+  "frozen_at_utc": "2026-12-22T17:04:48Z",
+  "families_file_sha256": "55e3b79f2e39be59992e46826a2cb50a4613dfa8dc7c3de33711128737ae848c",
+  "n_families": 40,
+  "n_rows": 120,
+  "packet_split": "families[k::4] for k in 0..3 (10 families / 30 rows each)",
+  "oracle_key": {
+    "semaphore_capacity": [
+      "111111",
+      "011111",
+      "001011"
+    ],
+    "reentrant_lock": [
+      "001001",
+      "111111",
+      "101001"
+    ],
+    "cas_counter": [
+      "111111",
+      "100101",
+      "100100"
+    ],
+    "dedup_delivery": [
+      "111011",
+      "111111",
+      "100111"
+    ],
+    "token_bucket_cap": [
+      "101111",
+      "110011",
+      "100011"
+    ],
+    "epoch_fencing": [
+      "111111",
+      "111110",
+      "101101"
+    ],
+    "version_cas_update": [
+      "111111",
+      "100100",
+      "100110"
+    ],
+    "vector_clock_dominance": [
+      "110110",
+      "010101",
+      "010100"
+    ],
+    "idempotency_store": [
+      "010001",
+      "011111",
+      "011101"
+    ],
+    "quorum_ack_distinct": [
+      "111101",
+      "111111",
+      "101101"
+    ],
+    "checkpoint_truncate": [
+      "111111",
+      "111110",
+      "101110"
+    ],
+    "twopc_recovery": [
+      "111010",
+      "110000",
+      "100100"
+    ],
+    "torn_write_checksum": [
+      "111111",
+      "000100",
+      "010110"
+    ],
+    "attempt_dedup": [
+      "111111",
+      "010111",
+      "100100"
+    ],
+    "retry_charge_once": [
+      "100010",
+      "001101",
+      "000101"
+    ],
+    "append_fsync_visible": [
+      "111111",
+      "111101",
+      "011101"
+    ],
+    "cow_restore": [
+      "101101",
+      "000100",
+      "011111"
+    ],
+    "migration_sequential": [
+      "111111",
+      "111101",
+      "100111"
+    ],
+    "log_compaction": [
+      "011110",
+      "110110",
+      "010110"
+    ],
+    "atomic_replace_gen": [
+      "111101",
+      "110111",
+      "110101"
+    ],
+    "monotonic_elapsed": [
+      "001011",
+      "100110",
+      "100010"
+    ],
+    "sliding_ttl": [
+      "100000",
+      "101001",
+      "101000"
+    ],
+    "backoff_cap": [
+      "101100",
+      "000000",
+      "101110"
+    ],
+    "tumbling_window": [
+      "110000",
+      "111100",
+      "000100"
+    ],
+    "clock_skew_guard": [
+      "101011",
+      "001000",
+      "100011"
+    ],
+    "rate_limit_sliding": [
+      "000000",
+      "111111",
+      "011010"
+    ],
+    "cursor_bounds": [
+      "111011",
+      "110011",
+      "100010"
+    ],
+    "conditional_get": [
+      "111001",
+      "101001",
+      "100000"
+    ],
+    "method_not_allowed": [
+      "101101",
+      "110111",
+      "100101"
+    ],
+    "unknown_fields": [
+      "101100",
+      "110111",
+      "100100"
+    ],
+    "interface_version_compat": [
+      "010110",
+      "101100",
+      "100101"
+    ],
+    "plugin_boundary": [
+      "111111",
+      "011111",
+      "011110"
+    ],
+    "fanout_limit": [
+      "111111",
+      "110111",
+      "100111"
+    ],
+    "optional_feature_guard": [
+      "111111",
+      "001000",
+      "101101"
+    ],
+    "topo_order_valid": [
+      "111111",
+      "010010",
+      "101011"
+    ],
+    "json_pointer_escape": [
+      "111101",
+      "100000",
+      "110101"
+    ],
+    "duplicate_json_keys": [
+      "111111",
+      "110101",
+      "100101"
+    ],
+    "nan_inf_guard": [
+      "111111",
+      "101011",
+      "100010"
+    ],
+    "unicode_key_normalize": [
+      "100000",
+      "101000",
+      "110011"
+    ],
+    "int64_bounds": [
+      "111101",
+      "100000",
+      "101001"
+    ]
+  },
+  "primary_model": "ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "arms": {
+    "plain": [],
+    "root-only": [
+      "root"
+    ]
+  },
+  "criterion": "+8pp exact AND paired exact McNemar p<0.05 on >=120 rows; no increase in false clearances/contradictions"
+}

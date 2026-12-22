@@ -1,0 +1,40 @@
+{
+  "covered": 30,
+  "exact": 27,
+  "verdict": 30,
+  "bits": 177,
+  "contradictions": 1,
+  "false_alarm": 0,
+  "false_clearance": 0,
+  "witnessed": 0,
+  "history": 10,
+  "patch": 8,
+  "complete": true,
+  "extra_lines": [],
+  "issues": {
+    "unknown_fields:1": {
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "wrong_probes": [
+        6
+      ],
+      "contradicts_trace": false
+    },
+    "quorum_ack_distinct:1": {
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "wrong_probes": [
+        5
+      ],
+      "contradicts_trace": false
+    },
+    "rate_limit_sliding:2": {
+      "verdict": "PASS",
+      "expected": "PASS",
+      "wrong_probes": [
+        2
+      ],
+      "contradicts_trace": true
+    }
+  }
+}
