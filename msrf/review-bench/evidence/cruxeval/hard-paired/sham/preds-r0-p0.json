@@ -1,0 +1,98 @@
+{
+  "X01": {
+    "id": "sample_125",
+    "pred": "'3Leap and the net will appear'",
+    "expected": "'3Leap and the net will appear'",
+    "ok": true
+  },
+  "X02": {
+    "id": "sample_130",
+    "pred": "'h=l'",
+    "expected": "'h=l'",
+    "ok": true
+  },
+  "X03": {
+    "id": "sample_147",
+    "pred": "[1, 1, 1]",
+    "expected": "[1, 1, 1]",
+    "ok": true
+  },
+  "X04": {
+    "id": "sample_177",
+    "pred": "'Hy Due tHIs $Nd^ &*&ThIs@#'",
+    "expected": "'HEy Dude tHIs $Nd^ &*&tHiS@#'",
+    "ok": false
+  },
+  "X05": {
+    "id": "sample_126",
+    "pred": "'-kkxkxxfck'",
+    "expected": "'-kkxkxxfck'",
+    "ok": true
+  },
+  "X06": {
+    "id": "sample_119",
+    "pred": "'VsNlYgLtAw'",
+    "expected": "'VsNlYgLtAw'",
+    "ok": true
+  },
+  "X07": {
+    "id": "sample_136",
+    "pred": "'  a  \\n  bc \\n     \\n  d  \\n  ef '",
+    "expected": "'  a  \\n  bc \\n     \\n  d  \\n  ef '",
+    "ok": true
+  },
+  "X08": {
+    "id": "sample_44",
+    "pred": "'*+++n+z+o+h'",
+    "expected": "'*+++n+z+o+h'",
+    "ok": true
+  },
+  "X09": {
+    "id": "sample_90",
+    "pred": "[[1, 2, 3], [], [1, 2, 3]]",
+    "expected": "[[1, 2, 3], [], [1, 2, 3]]",
+    "ok": true
+  },
+  "X10": {
+    "id": "sample_83",
+    "pred": "'2:0'",
+    "expected": "'2:0'",
+    "ok": true
+  },
+  "X11": {
+    "id": "sample_112",
+    "pred": "'XYZLtRRdnHodLTTBIGGEXE_Tfult'",
+    "expected": "'XYZLtRRdnHodLTTBIGGeXET fult'",
+    "ok": false
+  },
+  "X12": {
+    "id": "sample_41",
+    "pred": "[58, 92, 21]",
+    "expected": "[58, 92, 21]",
+    "ok": true
+  },
+  "X13": {
+    "id": "sample_114",
+    "pred": "['a', '', 'b']",
+    "expected": "['a', '', 'b']",
+    "ok": true
+  },
+  "X14": {
+    "id": "sample_128",
+    "pred": "'Mmohamt'",
+    "expected": "'Mmohamt'",
+    "ok": true
+  },
+  "X15": {
+    "id": "sample_155",
+    "pred": "'dskjs\\n hjcd\\njnxhj\\nicnn'",
+    "expected": "'dskj\\ns hj\\ncdjn\\nxhji\\ncnn'",
+    "ok": false
+  },
+  "X16": {
+    "id": "sample_163",
+    "pred": "'w))))))'",
+    "expected": "'w))))))))))))'",
+    "ok": false
+  }
+}

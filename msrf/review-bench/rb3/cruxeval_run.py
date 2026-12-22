@@ -29,6 +29,12 @@ RULES = (
     "item). Report the FINAL returned value.\n"
     "- Your output literal must match your simulation and be a literal (no function "
     "calls or expressions).\n")
+SHAM_RULES = (
+    "Rules:\n"
+    "- Read each function carefully and think about what it is doing before answering.\n"
+    "- Consider the kinds of values and operations involved in the code.\n"
+    "- Double-check your answer before writing it to make sure it looks reasonable.\n"
+    "- Write only the literal value you believe is correct.\n")
 
 
 def load_items(n, seed=7, subset=None):
@@ -60,6 +66,8 @@ def build_packet(items, packet_items, round_id, arm, mode="output"):
         ]
     if arm == "v4":
         lines.append(RULES)
+    elif arm == "sham":
+        lines.append(SHAM_RULES)
     layout = {}
     for i, it in enumerate(order):
         cid = f"X{i+1:02d}"
@@ -130,7 +138,7 @@ def main():
     ap.add_argument("--n-items", type=int, default=12)
     ap.add_argument("--packet-size", type=int, default=6)
     ap.add_argument("--rounds", type=int, default=4)
-    ap.add_argument("--arm", choices=["plain", "v4"], required=True)
+    ap.add_argument("--arm", choices=["plain", "v4", "sham"], required=True)
     ap.add_argument("--mode", choices=["output", "input"], default="output")
     ap.add_argument("--subset", default=None, help="JSON list of dataset indices")
     ap.add_argument("--timeout", type=int, default=300)

@@ -57,7 +57,10 @@ over 3 paired rounds (231 rows): **plain 125/231 (54.1%) vs adapted-v4 148/231 (
 unseen *external* suite gain; caveats: hard slice selected from plain failures via a
 single screening round (prompt not tuned on CRUXEval), one model, no sham rule yet,
 public benchmark contamination risk. Needs sham control, second model and fresh
-sealed confirmation (e.g., split-half hard selection).
+sealed confirmation (e.g., split-half hard selection). **Sham control done:** on the same
+77 hard items (2 rounds, 154 rows), a same-length generic sham rule scored 86/154 vs
+plain 82/154 (+2.6 pp, p=0.64); v4 scored 100/154 vs sham (+9.1 pp, v4 wins 34/20,
+p=0.076). The gain is rule content, not prompt length.
 
 ## 2. Error taxonomy (where plain ThinkingCap actually misses)
 
