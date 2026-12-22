@@ -1,0 +1,100 @@
+{
+  "covered": 24,
+  "exact": 14,
+  "verdict": 24,
+  "bits": 130,
+  "contradictions": 4,
+  "false_alarm": 0,
+  "false_clearance": 0,
+  "witnessed": 0,
+  "history": 6,
+  "patch": 4,
+  "complete": true,
+  "extra_lines": [],
+  "issues": {
+    "distributed_commit_prefix:1": {
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "wrong_probes": [
+        5
+      ],
+      "contradicts_trace": false
+    },
+    "crash_recovery_txn_wal:1": {
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "wrong_probes": [
+        5
+      ],
+      "contradicts_trace": false
+    },
+    "crash_recovery_txn_wal:0": {
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "wrong_probes": [
+        5
+      ],
+      "contradicts_trace": false
+    },
+    "crash_recovery_txn_wal:2": {
+      "verdict": "PASS",
+      "expected": "PASS",
+      "wrong_probes": [
+        2
+      ],
+      "contradicts_trace": true
+    },
+    "temporal_watermark_lateness:2": {
+      "verdict": "PASS",
+      "expected": "PASS",
+      "wrong_probes": [
+        4,
+        5
+      ],
+      "contradicts_trace": true
+    },
+    "concurrency_lock_manager:2": {
+      "verdict": "PASS",
+      "expected": "PASS",
+      "wrong_probes": [
+        5
+      ],
+      "contradicts_trace": true
+    },
+    "architecture_cycle_guard:2": {
+      "verdict": "PASS",
+      "expected": "PASS",
+      "wrong_probes": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "contradicts_trace": true
+    },
+    "architecture_cycle_guard:0": {
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "wrong_probes": [
+        6
+      ],
+      "contradicts_trace": false
+    },
+    "persistence_manifest_crash:1": {
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "wrong_probes": [
+        3
+      ],
+      "contradicts_trace": false
+    },
+    "parsing_config_merge:1": {
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "wrong_probes": [
+        2
+      ],
+      "contradicts_trace": false
+    }
+  }
+}

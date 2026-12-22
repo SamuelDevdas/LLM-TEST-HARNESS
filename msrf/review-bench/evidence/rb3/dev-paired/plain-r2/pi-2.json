@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 2,
+  "arm": "plain",
+  "sha256": "692b2dc4b9d1ff136fb2ed95191910e11dd0ef8902dfbb8e088c4aca9f3613f5",
+  "seconds": 97.46,
+  "exit": 0,
+  "text": "C624 FAIL 101111 | counterexample probe1 | final release by non-holder | cross-thread release\nC907 PASS 001111 | control | none | none\nC991 FAIL 011111 | counterexample probe2 | acquire lower while holding higher | missing order check\nC398 FAIL 001100 | counterexample probe2 | transactional del applied early | del not buffered\nC752 FAIL 100100 | counterexample probe1 | rollback ignored | no transaction handling\nC901 FAIL 011101 | counterexample probe6 | txn delete not recorded | commit cannot delete\nC614 FAIL 000010 | counterexample probe4 | GET without body rejected | body required for GET\nC285 FAIL 100110 | counterexample probe1 | third POST accepted | rate limit missing\nC229 PASS 000110 | control | none | none\nC780 FAIL 011111 | counterexample probe3 | time 10 accepted | upper bound inclusive\nC691 PASS 010111 | control | none | none\nC987 FAIL 110111 | counterexample probe1 | late event accepted | watermark ignored\nC710 FAIL 110101 | counterexample probe1 | unfsynced manifest accepted | fsync ignored\nC293 FAIL 111101 | counterexample probe1/probe3 | unrelated value matches | manifest/fsync ignored\nC360 PASS 010101 | control | none | none\nC489 FAIL 101000 | counterexample probe4 | acyclic shortcut rejected | reach(a,b) forbidden\nC626 PASS 101100 | control | none | none\nC396 FAIL 101101 | counterexample probe6 | cycle accepted | cycle check missing\nC880 FAIL 110111 | counterexample probe1/probe5 | earlier failure ignored | prefix missing\nC381 PASS 010101 | control | none | none\nC190 FAIL 111101 | counterexample probe1/probe3 | two acks commits | threshold too low\nC555 FAIL 101111 | counterexample probe1/probe6 | invalid intermediates mutated | no atomic skip\nC935 PASS 001110 | control | none | none\nC492 FAIL 111111 | counterexample probe1/probe2/probe6 | missing keys created | checks absent"
+}

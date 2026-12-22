@@ -1,0 +1,47 @@
+# Prompt improvement candidates (from RB1/RB2/Phase2/RB3 + MSRF)
+
+All are hypotheses; screen on dev (families_hard), then one pre-registered
+confirmation on a NEW sealed set (RB3 v1 sealed is spent and never reused).
+
+## Review Bench guide v2
+Motivated by:
+- root-cause-only was the only component with positive secondary signals
+  (ThinkingCap: 55/60 exact tie plain, probes 355/360 vs 350, contradictions 1 vs 2);
+- verdict-trace contradictions / false clearances persisted in every arm
+  (C569/U0-type: verdict PASS while own bits imply FAIL; RB3 sealed plain 2, root 12);
+- format collapses: RB1 ThinkingCap guided attempt 1, RB3 sealed root-only packet 2
+  (0/30 rows covered), tool-control 2 incomplete rounds.
+
+v2 = `root-cause` + `consistency` + `format` (three short rules, no rituals, no
+toolkit). Exact texts live in `msrf/review-bench/rb3/engine.py`
+`GUIDE_COMPONENTS`:
+- root: locate earliest guard that lets a wrong outcome through; challenge the fix.
+- consistency: derive six bits, compare with policy; any violation ⇒ verdict MUST be
+  FAIL; all match ⇒ PASS; never PASS when bits imply FAIL.
+- format: exactly one line per ID and nothing else; all three `|` fields non-empty.
+
+## Dev screen result (families_hard, same packet layouts, 4 paired rounds = 96 rows each)
+
+- Round 0 looked positive: plain 14/24 vs consistency+format (cf) 20/24, guidev2
+  (root+cf) 18/24.
+- **4-round paired screen: plain 73/96 vs cf 73/96 exact — a tie.** cf did improve
+  probe bits (553 vs 539/576) and format completeness (4/4 vs 3/4 complete rounds), but
+  **increased contradictions 9 vs 6, false clearances 2 vs 0, false alarms 3 vs 1**.
+  Per-round cf exact: [20,19,15,19]; plain: [14,15(incomplete),22,22].
+- Conclusion: the single-round +6 lift was sampling noise; cf fails the exact + safety
+  bar on dev. Do **not** author a new sealed set for cf as-is. If pursued, isolate
+  `consistency` vs `format` separately with 4+ rounds, and set a hard rule that a rise
+  in contradictions or false clearances rejects the prompt even if probes improve.
+- Lesson: ±6–8 exact rows of round-to-round variance on 24 rows; never screen a prompt
+  on one round (even on dev).
+
+## What not to add
+Mandatory phases/rituals (v4.1 hurt), long toolkits (v6.1 neutral/negative), extra
+prose raising length (full GUIDE raised E1/E2/E4 citation rates but lowered exact
+accuracy in RB2), automatic skill discovery (0/4 reads).
+
+## MSRF math prompt
+v5.1 (`msrf/prompts/msrf-v5.1.md`) already adds a 1500-token budget, literal recount
+and units/constraints check — still untested. Before creating v7, test v5.1 on a fresh
+reserved set; do not stack new rules on top without isolating the budget/recount
+variable.

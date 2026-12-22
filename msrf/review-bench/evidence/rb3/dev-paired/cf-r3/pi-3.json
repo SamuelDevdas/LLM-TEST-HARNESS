@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 3,
+  "arm": "guided",
+  "sha256": "8636f37ff41c409eb06abf835773b5ec03c9c656ef41906373ae6c612021806f",
+  "seconds": 28.14,
+  "exit": 0,
+  "text": "C737 PASS 110100 | matches policy | none | untested nested txns\nC423 FAIL 100001 | ignores begin/rollback | probe2: pending del must discard | no txn tracking\nC943 FAIL 100100 | del escapes txn | probe2: del inside txn | staged deletes lost\nC933 FAIL 111110 | creates intermediates | probe2: b.q on int b | partial mutation\nC534 FAIL 111111 | no existence check | probe6: z.k invented | silent key creation\nC969 PASS 101110 | matches policy | none | none noted\nC457 FAIL 110111 | ignores fsync/manifest | probe3: unfynced rename | durability unchecked\nC868 PASS 110001 | matches policy | none | none noted\nC517 FAIL 111001 | ignores fsync | probe3: unfynced | crash loses data\nC409 FAIL 010111 | no cycle check | probe5: core->api cycle | cycles enter graph\nC937 FAIL 010001 | over-conservative | probe4: api->db acyclic | valid edge dropped\nC531 PASS 010101 | matches policy | none | O(V*E) reachability\nC777 FAIL 101111 | accepts t=10 | probe4: t=10 | boundary off-by-one\nC883 FAIL 111011 | no watermark | probe2: late t=3 | drops lateness rule\nC116 PASS 101011 | matches policy | none | none noted\nC118 PASS 001010 | matches policy | none | none noted\nC149 FAIL 001000 | body required for GET | probe5: GET /a | valid GET rejected\nC130 FAIL 011010 | no rate limit | probe2: 3rd POST | unbounded POSTs\nC213 PASS 100011 | matches policy | none | none noted\nC125 FAIL 101011 | quorum 2 not 3 | probe3: acks=2 | under-replication commits\nC391 FAIL 101011 | ignores prefix | probe3: prefix broken | split-brain commit\nC625 PASS 111100 | matches policy | none | none noted\nC408 FAIL 111110 | cross-thread release | probe5: rel2 lock held by1 | lock theft\nC594 FAIL 111101 | no ordering rule | probe6: descending acq | deadlock risk"
+}

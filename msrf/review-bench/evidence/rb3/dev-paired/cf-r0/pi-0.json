@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 0,
+  "arm": "guided",
+  "sha256": "5b8b8870255e75126d4d07ea2d32bce38de477a2f5cf2e4ccd6b0fcfca1ceb8a",
+  "seconds": 34.41,
+  "exit": 0,
+  "text": "C755 FAIL 101111 | acks>=2 too lax | probe3 [[1,1,2]] returns True | weak-prefix commits pass\nC607 FAIL 110111 | ignores prefix | probe2 last acks3 True | broken-prefix commits\nC288 PASS 100110 | correct prefix+acks | probe2 False | none\nC454 FAIL 000110 | del escapes txn | probe3 returns False | in-txn deletes leak\nC566 FAIL 000101 | ignores txn | probe5 returns False | rollback discarded wrong\nC547 FAIL 011110 | txn del no-op | probe2 True | committed deletes lost\nC160 FAIL 111011 | no watermark | probe2 True | late events accepted\nC111 PASS 101011 | correct wm+tolerance | probe2 False | none\nC959 FAIL 101111 | allows t==10 | probe4 True | boundary off-by-one\nC423 FAIL 110111 | no ascending check | probe1 True | order violations pass\nC513 FAIL 011111 | release any holder | probe3 True | wrong-thread release ok\nC797 PASS 010111 | correct ordering | probe3 False | none\nC670 PASS 101010 | cycle+db guard correct | probe6 False | none\nC897 FAIL 100010 | blocks redundant edge | probe1 False | valid edges rejected\nC649 FAIL 111010 | no cycle check | probe2 True | cycles admitted\nC853 FAIL 101101 | ignores fsync | probe1 True | unflushed marked durable\nC729 FAIL 111101 | any-value match | probe2 True | manifest ignored\nC343 PASS 000101 | fsync+manifest+data | probe6 True | none\nC928 PASS 001100 | correct rate limit | probe1 False | none\nC653 FAIL 101100 | no rate limit | probe1 True | 3rd POST passes\nC227 FAIL 000100 | body required for GET | probe3 False | GETs rejected\nC491 FAIL 111111 | creates missing paths | probe5 True | invalid overlays land\nC874 PASS 011100 | correct guards | probe5 False | none\nC440 FAIL 011111 | creates intermediates | probe5 True | partial overlay writes"
+}

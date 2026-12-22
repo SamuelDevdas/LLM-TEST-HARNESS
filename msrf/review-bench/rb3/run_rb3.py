@@ -28,6 +28,7 @@ def main():
                     help="run families[packet::n_packets] (frozen sealed split)")
     ap.add_argument("--n-packets", type=int, default=4)
     ap.add_argument("--rounds", type=int, default=1)
+    ap.add_argument("--only-round", type=int, default=None)
     ap.add_argument("--components", default="", help="dev,root,blind or empty")
     ap.add_argument("--timeout", type=int, default=300)
     ap.add_argument("--allow-incomplete", action="store_true")
@@ -59,7 +60,8 @@ def main():
         "oracle": "executed candidate variants on probes; key file in this dir"},
         indent=2) + "\n")
     provider, model = args.provider, args.model
-    for rnd in range(args.rounds):
+    round_ids = [args.only_round] if args.only_round is not None else list(range(args.rounds))
+    for rnd in round_ids:
         text, layout = engine.build_packet(families, rnd, comps)
         receipt, metrics = engine.run_round(provider, model, text, args.timeout,
                                             arm="plain" if not comps else "guided")

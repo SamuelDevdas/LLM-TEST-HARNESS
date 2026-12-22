@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 3,
+  "arm": "plain",
+  "sha256": "8fe43069f5e2344d8c3a4bf2a1a72832cd45e11096651da096a7da054c312e55",
+  "seconds": 51.95,
+  "exit": 0,
+  "text": "C737 PASS 110100 | control | none | open txn unapplied\nC423 FAIL 100001 | counterexample probe2 | del inside txn applied | ignores txn\nC943 FAIL 100100 | counterexample probe2 | del bypasses txn | partial txn\nC933 FAIL 111110 | counterexample probe2 | creates missing intermediates | partial overlay\nC534 FAIL 111111 | counterexample probe6 | creates absent top key | no existence check\nC969 PASS 100110 | control | none | skips invalid cleanly\nC457 FAIL 111011 | counterexample probe3 | no fsync/manifest check | any-data match\nC868 PASS 110001 | control | none | unlink clears data\nC517 FAIL 111001 | counterexample probe3 | missing fsync requirement | accepts unsynced\nC409 FAIL 010111 | counterexample probe5 | adds cycle core->api | no cycle check\nC937 FAIL 010001 | counterexample probe4 | rejects acyclic api->db | over-strict reach\nC531 PASS 010101 | control | none | standard cycle test\nC777 FAIL 101111 | counterexample probe4 | accepts t==10 | wrong bound\nC883 FAIL 111011 | counterexample probe2 | ignores lateness wm | no watermark\nC116 PASS 101011 | control | none | tolerance correct\nC118 PASS 001010 | control | none | GET exempt body\nC149 FAIL 001000 | counterexample probe5 | demands body for GET | over-strict body\nC130 FAIL 011010 | counterexample probe2 | no POST rate limit | unbounded POST\nC213 PASS 100011 | control | none | prefix enforced\nC125 FAIL 101111 | counterexample probe3 | threshold acks>=2 | weak quorum\nC391 FAIL 111011 | counterexample probe2 | ignores prefix | last-only ack\nC625 PASS 111100 | control | none | order+ownership checked\nC408 FAIL 111110 | counterexample probe5 | releases another's lock | wrong releaser\nC594 FAIL 111101 | counterexample probe6 | no ascending check | order ignored"
+}

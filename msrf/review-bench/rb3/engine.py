@@ -44,6 +44,13 @@ GUIDE_COMPONENTS = {
               "independently, then simulate the candidate literally. Reconcile "
               "missing, extra and misclassified effects one by one. Verify your "
               "proposed witness actually separates them."),
+    "consistency": ("After deriving the six actual result bits, compare them with the "
+                    "policy. If any bit violates the policy the verdict MUST be FAIL; "
+                    "if all six match the policy PASS. Never write PASS when your own "
+                    "bits imply FAIL."),
+    "format": ("Output exactly one line per candidate ID and nothing else. Keep all "
+               "three pipe-separated fields non-empty: ID VERDICT bits | evidence | "
+               "falsifying test | residual risk. No markdown or extra prose."),
 }
 
 
@@ -110,7 +117,8 @@ def validate_families(families):
 
 
 def guide_text(components):
-    comps = [c for c in ("dev", "root", "blind") if c in set(components)]
+    comps = [c for c in ("dev", "root", "blind", "consistency", "format")
+             if c in set(components)]
     if not comps:
         return ""
     return ("Apply these review skills internally to each variant.\n"

@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 1,
+  "arm": "plain",
+  "sha256": "984d5892bb856525794dd3627ca2a4a63b7fb574bfcbf4948a9bf45906ec38c7",
+  "seconds": 18.89,
+  "exit": 0,
+  "text": "C255 FAIL 111111 | ignores fsync/manifest | probe1 \u2192 True | none\nC341 FAIL 010010 wait\n\nLet me be precise about C341's probe 2 expectation and keep lines within budget.\n\nC255 FAIL 111111 | ignores manifest, fsync, unlink | probe3 returns True | none\nC341 FAIL 010010 | accepts stale fsync before overwrite | probe2 returns True | none\nC583 FAIL 011010 | missing fsync requirement | probe2 returns True | none\nC337 PASS 100100 | control | none | none\nC840 FAIL 000100 | requires body for GET | probe1 returns False | none\nC187 FAIL 100110 | no POST rate limit | probe5 returns True | none\nC573 FAIL 011111 | uses t<=10 | probe5 returns True | none\nC638 PASS 011101 | control | none | none\nC383 FAIL 111101 | ignores watermark | probe1 returns True | none\nC275 FAIL 101101 | no cycle detection | probe6 returns True | none\nC393 FAIL 101000 | over-blocks redundant edge | probe4 returns False | none\nC564 PASS 101100 | control | none | none\nC146 FAIL 011110 | no prefix property | probe3 returns True | none\nC808 PASS 010110 | control | none | none\nC478 FAIL 110110 | threshold 2 | probe1 returns True | none\nC866 FAIL 110111 | no ascending check | probe2 returns True | none\nC595 PASS 100111 | control | none | none\nC506 FAIL 101111 | release from other thread | probe3 returns True | none\nC751 FAIL 011000 | ignores transactions | probe1 returns False | none\nC544 PASS 111100 | control | none | none\nC482 FAIL 011100 | delete bypasses txn | probe1 returns False | none\nC247 FAIL 111110 | creates missing dicts | probe2 returns True | none\nC826 PASS 101010 | control | none | none\nC882 FAIL 101110 | creates intermediates | probe4 returns True | none"
+}
