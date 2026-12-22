@@ -1,70 +1,127 @@
-# Constraint-prompt playbook (the formula we can actually infer)
+# Constraint-prompt playbook — recipe, formula of success, extrapolation
 
-## The recipe (repeatable evaluation loop)
+Living document. Updated after each screened rule; does not claim any prompt has
+passed confirmation unless the proof gates below are all satisfied.
 
-1. **Executable oracle first.** For every task item, derive the answer key by running
-   code/tests, never hand labels or an LLM judge. Freeze hashes before evaluation.
-2. **Calibrate difficulty on a separate split** so plain baseline is ~50–80%. Ceilings
-   (24/24, 93%) kill power; floors hide effects.
-3. **Build a failure taxonomy** from plain runs: wrong verdict vs wrong evidence bits,
-   contradiction (verdict disagrees with own evidence), format failure, explanation
-   evidence missing. Count each per family/round.
-4. **Derive ONE short constraint rule per failure class.** Rules are constraints on
-   how to compute/check/output, not knowledge or rituals. Candidate rule families:
-   - **Consistency**: verdict must follow from own evidence.
-   - **Witness**: cite a concrete printed input/probe that breaks policy.
-   - **Format**: exact line/schema, all fields non-empty, no prose.
-   - **State**: simulate literally in printed order, track state, judge actual not
-     intent, report final state.
-   - **Boundary**: equality, inclusive/exclusive, caps, last-item checks.
-   - **Recompute/verify**: independent recomputation before final answer.
-   Each rule has: `name → target_failure → exact prompt text → metric → expected direction`.
-5. **Paired multi-round dev screens.** Same packet layouts (seed per round), both arms
-   on identical rows, ≥4 rounds, report per-round exact/bits/contradictions/false
-   clearances/format completeness. Add a **sham rule** of similar length to control for
-   prompt length/priming. Never trust one round (observed ±6–8 rows on 24).
-6. **Replication gate.** A gain must repeat on fresh round seeds or fresh families;
-   otherwise it is half-sample noise (happened to v3: +11.5 pp then −3.1 pp).
-7. **Safety gate.** Reject if false clearances or contradictions rise, even if exact
-   or bits improve.
-8. **Fresh sealed confirmation** only after multi-round + replication + safety pass;
-   never reuse a spent sealed set; then one-shot pre-registered test with paired
-   McNemar/Wilson CIs.
-9. **Only then combine rules or train.** Prompt length is a cost: every long guide
-   tested (v4.1, full dev/root/blind, v6.1) lost accuracy; keep rules short and few.
+## 1. The recipe (repeatable loop)
 
-## What we know about the "prompt formula"
+1. **Executable oracle first.** Derive every answer key by running code/tests in an
+   isolated subprocess; never hand-label traces and never use an LLM judge. Freeze
+   data/prompt hashes before evaluation.
+2. **Calibrate difficulty on a separate split** so the plain baseline is ~40–70%.
+   Ceilings (24/24, 93%) and floors kill statistical power; our trivial dev hit 24/24,
+   hardened dev 58%, RB3 sealed plain 93% (too easy).
+3. **Build a failure taxonomy** from plain runs: wrong verdict vs wrong result bits,
+   contradiction (verdict vs own bits), format failure, missing/vague evidence. Count
+   per family/round/domain.
+4. **Derive ONE short constraint rule per failure class.** Rules constrain how to
+   compute/check/output — no knowledge dumps, no mandatory phases, no toolkits.
+   Each rule is documented as:
+   `name → target_failure → exact prompt text → metric → expected direction`.
+5. **Paired multi-round dev screen.** Same packet layouts per round id; both arms on
+   identical rows; ≥4 rounds; report per-round exact, bits, contradictions, false
+   clearances, false alarms, format completeness. Include a **sham rule** of similar
+   length to control for prompt-length/priming.
+6. **Replication gate.** A gain must repeat on fresh round seeds and/or fresh families;
+   otherwise it is half-sample noise (v3: +11.5 pp on r0–3, −3.1 pp on r4–7).
+7. **Safety gate.** Reject if false clearances or verdict-trace contradictions rise,
+   or if format completeness drops — even when exact/bit scores improve.
+8. **Fresh frozen sealed confirmation** only after multi-round + replication + safety
+   pass. Never reuse a spent sealed set (RB3 v1 sealed is spent). One-shot test with
+   paired exact McNemar, Wilson CIs, pre-registered criterion.
+9. **Generalisation battery** (see §4) before calling a rule general.
+10. **Only then combine rules or train.** Prompt length is a cost: every long guide
+    tested (v4.1, full dev/root/blind, v6.1, root-only) lost accuracy or safety.
 
-There is no discovered magic wording. What generalizes is the **constraint shape**:
+## 2. Formula of success (what a provable prompt rule requires)
 
-> `rule = failure_mode → mechanical check on evidence/output → measurable metric`
+```
+success =
+   targeted_rule(real_failure_class)
+ × measured_headroom(plain in 40–70%)
+ × paired_replication(fresh seeds/families)
+ × safety_clean(no rise in false clearances / contradictions / format loss)
+ × fresh_sealed(+8pp & p<.05, n≥120)
+ × cross_model_and_diverse_suites
+ ÷ (prompt_length × overfitting_risk)
+```
 
-and the **evidence shape**:
+Equivalently, a rule only counts as proven when all of these hold:
+- **Mechanistic match:** the rule names a failure class the model actually commits
+  (e.g. state simulation errors, not missing knowledge).
+- **Short & constraint-shaped:** no long prose/toolkits; prompt delta ≤ ~3 lines.
+- **Signal survives replication:** positive per-round paired differences on fresh
+  seeds/families, not one lucky round.
+- **Safety doesn't regress:** false clearances, contradictions, format completeness
+  are equal or better than plain.
+- **Unseen sealed confirmation:** ≥120 hash-frozen rows, calibrated difficulty,
+  pre-registered +8 pp and exact McNemar p<.05.
+- **Generality:** replicates on a second model and at least two other executable
+  task families (code/math) with the same rule meaning.
 
-> `claim requires executable oracle + fresh sealed data + paired rounds + safety gate`
+## 3. Rule library and current evidence (all on hardened dev unless noted)
 
-Rule library status (all at 192 dev rows across 8 rounds where paired):
-- consistency+format: tie exact, more contradictions/fc → reject as-is.
-- consistency+format+witness: tie exact, more contradictions/fc → reject as-is.
-- consistency+format+witness+state (v3): +4.1 pp combined, 8 rounds, but gain did not
-  replicate across half-seeds and false clearances 8 vs 3 → reject as-is.
-- thinking-off/T=0: collapse (1–9/96) → reject.
+| Rule / arm | Text summary | Result | Decision |
+|---|---|---|---|
+| long skill guides (`dev/root/blind`) | multi-paragraph habits | RB1 ThinkingCap 55→50; Nemo 60→59; RB3 sealed root 112→57/120 + format collapse | rejected |
+| auto-discovery (`skills advertised + read`) | model chooses to load | 0/4 reads; ≈plain | rejected mechanism |
+| `consistency` | verdict must match own bits | alone/with others no robust exact gain; improves format sometimes | keep as component only |
+| `format` | exact line, 3 non-empty fields, no prose | improved completeness (4/4 vs 3/4) | keep as component |
+| `witness` | cite printed violating probe / control | alone in thinking-off collapsed format; with cfw no exact gain | untested clean alone |
+| `consistency+format` (cf) | — | 4 rounds: 73/96 tie plain; contra 9 vs 6, fc 2 vs 0 | rejected as-is |
+| `cf+witness` (cfw) | — | 74/96 vs 73; bits 552 vs 539; contra 9 vs 6, fc 2 vs 0 | rejected as-is |
+| `cfw+state` (v3) | literal simulation, final state, boundaries | r0–3 84 vs 73; r4–7 76 vs 79; 8-round +4.1 pp but fc 8 vs 3 | rejected (no replication, safety) |
+| T=0 + thinking off | config | 1–9/96 exact across arms; format collapse | rejected (thinking required) |
+| `cfw+state+literal` (v4) | adds explicit return-expression evaluation | in progress (r0 20/24, r1 23/24) | screen only |
 
-## Extrapolating next rules (generator)
+## 4. Generalisation battery (to prove a rule, not just fit 8 dev families)
 
-For any new failure class from the taxonomy, fill:
-`If [failure signature], then [short procedural constraint], measured by [metric].`
-Examples still untested under normal thinking-on:
-- **Recompute**: "Simulate each probe once more from scratch; if it disagrees, use the
-  second result." → metric: bit errors, exact; risk: tokens/time.
-- **Witness-must-differ**: "The cited probe must be one whose actual result differs
-  from the policy; do not cite a matching probe." → metric: RB2 E2/E4.
-- **Strict-AND**: "PASS only when all six bits match; if any bit is uncertain, mark FAIL
-  and name it." → metric: false clearances vs false alarms trade-off.
-- **Case-level ambiguity audit**: recurring misses in `persistence_manifest_crash:1`
-  and `crash_recovery_txn_wal:2` across all arms may be ambiguous policy/oracle wording
-  rather than a model failure; inspect before adding prompt rules.
+All executable-truth, version-pinned, hidden-test where applicable, calibrated to
+40–70% plain on a separate split:
 
-## Documentation to keep per iteration
-- rule text + hash, failure target, paired metrics table, per-round diffs, safety
-  table, decision (keep/reject), evidence paths, manifest hash for sealed sets.
+| Suite | Task | Oracle | Notes |
+|---|---|---|---|
+| RB3 engine fresh sealed v2 | multi-domain synthetic review | execute candidate variants on probes | new mechanisms; hash-frozen; ≥120 rows |
+| **CRUXEval** | predict code output / input | execute reference function | directly tests state/literal simulation |
+| **QuixBugs** / EvalPlus (HumanEval+/MBPP+) | bug fix / function synthesis | hidden pytest | real code, edge cases |
+| **LiveCodeBench** versioned | algorithmic coding | hidden tests | contamination-controlled releases |
+| **SWE-bench Lite/Verified** subset | repo issue repair | repo tests | for NemoChonk/DeepSeek tier; likely too hard for small Qwen |
+| **Spider 2.0 / BIRD-CRITIC** | SQL write/debug | execute on DB | schema/reasoning diversity |
+| MSRF holdout sources (MATH/BBH/MMLU-Pro) or **GSM-Symbolic** | math/logic | exact answer | non-code transfer |
+| Optional ARC-AGI / ZebraLogic | abstract reasoning | exact grid/answer | difficulty check first |
+
+Controls: sham rule of equal length; second model (NemoChonk); fresh families not used
+in prompt development; never train on sealed items; isolate model-generated code.
+
+## 5. Extrapolation procedure (how to generate next rules)
+
+For each new failure signature from the taxonomy, fill:
+
+> `If [observed failure signature], then [short procedural constraint], measured by [metric].`
+
+Rule families with examples/status:
+- **Consistency / strict-AND:** verdict follows evidence; PASS only if all bits match.
+- **Witness / witness-must-differ:** cite the exact violating probe/value; never a
+  matching probe. Metric: RB2 E2/E4.
+- **Format / schema lock:** exact rows, non-empty fields, no prose; repeat contract at
+  end or give one compact example. Metric: complete rounds.
+- **State / literal:** simulate in printed order; track variables/maps/flags; final
+  state; ignore names/comments/intent. Metric: bit errors on position 5–6/edge probes.
+- **Boundary:** inclusive/exclusive limits, caps, equality/ties, empty/None, last item.
+- **Recompute:** independent second simulation; if it disagrees use the second.
+  Metric: bit errors vs token cost.
+- **Case-quality audit first:** if a row fails in ~all arms/rounds (e.g.
+  `persistence_manifest_crash:1`, wrong probe in 7/8 plain rounds; `crash_recovery_txn_wal:2`
+  5/8), check the item/policy/oracle for ambiguity before adding prompt rules.
+
+## 6. Next steps (ordered)
+
+1. Finish v4 (`literal`) 8-seed screen; if it beats plain across rounds with
+   safety-clean metrics, replicate on fresh families/another model; else reject.
+2. Add sham-rule control + fresh dev families (unseen mechanisms) to escape the
+   8-family dev loop and improve power.
+3. Add at least CRUXEval + QuixBugs/EvalPlus slices to test generalisation of the
+   surviving rule(s) before RB3-v2 sealed.
+4. Freeze RB3 v2 sealed with new mechanisms and 40–70% calibrated plain baseline.
+5. Only after a rule clears all gates: consider distilling the verified behaviour
+   into a small Qwen (prompt-free SFT → RL if SFT transfers).
