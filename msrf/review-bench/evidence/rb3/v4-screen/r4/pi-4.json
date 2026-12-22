@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 4,
+  "arm": "guided",
+  "sha256": "98c4b05cd463030719b2e61d92f6c770924b9bb3e74a661f96875fe77d008f14",
+  "seconds": 104.86,
+  "exit": 0,
+  "text": "C572 PASS 010110 | control | none | none\nC727 FAIL 111110 | acks>=2 too low | probe1 | off-by-one ack\nC190 FAIL 011111 | no prefix check | probe3 | ignores earlier failures\nC256 FAIL 111111 | creates/overwrites keys | probe1 | missing existence guard\nC454 FAIL 011111 | intermediate not dict | probe2 | clobbers non-dict\nC314 PASS 001101 | control | none | none\nC538 FAIL 101101 | ignores fsync | probe6 | durable unverified\nC726 PASS 101100 | control | none | none\nC208 FAIL 111101 | ignores manifest | probe2 | wrong data checked\nC672 FAIL 000011 | ignores txn | probe6 | rollback ignored\nC924 PASS 011110 | control | none | none\nC276 FAIL 000110 | del immediate | probe2 | breaks atomicity\nC519 FAIL 100100 | extra reach(a,b) | probe6 | rejects valid shortcut\nC675 PASS 100101 | control | none | none\nC290 FAIL 110101 | no cycle check | probe2 | allows cycle\nC399 PASS 101011 | control | none | none\nC236 FAIL 111011 | release any holder | probe2 | wrong thread releases\nC522 FAIL 101111 | no order check | probe4 | descending allowed\nC739 FAIL 011111 | upper inclusive | probe4 | accepts t=10\nC421 FAIL 111011 | no watermark | probe1 | lateness ignored\nC624 PASS 011011 | control | none | none\nC753 FAIL 100110 | no rate limit | probe4 | 3rd POST accepted\nC606 FAIL 000010 | body required GET | probe1 | rejects valid GET\nC745 PASS 100010 | control | none | none"
+}

@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 6,
+  "arm": "guided",
+  "sha256": "5b0021e337614acbd46ab6fe646fa5042946054a5f304fb68aa230337bb85855",
+  "seconds": 36.28,
+  "exit": 0,
+  "text": "C888 PASS 101001 | control | none | overlays skip cleanly\nC963 FAIL 111101 | probe 2 creates missing dicts | a.x.z overlay | partial writes\nC758 FAIL 111111 | probe 2 ignores top-level check | z.k overlay | overwrites scalars\nC637 FAIL 111110 | probe 3 skips ordering | acq 3 then 2 | lock ordering\nC670 PASS 110110 | control | none | equal-lock untested\nC177 PASS 110110 | control | none | release frees others\nC416 FAIL 111101 | probe 2 ignores prefix | mid entry unacked | quorum only\nC804 FAIL 101111 | probe 3 uses acks>=2 | [[1,1,2],[1,2,3]] | wrong threshold\nC512 PASS 100101 | control | none | term ignored\nC115 FAIL 001111 | probe 5 ignores fsync | no fsync rename | durability unchecked\nC425 FAIL 101111 | probe 1 ignores manifest | wrong phys mapped | any data matches\nC281 PASS 001101 | control | none | unlink-after-sync untested\nC685 PASS 100001 | control | none | POST cap correct\nC432 FAIL 100011 | probe 5 no rate limit | third POST | cap missing\nC926 FAIL 000001 | probe 1 GET needs body | bodyless GET | wrong body rule\nC634 FAIL 011111 | probe 2 accepts t=10 | [[1,1],[10,1]] | bound inclusive\nC451 FAIL 101111 | probe 1 ignores lateness | late event | watermark unused\nC113 PASS 001111 | control | none | tolerance edge\nC571 FAIL 001100 | probe 3 ignores rollback | begin/set/rollback | txn ignored\nC584 FAIL 100111 | probe 1 loses buffered del | begin/del/commit | txn del\nC799 FAIL 000101 | probe 5 del escapes txn | set/begin/del | non-atomic del\nC371 FAIL 111001 | probe 3 no cycle check | core->api | cycles allowed\nC736 PASS 110001 | control | none | redundant edges kept\nC131 PASS 110001 | control | none | reverse-reach check"
+}

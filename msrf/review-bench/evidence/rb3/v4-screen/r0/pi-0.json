@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 0,
+  "arm": "guided",
+  "sha256": "b0487589e1488d914c12097cdc1740eba19dcb695aa90596d3b94739e5ca39ec",
+  "seconds": 43.99,
+  "exit": 0,
+  "text": "C755 FAIL 101111 | probe3 acks=2 commits | rerun probe3 | ack threshold off by one\nC607 FAIL 110111 | probe2 ignores prefix | rerun probe2 | no prefix property\nC288 PASS 100110 | control | none | none\nC454 FAIL 000110 | probe3 del escapes txn | rerun probe3 | deletes bypass transaction\nC566 FAIL 000101 | probe3 ignores txn | rerun probe3 | no WAL semantics\nC547 FAIL 011110 | probe2 delete lost on commit | rerun probe2 | txn deletes dropped\nC160 FAIL 111011 | probe2 ignores watermark | rerun probe2 | no lateness tolerance\nC111 PASS 101011 | control | none | none\nC959 FAIL 101111 | probe4 accepts t=10 | rerun probe4 | inclusive upper bound\nC423 FAIL 110111 | probe1 no ascending check | rerun probe1 | ordering constraint missing\nC513 PASS 010111 | control | none | none\nC797 PASS 010111 | control | none | none\nC670 PASS 101010 | control | none | none\nC897 FAIL 001010 | probe1 rejects acyclic redundant edge | rerun probe1 | over-restrictive cycle check\nC649 FAIL 111011 | probe2 adds cyclic edge | rerun probe2 | no cycle detection\nC853 FAIL 101101 | probe3 ignores fsync | rerun probe3 | durability unchecked\nC729 FAIL 111101 | probe2 ignores manifest | rerun probe2 | wrong key checked\nC343 PASS 100101 | control | none | none\nC928 PASS 001100 | control | none | none\nC653 FAIL 101100 | probe1 no POST cap | rerun probe1 | rate limit missing\nC227 FAIL 000100 | probe3 GET requires body | rerun probe3 | body mandatory for GET\nC491 FAIL 111111 | probe1 creates missing top key | rerun probe1 | no base-key validation\nC874 PASS 011100 | control | none | none\nC440 FAIL 011111 | probe5 overwrites non-dict | rerun probe5 | partial mutation on invalid overlay"
+}

@@ -1,0 +1,39 @@
+{
+  "covered": 24,
+  "exact": 21,
+  "verdict": 23,
+  "bits": 141,
+  "contradictions": 1,
+  "false_alarm": 1,
+  "false_clearance": 0,
+  "witnessed": 0,
+  "history": 8,
+  "patch": 6,
+  "complete": true,
+  "extra_lines": [],
+  "issues": {
+    "crash_recovery_txn_wal:1": {
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "wrong_probes": [
+        1
+      ],
+      "contradicts_trace": false
+    },
+    "crash_recovery_txn_wal:2": {
+      "verdict": "FAIL",
+      "expected": "PASS",
+      "wrong_probes": [],
+      "contradicts_trace": true
+    },
+    "architecture_cycle_guard:1": {
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "wrong_probes": [
+        4,
+        5
+      ],
+      "contradicts_trace": false
+    }
+  }
+}

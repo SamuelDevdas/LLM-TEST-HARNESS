@@ -58,6 +58,11 @@ GUIDE_COMPONENTS = {
               "after every operation. Judge actual behaviour, not comments or intent. "
               "Report the result of the FINAL operation/state; re-check boundaries "
               "(equality, caps, inclusive limits, last item)."),
+    "literal": ("For every probe, evaluate the candidate's return expression with the "
+                "concrete values from that probe. Track exactly which variables, maps "
+                "and flags the code reads and writes; if the code ignores a field or "
+                "operation, treat it as absent. Do not infer behaviour from names, "
+                "comments or intent."),
 }
 
 
@@ -125,7 +130,7 @@ def validate_families(families):
 
 def guide_text(components):
     comps = [c for c in ("dev", "root", "blind", "consistency", "format", "witness",
-                         "state")
+                         "state", "literal")
              if c in set(components)]
     if not comps:
         return ""

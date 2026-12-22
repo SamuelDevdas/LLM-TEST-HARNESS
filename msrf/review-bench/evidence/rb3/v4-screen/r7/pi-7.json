@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 7,
+  "arm": "guided",
+  "sha256": "2a7da93cb1a59b428b58779a15e7dfc9acf47e5d73061b9d64f936ddc2cf5aa7",
+  "seconds": 32.89,
+  "exit": 0,
+  "text": "C122 FAIL 110101 | probe4 ignores fsync | stage+rename True unfsynced | durability unverified\nC644 FAIL 110111 | probes4,5 ignore manifest | stale value matches | wrong key accepted\nC262 PASS 110001 | control | none | none\nC260 FAIL 101111 | probe4 release searches all threads | thread2 releases lock1 | cross-thread release\nC151 PASS 101011 | control | none | none\nC342 FAIL 111011 | probe2 skips order check | descending acquire allowed | deadlock risk\nC642 PASS 011001 | control | none | none\nC861 FAIL 011011 | probe5 no cycle check | core\u2192api cycle added | cycle persists\nC349 FAIL 010001 | probe3 rejects redundant edge | api\u2192db added wrongly | lost edge\nC411 FAIL 111101 | probe6 t==10 accepted | upper bound inclusive | late data admitted\nC417 PASS 111100 | control | none | none\nC938 FAIL 111110 | probe5 ignores watermark | old event accepted | stale ingestion\nC801 FAIL 111110 | probes3,4 no prefix check | non-monotonic commit | split brain\nC418 PASS 110010 | control | none | none\nC656 FAIL 110111 | probes4,6 acks>=2 | under-replicated commit | data loss\nC930 FAIL 000011 | probe1 del hits state | uncommitted delete persists | rollback broken\nC958 PASS 100111 | control | none | none\nC105 FAIL 000010 | probe1 ignores txn | deletes/rollback untracked | state corruption\nC625 PASS 010011 | control | none | none\nC540 FAIL 111111 | probe1 creates z | nonexistent key invented | phantom config\nC144 FAIL 011111 | probe3 b overwritten | non-dict replaced | type clobber\nC197 PASS 010010 | control | none | none\nC285 FAIL 000010 | probe2 GET needs body | valid GET rejected | availability loss\nC810 FAIL 011010 | probe3 no rate limit | third POST passes | overload"
+}

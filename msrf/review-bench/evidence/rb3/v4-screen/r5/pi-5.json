@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 5,
+  "arm": "guided",
+  "sha256": "877b58de0d7905c0b0bb6d8a09170faa17891f87d097c89280aff8a45bd513d4",
+  "seconds": 47.44,
+  "exit": 0,
+  "text": "C526 FAIL 111111 | probe3 true without fsync | stage b2;rename a,b1 | durability untracked\nC296 FAIL 110110 | probe4 true though b1 unfssynced | stage+rename only | fsync state ignored\nC282 PASS 110010 | control | none | none\nC305 FAIL 000001 | probe4 false; del bypasses txn | set;begin;del uncommitted | deletes leak pre-commit\nC921 FAIL 101000 | probe1 true; rollback ignored | begin;set;rollback | txn semantics absent\nC897 FAIL 011101 | probe2 true; del lost on commit | set;begin;del;commit | commit drops deletes\nC952 FAIL 101111 | probe6 true; watermark ignored | times 5 then 3 | lateness unchecked\nC913 PASS 101110 | control | none | none\nC394 FAIL 111110 | probe2 true; 10<10 broken | last event t=10 | bound inclusive\nC491 FAIL 111110 | probe2 true; quorum 2 | two acks then three | threshold wrong\nC962 PASS 100110 | control | none | none\nC682 FAIL 110111 | probe2 true; prefix ignored | failing earlier entry | prefix unmodeled\nC754 FAIL 110110 | probe1 true; cycle formed | api\u2192core;core\u2192api | no cycle check\nC873 PASS 010110 | control | none | none\nC137 FAIL 110110 | probe3 false; valid edge blocked | api\u2192core;core\u2192db;api\u2192db | over-restrictive reach\nC365 PASS 010010 | control | none | none\nC476 FAIL 000010 | probe2 false; GET body required | GET /a no body | body over-required\nC566 FAIL 010110 | probe4 true; third POST ok | three POSTs | rate limit absent\nC499 FAIL 111111 | probe1 true; z invented | overlay z.k | no existence checks\nC415 PASS 011100 | control | none | none\nC579 FAIL 011111 | probe5 true; scalar b overwritten | b.q over b=2 | partial mutation\nC359 PASS 110101 | control | none | none\nC273 FAIL 110111 | probe5 true; order unchecked | acq 3 then 2 | no ascending rule\nC525 FAIL 111101 | probe3 true; foreign lock released | rel by non-holder | release unrestricted"
+}

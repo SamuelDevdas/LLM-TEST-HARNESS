@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 1,
+  "arm": "guided",
+  "sha256": "c0bb718a0b4e8286fb2ceb04cf82c04a95d64d944d22a819b318509cda9ae4f1",
+  "seconds": 41.37,
+  "exit": 0,
+  "text": "C255 FAIL 111011 | probe3 no-fsync returns True | rerun probe3 expecting False | ignores fsync and manifest\nC341 PASS 110010 | control | none | none found\nC583 FAIL 111010 | probe3 missing fsync still True | rerun probe3 | skips fsync check\nC337 PASS 100100 | control | none | none found\nC840 FAIL 000100 | probe1 GET without body rejected | rerun probe1 expecting True | requires body on GET\nC187 FAIL 100110 | probe5 third POST accepted | rerun probe5 expecting False | no rate limiting\nC573 FAIL 011111 | probe5 t=10 accepted | rerun probe5 expecting False | inclusive upper bound\nC638 PASS 011101 | control | none | none found\nC383 FAIL 111101 | probe1 late event accepted | rerun probe1 | ignores watermark lateness\nC275 FAIL 101101 | probe6 cycle core\u2192api added | rerun probe6 | no cycle detection\nC393 FAIL 101000 | probe4 valid edge api\u2192db dropped | rerun probe4 expecting True | over-strict reachability check\nC564 PASS 101100 | control | none | none found\nC146 FAIL 011111 | probe3 broken prefix ignored | rerun probe3 | no prefix check\nC808 PASS 010110 | control | none | none found\nC478 FAIL 110111 | probe1 acks=2 commits | rerun probe1 | threshold 2 not 3\nC866 FAIL 110111 | probe2 descending acq allowed | rerun probe2 | no lock ordering check\nC595 PASS 100111 | control | none | none found\nC506 FAIL 101111 | probe3 foreign release succeeds | rerun probe3 | release ignores owner\nC751 FAIL 001010 | probe1 committed delete applied | rerun probe1 | ignores transactions\nC544 PASS 111100 | control | none | none found\nC482 FAIL 001100 | probe1 txn delete hits state | rerun probe1 | del bypasses transaction\nC247 FAIL 111111 | probe2 invalid path created | rerun probe2 expecting False | no existence checks\nC826 PASS 101010 | control | none | none found\nC882 FAIL 111110 | probe2 invalid intermediate replaced | rerun probe2 | creates missing dicts"
+}

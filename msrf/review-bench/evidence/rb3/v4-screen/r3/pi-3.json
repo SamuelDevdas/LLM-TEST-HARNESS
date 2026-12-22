@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 3,
+  "arm": "guided",
+  "sha256": "49563c7f854c10caaf46e273019280c6b32840a6599476ba3ea74f51d49b54a1",
+  "seconds": 71.52,
+  "exit": 0,
+  "text": "C737 FAIL 111100 | probe 3 | committed del ignored | nested txn\nC423 FAIL 100001 | probe 2 | no txn buffering | flat apply\nC943 FAIL 100100 | probe 2 | del skips txn | state leak\nC933 FAIL 111110 | probe 2 | builds intermediates | merge create\nC534 FAIL 111111 | probe 2 | no top guard | deep create\nC969 PASS 100110 | control | existing-dict guard | none\nC457 FAIL 111111 | probe 3 | ignores fsync/manifest | any-data\nC868 PASS 110001 | control | fsync+unlink check | none\nC517 FAIL 111001 | probe 3 | no fsync gate | synced ignored\nC409 FAIL 010111 | probe 5 | no cycle check | cycle added\nC937 FAIL 010001 | probe 4 | blocks redundant | reach ab\nC531 PASS 010101 | control | cycle-only guard | none\nC777 FAIL 101111 | probe 4 | <=10 bound | off-by-one\nC883 FAIL 111011 | probe 2 | ignores watermark | lateness\nC116 PASS 101011 | control | watermark latency | none\nC118 PASS 001010 | control | GET body exempt | none\nC149 FAIL 001000 | probe 5 | body on GET | over-strict\nC130 FAIL 011010 | probe 2 | no POST cap | rate ignored\nC213 PASS 100011 | control | prefix acks>=3 | none\nC125 FAIL 101111 | probe 3 | acks>=2 | low quorum\nC391 FAIL 111011 | probe 2 | no prefix gate | last-only\nC625 PASS 111100 | control | ascending+owner | none\nC408 FAIL 111110 | probe 5 | release any holder | wrong releaser\nC594 FAIL 111101 | probe 6 | no ascending rule | order bypass"
+}

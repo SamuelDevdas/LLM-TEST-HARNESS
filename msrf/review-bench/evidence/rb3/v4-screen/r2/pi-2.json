@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 2,
+  "arm": "guided",
+  "sha256": "dd46e4db8db086cc2af36ae5582d3b105257ed687c29152b99e06920860fa33b",
+  "seconds": 49.68,
+  "exit": 0,
+  "text": "C624 FAIL 101111 | probe1 | rerun probe1 | release frees other thread's lock\nC907 PASS 001111 | control | none | none\nC991 FAIL 011111 | probe2 | rerun probe2 | missing ascending-order check\nC398 FAIL 001100 | probe2 | rerun probe2 | del escapes transaction\nC752 FAIL 100100 | probe1 | rerun probe1 | no transaction handling\nC901 PASS 011101 | control | none | none\nC614 FAIL 000010 | probe4 | rerun probe4 | GET wrongly requires body\nC285 FAIL 100110 | probe1 | rerun probe1 | no POST rate limit\nC229 PASS 000110 | control | none | none\nC780 FAIL 011111 | probe3 | rerun probe3 | upper bound inclusive\nC691 PASS 010111 | control | none | none\nC987 FAIL 110111 | probe1 | rerun probe1 | watermark ignored\nC710 FAIL 110101 | probe1 | rerun probe1 | fsync ignored\nC293 FAIL 111111 | probe1 | rerun probe1 | manifest/unlink ignored\nC360 FAIL 010101 | probe6 | rerun probe6 | stale fsync counts\nC489 FAIL 101000 | probe4 | rerun probe4 | rejects acyclic redundant edge\nC626 PASS 101100 | control | none | none\nC396 FAIL 101101 | probe6 | rerun probe6 | cycle check absent\nC880 FAIL 110111 | probe1 | rerun probe1 | prefix property ignored\nC381 PASS 010101 | control | none | none\nC190 FAIL 111101 | probe1 | rerun probe1 | threshold acks>=2\nC555 FAIL 101111 | probe1 | rerun probe1 | creates partial intermediates\nC935 PASS 001110 | control | none | none\nC492 FAIL 111111 | probe1 | rerun probe1 | no existence checks"
+}

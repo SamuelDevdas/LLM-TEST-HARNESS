@@ -35,6 +35,15 @@ selection produces apparent +11 pp. Also, state simulation rules alone cannot fi
 errors where the model's simulated bits are themselves wrong (false clearances). No
 prompt has yet passed a confirmed, safety-clean gate.
 
+## 1c. v4 (adds literal-evaluation rule) — strong dev signal
+
+8 paired rounds on dev-hard: v4 175/192 exact (91.1%) vs plain 152/192 (79.2%)
+(+12.0 pp, exact McNemar p=0.00007, 28 wins vs 5 losses), bits 1139 vs 1084,
+contradictions 5 vs 12, false clearances equal 3 vs 3, false alarms worse 5 vs 2,
+format complete 8/8 vs 6/8. Per-round [20,23,23,23,23,21,20,22] vs
+[14,15,22,22,21,19,21,18]. Still repeated dev families; fresh unseen-family test
+(`families_fresh.py`, 4 new mechanisms) running.
+
 ## 2. Error taxonomy (where plain ThinkingCap actually misses)
 
 - **RB3 sealed plain: 112/120 exact; 8/8 misses are wrong probe bits, 0 wrong
