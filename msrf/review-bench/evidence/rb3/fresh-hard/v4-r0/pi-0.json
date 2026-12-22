@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 0,
+  "arm": "guided",
+  "sha256": "5d2b1bbd196b9ba4368ac4d88d7a4bb52fc7494d601f09b0dd5780576e505f6f",
+  "seconds": 30.65,
+  "exit": 0,
+  "text": "C755 PASS 001001 | control | tie at ver1 rejected | none\nC607 FAIL 001111 | probe 4 actual 1 | equal versions accepted via >= | ties commit\nC288 FAIL 001010 | probe 5 actual 1 | del skips version update | stale version resurrects\nC454 FAIL 110101 | probe 2 actual 1 | no break; bad checksum skipped | later seqs accepted\nC566 FAIL 111111 | probe 2 actual 1 | seq ignored; only checksum | gaps accepted\nC547 PASS 100100 | control | first-invalid breaks | none\nC160 FAIL 011001 | probe 6 actual 1 | w_enter ignores readers | write steals read lock\nC111 FAIL 011100 | probe 4 actual 1 | r_enter ignores waiting writers | writer starvation bypass\nC959 PASS 011000 | control | waiting-writer guard holds | none\nC423 FAIL 101111 | probe 2 actual 1 | write commits immediately | crash durability lost\nC513 PASS 111001 | control | crash discards pending | none\nC797 FAIL 101101 | probe 2 actual 1 | crash commits pending | uncommitted data durable"
+}

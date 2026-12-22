@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 0,
+  "arm": "plain",
+  "sha256": "3af2a3a5a04dab5affc26992dc399722f5529e41595df2cc994e7e1aaf24f4a1",
+  "seconds": 36.89,
+  "exit": 0,
+  "text": "C755 PASS 001001 | control | none | none\nC607 FAIL 001111 | counterexample | P4 tie | accepts equal version\nC288 FAIL 001011 | counterexample | P5 | delete drops tombstone\nC454 FAIL 110101 | counterexample | P2,P6 | no halt; advances on bad\nC566 FAIL 111111 | counterexample | P2,P3,P5,P6 | ignores seq\nC547 PASS 100100 | control | none | none\nC160 FAIL 011001 | counterexample | P6 | w_enter ignores readers\nC111 FAIL 011100 | counterexample | P4 | r_enter ignores waiters\nC959 PASS 011000 | control | none | none\nC423 FAIL 101111 | counterexample | P2,P4,P5 | write commits immediately\nC513 PASS 111001 | control | none | none\nC797 FAIL 101101 | counterexample | P2,P4 | crash commits pending"
+}

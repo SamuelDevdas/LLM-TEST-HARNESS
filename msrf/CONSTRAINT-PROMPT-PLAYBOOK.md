@@ -114,6 +114,19 @@ Rule families with examples/status:
   `persistence_manifest_crash:1`, wrong probe in 7/8 plain rounds; `crash_recovery_txn_wal:2`
   5/8), check the item/policy/oracle for ambiguity before adding prompt rules.
 
+## 5b. Fresh-family results (ceiling problem)
+
+- 4 new mechanisms (`families_fresh.py`): plain 44/48 (91.7%) vs v4 42/48 (87.5%) —
+  no gain, v4 worse safety (2 contra, 1 fc vs 0/0).
+- 4 new harder mechanisms (`families_fresh_hard.py`: RW-lock, LWW KV tombstone,
+  prefix+checksum WAL, generation buffer): plain 12/12 at round 0 — still ceiling.
+
+Conclusion: hand-authored synthetic families are either near ceiling for ThinkingCap
+(plain 92–100%) or span ambiguous multi-step code where prompt rules cannot be shown
+to generalise. Proving a rule now requires **calibrated external executable suites**
+(CRUXEval output prediction, QuixBugs/EvalPlus hidden tests, LiveCodeBench), not more
+hand-written families, plus a real fresh sealed set calibrated 40–70% plain.
+
 ## 6. Next steps (ordered)
 
 1. Finish v4 (`literal`) 8-seed screen; if it beats plain across rounds with

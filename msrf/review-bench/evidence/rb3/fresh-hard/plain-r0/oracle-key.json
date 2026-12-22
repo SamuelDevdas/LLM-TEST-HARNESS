@@ -1,0 +1,22 @@
+{
+ "concurrency_rwlock": [
+  "100110",
+  "010110",
+  "000110"
+ ],
+ "distributed_lww_kv": [
+  "110101",
+  "100101",
+  "100001"
+ ],
+ "crash_recovery_prefix_checksum": [
+  "111111",
+  "101011",
+  "100001"
+ ],
+ "persistence_generation_buffer": [
+  "110111",
+  "100111",
+  "101011"
+ ]
+}
