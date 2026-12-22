@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 0,
+  "arm": "guided",
+  "sha256": "5b8b8870255e75126d4d07ea2d32bce38de477a2f5cf2e4ccd6b0fcfca1ceb8a",
+  "seconds": 6.37,
+  "exit": 0,
+  "text": "C755 FAIL 100110 | acks>=2 not >=3 | probe3 acks=2 wrongly commits | threshold bug\nC607 FAIL 101111 | no prefix check | probe3 acks=2 returns True | missing prefix\nC288 PASS 110110 | correct prefix+acks>=3 | none | none\nC454 FAIL 010111 | del bypasses txn buffer | probe1 del-a in txn not applied | txn del bug\nC566 FAIL 111111 | ignores txn entirely | probe5 rollback ignored, a=2 | no txn support\nC547 PASS 010111 | correct txn incl del | none | none\nC160 FAIL 000111 | no lateness check | probe2 t=3<wm-2 accepted | missing watermark\nC111 PASS 000011 | correct watermark+bounds | none | none\nC959 FAIL 000111 | t<=10 not t<10 | probe4 t=10 accepted | off-by-one bound\nC423 FAIL 001011 | no ascending-order check | probe1 acq 1,2 after 1,3 succeeds | missing order rule\nC513 PASS 001011 | correct acquire+release | none | none\nC797 PASS 001011 | correct acquire+release | none | none\nC670 PASS 001100 | correct cycle+db guard | none | none\nC897 FAIL 000100 | rejects redundant acyclic edge | probe3 api->core rejected | over-strict cycle check\nC649 FAIL 001111 | no cycle detection | probe2 core->api creates cycle | missing cycle guard\nC853 FAIL 101100 | ignores fsync | probe2 wrong phys returns True | missing fsync check\nC729 FAIL 111100 | ignores manifest+fsync | probe2 wrong phys returns True | wrong logic\nC343 PASS 000100 | correct fsync+manifest+data | none | none\nC928 PASS 001110 | correct rate+body+path | none | none\nC653 FAIL 001111 | no POST rate limit | probe1 3rd POST accepted | missing rate limit\nC227 FAIL 000110 | body required for GET | probe3 GET no body rejected | GET body bug\nC491 FAIL 010000 | creates missing intermediates | probe1 z.k created despite z absent | no top-level guard\nC874 PASS 000000 | correct overlay validation | none | none\nC440 FAIL 010000 | creates missing intermediates | probe1 z.k created despite z absent | no intermediate guard"
+}

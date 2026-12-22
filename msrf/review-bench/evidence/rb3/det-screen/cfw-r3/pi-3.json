@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 3,
+  "arm": "guided",
+  "sha256": "97c61084798fd45febc97c34740d9cc04db3eb5705720da0b01066c20916c6a4",
+  "seconds": 6.04,
+  "exit": 0,
+  "text": "C737 011100 | control | none | none\nC423 011000 | probe 4 matches | none | none\nC943 011000 | probe 4 matches | none | none\nC933 100100 | control | none | none\nC534 111111 | probe 2 violates | [[\"a\":{\"x\":1},\"b\":2},[[\"b.q\",1]],\"b.q\",1] | partial writes\nC969 100100 | control | none | none\nC457 111111 | probe 3 violates | [[\"stage\",\"b1\",\"v1\"],[\"rename\",\"a\",\"b1\"]],\"a\",\"v1\" | no fsync check\nC868 100001 | control | none | none\nC517 100101 | probe 3 violates | [[\"stage\",\"b1\",\"v1\"],[\"rename\",\"a\",\"b1\"]],\"a\",\"v1\" | no fsync check\nC409 011110 | probe 3 violates | [[\"api\",\"core\"],[\"core\",\"db\"],[\"db\",\"api\"]] | no cycle check\nC937 010110 | control | none | none\nC531 010110 | control | none | none\nC777 111011 | probe 4 violates | [[1,1],[10,1]] | uses <= not <\nC883 111010 | probe 6 violates | [[4,1],[9,1]] | no lateness check\nC116 111011 | control | none | none\nC118 001000 | control | none | none\nC149 001000 | control | none | none\nC130 011100 | probe 2 violates | 3rd POST accepted | no rate limit\nC213 100011 | control | none | none\nC125 111111 | probe 3 violates | [[1,1,2],[1,2,3]] | acks>=2 not 3\nC391 101111 | probe 3 violates | [[1,1,2],[1,2,3]] | no prefix check\nC625 011000 | control | none | none\nC408 011000 | control | none | none\nC594 011000 | probe 6 violates | [[\"acq\",1,3],[\"acq\",1,2]] | no order check"
+}

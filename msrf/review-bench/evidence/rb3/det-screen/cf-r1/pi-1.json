@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 1,
+  "arm": "guided",
+  "sha256": "e8d340632af5e6560b7405234c93872f73e9abb83c1b50833e934790451f59a8",
+  "seconds": 5.58,
+  "exit": 0,
+  "text": "C255 FAIL 111010 | ignores fsync/manifest/unlink | probe1 returns True | no durability check\nC341 PASS 000001 | correct manifest+fsync+data | probe2 False | none\nC583 FAIL 000011 | missing fsync check | probe1 True | no durability\nC337 PASS 010100 | GET exempt, rate limit | probe3 False | none\nC840 FAIL 000001 | GET requires body | probe1 False | none\nC187 FAIL 010110 | no POST rate limit | probe5 True | none\nC573 FAIL 000010 | <=10 vs <10 | probe5 True | none\nC638 PASS 000010 | correct watermark+bounds | probe5 False | none\nC383 FAIL 000010 | no watermark check | probe5 True | none\nC275 FAIL 000100 | no cycle detection | probe4 True | none\nC393 FAIL 000100 | redundant edge rejected | probe4 False | none\nC564 PASS 000100 | correct cycle guard | probe4 False | none\nC146 FAIL 000001 | no prefix property | probe3 True | none\nC808 PASS 000001 | correct prefix commit | probe3 False | none\nC478 FAIL 000011 | acks>=2 threshold | probe1 True | none\nC866 FAIL 000001 | no ascending order | probe2 True | none\nC595 PASS 000001 | correct lock ordering | probe2 False | none\nC506 FAIL 000001 | release any owner | probe3 True | none\nC751 FAIL 000011 | ignores txn semantics | probe1 True | none\nC544 PASS 000000 | correct txn replay | probe1 False | none\nC482 FAIL 000010 | del bypasses txn | probe1 True | none\nC247 FAIL 000001 | creates missing paths | probe2 True | none\nC826 PASS 000000 | correct overlay validation | probe2 False | none\nC882 FAIL 000001 | partial path creation | probe4 True | none"
+}

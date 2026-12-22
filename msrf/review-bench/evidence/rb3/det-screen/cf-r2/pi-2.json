@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 2,
+  "arm": "guided",
+  "sha256": "9927c250761fcb99da30d42020e0360faecbf4a95bac08fb3bb7cd9991b6e130",
+  "seconds": 5.33,
+  "exit": 0,
+  "text": "C624 FAIL 111001 | release checks any holder | probe 2 release | wrong thread releases\nC907 PASS 111001 | correct ownership | none | none\nC991 FAIL 111001 | missing order check | probe 2 acquire | lock order ignored\nC398 FAIL 000001 | delete bypasses txn | probe 2 | txn delete lost\nC752 FAIL 000000 | ignores txn | probe 1 | rollback ignored\nC901 PASS 000001 | txn delete handled | none | none\nC614 PASS 000000 | rate limit counted | none | none\nC285 FAIL 000000 | no rate limit | probe 1 | third POST accepted\nC229 PASS 000000 | rate limit counted | none | none\nC780 FAIL 000000 | upper bound inclusive | probe 3 | time 10 accepted\nC691 PASS 000000 | bounds correct | none | none\nC987 FAIL 000000 | no watermark | probe 4 | late event accepted\nC710 FAIL 000000 | no fsync check | probe 1 | unstaged accepted\nC293 FAIL 000000 | ignores manifest | probe 1 | unrelated data accepted\nC360 PASS 000000 | fsync checked | none | none\nC489 FAIL 000000 | redundant blocked | probe 4 | acyclic edge rejected\nC626 PASS 000000 | cycle check correct | none | none\nC396 FAIL 000000 | no cycle check | probe 2 | cycle accepted\nC880 FAIL 000000 | no prefix | probe 5 | broken prefix commits\nC381 PASS 000000 | prefix enforced | none | none\nC190 FAIL 000000 | ack threshold low | probe 3 | two acks commit\nC555 FAIL 000000 | creates intermediates | probe 1 | invalid path applied\nC935 PASS 000000 | validates intermediates | none | none\nC492 FAIL 000000 | no key check | probe 2 | missing key created"
+}

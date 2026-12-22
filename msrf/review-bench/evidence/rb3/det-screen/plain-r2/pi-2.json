@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 2,
+  "arm": "plain",
+  "sha256": "692b2dc4b9d1ff136fb2ed95191910e11dd0ef8902dfbb8e088c4aca9f3613f5",
+  "seconds": 5.5,
+  "exit": 0,
+  "text": "C624 FAIL 111101 | control | probe2 acq1,2 after acq1,3 | release checks any holder\nC907 PASS 101111 | control | \u2014 | \u2014\nC991 FAIL 111111 | control | probe2 ascending-order violation | no order check\n\nC398 FAIL 000000 | control | probe4 del applies in txn | del bypasses txn buffer\nC752 FAIL 000001 | control | probe1 rollback ignored | no txn handling\nC901 PASS 000000 | control | \u2014 | \u2014\n\nC614 PASS 000111 | control | \u2014 | \u2014\nC285 FAIL 000111 | control | probe1 rate limit missing | no POST cap\nC229 PASS 000111 | control | \u2014 | \u2014\n\nC780 FAIL 000111 | control | probe3 t=10 accepted | bound <= not <\nC691 PASS 000111 | control | \u2014 | \u2014\nC987 FAIL 000111 | control | probe3 t=10 accepted | no watermark check\n\nC710 FAIL 000101 | control | probe2 fsync unchecked | ignores fsync\nC293 FAIL 000000 | control | probe1 value-only check | ignores manifest/fsync\nC360 PASS 000100 | control | \u2014 | \u2014\n\nC489 FAIL 010000 | control | probe2 db->api blocked | over-strict reverse reach\nC626 PASS 010000 | control | \u2014 | \u2014\nC396 FAIL 010110 | control | probe2 db->api added | no cycle check\n\nC880 FAIL 100111 | control | probe2 prefix ignored | no prefix property\nC381 PASS 100101 | control | \u2014 | \u2014\nC190 FAIL 111111 | control | probe3 acks=2 commits | threshold 2 not 3\n\nC555 FAIL 000000 | control | probe1 partial path created | creates intermediates\nC935 PASS 000000 | control | \u2014 | \u2014\nC492 FAIL 000000 | control | probe1 partial path created | no key/existence checks"
+}

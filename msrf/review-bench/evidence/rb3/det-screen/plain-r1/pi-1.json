@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 1,
+  "arm": "plain",
+  "sha256": "984d5892bb856525794dd3627ca2a4a63b7fb574bfcbf4948a9bf45906ec38c7",
+  "seconds": 5.09,
+  "exit": 0,
+  "text": "C255 000000 | control | P1,P3,P4,P6 | ignores fsync/manifest\nC341 100111 | control | P2,P4 | none\nC583 110111 | counterexample | P2 | no fsync check\nC337 110101 | control | P3,P5 | none\nC840 010101 | counterexample | P1 | requires body for GET\nC187 110111 | counterexample | P5 | no rate limit\nC573 011101 | counterexample | P5 | <=10 not <10\nC638 011101 | control | P5 | none\nC383 011101 | counterexample | P5 | no watermark\nC275 011101 | counterexample | P5 | no cycle check\nC393 011101 | counterexample | P5 | wrong cycle check\nC564 011101 | control | P5 | none\nC146 010111 | counterexample | P3 | no prefix\nC808 010111 | control | P3 | none\nC478 110111 | counterexample | P1 | acks>=2\nC866 011111 | counterexample | P2 | no order check\nC595 011111 | control | P2 | none\nC506 011111 | counterexample | P3 | wrong release\nC751 011101 | counterexample | P1,P5 | no txn\nC544 011101 | control | P5 | none\nC482 011101 | counterexample | P2 | del bypasses txn\nC247 111111 | counterexample | P6 | creates keys\nC826 101010 | control | P4 | none\nC882 111111 | counterexample | P4 | partial change"
+}

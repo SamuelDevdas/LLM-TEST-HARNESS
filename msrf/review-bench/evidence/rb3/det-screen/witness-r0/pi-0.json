@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 0,
+  "arm": "guided",
+  "sha256": "20a05e057a2adff0137d7bb72a6e282d04b7c74ab28baeb103a533a44d44336e",
+  "seconds": 5.38,
+  "exit": 0,
+  "text": "C755 FAIL 010110 | probe 3 | acks=2 wrongly commits | threshold too low\nC607 FAIL 010111 | probe 2 | prefix break ignored | no prefix check\nC288 PASS 100110 | control\nC454 FAIL 000111 | probe 2 | committed delete ignored | del bypasses txn\nC566 FAIL 000111 | probe 2 | txn ops applied eagerly | no txn buffering\nC547 PASS 110110 | control\nC160 FAIL 000001 | probe 4 | watermark ignored; t=10 accepted | no lateness check\nC111 PASS 000001 | control\nC959 FAIL 000001 | probe 4 | t=10 accepted | bound should be <10\nC423 FAIL 000110 | probe 4 | order rule ignored | missing ascending check\nC513 FAIL 000110 | probe 3 | foreign release succeeds | release must check owner\nC797 PASS 000110 | control\nC670 PASS 000010 | control\nC897 FAIL 000010 | probe 2 | reverse reach blocks valid edge | redundant edge allowed\nC649 FAIL 000010 | probe 2 | cycle added | no cycle detection\nC853 FAIL 100110 | probe 2 | fsync ignored | durability unchecked\nC729 FAIL 100110 | probe 3 | manifest/fsync ignored | wrong predicate\nC343 PASS 000100 | control\nC928 PASS 000010 | control\nC653 FAIL 000010 | probe 1 | 3rd POST accepted | rate limit missing\nC227 FAIL 000010 | probe 3 | GET without body accepted | body required only for writes\nC491 FAIL 000010 | probe 1 | invalid top key created | no base-key check\nC874 PASS 000000 | control\nC440 FAIL 000010 | probe 5 | non-dict intermediate overwritten | partial mutation allowed"
+}

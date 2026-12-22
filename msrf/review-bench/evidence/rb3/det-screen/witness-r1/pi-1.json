@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 1,
+  "arm": "guided",
+  "sha256": "86d940a020df94108cb0932058eee807a3894c301404f721f583df73a9fdfa7a",
+  "seconds": 4.83,
+  "exit": 0,
+  "text": "C255 110001 FAIL 1,3,4,6 ignores manifest/fsync\nC341 000110 PASS control\nC583 001110 FAIL 3 ignores fsync\nC337 100100 PASS control\nC840 100000 FAIL 4 requires body on GET\nC187 101110 FAIL 3,5 no rate limit\nC573 000001 FAIL 5 accepts t=10\nC638 000001 PASS control\nC383 100001 FAIL 2,5 ignores watermark\nC275 000101 FAIL 4,5 no cycle check\nC393 000101 PASS control\nC564 000101 FAIL 5 allows cycle\nC146 010101 FAIL 3,6 ignores prefix\nC808 000110 PASS control\nC478 011111 FAIL 1,6 threshold 2\nC866 000000 FAIL 2,4 no ordering\nC595 000000 PASS control\nC506 000000 FAIL 3 releases other thread lock\nC751 000100 FAIL 1,4 ignores txn\nC544 000100 PASS control\nC482 000100 FAIL 1 del bypasses txn\nC247 111110 FAIL 2,4,6 creates paths\nC826 111010 PASS control\nC882 111110 FAIL 4 partial change"
+}

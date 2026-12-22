@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 3,
+  "arm": "guided",
+  "sha256": "19637c8766171a56f2b8e0e1ca21037cddc9b1613746e0a5cdadac3de9c39284",
+  "seconds": 5.06,
+  "exit": 0,
+  "text": "C737 111100 | control | none | none\nC423 101000 | no txn | probe2 | probes4-6\nC943 111100 | del bypasses txn | probe2 | none\nC933 000110 | creates intermediates | probe3 | none\nC534 001110 | no top-level check | probe6 | none\nC969 000110 | control | none | none\nC457 111111 | ignores fsync | probe3 | none\nC868 000001 | control | none | none\nC517 111011 | ignores fsync | probe3 | none\nC409 011110 | no cycle check | probe5 | none\nC937 011100 | control | none | none\nC531 011110 | misses self-loop | probe5 | none\nC777 001111 | <=10 | probe4 | none\nC883 001111 | no lateness | probe2 | none\nC116 001111 | control | none | none\nC118 001010 | control | none | none\nC149 001000 | body for GET | probe5 | none\nC130 011010 | no rate limit | probe2 | none\nC213 100011 | control | none | none\nC125 111111 | acks>=2 | probe3 | none\nC391 101111 | no prefix | probe2 | none\nC625 011100 | control | none | none\nC408 011100 | control | none | none\nC594 011110 | no order check | probe6 | none"
+}

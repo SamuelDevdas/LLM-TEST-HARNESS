@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 3,
+  "arm": "plain",
+  "sha256": "8fe43069f5e2344d8c3a4bf2a1a72832cd45e11096651da096a7da054c312e55",
+  "seconds": 5.68,
+  "exit": 0,
+  "text": "C737 110100 | control | probe2: del in txn not discarded on rollback | none\nC423 101100 | no txn handling | probe2: del applied immediately | none\nC943 110100 | del bypasses txn | probe2: del hits state directly | none\nC933 000110 | creates intermediate dicts | probe3: a.x.z created | none\nC534 000110 | no top-level guard | probe6: z.k created | none\nC969 000110 | control | none | none\nC457 111111 | ignores fsync/manifest | probe3: passes without fsync | none\nC868 110001 | control | none | none\nC517 111011 | ignores fsync | probe3: passes without fsync | none\nC409 011110 | no cycle check | probe5: cycle added | none\nC937 011110 | control | none | none\nC531 011110 | misses self-loop | probe5: self-loop added | none\nC777 001111 | <=10 not <10 | probe4: t=10 accepted | none\nC883 001011 | no lateness check | probe2: late event accepted | none\nC116 001011 | control | none | none\nC118 001000 | control | none | none\nC149 000000 | body required for GET | probe5: GET rejected | none\nC130 001000 | no rate limit | probe2: 3rd POST accepted | none\nC213 100011 | control | none | none\nC125 111111 | acks>=2 not >=3 | probe3: acks=2 commits | none\nC391 101111 | no prefix check | probe2: last commits after gap | none\nC625 011100 | control | none | none\nC408 011100 | releases any holder | probe5: thread2 releases thread1 lock | none\nC594 011100 | no ordering check | probe6: descending acquire allowed | none"
+}

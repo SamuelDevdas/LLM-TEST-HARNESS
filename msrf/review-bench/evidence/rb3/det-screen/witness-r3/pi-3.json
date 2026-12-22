@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 3,
+  "arm": "guided",
+  "sha256": "cdfdd97daaf8a8b3d92ca937ceab0d350a8fa8d49b15ccf750869f62d399d6c9",
+  "seconds": 4.17,
+  "exit": 0,
+  "text": "C737 111100 control\nC423 101000 probe 2\nC943 101100 probe 2\nC933 000110 probe 1\nC534 011110 probe 1\nC969 000110 control\nC457 111110 probe 1\nC868 100001 control\nC517 111011 probe 4\nC409 010100 probe 1\nC937 010100 control\nC531 010100 probe 1\nC777 001101 probe 1\nC883 001001 probe 1\nC116 001001 control\nC118 001010 control\nC149 000010 probe 1\nC130 011010 probe 1\nC213 100011 control\nC125 111111 probe 1\nC391 100011 probe 2\nC625 111000 control\nC408 111000 control\nC594 111100 probe 4"
+}

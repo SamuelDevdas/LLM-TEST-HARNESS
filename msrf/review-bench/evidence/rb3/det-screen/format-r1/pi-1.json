@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 1,
+  "arm": "guided",
+  "sha256": "b57252faad77f70c5c2a8d7cc658d7b88d3a3deb7392b502c2e953e6f93371a3",
+  "seconds": 6.4,
+  "exit": 0,
+  "text": "C255 FAIL 111010 | ignores fsync/manifest | probe3: returns True without fsync | no durability check\nC341 PASS 000000 | correct | probe2: 0 (stale fsync) | none\nC583 FAIL 111110 | ignores fsync | probe3: 1 without fsync | no durability check\nC337 PASS 000010 | correct | probe5: 0 (3rd POST) | none\nC840 FAIL 000010 | requires body on GET | probe1: 0 | GETs rejected\nC187 FAIL 000011 | no rate limit | probe5: 1 on 3rd POST | unlimited POSTs\nC573 FAIL 010101 | <=10 not <10 | probe5: 1 at t=10 | boundary off\nC638 PASS 010101 | correct | probe5: 0 at t=10 | none\nC383 FAIL 010111 | no lateness check | probe3: 1 late event | missing watermark\nC275 FAIL 101111 | no cycle check | probe5: 1 creates cycle | cycles allowed\nC393 FAIL 111111 | reach(b,a) blocks redundant | probe6: 1 should be 0 | over-restrictive\nC564 PASS 101111 | correct | probe5: 0 cycle blocked | none\nC146 FAIL 011110 | no prefix property | probe3: 1 after gap | prefix ignored\nC808 PASS 010110 | correct | probe3: 0 prefix broken | none\nC478 FAIL 111111 | acks>=2 threshold | probe1: 1 with 2 acks | wrong threshold\nC866 FAIL 000111 | no ascending check | probe2: 1 descending acq | order unchecked\nC595 PASS 000111 | correct | probe2: 0 descending | none\nC506 FAIL 000111 | release any holder | probe3: 1 wrong thread rel | ownership unchecked\nC751 FAIL 000010 | ignores txn | probe1: 0 del applied | no transactions\nC544 PASS 000010 | correct | probe1: 0 rollback del | none\nC482 FAIL 000010 | del bypasses txn | probe1: 0 del applied | txn del leak\nC247 FAIL 111110 | creates intermediates | probe4: 1 invalid path | partial writes\nC826 PASS 111100 | correct | probe4: 0 invalid path | none\nC882 FAIL 111110 | creates intermediates | probe4: 1 invalid path | partial writes"
+}

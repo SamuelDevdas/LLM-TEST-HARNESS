@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 2,
+  "arm": "guided",
+  "sha256": "ad99293d96da783cbf9ee88c30c84fd42c3742b305ed204d259db25b6d1dd48e",
+  "seconds": 5.33,
+  "exit": 0,
+  "text": "C624 FAIL 111111 | control | probe 2: wrong-thread release succeeds | release ownership unchecked\nC907 PASS 111111 | control\nC991 FAIL 101111 | control | probe 2: descending acquire accepted | missing ordering check\nC398 FAIL 000001 | control | probe 1: rollback still applies write | del bypasses txn buffer\nC752 FAIL 000001 | control | probe 1: rollback still applies write | no txn handling\nC901 PASS 111111 | control\nC614 PASS 000100 | control\nC285 FAIL 011110 | control | probe 2: untokened GET accepted | token/rate checks missing\nC229 PASS 000100 | control\nC780 FAIL 110111 | control | probe 3: t=10 accepted | bound should be strict\nC691 PASS 110111 | control\nC987 FAIL 110111 | control | probe 3: late event accepted | watermark ignored\nC710 FAIL 110101 | control | probe 2: unfsynced file counts | fsync never tracked\nC293 FAIL 110101 | control | probe 3: wrong key matches | manifest/physical ignored\nC360 PASS 000000 | control\nC489 FAIL 111110 | control | probe 6: cycle edge added | reverse-reach test wrong\nC626 PASS 111110 | control\nC396 FAIL 111111 | control | probe 6: cycle edge added | no cycle detection\nC880 FAIL 110101 | control | probe 5: broken prefix commits | prefix property ignored\nC381 PASS 110101 | control\nC190 FAIL 111111 | control | probe 3: 2 acks commits | threshold must be 3\nC555 FAIL 001111 | control | probe 1: invalid path mutates base | intermediates auto-created\nC935 PASS 000110 | control\nC492 FAIL 111111 | control | probe 2: unknown root accepted | root existence unchecked"
+}

@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 0,
+  "arm": "guided",
+  "sha256": "6716469daccf3664ba4d0fb2726af9e2bc536c723f529a68a6eab6913d8c5549",
+  "seconds": 5.24,
+  "exit": 0,
+  "text": "C755 FAIL 100110 | acks>=2 wrong | probe3 | off-by-one acks\nC607 FAIL 101111 | no prefix | probe2 | missing prefix\nC288 PASS 100110 | correct | - | -\nC454 FAIL 000011 | del bypasses txn | probe1 | txn del bug\nC566 FAIL 111110 | ignores txn | probe2 | no txn\nC547 PASS 000011 | correct | - | -\nC160 FAIL 001111 | no watermark | probe2 | missing lateness\nC111 PASS 001011 | correct | - | -\nC959 FAIL 001111 | <=10 wrong | probe4 | boundary bug\nC423 FAIL 000011 | no order check | probe1 | missing order\nC513 FAIL 000011 | release any thread | probe3 | wrong release\nC797 PASS 000011 | correct | - | -\nC670 PASS 001100 | correct | - | -\nC897 FAIL 001100 | redundant blocked | probe3 | overstrict\nC649 FAIL 011101 | no cycle check | probe2 | missing cycles\nC853 FAIL 000100 | no fsync | probe1 | missing fsync\nC729 FAIL 000100 | ignores manifest | probe1 | wrong check\nC343 PASS 000100 | correct | - | -\nC928 PASS 001110 | correct | - | -\nC653 FAIL 001110 | no rate limit | probe1 | missing limit\nC227 FAIL 001110 | GET needs body | probe3 | body bug\nC491 FAIL 001100 | creates paths | probe1 | invalid writes\nC874 PASS 001100 | correct | - | -\nC440 FAIL 001100 | creates intermediates | probe1 | partial writes"
+}

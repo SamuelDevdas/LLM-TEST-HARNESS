@@ -35,6 +35,16 @@ toolkit). Exact texts live in `msrf/review-bench/rb3/engine.py`
 - Lesson: ±6–8 exact rows of round-to-round variance on 24 rows; never screen a prompt
   on one round (even on dev).
 
+## Deterministic config screen (T=0 + thinking off) — rejected
+
+4 rounds × 6 arms on dev-hard (96 rows/arm) at server settings temperature=0.0,
+`enable_thinking=false` (original settings snapshotted and restored after):
+plain 1/96 exact (2/4 complete rounds, 16 contradictions), consistency 2/96, format
+8/96, consistency+format 3/96, witness 3/96 (0/4 complete), consistency+format+witness
+9/96. Wall time ~5–7 s per run. Hidden thinking is essential for state simulation and
+format compliance on this task; do not disable it. `witness` alone caused the most
+format collapses. T=0 with thinking ON remains a separate untested variable.
+
 ## What not to add
 Mandatory phases/rituals (v4.1 hurt), long toolkits (v6.1 neutral/negative), extra
 prose raising length (full GUIDE raised E1/E2/E4 citation rates but lowered exact

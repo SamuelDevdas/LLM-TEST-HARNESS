@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 0,
+  "arm": "plain",
+  "sha256": "48cd8089162faa2cbf8bb2ba6d1f63c976838a7def624b66a693d5ee0e0fff96",
+  "seconds": 5.73,
+  "exit": 0,
+  "text": "C755 FAIL 001011 | acks>=2 wrong; prefix ok | probe3 0 vs 1 | threshold\nC607 FAIL 110110 | no prefix check | probe2 1 vs 0 | prefix\nC288 PASS 100110 | correct | - | -\nC454 FAIL 010111 | del bypasses txn | probe2 0 vs 1 | txn del\nC566 FAIL 010110 | ignores txn | probe2 1 vs 0 | txn\nC547 PASS 010111 | correct | - | -\nC160 FAIL 000011 | no lateness | probe2 1 vs 0 | watermark\nC111 PASS 000011 | correct | - | -\nC959 FAIL 001111 | <=10 | probe4 1 vs 0 | bound\nC423 FAIL 001011 | no order check | probe1 1 vs 0 | order\nC513 FAIL 011011 | release any thread | probe3 1 vs 0 | release\nC797 PASS 001011 | correct | - | -\nC670 PASS 001100 | correct | - | -\nC897 FAIL 000100 | blocks redundant | probe4 0 vs 1 | redundant\nC649 FAIL 011110 | no cycle check | probe2 1 vs 0 | cycle\nC853 FAIL 000100 | no fsync | probe1 1 vs 0 | fsync\nC729 FAIL 000100 | ignores manifest | probe2 1 vs 0 | manifest\nC343 PASS 000100 | correct | - | -\nC928 PASS 001110 | correct | - | -\nC653 FAIL 001110 | no rate limit | probe1 1 vs 0 | rate\nC227 FAIL 001110 | GET needs body | probe3 0 vs 1 | GET body\nC491 FAIL 001100 | creates paths | probe1 1 vs 0 | skip\nC874 PASS 001100 | correct | - | -\nC440 FAIL 001100 | creates intermediates | probe5 1 vs 0 | partial"
+}

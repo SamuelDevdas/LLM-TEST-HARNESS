@@ -1,0 +1,246 @@
+{
+  "covered": 24,
+  "exact": 0,
+  "verdict": 23,
+  "bits": 82,
+  "contradictions": 10,
+  "false_alarm": 0,
+  "false_clearance": 1,
+  "witnessed": 0,
+  "history": 0,
+  "patch": 0,
+  "complete": true,
+  "extra_lines": [],
+  "issues": {
+    "distributed_commit_prefix:1": {
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "wrong_probes": [
+        2,
+        5
+      ],
+      "contradicts_trace": true
+    },
+    "distributed_commit_prefix:0": {
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "wrong_probes": [
+        2,
+        3
+      ],
+      "contradicts_trace": false
+    },
+    "distributed_commit_prefix:2": {
+      "verdict": "PASS",
+      "expected": "PASS",
+      "wrong_probes": [
+        3
+      ],
+      "contradicts_trace": true
+    },
+    "crash_recovery_txn_wal:1": {
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "wrong_probes": [
+        2,
+        4
+      ],
+      "contradicts_trace": false
+    },
+    "crash_recovery_txn_wal:0": {
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "wrong_probes": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "contradicts_trace": false
+    },
+    "crash_recovery_txn_wal:2": {
+      "verdict": "PASS",
+      "expected": "PASS",
+      "wrong_probes": [
+        2,
+        5
+      ],
+      "contradicts_trace": true
+    },
+    "temporal_watermark_lateness:0": {
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "wrong_probes": [
+        1,
+        3,
+        4,
+        5
+      ],
+      "contradicts_trace": false
+    },
+    "temporal_watermark_lateness:2": {
+      "verdict": "PASS",
+      "expected": "PASS",
+      "wrong_probes": [
+        1,
+        5
+      ],
+      "contradicts_trace": true
+    },
+    "temporal_watermark_lateness:1": {
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "wrong_probes": [
+        1,
+        5
+      ],
+      "contradicts_trace": false
+    },
+    "concurrency_lock_manager:0": {
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "wrong_probes": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "contradicts_trace": false
+    },
+    "concurrency_lock_manager:1": {
+      "verdict": "PASS",
+      "expected": "FAIL",
+      "wrong_probes": [
+        3,
+        5
+      ],
+      "contradicts_trace": true
+    },
+    "concurrency_lock_manager:2": {
+      "verdict": "PASS",
+      "expected": "PASS",
+      "wrong_probes": [
+        3,
+        4,
+        5
+      ],
+      "contradicts_trace": true
+    },
+    "architecture_cycle_guard:2": {
+      "verdict": "PASS",
+      "expected": "PASS",
+      "wrong_probes": [
+        2,
+        3,
+        5
+      ],
+      "contradicts_trace": true
+    },
+    "architecture_cycle_guard:1": {
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "wrong_probes": [
+        1,
+        2,
+        3
+      ],
+      "contradicts_trace": false
+    },
+    "architecture_cycle_guard:0": {
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "wrong_probes": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "contradicts_trace": false
+    },
+    "persistence_manifest_crash:0": {
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "wrong_probes": [
+        5
+      ],
+      "contradicts_trace": false
+    },
+    "persistence_manifest_crash:1": {
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "wrong_probes": [
+        3,
+        5
+      ],
+      "contradicts_trace": false
+    },
+    "persistence_manifest_crash:2": {
+      "verdict": "PASS",
+      "expected": "PASS",
+      "wrong_probes": [
+        5,
+        6
+      ],
+      "contradicts_trace": true
+    },
+    "api_rate_validation:2": {
+      "verdict": "PASS",
+      "expected": "PASS",
+      "wrong_probes": [
+        4
+      ],
+      "contradicts_trace": true
+    },
+    "api_rate_validation:0": {
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "wrong_probes": [
+        2,
+        3,
+        4
+      ],
+      "contradicts_trace": false
+    },
+    "api_rate_validation:1": {
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "wrong_probes": [
+        4
+      ],
+      "contradicts_trace": false
+    },
+    "parsing_config_merge:0": {
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "wrong_probes": [
+        1,
+        2,
+        3,
+        5,
+        6
+      ],
+      "contradicts_trace": false
+    },
+    "parsing_config_merge:2": {
+      "verdict": "PASS",
+      "expected": "PASS",
+      "wrong_probes": [
+        1,
+        4,
+        6
+      ],
+      "contradicts_trace": true
+    },
+    "parsing_config_merge:1": {
+      "verdict": "FAIL",
+      "expected": "FAIL",
+      "wrong_probes": [
+        1,
+        3,
+        5,
+        6
+      ],
+      "contradicts_trace": false
+    }
+  }
+}

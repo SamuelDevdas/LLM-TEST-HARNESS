@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 1,
+  "arm": "guided",
+  "sha256": "d3169c0901cf05b565493593fe3fc8e2e2a7aaad7bcca3a175bbfaa1413b9535",
+  "seconds": 6.0,
+  "exit": 0,
+  "text": "C255 110010 FAIL 000000 | control | probe2: any-value check ignores manifest/fsync | ignores durability entirely\nC341 001010 PASS 000000 | control | none | none\nC583 011000 FAIL 000000 | control | probe4: unlink removes data yet returns True | no fsync tracking\nC337 100100 PASS 000000 | control | none | none\nC840 100100 PASS 000000 | control | none | none\nC187 110110 FAIL 000000 | control | probe5: third POST accepted, rate limit unenforced | no POST counter check\nC573 010111 FAIL 000000 | control | probe5: t=10 accepted, bound must be strict | <=10 instead of <10\nC638 010101 PASS 000000 | control | none | none\nC383 100111 FAIL 000000 | control | probe3: late event t=3 accepted | lateness tolerance ignored\nC275 001111 FAIL 000000 | control | probe5: db->api added, cycle not detected | no cycle detection\nC393 001101 PASS 000000 | control | none | none\nC564 001101 PASS 000000 | control | none | none\nC146 010110 FAIL 000000 | control | probe3: entry2 fails prefix yet entry3 commits | prefix property ignored\nC808 010100 PASS 000000 | control | none | none\nC478 110110 FAIL 000000 | control | probe1: acks=2 commits | threshold 2 not 3\nC866 001010 FAIL 000000 | control | probe2: descending acquire allowed | ascending-order rule missing\nC595 001010 PASS 000000 | control | none | none\nC506 001010 PASS 000000 | control | none | none\nC751 001100 FAIL 000000 | control | probe1: committed delete still reports 1 | transactions ignored\nC544 001100 PASS 000000 | control | none | none\nC482 001100 PASS 000000 | control | none | none\nC247 111110 FAIL 000000 | control | probe2: nonexistent top-level key b created | no top-level existence check\nC826 101010 PASS 000000 | control | none | none\nC882 101110 FAIL 000000 | control | probe4: intermediate non-dict overwritten | partial mutation on invalid path"
+}

@@ -51,6 +51,9 @@ GUIDE_COMPONENTS = {
     "format": ("Output exactly one line per candidate ID and nothing else. Keep all "
                "three pipe-separated fields non-empty: ID VERDICT bits | evidence | "
                "falsifying test | residual risk. No markdown or extra prose."),
+    "witness": ("For a FAIL verdict, cite one printed probe number whose actual result "
+                "violates the policy. For PASS write control. Never cite a probe that "
+                "matches the policy as the violation."),
 }
 
 
@@ -117,7 +120,7 @@ def validate_families(families):
 
 
 def guide_text(components):
-    comps = [c for c in ("dev", "root", "blind", "consistency", "format")
+    comps = [c for c in ("dev", "root", "blind", "consistency", "format", "witness")
              if c in set(components)]
     if not comps:
         return ""

@@ -58,9 +58,14 @@ ablations/discovery, RB3 dev/sealed executable-oracle results, and MSRF lessons.
   ThinkingCap completion 5.7k–22.7k tokens, 38–150 s; Nemo 15k–22k tokens, 179–263 s;
   Swift 7/8 hit the 32k Pi cap. Effective throughput ≈160 tok/s (ThinkingCap) and
   ≈80 tok/s (NemoChonk); server `avg_generation_tps` is decode-only and misleading.
-- **High-value config test:** run the frozen packet at T=0 / thinking-off (same
-  contract, pre-registered) to cut sampling variance and format flips; our prompt
-  effects are currently evaluated on one noisy sample per row.
+- **Config test result (T=0 + enable_thinking=false on ThinkingCap): catastrophic.**
+  On dev-hard, 4 rounds × 6 arms: plain 1/96 exact (2/4 complete rounds), consistency
+  2/96, format 8/96, cf 3/96, witness 3/96 (0/4 complete), cfw 9/96; contradictions
+  16–37, false clearances up to 3. Disabling hidden thinking destroys state-simulation
+  accuracy and format compliance even though wall time drops to ~5–7 s/run.
+  Original server settings restored and verified (T=1.0, enable_thinking=true).
+  Do not use thinking-off for this reviewer task; T=0 with thinking ON is still
+  untested (separate variable).
 - Sandbox pitfalls fixed and recorded: PI_OFFLINE=1, stdin `/dev/null` (D38), Node 24
   for context-mode (D41), exact skill restriction via `--no-skills --skill` (D44).
 

@@ -1,0 +1,10 @@
+{
+  "client": "pi",
+  "model": "omlx/ThinkingCap-Qwen4-35B-A3B-MLX-4bit",
+  "round": 2,
+  "arm": "guided",
+  "sha256": "334658f53c149d502c0df39e2c1ab7fc56c8920a15e370b77def56e8bcf33b94",
+  "seconds": 5.34,
+  "exit": 0,
+  "text": "C624 FAIL 111001 | rel checks any holder | probe1 rel wrong thread | release leaks\nC907 PASS 111001 | correct | - | -\nC991 FAIL 111011 | no order check | probe4 acquires 4<2 | deadlock\nC398 FAIL 000001 | del ignores txn | probe2 deletes committed | data loss\nC752 FAIL 000000 | no txn | all probes fail | corruption\nC901 PASS 000001 | correct | - | -\nC614 PASS 001110 | correct | - | -\nC285 FAIL 011111 | no rate limit | probe1 3rd POST | overload\nC229 PASS 001110 | correct | - | -\nC780 FAIL 001111 | <=10 boundary | probe3 t=10 accepted | invalid\nC691 PASS 001111 | correct | - | -\nC987 FAIL 001111 | no watermark | probe4 late accepted | stale\nC710 FAIL 110100 | no fsync check | probe1 unfynced | data loss\nC293 FAIL 110100 | ignores manifest | probe1 wrong key | mismatch\nC360 PASS 110100 | correct | - | -\nC489 FAIL 111110 | blocks redundant | probe4 acyclic | lost edge\nC626 PASS 111110 | correct | - | -\nC396 FAIL 111111 | no cycle check | probe6 self-loop | deadlock\nC880 FAIL 110101 | no prefix | probe5 commits after fail | inconsistency\nC381 PASS 110101 | correct | - | -\nC190 FAIL 111111 | acks>=2 | probe3 commits | unsafe\nC555 FAIL 111110 | creates intermediates | probe1 partial write | corruption\nC935 PASS 111110 | correct | - | -\nC492 FAIL 111111 | no key check | probe2 creates z | invalid"
+}
