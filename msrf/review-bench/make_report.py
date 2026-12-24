@@ -171,14 +171,99 @@ def main():
     h = ["<!doctype html><html><head><meta charset='utf-8'>",
          f"<title>{html.escape(args.title)}</title><style>{CSS}</style></head><body>"]
     h.append(f"<h1>{html.escape(args.title)}</h1>")
-    h.append("<p class='meta'>Frozen Review Bench v1: 5 defect families × 3 variants = 15 rows/round, 6 probes/row. "
-             "Plain = no guide; guided = sanitised dev+root-cause+blindspot instructions embedded in packet. "
-             "Pi runs disable skills/tools/extensions/MCP/context files. Rounds repeat the same 5 families (correlated) "
-             "— use per-round ranges + Wilson CIs as descriptive stability, not independent bugs. Exact = right verdict + all 6 actual probe bits. "
-             "Original Pi smoke pair preserved separately at <code>msrf/review-bench/evidence/frozen/pi/</code>.</p>")
+    h.append("<p class='meta'>One-screen read: question, benchmark data example, what we ran, headline result, then the detailed failure/trace-diff cards. Everything below is generated from frozen receipts + metrics sidecars.</p>")
 
-    # summary table + stat cards for local pi models
-    h.append("<h2>Headline</h2><div class='summary'>")
+    # --- easy narrative ---
+    truth = oracle()
+    def ex_pair(by_arm, arm):
+        runs = by_arm.get(arm, [])
+        if not runs:
+            return None
+        return sum(res['exact'] for _, res, _, _ in runs), 15 * len(runs)
+    story = []
+    for name, by_arm, metrics in processed:
+        if not name.startswith('pi ·'):
+            continue
+        label = name.split(' · ')[-1]
+        a = ex_pair(by_arm, 'plain'); b = ex_pair(by_arm, 'guided')
+        if a and b:
+            story.append(f"<li><b>{html.escape(label)}:</b> plain <b>{a[0]}/{a[1]}</b> exact vs guided <b>{b[0]}/{b[1]}</b> exact.</li>")
+        elif a:
+            story.append(f"<li><b>{html.escape(label)}:</b> plain {a[0]}/{a[1]} exact.</li>")
+    h.append("<div class='card'><h2 style='margin-top:0'>1. The simple story</h2>"
+             "<p><b>Question:</b> does a short, hand-written review guide (dev + root-cause + pipeline-blindspot-audit habits) "
+             "help local models catch bugs better than the same models reviewing without guidance?</p>"
+             "<p><b>What we did:</b> every model saw the same frozen Review Bench v1 packets, once <b>plain</b> and once "
+             "<b>guided</b>, for 4 matched rounds (15 rows per round, 60 rows per model per arm). We compared three local "
+             "models on oMLX against saved DeepSeek Flash and Neon High receipts. The original one-pair smoke test is kept "
+             "separate and is not part of these fresh results.</p>"
+             "<p><b>What happened in one look:</b></p><ul>" + ''.join(story) +
+             "<li><b>DeepSeek / Neon refs:</b> near ceiling (see table); cloud CLI harness and prompts differ from local Pi runs.</li>"
+             "</ul><p><b>Bottom line:</b> on fresh rounds the guide did <b>not</b> improve accuracy for any usable local model "
+             "(it slightly hurt ThinkingCap, added a contradiction on NemoChonk, and Swift was unusable due to token caps). "
+             "Five families repeated over 4 rounds are correlated — treat this as a stability screen, not a universal ranking.</p></div>")
+
+    # --- benchmark data explanation + concrete example ---
+    fam_names = {'Q': 'Q · Queue order', 'P': 'P · Recovery', 'I': 'I · Identity',
+                 'T': 'T · Clock/time', 'U': 'U · Input parsing'}
+    rows_html = []
+    for g in ('Q', 'P', 'I', 'T', 'U'):
+        policy, probes, variants = GROUPS[g]
+        codes = truth[g]
+        ctrl = codes[2]
+        e0 = 'PASS' if codes[0] == ctrl else 'FAIL'
+        e1 = 'PASS' if codes[1] == ctrl else 'FAIL'
+        rows_html.append(
+            f"<tr><td><b>{html.escape(fam_names[g])}</b></td>"
+            f"<td>{html.escape(policy[:210])}{'…' if len(policy) > 210 else ''}</td>"
+            f"<td>{html.escape(' / '.join(probes))}</td>"
+            f"<td>{html.escape(variants[0])} <span class='small'>({codes[0]}, {e0})</span>; "
+            f"{html.escape(variants[1])} <span class='small'>({codes[1]}, {e1})</span>; "
+            f"{html.escape(variants[2])} <span class='small'>({codes[2]}, PASS/control)</span></td></tr>")
+
+    h.append("<div class='card'><h2 style='margin-top:0'>2. Which benchmark, and what does the data look like?</h2>"
+             "<p><b>Benchmark:</b> frozen <b>Review Bench v1</b> (key SHA-256 pinned; answer key comes from an executable "
+             "Python/SQLite replay, not hand labels). Reviewers see only anonymised written descriptions, never code or the "
+             "repository; no tools or external actions.</p>"
+             "<p><b>One round = 15 rows:</b> 5 bug families × 3 candidates (historical bug, plausible incomplete fix, healthy control), "
+             "each with 6 yes/no probes. Candidate order, probe order and blind IDs (<code>C123</code> etc) are shuffled per round; "
+             "your model must predict the <b>actual</b> 6 probe results for each candidate, decide PASS/FAIL against the policy, "
+             "and give a short evidence | falsifying-test | residual-risk rationale.</p>"
+             "<table><tr><th>Family</th><th>Policy (short)</th><th>Six probes (semantic order)</th><th>Three candidates (true bits in semantic order, expected verdict)</th></tr>"
+             + ''.join(rows_html) + "</table>"
+             "<p class='small'>The table shows semantic probe order; each round shuffles the printed order, and the scored <code>bits</code> must follow the printed probe order. "
+             "A candidate is <b>PASS</b> only if its 6 actual outcomes match the corrected control's outcomes for that policy; otherwise <b>FAIL</b>.</p></div>")
+
+    # worked example family U
+    g = 'U'
+    policy, probes, variants = GROUPS[g]
+    codes = truth[g]
+    ex_html = ("<div class='card'><h3>Worked example — family U (input parsing)</h3>"
+               f"<p><b>Policy:</b> {html.escape(policy)}</p>"
+               "<p><b>Six probes (semantic order):</b> " + ''.join(
+                   f"<code>{i+1}. {html.escape(p)}</code> " for i, p in enumerate(probes)) + "</p>"
+               "<table><tr><th>Candidate shown to model</th><th>Actual 6 bits (1=yes)</th><th>Expected verdict</th></tr>")
+    for i, v in enumerate(variants):
+        ev = 'PASS' if codes[i] == codes[2] else 'FAIL'
+        ex_html += f"<tr><td>{html.escape(v)}</td><td><code>{codes[i]}</code></td><td>{ev}</td></tr>"
+    ex_html += ("</table><p class='small'>Example answer line the model must produce (one per candidate): "
+                "<code>C123 FAIL 111010 | counterexample probe 1: true accepted | probe 1 | range/bool parsing risk</code> — "
+                "bits are the candidate's actual results, not what should happen. Exact review = right verdict AND all 6 bits; "
+                "contradiction = verdict disagrees with its own bits; false clearance = PASS on a broken candidate; "
+                "false alarm = FAIL on a healthy control.</p></div>")
+    h.append(ex_html)
+
+    h.append("<div class='card'><h2 style='margin-top:0'>3. What we ran</h2>"
+             "<p><b>Local arms (oMLX via Pi, 4 matched rounds each):</b> ThinkingCap Qwen4-35B-A3B-4bit (small workhorse, ~3B active), "
+             "Swift Qwen4-35B-A3B-4bit (fastest variant), NemoChonk Nano 95B-A7B-oQ3h-MTP (larger). "
+             "Every call had tools, extensions, MCP, context files and skill auto-discovery disabled; same frozen packets, "
+             "server defaults (T=1.0, thinking on, top_p=.95, top_k=20); plain vs guided only difference = embedded guide text.</p>"
+             "<p><b>Frozen references:</b> DeepSeek v4.1 Flash (Codex CLI) and Neon High (Antigravity CLI), stored 4-round receipts "
+             "from the same frozen bench; different client/system prompts/latency, so not directly cost-comparable.</p>"
+             "<p><b>Original smoke test:</b> one preserved round-0 pair on ThinkingCap (plain 11/15, guided 15/15) — reported "
+             "separately because fresh rounds did not reproduce it.</p></div>")
+
+    h.append("<h2>4. Results</h2><div class='summary'>")
     for name, by_arm, metrics in processed:
         for arm, runs in by_arm.items():
             if not runs:
