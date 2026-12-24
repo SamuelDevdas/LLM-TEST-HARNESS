@@ -1,140 +1,133 @@
-"""Build a self-contained HTML comparison report for Review Bench v1 runs.
+#!/usr/bin/env python3
+"""Low-cognitive-load HTML review sheet for Review Bench v1 (same style as make_review.py).
 
-Reads frozen cloud evidence + local Pi run directories (receipts + metrics sidecars)
-and emits an offline HTML page with charts, per-round stability, failure details,
-cost and uncertainty. Standard library only.
+Shows: headline stat cards + accuracy/probe/cost bars, compact score table with Wilson CIs,
+and failure/trace-diff cards per model/arm/round with expected vs got verdict/bits,
+contradiction/false-clearance flags, plain-vs-guided line diffs, and filters.
+Regenerates from frozen receipts + metrics sidecars; never hand-edit numbers.
 
-Usage:
-  python -B make_report.py --cloud <evidence/cloud> --runs lab=dir [lab=dir ...] \
-      --out <report.html>
+usage: make_report.py --cloud evidence/frozen/cloud --runs "ThinkingCap=dir" ... --out report.html
 """
 import argparse
+import difflib
+import html
 import json
 import math
+import os
 from pathlib import Path
-import statistics
 import sys
 
 DEFAULT_BENCH = ("/Users/samue/Desktop/1-QUICK REFERENCE/reference_projects/"
                  "SD-PersonalToolbox/utils/review-bench")
-BENCH = Path(__import__("os").environ.get("REVIEW_BENCH_DIR", DEFAULT_BENCH))
+BENCH = Path(os.environ.get("REVIEW_BENCH_DIR", DEFAULT_BENCH))
 sys.path.insert(0, str(BENCH))
-from score import evaluate  # noqa: E402
+from cases import GROUPS, packet  # noqa: E402
+from score import ROW, evaluate, oracle  # noqa: E402
+
+CSS = """
+*{box-sizing:border-box}
+body{font:14px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;max-width:1120px;margin:0 auto;padding:24px;color:#1d1d1f;background:#f7f7f8}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:18px;margin:26px 0 8px}
+.meta{color:#6b6b70;font-size:12.5px;margin:0 0 16px}
+.summary{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.stat{background:#fff;border:1px solid #e2e2e6;border-radius:10px;padding:8px 12px;font-size:12.5px;min-width:150px}
+.stat b{font-size:16px;display:block}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
+button{font:inherit;border:1px solid #c9c9cf;background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer;font-size:12.5px}
+button.on{background:#1d1d1f;color:#fff;border-color:#1d1d1f}
+table{border-collapse:collapse;width:100%;font-size:12.5px;margin:8px 0}
+th,td{border:1px solid #e2e2e6;padding:5px 7px;vertical-align:top;background:#fff}
+th{background:#f1f1f4;font-weight:600}.num{text-align:right;font-variant-numeric:tabular-nums}
+.card{background:#fff;border:1px solid #e2e2e6;border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.card.issue{border-left:5px solid #d03050}.card.flip{border-left:5px solid #2f6fed}.card.bothwrong{border-left:5px solid #b0b0b8}
+.hd{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.id{font-weight:600}.right{margin-left:auto;color:#6b6b70;font-size:12px}
+.chip{display:inline-block;border-radius:6px;padding:1px 7px;font-size:11.5px;font-weight:600}
+.chip.pass{background:#dcf5e7;color:#0b6b3a}.chip.fail{background:#fde2e7;color:#9b1c34}
+.chip.neutral{background:#eee;color:#555}.chip.warn{background:#fef3c7;color:#92400e}
+.q{color:#3a3a3c;margin:4px 0 8px;font-size:12.5px;border-left:3px solid #e2e2e6;padding-left:8px}
+pre{font:11.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;word-break:break-word;background:#fafafa;border:1px solid #ececf0;border-radius:8px;padding:8px 10px;max-height:320px;overflow:auto;margin:6px 0}
+pre.diff del{background:#fde2e7;color:#8a1530;text-decoration:none;display:block}
+pre.diff ins{background:#dcf5e7;color:#0b5a31;text-decoration:none;display:block}
+.charts{display:flex;gap:14px;flex-wrap:wrap;margin:4px 0 12px}
+.chart{background:#fff;border:1px solid #e2e2e6;border-radius:10px;padding:8px 12px;min-width:240px}
+.chart .cap{font-size:11.5px;color:#6b6b70;margin-top:2px}
+.barrow{display:flex;align-items:center;gap:6px;font-size:11.5px;margin:2px 0}
+.barrow .lbl{width:78px;color:#6b6b70;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.barrow .bar{display:inline-block;height:13px;border-radius:3px}
+.small{color:#6b6b70;font-size:12px}
+details{margin-top:4px}summary{cursor:pointer;font-size:12px;color:#4a4a52}
+"""
+
+JS = """
+function filt(k){
+  document.querySelectorAll('.dyn').forEach(c=>{
+    c.style.display=(k==='all'||(c.dataset.flags||'').split(' ').includes(k))?'':'none';
+  });
+  document.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.f===k));
+}
+window.addEventListener('DOMContentLoaded',()=>{const b=document.querySelector('button[data-f="all"]');if(b)b.classList.add('on')});
+"""
 
 
 def wilson(k, n, z=1.96):
     if n == 0:
         return (0.0, 0.0)
     p = k / n
-    den = 1 + z * z / n
-    centre = (p + z * z / (2 * n)) / den
-    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / den
-    return (max(0.0, centre - half), min(1.0, centre + half))
+    d = 1 + z * z / n
+    c = p + z * z / (2 * n)
+    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))
+    return max(0.0, (c - h) / d), min(1.0, (c + h) / d)
 
 
-def load_group(receipts):
-    """receipts: list of dicts -> per-arm summaries and per-round table."""
-    out = {}
-    for r in receipts:
-        res = evaluate(r)
-        out.setdefault(r["arm"], []).append((r, res))
-    for arm in out:
-        out[arm].sort(key=lambda x: x[0]["round"])
-    return out
+def parse_receipt(r):
+    """Parse valid rows + evaluate result."""
+    res = evaluate(r)
+    prompt, layout = packet(r["round"], r["arm"] == "guided")
+    truth = oracle()
+    rows = {}
+    for line in r["text"].splitlines():
+        s = line.strip()
+        if not s:
+            continue
+        import re
+        m = re.match(r"^(C\d{3})\b", s.replace("**", "").removeprefix("- ").strip())
+        if not m or m[1] not in layout:
+            continue
+        rm = ROW.fullmatch(s.replace("**", "").removeprefix("- ").strip())
+        if not rm:
+            continue
+        _, verdict, bits, reason = rm.groups()
+        group, variant, order = layout[m[1]]
+        actual = truth[group][variant]
+        correct = truth[group][2]
+        expected_v = "PASS" if actual == correct else "FAIL"
+        implied = "PASS" if bits == "".join(correct[i] for i in order) else "FAIL"
+        wrong = sorted(order.index(i) + 1 if False else 0 for i in [])
+        # wrong probe numbers in printed order (1-based)
+        wrong = [n + 1 for n, (idx, b) in enumerate(zip(order, bits)) if actual[idx] != b]
+        case = group + str(variant)
+        rows[case] = {
+            "row_id": m[1], "line": s, "verdict": verdict, "bits": bits,
+            "reason": reason, "expected": expected_v, "truth_bits": "".join(
+                actual[i] for i in order), "control_bits": "".join(
+                correct[i] for i in order), "wrong": wrong,
+            "contradiction": implied != verdict, "expected_pass": expected_v == "PASS",
+            "false_clear": (expected_v == "FAIL" and verdict == "PASS"),
+            "false_alarm": (expected_v == "PASS" and verdict == "FAIL"),
+            "exact": (verdict == expected_v and not wrong),
+        }
+    return res, rows, layout
 
 
-def summarize_arm(runs):
-    n = len(runs)
-    row = {k: sum(res[k] for _, res in runs) for k in (
-        "witnessed", "history", "patch", "false_alarm", "verdict", "exact",
-        "bits", "contradictions", "structured")}
-    row["rounds"] = n
-    row["complete_rounds"] = sum(1 for _, res in runs if res["complete"])
-    row["per_round_exact"] = [res["exact"] for _, res in runs]
-    row["per_round_complete"] = [res["complete"] for _, res in runs]
-    row["per_round_verdict"] = [res["verdict"] for _, res in runs]
-    row["per_round_bits"] = [res["bits"] for _, res in runs]
-    row["median_seconds"] = statistics.median(r["seconds"] for r, _ in runs)
-    row["mean_seconds"] = statistics.mean(r["seconds"] for r, _ in runs)
-    lo, hi = wilson(row["exact"], 15 * n)
-    row["exact_wilson"] = (lo, hi)
-    comp = [(r, res) for r, res in runs if res["complete"]]
-    row["complete_exact"] = sum(res["exact"] for _, res in comp)
-    row["complete_n"] = 15 * len(comp)
-    row["complete_wilson"] = wilson(row["complete_exact"], row["complete_n"])
-    return row
-
-
-def per_family(runs):
-    """Aggregate exact reviews by family/variant across rounds."""
-    fam = {}
-    for r, res in runs:
-        lay = res.get("_layout")
-        # recompute from issues + counts is lossy; use evaluate's layout via packet
-        from cases import packet
-        _, layout = packet(r["round"], r["arm"] == "guided")
-        for key, (group, variant, order) in layout.items():
-            name = group + str(variant)
-            ok = name not in res["issues"]
-            fam.setdefault((group, variant), [0, 0])
-            fam[(group, variant)][1] += 1
-            fam[(group, variant)][0] += int(ok)
-    return fam
-
-
-def collect_failures(runs):
-    from cases import packet
-    rows = []
-    for r, res in runs:
-        _, layout = packet(r["round"], r["arm"] == "guided")
-        for name, issue in res["issues"].items():
-            group, variant = name[0], int(name[1:])
-            key = next((k for k, v in layout.items()
-                        if v[0] == group and v[1] == variant), "?")
-            rows.append({
-                "round": r["round"], "row": key, "case": name,
-                "issue": issue if isinstance(issue, str) else issue.get("wrong_probes") or "x",
-                "verdict": issue.get("verdict") if isinstance(issue, dict) else None,
-                "expected": issue.get("expected") if isinstance(issue, dict) else None,
-                "wrong_probes": issue.get("wrong_probes") if isinstance(issue, dict) else None,
-                "contradicts": issue.get("contradicts_trace") if isinstance(issue, dict) else None,
-            })
-    return rows
-
-
-def svg_bars(values, labels, width=520, height=150, color="#3b82f6", maxv=None):
-    n = len(values)
-    if n == 0:
-        return ""
-    maxv = maxv or max(values) or 1
-    bw = width / n
-    bars = []
-    for i, (v, lab) in enumerate(zip(values, labels)):
-        h = (v / maxv) * (height - 28)
-        x = i * bw + 4
-        bars.append(
-            f'<rect x="{x:.1f}" y="{height-20-h:.1f}" width="{bw-8:.1f}" '
-            f'height="{h:.1f}" rx="3" fill="{color}"></rect>'
-            f'<text x="{x+(bw-8)/2:.1f}" y="{height-6}" font-size="10" '
-            f'text-anchor="middle" fill="#555">{lab}</text>'
-            f'<text x="{x+(bw-8)/2:.1f}" y="{height-24-h:.1f}" font-size="10" '
-            f'text-anchor="middle" fill="#111">{v:g}</text>')
-    return (f'<svg viewBox="0 0 {width} {height}" width="100%" '
-            f'style="max-width:{width}px">{"" .join(bars)}</svg>')
-
-
-def pct(k, n):
-    return f"{100*k/n:.1f}%" if n else "—"
-
-
-def build(args):
-    bench = BENCH
+def load_runs(args):
+    groups = []
     cloud = {}
     for p in sorted(Path(args.cloud).glob("*.json")):
         r = json.loads(p.read_text())
         cloud.setdefault((r["client"], r["model"]), []).append(r)
-
-    runs = {}
+    for (client, model), recs in sorted(cloud.items()):
+        groups.append((f"{client} · {model.split('/')[-1]}", recs, None))
     for spec in args.runs:
         label, d = spec.split("=", 1)
         recs = [json.loads(p.read_text()) for p in sorted(Path(d).glob("pi-*.json"))]
@@ -142,223 +135,220 @@ def build(args):
         for p in sorted(Path(d).glob("metrics-*.json")):
             m = json.loads(p.read_text())
             metrics[(m["round"], m["arm"])] = m
-        cfg = None
-        if (Path(d) / "run-config.json").exists():
-            cfg = json.loads((Path(d) / "run-config.json").read_text())
-        runs[label] = {"dir": d, "receipts": recs, "metrics": metrics, "cfg": cfg}
-
-    def cost(label, arm, run):
-        ms = [run["metrics"][(r["round"], r["arm"])] for r, _ in arm
-              if (r["round"], r["arm"]) in run["metrics"]]
-        if not ms:
-            return {}
-        def avg(field):
-            vals = [m.get("delta", {}).get(field) for m in ms
-                    if isinstance(m.get("delta", {}).get(field), (int, float))]
-            return statistics.mean(vals) if vals else None
-        mem = [m.get("after", {}).get("health", {}).get("current_model_memory")
-               for m in ms if m.get("after", {}).get("health", {}).get("current_model_memory")]
-        return {
-            "prompt_tokens": avg("total_prompt_tokens"),
-            "completion_tokens": avg("total_completion_tokens"),
-            "cached_tokens": avg("total_cached_tokens"),
-            "requests": avg("total_requests"),
-            "gen_tps": (statistics.mean(
-                [m.get("after", {}).get("stats", {}).get("avg_generation_tps") or 0 for m in ms])
-                if ms else None),
-            "peak_memory_gib": (max(mem) / 2**30) if mem else None,
-        }
-
-    sections = []
-    summary_rows = []
-    groups = []
-    for (client, model), recs in cloud.items():
-        g = load_group(recs)
-        groups.append((f"{client} · {model}", g, None))
-    for label, run in runs.items():
-        g = load_group(run["receipts"])
-        groups.append((f"pi · {label}", g, run))
-
-    for name, g, run in groups:
-        arms = {}
-        for arm in ("plain", "guided"):
-            if arm in g:
-                arms[arm] = summarize_arm(g[arm])
-                s = arms[arm]
-                summary_rows.append((name, arm, s))
-        if "plain" in arms and "guided" in arms:
-            diffs, labels = [], []
-            for (rp, resp), (rq, resq) in zip(g["plain"], g["guided"]):
-                if resp["complete"] and resq["complete"]:
-                    diffs.append(resq["exact"] - resp["exact"])
-                    labels.append(f"r{rp['round']}")
-            sections.append((name, g, run, arms, diffs, labels))
-
-    h = []
-    h.append("<!doctype html><html><head><meta charset='utf-8'>")
-    h.append("<title>Review Bench v1 — RB1 comparison</title>")
-    h.append("""<style>
-body{font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;margin:24px auto;
-max-width:1180px;color:#111;line-height:1.45;padding:0 16px}
-h1{font-size:24px;margin:0 0 4px}h2{font-size:19px;margin-top:34px;border-bottom:2px solid #eee;padding-bottom:6px}
-h3{font-size:15px;margin:18px 0 6px}
-table{border-collapse:collapse;width:100%;font-size:13px;margin:10px 0}
-th,td{border:1px solid #e3e3e3;padding:5px 7px;text-align:left;vertical-align:top}
-th{background:#f7f7f8}.num{text-align:right;font-variant-numeric:tabular-nums}
-.note{color:#555;font-size:12.5px;margin:6px 0 14px}
-.pill{display:inline-block;padding:1px 7px;border-radius:9px;font-size:11.5px;font-weight:600}
-.ok{background:#dcfce7;color:#166534}.bad{background:#fee2e2;color:#991b1b}
-.warn{background:#fef3c7;color:#92400e}.card{border:1px solid #eee;border-radius:10px;padding:14px 16px;margin:12px 0;background:#fcfcfd}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.kpi{font-size:22px;font-weight:700}.klab{font-size:12px;color:#666}
-details{margin:8px 0}summary{cursor:pointer;font-weight:600}
-code{background:#f4f4f5;padding:1px 4px;border-radius:4px;font-size:12px}
-.chartrow{display:flex;gap:22px;flex-wrap:wrap}.chartbox{flex:1;min-width:280px}
-</style></head><body>""")
-    h.append("<h1>Review Bench v1 — local skill-guidance comparison (RB1)</h1>")
-    h.append("<p class='note'>Frozen 5 defect families (Q queue, P recovery, I identity, T clock, "
-             "U input), 3 candidates each (history / incomplete fix / healthy control), 6 probes "
-             "per candidate = 15 rows × 6 probes per round. Plain = no guide; guided = sanitised "
-             "dev + root-cause + pipeline-blindspot-audit embedded in the packet. Pi runs disable "
-             "skills, tools, extensions, MCP, context files. Rounds repeat the same families "
-             "(correlated), so intervals describe run-to-run stability, not independent new bugs. "
-             "Exact = right verdict + all 6 predicted outcomes.</p>")
-
-    h.append("<h2>1. Headline table</h2>")
-    h.append("<table><tr><th>Model / arm</th><th>Rounds (complete)</th><th>Exact reviews</th>"
-             "<th>Exact old bugs</th><th>Exact partial fixes</th><th>False alarms</th>"
-             "<th>Verdicts</th><th>Probes</th><th>Contradictions</th>"
-             "<th>Median s</th><th>Exact per round</th></tr>")
-    for name, arm, s in summary_rows:
-        n = 15 * s["rounds"]
-        cls = "ok" if arm == "guided" else ""
-        per_round = " ".join(f"r{i+1}:{v if c else 'INCOMPLETE'}"
-                             for i, (v, c) in enumerate(zip(s["per_round_exact"],
-                                                          s["per_round_complete"])))
-        exact_cell = f"{s['exact']}/{n} ({pct(s['exact'], n)})"
-        if s["complete_rounds"] < s["rounds"]:
-            exact_cell += f" · complete cells {s['complete_exact']}/{s['complete_n']}"
-        h.append(
-            f"<tr><td>{name} · <span class='pill {cls}'>{arm}</span></td>"
-            f"<td class='num'>{s['rounds']} ({s['complete_rounds']})</td>"
-            f"<td class='num'>{exact_cell}</td>"
-            f"<td class='num'>{s['history']}/{5*s['rounds']}</td>"
-            f"<td class='num'>{s['patch']}/{5*s['rounds']}</td>"
-            f"<td class='num'>{s['false_alarm']}/{5*s['rounds']}</td>"
-            f"<td class='num'>{s['verdict']}/{3*n}</td>"
-            f"<td class='num'>{s['bits']}/{18*n}</td>"
-            f"<td class='num'>{s['contradictions']}/{3*n}</td>"
-            f"<td class='num'>{s['median_seconds']:.1f}</td>"
-            f"<td>{per_round}</td></tr>")
-    h.append("</table>")
-
-    # Charts per group
-    h.append("<h2>2. Per-round exact reviews and paired guide effect</h2>")
-    for name, g, run, arms, diffs, labels in sections:
-        h.append(f"<div class='card'><h3>{name}</h3><div class='chartrow'>")
-        for arm in ("plain", "guided"):
-            s = arms[arm]
-            h.append("<div class='chartbox'>")
-            h.append(f"<div class='klab'>Exact reviews per round — {arm}</div>")
-            h.append(svg_bars(s["per_round_exact"],
-                              [f"r{r['round']}" for r, _ in sorted(g[arm], key=lambda x: x[0]['round'])],
-                              maxv=15, color="#64748b" if arm == "plain" else "#2563eb"))
-            h.append("</div>")
-        h.append("<div class='chartbox'>")
-        h.append("<div class='klab'>Paired difference in exact reviews (guided − plain)</div>")
-        h.append(svg_bars([d if d >= 0 else 0 for d in diffs], labels,
-                          maxv=max(15, 1), color="#16a34a"))
-        if diffs:
-            h.append("<div class='klab'>mean = "
-                     f"{statistics.mean(diffs):+.2f}; range {min(diffs):+d} to {max(diffs):+d}</div>")
-        else:
-            h.append("<div class='klab'>no paired complete rounds</div>")
-        h.append("</div></div>")
-        # cost table
-        if run:
-            cost_by_arm = {arm: cost(name, g[arm], run) for arm in ("plain", "guided")}
-            h.append("<h3>Inference cost (oMLX server deltas per call)</h3>")
-            h.append("<table><tr><th>Arm</th><th>Prompt tok</th><th>Completion tok</th>"
-                     "<th>Cached tok</th><th>Requests</th><th>Server gen tok/s</th>"
-                     "<th>Completion tok / wall s</th>"
-                     "<th>Loaded model GiB</th><th>Median s</th></tr>")
-            for arm, c in cost_by_arm.items():
-                if not c:
-                    continue
-                h.append(f"<tr><td>{arm}</td>"
-                         f"<td class='num'>{c.get('prompt_tokens',0):.0f}</td>"
-                         f"<td class='num'>{c.get('completion_tokens',0):.0f}</td>"
-                         f"<td class='num'>{c.get('cached_tokens',0):.0f}</td>"
-                         f"<td class='num'>{c.get('requests',0):.1f}</td>"
-                         f"<td class='num'>{c.get('gen_tps',0):.1f}</td>"
-                         f"<td class='num'>{c.get('eff_tps') or 0:.1f}</td>"
-                         f"<td class='num'>{c.get('peak_memory_gib') or 0:.1f}</td>"
-                         f"<td class='num'>{arms[arm]['median_seconds']:.1f}</td></tr>")
-            h.append("</table>")
-        h.append(f"<p class='note'>Paired per-round exact differences: {diffs}. "
-                 "Same 5 families in every round — repeated rounds add stability evidence, "
-                 "not new independent defect types.</p></div>")
-
-    # Family-level table
-    h.append("<h2>3. Per-family accuracy across rounds</h2>")
-    h.append("<table><tr><th>Model / arm</th><th>Q queue</th><th>P recovery</th>"
-             "<th>I identity</th><th>T clock</th><th>U input</th></tr>")
-    for name, g, run, arms, diffs, labels in sections:
-        for arm in ("plain", "guided"):
-            fam = per_family(g[arm])
-            cells = []
-            for grp in ("Q", "P", "I", "T", "U"):
-                k = sum(fam.get((grp, v), [0, 0])[0] for v in range(3))
-                n = sum(fam.get((grp, v), [0, 0])[1] for v in range(3))
-                cells.append(f"<td class='num'>{k}/{n}</td>")
-            h.append(f"<tr><td>{name} · {arm}</td>{''.join(cells)}</tr>")
-    h.append("</table>")
-
-    # Failures
-    h.append("<h2>4. Individual failures</h2>")
-    for name, g, run, arms, diffs, labels in sections:
-        h.append(f"<details><summary>{name} — failure rows</summary>")
-        h.append("<table><tr><th>Arm</th><th>Round</th><th>Row</th><th>Case</th>"
-                 "<th>Verdict</th><th>Expected</th><th>Wrong probes</th>"
-                 "<th>Contradicts trace</th><th>Issue</th></tr>")
-        for arm in ("plain", "guided"):
-            for f in collect_failures(g[arm]):
-                h.append(
-                    f"<tr><td>{arm}</td><td>{f['round']}</td><td>{f['row']}</td>"
-                    f"<td>{f['case']}</td><td>{f['verdict'] or ''}</td>"
-                    f"<td>{f['expected'] or ''}</td>"
-                    f"<td>{f['wrong_probes'] if f['wrong_probes'] is not None else ''}</td>"
-                    f"<td>{f['contradicts'] if f['contradicts'] is not None else ''}</td>"
-                    f"<td>{f['issue']}</td></tr>")
-        h.append("</table></details>")
-
-    h.append("<h2>5. Uncertainty and interpretation notes</h2>")
-    h.append("<ul class='note'>")
-    h.append("<li>Wilson 95% intervals on exact-review rate per arm are shown in the "
-             "detail table below; they treat rows as independent, which overstates "
-             "precision because rounds reuse the 5 families.</li>")
-    h.append("<li>Paired guide effect is the per-round difference (guided − plain); "
-             "report the range and sign pattern alongside the mean.</li>")
-    h.append("<li>Frontier references (DeepSeek Flash, Neon High) are cloud CLI runs with "
-             "their own system prompts/latency; cost comparison is not apples-to-apples.</li>")
-    h.append("</ul>")
-    h.append("<table><tr><th>Model / arm</th><th>Exact / n</th><th>Wilson 95%</th></tr>")
-    for name, arm, s in summary_rows:
-        n = 15 * s["rounds"]
-        lo, hi = s["exact_wilson"]
-        h.append(f"<tr><td>{name} · {arm}</td><td>{s['exact']}/{n} = {pct(s['exact'],n)}</td>"
-                 f"<td>{100*lo:.1f}% – {100*hi:.1f}%</td></tr>")
-    h.append("</table>")
-
-    h.append("</body></html>")
-    Path(args.out).parent.mkdir(parents=True, exist_ok=True)
-    Path(args.out).write_text("\n".join(h))
-    print(f"wrote {args.out}")
+        groups.append((f"pi · {label}", recs, metrics))
+    return groups
 
 
-if __name__ == "__main__":
+def bars(items, maxv, color="#2f6fed"):
+    rows = []
+    for lbl, val, text in items:
+        w = 0 if maxv <= 0 else max(2, 150 * val / maxv)
+        rows.append(f"<div class='barrow'><span class='lbl'>{html.escape(lbl)}</span>"
+                    f"<span class='bar' style='width:{w:.0f}px;background:{color}'></span>"
+                    f"<span>{html.escape(text)}</span></div>")
+    return "".join(rows)
+
+
+def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cloud", required=True)
     ap.add_argument("--runs", nargs="*", default=[])
     ap.add_argument("--out", required=True)
-    build(ap.parse_args())
+    ap.add_argument("--title", default="Review Bench v1 — plain vs guided across models")
+    args = ap.parse_args()
+    groups = load_runs(args)
+
+    processed = []
+    for name, recs, metrics in groups:
+        by_arm = {"plain": [], "guided": []}
+        for r in recs:
+            res, rows, layout = parse_receipt(r)
+            by_arm[r["arm"]].append((r, res, rows, layout))
+        for arm in by_arm:
+            by_arm[arm].sort(key=lambda x: x[0]["round"])
+        processed.append((name, by_arm, metrics))
+
+    h = ["<!doctype html><html><head><meta charset='utf-8'>",
+         f"<title>{html.escape(args.title)}</title><style>{CSS}</style></head><body>"]
+    h.append(f"<h1>{html.escape(args.title)}</h1>")
+    h.append("<p class='meta'>Frozen Review Bench v1: 5 defect families × 3 variants = 15 rows/round, 6 probes/row. "
+             "Plain = no guide; guided = sanitised dev+root-cause+blindspot instructions embedded in packet. "
+             "Pi runs disable skills/tools/extensions/MCP/context files. Rounds repeat the same 5 families (correlated) "
+             "— use per-round ranges + Wilson CIs as descriptive stability, not independent bugs. Exact = right verdict + all 6 actual probe bits. "
+             "Original Pi smoke pair preserved separately at <code>msrf/review-bench/evidence/frozen/pi/</code>.</p>")
+
+    # summary table + stat cards for local pi models
+    h.append("<h2>Headline</h2><div class='summary'>")
+    for name, by_arm, metrics in processed:
+        for arm, runs in by_arm.items():
+            if not runs:
+                continue
+            n = len(runs) * 15
+            ex = sum(res["exact"] for _, res, _, _ in runs)
+            lo, hi = wilson(ex, n)
+            h.append(f"<div class='stat'><span class='small'>{html.escape(name.split(' · ')[-1])} · {arm}</span>"
+                     f"<b>{ex}/{n} = {100*ex/n:.1f}%</b><span class='small'>exact · 95% CI {100*lo:.0f}–{100*hi:.0f}%</span></div>")
+    h.append("</div>")
+
+    h.append("<table><tr><th>Model</th><th>Arm</th><th class='num'>Rounds</th><th class='num'>Exact</th>"
+             "<th>Wilson 95%</th><th class='num'>Old bugs</th><th class='num'>Partial fixes</th>"
+             "<th class='num'>False alarms</th><th class='num'>Verdicts</th><th class='num'>Probes</th>"
+             "<th class='num'>Contradictions</th><th class='num'>Median s</th><th>Exact per round</th></tr>")
+    chart_acc = []
+    for name, by_arm, metrics in processed:
+        for arm in ("plain", "guided"):
+            runs = by_arm.get(arm, [])
+            if not runs:
+                continue
+            n = len(runs) * 15
+            tot = {k: sum(res[k] for _, res, _, _ in runs) for k in (
+                "exact", "history", "patch", "false_alarm", "verdict", "bits", "contradictions")}
+            comp = sum(1 for _, res, _, _ in runs if res["complete"])
+            secs = sorted(r["seconds"] for r, _, _, _ in runs)
+            med = secs[len(secs)//2]
+            lo, hi = wilson(tot["exact"], n)
+            per = [res["exact"] for _, res, _, _ in runs]
+            chart_acc.append((f"{name.split(' · ')[-1]} {arm}", tot["exact"]/n*100,
+                              f"{tot['exact']}/{n} ({100*tot['exact']/n:.1f}%)"))
+            h.append(f"<tr><td>{html.escape(name)}</td><td>{arm}</td><td class='num'>{len(runs)} ({comp} complete)</td>"
+                     f"<td class='num'>{tot['exact']}/{n} ({100*tot['exact']/n:.1f}%)</td>"
+                     f"<td>{100*lo:.0f}–{100*hi:.0f}%</td>"
+                     f"<td class='num'>{tot['history']}/{5*len(runs)}</td><td class='num'>{tot['patch']}/{5*len(runs)}</td>"
+                     f"<td class='num'>{tot['false_alarm']}/{5*len(runs)}</td><td class='num'>{tot['verdict']}/{3*n}</td>"
+                     f"<td class='num'>{tot['bits']}/{18*n}</td><td class='num'>{tot['contradictions']}/{3*n}</td>"
+                     f"<td class='num'>{med:.1f}</td><td>{per}</td></tr>")
+    h.append("</table>")
+
+    # charts: accuracy + cost
+    h.append("<div class='charts'>")
+    maxv = max((v for _, v, _ in chart_acc), default=100)
+    h.append("<div class='chart'><b style='font-size:12.5px'>Exact review accuracy</b>"
+             + bars([(l, v, t) for l, v, t in chart_acc], maxv, "#2f6fed")
+             + "<div class='cap'>Higher is better. Cloud refs are CLI runs (different system prompts/latency); "
+               "local pi runs are same harness. Swift rows are incomplete (cap/format) → 0 exact.</div></div>")
+    # cost chart from metrics sidecars
+    cost_rows = []
+    for name, by_arm, metrics in processed:
+        if not metrics:
+            continue
+        for arm in ("plain", "guided"):
+            comps = []
+            secs = []
+            for (rnd, a), m in metrics.items():
+                if a != arm:
+                    continue
+                d = m.get("delta") or {}
+                c = d.get("total_completion_tokens")
+                if isinstance(c, (int, float)):
+                    comps.append(c)
+                secs.append(m.get("seconds") or 0)
+            if comps:
+                cost_rows.append((f"{name.split(' · ')[-1]} {arm}", sum(comps)/len(comps),
+                                  f"{sum(comps)/len(comps):.0f} tok · {sum(secs)/len(secs):.0f} s"))
+    if cost_rows:
+        m = max(v for _, v, _ in cost_rows)
+        h.append("<div class='chart'><b style='font-size:12.5px'>Completion tokens per call (thinking on)</b>"
+                 + bars(cost_rows, m, "#9aa0a6")
+                 + "<div class='cap'>Lower is cheaper; includes hidden reasoning tokens. oMLX server-side counts "
+                   "(per-call deltas); seconds include Pi startup/prefill.</div></div>")
+    h.append("</div>")
+
+    # failure/flip cards
+    cards = []
+
+    def add_card(model, arm, rnd, case, row, other=None):
+        flags = ["all"]
+        if row["verdict"] != row["expected"]:
+            flags.append("verdict")
+        if row["contradiction"]:
+            flags.append("contradiction")
+        if row["false_clear"]:
+            flags.append("false-clear")
+        if row["false_alarm"]:
+            flags.append("false-alarm")
+        if row["wrong"]:
+            flags.append("wrong-bits")
+        if other is not None:
+            # flip relative to the other arm for same case/round
+            if other["exact"] != row["exact"]:
+                flags.append("flip")
+        chips = [f"<span class='chip {'pass' if row['verdict']==row['expected'] else 'fail'}'>verdict {row['verdict']} (exp {row['expected']})</span>",
+                 f"<span class='chip {'pass' if not row['wrong'] else 'fail'}'>bits {row['bits']} (actual {row['truth_bits']}, expiry {row['control_bits']})</span>"]
+        if row["wrong"]:
+            chips.append(f"<span class='chip fail'>wrong probes {row['wrong']}</span>")
+        if row["contradiction"]:
+            chips.append("<span class='chip warn'>contradicts own trace</span>")
+        if row["false_clear"]:
+            chips.append("<span class='chip fail'>false clearance</span>")
+        if row["false_alarm"]:
+            chips.append("<span class='chip fail'>false alarm</span>")
+        if "flip" in flags:
+            chips.append("<span class='chip neutral'>plain↔guided flip</span>")
+        q = (f"{GROUPS[case[0]][0][:160]}…" if len(GROUPS[case[0]][0]) > 160 else GROUPS[case[0]][0])
+        diff_html = ""
+        if other is not None and other["line"] != row["line"]:
+            parts = []
+            for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(
+                    None, other["line"].splitlines(), row["line"].splitlines()).get_opcodes():
+                if tag == "equal":
+                    parts.extend(other["line"].splitlines()[i1:i2])
+                else:
+                    parts.extend(f"<del>- {html.escape(x)}</del>" for x in other["line"].splitlines()[i1:i2])
+                    parts.extend(f"<ins>+ {html.escape(x)}</ins>" for x in row["line"].splitlines()[j1:j2])
+            diff_html = f"<div class='small'>Trace diff (plain → guided):</div><pre class='diff'>{'<br>'.join(parts)}</pre>"
+        cards.append(
+            f"<div class='card {'issue' if not row['exact'] else 'flip'} dyn' data-flags='{' '.join(flags)}'>"
+            f"<div class='hd'><span class='id'>{html.escape(model)} · {arm} · round {rnd} · {case} ({row['row_id']})</span>"
+            f"<span class='right'>{html.escape(' '.join(flags[1:]))}</span></div>"
+            f"<div class='hd'>{''.join(chips)}</div>"
+            f"<div class='q'><b>Policy excerpt:</b> {html.escape(q)}</div>"
+            f"<pre>{html.escape(row['line'])}</pre>{diff_html}</div>")
+
+    for name, by_arm, metrics in processed:
+        arms = by_arm
+        for arm in ("plain", "guided"):
+            for r, res, rows, layout in arms.get(arm, []):
+                other_arm = "guided" if arm == "plain" else "plain"
+                other_rows = {}
+                for r2, _, r2rows, _ in arms.get(other_arm, []):
+                    if r2["round"] == r["round"]:
+                        other_rows = r2rows
+                        break
+                for case, row in rows.items():
+                    if row["exact"]:
+                        continue
+                    add_card(name, arm, r["round"], case, row, other_rows.get(case))
+        # add flips where current arm exact but other not (so exact row still shown as flip)
+        for arm in ("plain", "guided"):
+            other_arm = "guided" if arm == "plain" else "plain"
+            for r, res, rows, layout in arms.get(arm, []):
+                for r2, _, other_rows, _ in arms.get(other_arm, []):
+                    if r2["round"] != r["round"]:
+                        continue
+                    for case, row in rows.items():
+                        if row["exact"] and case in other_rows and not other_rows[case]["exact"]:
+                            # already rendered by other arm's failure card; add flipped view as separate card
+                            add_card(name, arm, r["round"], case, row, other_rows[case])
+                    break
+
+    h.append("<h2>Failures & plain↔guided trace diffs</h2>")
+    h.append("<p class='small'>Every non-exact row across local + frozen reference runs, plus opposite-arm exact views for flips. "
+             "Filters:</p>")
+    h.append("<div class='filters'>"
+             "<button data-f='all' onclick=\"filt('all')\">All</button>"
+             "<button data-f='verdict' onclick=\"filt('verdict')\">Verdict wrong</button>"
+             "<button data-f='wrong-bits' onclick=\"filt('wrong-bits')\">Wrong probes</button>"
+             "<button data-f='contradiction' onclick=\"filt('contradiction')\">Contradiction</button>"
+             "<button data-f='false-clear' onclick=\"filt('false-clear')\">False clearance</button>"
+             "<button data-f='false-alarm' onclick=\"filt('false-alarm')\">False alarm</button>"
+             "<button data-f='flip' onclick=\"filt('flip')\">Plain↔guided flip</button></div>")
+    h.extend(cards if cards else ["<p class='small'>No failures.</p>"])
+    h.append(f"<script>{JS}</script>")
+    h.append("</body></html>")
+    Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+    Path(args.out).write_text("\n".join(h))
+    print("wrote", args.out, "cards", len(cards))
+
+
+if __name__ == "__main__":
+    main()
