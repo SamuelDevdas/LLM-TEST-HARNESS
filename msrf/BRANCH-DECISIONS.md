@@ -18,3 +18,17 @@ Family budget: max **2 development iterations** per synthetic/authored family.
 Before any new run: check this table → if branch is CLOSED, stop. If the proposed run would
 just tweak a synthetic generator/mutation/prompt/SFT on a closed branch, it is a circle;
 record the refusal and choose the next active branch. Update this table at every milestone.
+
+**Automatic self-correction on circling hints (any 2):** repeated variants on a closed or
+synthetic family; only generator/mutation/prompt/seed tweaks; ceiling/floor/outside-40–70
+on 2 consecutive runs; 2+ negative screens on same branch; reuse of an EXPOSED sealed set;
+>2 dev iterations or >30 GPU-min on synthetic family without a clean positive screen; or a
+proposed run that cannot change a branch decision. **Action:** STOP before compute → add a
+Correction row below → update RB-TASKS/AGENTS/DEFICIENCIES → switch to next active branch
+(or BLOCKED + ask user) → tell the user plainly. Reopen only with new hypothesis + fresh data.
+
+### Corrections log
+| Date | Hint | Action | Compute saved |
+|---|---|---|---|
+| 2026-12-24 | SynExec v1→v2→v3 then authored PatchReview v2→v3→v4→witness prompts→witness SFT: repeated ceiling/floor/negative signals on same synthetic reality | Closed prompt-guide/SynExec/authored PatchReview branches; declared authored PatchReview testbed-only; next = real-repo executable pilot | Avoided further synthetic variants/seeds/sham/SFT runs (≥8 min/seed + docs); future GPU redirected to real-repo pilot |
+| 2026-12-24 | Proposed witness prompt screens after sealed set already exposed for baseline + two prompt screens | Retired exposed set from confirmatory use; recorded prompt screens as development-only negative; no confirmation claim | Avoided a fresh 3-seed/sham run on an uninformative/saturated task |
