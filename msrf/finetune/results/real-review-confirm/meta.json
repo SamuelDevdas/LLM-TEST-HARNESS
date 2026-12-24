@@ -1,0 +1,93 @@
+{
+ "name": "RealRepo PatchReview confirm",
+ "seed": 20270106,
+ "n": 48,
+ "labels": {
+  "FAIL": 24,
+  "PASS": 24
+ },
+ "functions": [
+  "_components",
+  "_cron_field",
+  "_inv_ref",
+  "_mc_ref",
+  "_raft_ref",
+  "_ws_ref",
+  "extract_html",
+  "norm_answer"
+ ],
+ "sha256": "f601b71658d4464ccd50fa1ccd7b810f383e145c72dc115ff3a479cdd64f4643",
+ "stats": [
+  {
+   "function": "_raft_ref",
+   "file": "/Users/samue/Desktop/1-QUICK REFERENCE/reference_projects/SD-PersonalToolbox/utils/local-model-serving/hard_quality_tests.py",
+   "n": 6,
+   "FAIL": 3,
+   "PASS": 3
+  },
+  {
+   "function": "_cron_field",
+   "file": "/Users/samue/Desktop/1-QUICK REFERENCE/reference_projects/SD-PersonalToolbox/utils/local-model-serving/hard_quality_tests.py",
+   "n": 6,
+   "FAIL": 3,
+   "PASS": 3
+  },
+  {
+   "function": "_ws_ref",
+   "file": "/Users/samue/Desktop/1-QUICK REFERENCE/reference_projects/SD-PersonalToolbox/utils/local-model-serving/hard_quality_tests.py",
+   "n": 6,
+   "FAIL": 3,
+   "PASS": 3
+  },
+  {
+   "function": "_mc_ref",
+   "file": "/Users/samue/Desktop/1-QUICK REFERENCE/reference_projects/SD-PersonalToolbox/utils/local-model-serving/extreme_quality_tests.py",
+   "n": 6,
+   "FAIL": 3,
+   "PASS": 3
+  },
+  {
+   "function": "_components",
+   "file": "/Users/samue/Desktop/1-QUICK REFERENCE/reference_projects/SD-PersonalToolbox/utils/local-model-serving/extreme_quality_tests.py",
+   "n": 6,
+   "FAIL": 3,
+   "PASS": 3
+  },
+  {
+   "function": "_inv_ref",
+   "file": "/Users/samue/Desktop/1-QUICK REFERENCE/reference_projects/SD-PersonalToolbox/utils/local-model-serving/extreme_quality_tests.py",
+   "n": 6,
+   "FAIL": 3,
+   "PASS": 3
+  },
+  {
+   "function": "extract_html",
+   "file": "/Users/samue/Desktop/1-QUICK REFERENCE/reference_projects/SD-PersonalToolbox/utils/local-model-serving/visual_quality_run.py",
+   "n": 6,
+   "FAIL": 3,
+   "PASS": 3
+  },
+  {
+   "function": "digest",
+   "file": "/Users/samue/Desktop/1-QUICK REFERENCE/reference_projects/SD-PersonalToolbox/utils/review-bench/cases.py",
+   "n": 0,
+   "FAIL": 0,
+   "PASS": 0
+  },
+  {
+   "function": "norm_answer",
+   "file": "/Users/samue/Desktop/1-QUICK REFERENCE/reference_projects/SD-PersonalToolbox/utils/local-model-serving/hard_quality_run.py",
+   "n": 6,
+   "FAIL": 3,
+   "PASS": 3
+  },
+  {
+   "function": "yaml_scalar",
+   "file": "msrf/eval/build_dataset.py",
+   "n": 0,
+   "FAIL": 0,
+   "PASS": 0
+  }
+ ],
+ "oracle": "execute original vs patched on hidden repository probe suite"
+}

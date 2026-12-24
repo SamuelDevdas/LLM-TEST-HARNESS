@@ -75,3 +75,24 @@ Prompt without the appended format line caused verbose non-compliant replies (st
 exact 4/29) while verdict accuracy was still 79.3%; strict final format line fixed that.
 
 Artifacts: `results/real-review-fresh*`; next: fresh untouched split confirmation.
+
+## Fresh untouched confirmation (12c3b) — pre-registered; FAILED primary
+
+`REAL-REVIEW-CONFIRM-PREREG.md` frozen before eval: 48 new real-repo tasks (24 FAIL / 24
+PASS) from 8 new functions (`_raft_ref`, `_cron_field`, `_ws_ref`, `_mc_ref`,
+`_components`, `_inv_ref`, `extract_html`, `norm_answer`) disjoint from all pilot/fresh
+functions; hidden probe oracle. Fixed safety-first prompt (no variant tweaking).
+
+| Arm (48 paired items) | Strict exact | False approvals | PASS recall | Preds |
+|---|---:|---:|---:|---|
+| Base 4B plain | **28/48 (58.3%)** | **18/24 (75%)** | 22/24 (91.7%) | 40 PASS / 8 FAIL |
+| Base 4B + safety-first skill | **32/48 (66.7%)** | **2/24 (8.3%)** | 10/24 (41.7%) | 36 FAIL / 12 PASS |
+| ThinkingCap 35B | 36/48 (75.0%) | 4/24 (16.7%) | 16/24 (66.7%) | 28 FAIL / 20 PASS |
+
+Paired exact **+8.4 pp**, wins **16**, losses **12**, exact McNemar **p=.572** → **pre-registered
+criterion (≥+8pp AND p<.05) FAILED**. Safety direction replicated strongly (false approvals
+75%→8.3%) but accuracy gain was not significant and PASS recall fell sharply. Strong
+baseline exact 75% (16.7% false approvals): benchmark has real headroom, but prompt skill
+is not a confirmed win. Recorded as negative confirmation; do not tweak/stack prompt further
+without a new intervention class or fresh hypothesis. Artifacts: `results/real-review-confirm*`;
+`REAL-REVIEW-CONFIRM-PREREG.md`.

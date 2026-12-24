@@ -20,8 +20,12 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 NS_BASE = {'__builtins__': __builtins__}
 import re as _re, ast as _ast, json as _json, html as _html, difflib as _difflib, math as _math
-import signal as _signal
-NS_BASE.update({'re': _re, 'ast': _ast, 'json': _json, 'html': _html, 'difflib': _difflib, 'math': _math})
+import hashlib as _hashlib, signal as _signal
+from fractions import Fraction as _Fraction
+from itertools import combinations as _combinations
+NS_BASE.update({'re': _re, 'ast': _ast, 'json': _json, 'html': _html, 'difflib': _difflib,
+                'math': _math, 'hashlib': _hashlib, 'Fraction': _Fraction,
+                'combinations': _combinations})
 
 
 class _EvalTimeout(Exception):
@@ -98,6 +102,30 @@ FRESH_CASES = [
      'probes': [('Q: {{query}}', 'hi'), ('no template', 'x'), ('{{query}}{{query}}', 'a'), ('', 'q'), ('T {{query}}', '{{query}}')]},
     {'file': 'msrf/finetune/post_run_audit.py', 'name': 'wilson',
      'probes': [(0, 10), (5, 10), (10, 10), (1, 1), (2, 3), (59, 100), (1, 10, 1.0)]},
+]
+
+REF_ROOT = '/Users/samue/Desktop/1-QUICK REFERENCE/reference_projects/SD-PersonalToolbox/'
+CONFIRM_CASES = [
+    {'file': REF_ROOT + 'utils/local-model-serving/hard_quality_tests.py', 'name': '_raft_ref',
+     'probes': [([1, 2, 3], [[1, 2, 3], [1, 2, 3]]), ([1, 2], [[1, 3], [1, 2]]), ([1], [[1, 2, 3]]), ([1, 2, 3], [[1, 2], [1, 2, 3]]), ([], [[], []]), ([5, 6], [[5, 7], [5, 6], [5, 6]])]},
+    {'file': REF_ROOT + 'utils/local-model-serving/hard_quality_tests.py', 'name': '_cron_field',
+     'probes': [('*/5', 0, 10), ('1-3', 0, 10), ('1,3,5', 0, 10), ('2', 0, 10), ('10-2', 0, 10), ('*/2', 0, 6)]},
+    {'file': REF_ROOT + 'utils/local-model-serving/hard_quality_tests.py', 'name': '_ws_ref',
+     'probes': [([],), ([(1, 3, 5)],), ([(1, 3, 5), (3, 5, 2)],), ([(1, 3, 5), (2, 4, 6)],), ([(1, 2, 1), (2, 3, 2), (3, 4, 3)],), ([(1, 5, 1), (0, 1, 2)],)]},
+    {'file': REF_ROOT + 'utils/local-model-serving/extreme_quality_tests.py', 'name': '_mc_ref',
+     'probes': [([2, 3, 4],), ([1, 2, 3, 4],), ([5, 2, 3],), ([1, 2],), ([2, 2, 2, 2],)]},
+    {'file': REF_ROOT + 'utils/local-model-serving/extreme_quality_tests.py', 'name': '_components',
+     'probes': [(3, []), (3, [(0, 1)]), (4, [(0, 1), (1, 2)]), (4, [(0, 1), (2, 3)]), (5, [(0, 1), (1, 2), (3, 4)]), (1, [])]},
+    {'file': REF_ROOT + 'utils/local-model-serving/extreme_quality_tests.py', 'name': '_inv_ref',
+     'probes': [([1, 2, 3],), ([3, 1, 2],), ([2, 2, 2],), ([],), ([5],), ([3, 2, 1],)]},
+    {'file': REF_ROOT + 'utils/local-model-serving/visual_quality_run.py', 'name': 'extract_html',
+     'probes': [('```html\n<b>x</b>\n```',), ('prefix\n<!DOCTYPE html><p>',), ('<html>x</html>',), ('plain',), ('',), ('```\nx\n```',)]},
+    {'file': REF_ROOT + 'utils/review-bench/cases.py', 'name': 'digest',
+     'probes': [('',), ('a',), ('abc',), ('hello world',), ('PASS',), ('0' * 10,)]},
+    {'file': REF_ROOT + 'utils/local-model-serving/hard_quality_run.py', 'name': 'norm_answer',
+     'probes': [('42',), ('1/2',), ('  3 ',), ('3.5',), ('1/0',), ('abc',), ('',)]},
+    {'file': 'msrf/eval/build_dataset.py', 'name': 'yaml_scalar',
+     'probes': [('abc',), ('"x"',), ('a\nb',), ('',), ('123',), ('é',)]},
 ]
 
 CMP_SWAP = {ast.Eq: [ast.NotEq], ast.NotEq: [ast.Eq], ast.Lt: [ast.LtE], ast.LtE: [ast.Lt],
@@ -227,12 +255,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', required=True)
     ap.add_argument('--seed', type=int, default=20270104)
-    ap.add_argument('--suite', choices=['pilot', 'fresh'], default='pilot')
+    ap.add_argument('--suite', choices=['pilot', 'fresh', 'confirm'], default='pilot')
+    ap.add_argument('--max-fail', type=int, default=2)
+    ap.add_argument('--max-pass', type=int, default=1)
     args = ap.parse_args()
     out = Path(args.out); out.mkdir(parents=True, exist_ok=True)
     rng = random.Random(args.seed)
     rows = []; stats = []
-    cases = CASES if args.suite == 'pilot' else FRESH_CASES
+    cases = {'pilot': CASES, 'fresh': FRESH_CASES, 'confirm': CONFIRM_CASES}[args.suite]
     for case in cases:
         fn_name = case['name']
         orig_src, file_src = extract(case['file'], fn_name)
@@ -267,7 +297,7 @@ def main():
         passes = [c for c in cands if c['label'] == 'PASS']
         rng.shuffle(fails); fails.sort(key=lambda c: c['diff'] / max(1, c['nprobe']))
         rng.shuffle(passes)
-        selected = fails[:2] + passes[:1]
+        selected = fails[:args.max_fail] + passes[:args.max_pass]
         for c in selected:
             i = len(rows)
             rows.append({
