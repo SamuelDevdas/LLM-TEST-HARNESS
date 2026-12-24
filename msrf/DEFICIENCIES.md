@@ -62,6 +62,8 @@ Review this register at every gate.
 | D46 | Calibration/sealed distribution drift from rejection sampling | SynExec v2 calibration seed 42.1% (90 int/240) vs sealed 26.7% (143 int/240) with same generator; skewed type mix changed difficulty | Generate fixed per-type counts deterministically per split (v3: 125/15/60 each); audit type balance and baseline accuracy on sealed before any training; reject skewed draws and regenerate rather than posting post-hoc rushes | FIXED (v3 procedure; audit checks types) |
 | D47 | Post-hoc balanced extension was treated as a PASS | After primary v2 sealed failed pre-registered +8pp/p<.05, balanced extension was promoted as pass; it was also contaminated (D45) | Pre-register primary sealed before eval; extensions are exploratory only; only a fresh untouched pre-registered split can confirm; retract and relabel all post-hoc results in docs/ledger/review sheet | FIXED (retraction applied; v3 clean split pre-registered by seed/hash) |
 
+| D48 | Post-run process review was manual/ad hoc | SynExec v2 leakage and post-hoc pass survived until a later audit; no mandatory end-of-run checklist | Added mandatory skill stage 7 + `msrf/finetune/post_run_audit.py` (re-runs split audit, checks raw result alignment, stats, seeds/sham, baseline 40–70%, outputs JSON warnings); classify any new failure class in DEFICIENCIES and update skill/project ledger same turn | FIXED (automated script + skill gate; run each experiment) |
+
 ## Standing systemic controls
 
 - Read `RCCA-THESIS.md`, `HYPOTHESIS-STATUS.md`, `RCCA-FAILURES.md`, and this register before a new gate.
