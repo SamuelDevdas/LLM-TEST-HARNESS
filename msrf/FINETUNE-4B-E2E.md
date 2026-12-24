@@ -85,7 +85,16 @@ functions are much harder), and 500 examples/200 iters is insufficient for a new
 of random compositions. The CRUXEval proof remains task-specific; a general claim needs a
 *calibrated* fresh task family (base 40–70%) and likely more diverse training data.
 
-## Fresh SynExec v2 — calibrated generalisation test (PARTIAL → BALANCED PASS)
+## Fresh SynExec v2 — calibrated generalisation test (RETRACTED: split leakage)
+
+**RETRACTION (2026-12-24):** `audit_split.py` found **167/240** balanced-eval function
+sources present in train/valid (161 train + 6 valid) and 6 exact `(code,input)` pairs in
+train. The v2 generator deduped function code only within each split, not globally; the
+balanced "pass" is invalid as an unseen-function generalisation claim and must not be
+counted. (The primary skewed draw also had 10/240 train code overlap; it was directional
+only anyway.) Fix: `msrf/finetune/build_synexec_v3.py` uses one global seen set across all
+splits + `msrf/finetune/audit_split.py` exit-nonzero gate (`msrf/finetune/results/syn2b-audit.json`
+shows the rejection).
 
 Simpler parameterized SynExec v2 generator (1–2 ops, random constants, 500 train / 60 valid /
 240 sealed unique functions; calibration seed 20261225 base **101/240 = 42.1%** — inside
@@ -112,24 +121,24 @@ items (143/240), ran an independent fresh **type-balanced** sealed extension (se
 | QLoRA seed 2 | **115/240 (47.9%)** | **+7.5 pp** | 37 / 19 | **0.0222** |
 | Sham (shuffled targets) | 1/240 (0.4%) | −40.0 pp | 0 / 96 | <0.0001 |
 
-All three seeds improve significantly on the fresh, non-public, type-balanced executable
-family; mean **119.3/240 (49.7%) vs 97/240 (40.4%) = +9.3 pp**; two of three seeds clear
-+8 pp and all p<.05. Sham collapses to 0.4% — gains require correct verified targets.
-**Caveat:** the balanced set is a post-hoc robustness extension (generated after seeing the
-skew), not the original pre-registered draw; the primary skewed draw was only directional.
-The claim is now: the QLoRA recipe replicates and transfers to a fresh calibrated executable
-task family when type-balanced, with independent sealed confirmation still advisable.
-Review sheet: `msrf/reports/syn-exec-v2-qlora.html`.
+**INVALID/RETRACTED:** the balanced numbers above are not valid unseen-function
+evidence due to the 167/240 train/valid function-code leakage (D45). Do not cite them as
+generalisation. The review sheet `msrf/reports/syn-exec-v2-qlora.html` carries a retraction
+banner. Clean test: SynExec v3 (`build_synexec_v3.py`, seed 20261228, balanced 125/15/60
+per type, global code disjointness + audit gate) — results added below when complete.
 
 ## Verdict
 - Pipeline works end-to-end on M4 Max: oracle split → QLoRA SFT → prompt-free held-out
-  eval in ~3 min total compute. On CRUXEval all 3 seeds improve (+7.5 pp mean, p<.05,
-  sham 3/240); on fresh SynExec v2 balanced sealed all 3 seeds improve (+9.3 pp mean,
-  p<.05, sham 1/240), after an initial skewed draw came out directional-only.
-- Remaining caveats: CRUXEval is public (contamination risk); balanced SynExec v2 is a
-  post-hoc extension; one model size (4B), 500 train items, 200 iters. Independent
-  pre-registered balanced sealed confirmation + 27B/RLVR are the next steps.
+  eval in ~3 min total compute. CRUXEval held-out: all 3 seeds improve (+7.5 pp mean,
+  p<.05; sham 3/240) — real held-out item generalisation within that public task family.
+- Cross-family generalisation is **not yet established**: SynExec v1 negative (floor);
+  SynExec v2 primary directional-only; SynExec v2 balanced **retracted** (D45 leakage).
+  SynExec v3 clean globally-disjoint balanced split is the first valid cross-family test
+  (running). Do not claim cross-family transfer until v3 + independent confirmation pass.
+- Remaining caveats: CRUXEval is public (contamination risk); one model size (4B), 500
+  train items, 200 iters. After v3: independent untouched confirmation, 27B/RLVR.
 - Adapter/files: `/tmp/pi/ft-qwen35-crux/` (seeds `-s1`, `-s2`, `-400`, `-sham`),
   `/tmp/pi/ft-qwen35-syn2-{s0,s1,s2,sham}`; scripts
-  `msrf/finetune/{build_crux_split.py,build_synexec_split.py,build_synexec_v2.py,eval_qwen35.py}`;
-  eval JSONs `msrf/finetune/results/`; review sheet `msrf/reports/syn-exec-v2-qlora.html`.
+  `msrf/finetune/{build_crux_split.py,build_synexec_split.py,build_synexec_v2.py,build_synexec_v3.py,audit_split.py,eval_qwen35.py}`;
+  eval JSONs `msrf/finetune/results/`; review sheet `msrf/reports/syn-exec-v2-qlora.html`
+  (RETRACTED banner).

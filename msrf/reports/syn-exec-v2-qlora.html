@@ -16,7 +16,7 @@ pre{background:#f6f7f9;border:1px solid #e5e7eb;border-radius:6px;padding:8px;fo
 button{padding:5px 10px;border:1px solid #d1d5db;background:#fff;border-radius:6px;cursor:pointer;margin-right:6px}
 button.active{background:#2563eb;color:#fff;border-color:#2563eb}
 code{background:#f4f4f5;padding:1px 4px;border-radius:4px;font-size:12px}
-</style></head><body>
+</style></head><body><div style="background:#fee2e2;color:#991b1b;border:2px solid #ef4444;padding:12px 16px;border-radius:8px;margin:12px 0;font-weight:600">RETRACTED — split leakage: 167/240 balanced-eval function sources appeared in training/valid (161 train + 6 valid; 6 exact code+input pairs in train). Not valid unseen-function generalisation evidence. See DEFICIENCIES D45.</div>
 <h1>Qwen3.5-4B QLoRA on fresh SynExec v2 — base vs fine-tuned</h1>
 <p class='note'>Fresh non-public SynExec v2 sealed split (240 items; 60 each list/str/int/dict), disjoint unique functions from the 500 training items. Prompt-free, greedy decoding, same chat template. This sheet is auto-generated from raw eval JSONs.</p>
 <div class='card'><h3>Question / hypothesis</h3><p>Can QLoRA supervised fine-tuning on <b>oracle-verified</b> examples (function + input → exact literal output) improve a 4B model's code-execution prediction <b>without any prompt tricks</b> on unseen items?</p></div>

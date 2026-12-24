@@ -1,0 +1,27 @@
+{
+ "seed": 20261228,
+ "train": 500,
+ "valid": 60,
+ "sealed": 240,
+ "types_train": {
+  "list": 125,
+  "str": 125,
+  "int": 125,
+  "dict": 125
+ },
+ "types_valid": {
+  "list": 15,
+  "str": 15,
+  "int": 15,
+  "dict": 15
+ },
+ "types_sealed": {
+  "list": 60,
+  "str": 60,
+  "int": 60,
+  "dict": 60
+ },
+ "cross_split_overlap": 0,
+ "generator": "SynExec v3 expanded parameterized 1-2 ops",
+ "unique_codes_total": 800
+}

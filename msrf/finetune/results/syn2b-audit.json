@@ -1,0 +1,46 @@
+{
+  "files": {
+    "train": {
+      "path": "/tmp/pi/ft-syn2-data/train.jsonl",
+      "n": 500,
+      "sha256": "dcb2dd85393f9d1792f41b63cb4cd801c6acbbb69b740a1d02cf3e232cdcfef9",
+      "unique_codes": 500,
+      "types": {}
+    },
+    "valid": {
+      "path": "/tmp/pi/ft-syn2-data/valid.jsonl",
+      "n": 60,
+      "sha256": "cc5a5ecf7b82571e8f21760188aab59f623377ee0c13468644dd6eecc4d6ddf0",
+      "unique_codes": 60,
+      "types": {}
+    },
+    "sealed": {
+      "path": "/tmp/pi/ft-syn2b-eval/eval.jsonl",
+      "n": 240,
+      "sha256": "01da7dc37045736db5a6b59fe9edef23b356e2e75dc2df63aef43e0ba15e17f7",
+      "unique_codes": 240,
+      "types": {
+        "list": 60,
+        "dict": 60,
+        "str": 60,
+        "int": 60
+      }
+    }
+  },
+  "duplicates_within": {
+    "train": 0,
+    "valid": 0,
+    "sealed": 0
+  },
+  "overlap_codes": {
+    "train&valid": 0,
+    "train&sealed": 161,
+    "valid&sealed": 6
+  },
+  "overlap_pairs": {
+    "train&valid": 0,
+    "train&sealed": 6,
+    "valid&sealed": 0
+  },
+  "ok": false
+}
