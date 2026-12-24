@@ -1,0 +1,1694 @@
+{
+ "model": "/tmp/pi/qwen35-4b",
+ "adapter": "/tmp/pi/ft-qwen35-syn2-s1",
+ "n": 240,
+ "exact": 117,
+ "parsed": 240,
+ "accuracy": 0.4875,
+ "seconds": 28.45,
+ "s_per_item": 0.119,
+ "batch_size": 8,
+ "max_tokens": 48,
+ "rows": [
+  {
+   "id": "syn2b_0",
+   "expected": "[2]",
+   "response": "[2]",
+   "normalized": "[2]",
+   "exact": true
+  },
+  {
+   "id": "syn2b_1",
+   "expected": "{'b': 12, 'e': 4, 'f': 18}",
+   "response": "{'b': 12, 'e': 5, 'f': 18}",
+   "normalized": "{'b': 12, 'e': 5, 'f': 18}",
+   "exact": false
+  },
+  {
+   "id": "syn2b_2",
+   "expected": "'acae'",
+   "response": "'acacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacac",
+   "normalized": "'acacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacacac",
+   "exact": false
+  },
+  {
+   "id": "syn2b_3",
+   "expected": "[11, 2, 11, 4, 11]",
+   "response": "[11, 2, 11, 4, 11]",
+   "normalized": "[11, 2, 11, 4, 11]",
+   "exact": true
+  },
+  {
+   "id": "syn2b_4",
+   "expected": "{6: 'd', 4: 'b', 8: 'f'}",
+   "response": "{6: 'd', 4: 'e', 8: 'f', 4: 'b'}\n\nWait, there is a collision in the keys. Let's trace carefully.\n\nInput: `{'d': ",
+   "normalized": "{6: 'd', 4: 'e', 8: 'f', 4: 'b'}\n\nWait, there is a collision in the keys. Let's trace carefully.\n\nInput: `{'d':",
+   "exact": false
+  },
+  {
+   "id": "syn2b_5",
+   "expected": "'d bxb'",
+   "response": "'bxod'<|endoftext|></think>\n\n'bxod'",
+   "normalized": "'bxod'<|endoftext|></think>\n\n'bxod'",
+   "exact": false
+  },
+  {
+   "id": "syn2b_6",
+   "expected": "'c caebx'",
+   "response": "'c caebx'<|endoftext|></think>\n\n'c caebx'",
+   "normalized": "'c caebx'<|endoftext|></think>\n\n'c caebx'",
+   "exact": false
+  },
+  {
+   "id": "syn2b_7",
+   "expected": "{'a': 18, 'b': 12, 'd': 6, 'f': 18}",
+   "response": "{'a': 18, 'b': 12, 'd': 6, 'f': 18}",
+   "normalized": "{'a': 18, 'b': 12, 'd': 6, 'f': 18}",
+   "exact": true
+  },
+  {
+   "id": "syn2b_8",
+   "expected": "[0, 6]",
+   "response": "[6, 0]",
+   "normalized": "[6, 0]",
+   "exact": false
+  },
+  {
+   "id": "syn2b_9",
+   "expected": "[12, 9, 3, 8]",
+   "response": "[12, 9, 3, 8]",
+   "normalized": "[12, 9, 3, 8]",
+   "exact": true
+  },
+  {
+   "id": "syn2b_10",
+   "expected": "[1, 6]",
+   "response": "[1, 6]",
+   "normalized": "[1, 6]",
+   "exact": true
+  },
+  {
+   "id": "syn2b_11",
+   "expected": "{'a': 21, 'd': 12, 'b': 6}",
+   "response": "{'d': 12, 'b': 6, 'a': 21}",
+   "normalized": "{'d': 12, 'b': 6, 'a': 21}",
+   "exact": true
+  },
+  {
+   "id": "syn2b_12",
+   "expected": "'axeabb'",
+   "response": "'cxecbb'<|endoftext|></think>\n\n'cxecbb'",
+   "normalized": "'cxecbb'<|endoftext|></think>\n\n'cxecbb'",
+   "exact": false
+  },
+  {
+   "id": "syn2b_13",
+   "expected": "{3: 'aa', 2: 'ff', 7: 'dd'}",
+   "response": "{'a': 6, 'f': 4, 'd': 14}",
+   "normalized": "{'a': 6, 'f': 4, 'd': 14}",
+   "exact": false
+  },
+  {
+   "id": "syn2b_14",
+   "expected": "[2, 9, 6]",
+   "response": "[2, 9, 6]",
+   "normalized": "[2, 9, 6]",
+   "exact": true
+  },
+  {
+   "id": "syn2b_15",
+   "expected": "{7: 'b', 1: 'f', 8: 'a'}",
+   "response": "{'7': 'c', '8': 'a', '1': 'f'}",
+   "normalized": "{'7': 'c', '8': 'a', '1': 'f'}",
+   "exact": false
+  },
+  {
+   "id": "syn2b_16",
+   "expected": "'ebdxcebdxc'",
+   "response": "'xcebdxcebdxcebdxcebdxcebdxcebdxcebdxcebdxcebdxcebdxcebdxcebdxcebdxcebdxcebdxce",
+   "normalized": "'xcebdxcebdxcebdxcebdxcebdxcebdxcebdxcebdxcebdxcebdxcebdxcebdxcebdxcebdxcebdxce",
+   "exact": false
+  },
+  {
+   "id": "syn2b_17",
+   "expected": "'C OAEE'",
+   "response": "'COAEE'",
+   "normalized": "'COAEE'",
+   "exact": false
+  },
+  {
+   "id": "syn2b_18",
+   "expected": "'cbxaeea'",
+   "response": "'cbxaeea'",
+   "normalized": "'cbxaeea'",
+   "exact": true
+  },
+  {
+   "id": "syn2b_19",
+   "expected": "7",
+   "response": "6",
+   "normalized": "6",
+   "exact": false
+  },
+  {
+   "id": "syn2b_20",
+   "expected": "[6, 6]",
+   "response": "[6, 6, 6]",
+   "normalized": "[6, 6, 6]",
+   "exact": false
+  },
+  {
+   "id": "syn2b_21",
+   "expected": "6",
+   "response": "6",
+   "normalized": "6",
+   "exact": true
+  },
+  {
+   "id": "syn2b_22",
+   "expected": "'occxoo'",
+   "response": "'coxcxco'",
+   "normalized": "'coxcxco'",
+   "exact": false
+  },
+  {
+   "id": "syn2b_23",
+   "expected": "'ccaaxco'",
+   "response": "'cacaxcc'<|endoftext|></think>\n\n'cacaxcc'",
+   "normalized": "'cacaxcc'<|endoftext|></think>\n\n'cacaxcc'",
+   "exact": false
+  },
+  {
+   "id": "syn2b_24",
+   "expected": "'xoxbd'",
+   "response": "'xoxbdx'<|endoftext|></think>\n\n'xoxbdx'",
+   "normalized": "'xoxbdx'<|endoftext|></think>\n\n'xoxbdx'",
+   "exact": false
+  },
+  {
+   "id": "syn2b_25",
+   "expected": "[8, 8]",
+   "response": "[8, 7, 8, 1]",
+   "normalized": "[8, 7, 8, 1]",
+   "exact": false
+  },
+  {
+   "id": "syn2b_26",
+   "expected": "'adox'",
+   "response": "'xdoax'",
+   "normalized": "'xdoax'",
+   "exact": false
+  },
+  {
+   "id": "syn2b_27",
+   "expected": "'xaoa cx'",
+   "response": "'xaoa cx'<|endoftext|></think>\n\n'xaoa cx'<|endoftext|>",
+   "normalized": "'xaoa cx'<|endoftext|></think>\n\n'xaoa cx'<|endoftext|>",
+   "exact": false
+  },
+  {
+   "id": "syn2b_28",
+   "expected": "'adcaoo'",
+   "response": "'adcaoo'",
+   "normalized": "'adcaoo'",
+   "exact": true
+  },
+  {
+   "id": "syn2b_29",
+   "expected": "5",
+   "response": "5",
+   "normalized": "5",
+   "exact": true
+  },
+  {
+   "id": "syn2b_30",
+   "expected": "19",
+   "response": "15",
+   "normalized": "15",
+   "exact": false
+  },
+  {
+   "id": "syn2b_31",
+   "expected": "'AOE E'",
+   "response": "'AOE E'<|endoftext|><|im_start|>user\n'AOE E'",
+   "normalized": "'AOE E'<|endoftext|><|im_start|>user\n'AOE E'",
+   "exact": false
+  },
+  {
+   "id": "syn2b_32",
+   "expected": "'ecc oe'",
+   "response": "'ceco ceo'<|endoftext|></think>\n\n'ceco ceo'",
+   "normalized": "'ceco ceo'<|endoftext|></think>\n\n'ceco ceo'",
+   "exact": false
+  },
+  {
+   "id": "syn2b_33",
+   "expected": "11",
+   "response": "11",
+   "normalized": "11",
+   "exact": true
+  },
+  {
+   "id": "syn2b_34",
+   "expected": "[2]",
+   "response": "[2, 2, 0]",
+   "normalized": "[2, 2, 0]",
+   "exact": false
+  },
+  {
+   "id": "syn2b_35",
+   "expected": "{'a': 3, 'e': 10, 'b': 8}",
+   "response": "{'a': 3, 'e': 10, 'b': 8}",
+   "normalized": "{'a': 3, 'e': 10, 'b': 8}",
+   "exact": true
+  },
+  {
+   "id": "syn2b_36",
+   "expected": "{'e': 5, 'a': 8, 'c': 12, 'd': 11}",
+   "response": "{'e': 5, 'a': 8, 'c': 12, 'd': 11}",
+   "normalized": "{'e': 5, 'a': 8, 'c': 12, 'd': 11}",
+   "exact": true
+  },
+  {
+   "id": "syn2b_37",
+   "expected": "[4, 7]",
+   "response": "[4, 7, 7]",
+   "normalized": "[4, 7, 7]",
+   "exact": false
+  },
+  {
+   "id": "syn2b_38",
+   "expected": "13",
+   "response": "13",
+   "normalized": "13",
+   "exact": true
+  },
+  {
+   "id": "syn2b_39",
+   "expected": "16",
+   "response": "6",
+   "normalized": "6",
+   "exact": false
+  },
+  {
+   "id": "syn2b_40",
+   "expected": "[4, 6]",
+   "response": "[4, 6]",
+   "normalized": "[4, 6]",
+   "exact": true
+  },
+  {
+   "id": "syn2b_41",
+   "expected": "4",
+   "response": "3",
+   "normalized": "3",
+   "exact": false
+  },
+  {
+   "id": "syn2b_42",
+   "expected": "2",
+   "response": "6",
+   "normalized": "6",
+   "exact": false
+  },
+  {
+   "id": "syn2b_43",
+   "expected": "1",
+   "response": "1",
+   "normalized": "1",
+   "exact": true
+  },
+  {
+   "id": "syn2b_44",
+   "expected": "{'a': 4, 'c': 0, 'd': 0, 'f': 1}",
+   "response": "{'c': 0, 'd': 0, 'f': 1, 'a': 4}",
+   "normalized": "{'c': 0, 'd': 0, 'f': 1, 'a': 4}",
+   "exact": true
+  },
+  {
+   "id": "syn2b_45",
+   "expected": "12",
+   "response": "12",
+   "normalized": "12",
+   "exact": true
+  },
+  {
+   "id": "syn2b_46",
+   "expected": "[5, 4, 11, 10, 9]",
+   "response": "[5, 1, 0, 7, 6]<|endoftext|><|im_start|>assistant\n<think>\n\n</think>\n\n[9, 5, 4, 8, 7]",
+   "normalized": "[5, 1, 0, 7, 6]<|endoftext|><|im_start|>assistant\n\n\n[9, 5, 4, 8, 7]",
+   "exact": false
+  },
+  {
+   "id": "syn2b_47",
+   "expected": "22",
+   "response": "22",
+   "normalized": "22",
+   "exact": true
+  },
+  {
+   "id": "syn2b_48",
+   "expected": "'D O O'",
+   "response": "' dood'",
+   "normalized": "' dood'",
+   "exact": false
+  },
+  {
+   "id": "syn2b_49",
+   "expected": "3",
+   "response": "2",
+   "normalized": "2",
+   "exact": false
+  },
+  {
+   "id": "syn2b_50",
+   "expected": "{'b': 4, 'e': 8, 'f': 5}",
+   "response": "{'b': 4, 'e': 8, 'f': 5}",
+   "normalized": "{'b': 4, 'e': 8, 'f': 5}",
+   "exact": true
+  },
+  {
+   "id": "syn2b_51",
+   "expected": "[]",
+   "response": "[8, 6, 7]",
+   "normalized": "[8, 6, 7]",
+   "exact": false
+  },
+  {
+   "id": "syn2b_52",
+   "expected": "[11, 11, 5]",
+   "response": "[11, 11, 5]",
+   "normalized": "[11, 11, 5]",
+   "exact": true
+  },
+  {
+   "id": "syn2b_53",
+   "expected": "'xco bb'",
+   "response": "'xco bb'<|endoftext|></think>\n\n'xco bb'",
+   "normalized": "'xco bb'<|endoftext|></think>\n\n'xco bb'",
+   "exact": false
+  },
+  {
+   "id": "syn2b_54",
+   "expected": "'xooec '",
+   "response": "'ceoxx '<|endoftext|></think>\n\n'ceoxx '",
+   "normalized": "'ceoxx '<|endoftext|></think>\n\n'ceoxx '",
+   "exact": false
+  },
+  {
+   "id": "syn2b_55",
+   "expected": "'eac  b'",
+   "response": "'eac  b'",
+   "normalized": "'eac  b'",
+   "exact": true
+  },
+  {
+   "id": "syn2b_56",
+   "expected": "{'e': 0, 'a': 0}",
+   "response": "{'d': 3, 'e': 0, 'a': 0}",
+   "normalized": "{'d': 3, 'e': 0, 'a': 0}",
+   "exact": false
+  },
+  {
+   "id": "syn2b_57",
+   "expected": "2",
+   "response": "10",
+   "normalized": "10",
+   "exact": false
+  },
+  {
+   "id": "syn2b_58",
+   "expected": "'e  aa'",
+   "response": "'e  aa'<|endoftext|></think>\n\n'e  aa'",
+   "normalized": "'e  aa'<|endoftext|></think>\n\n'e  aa'",
+   "exact": false
+  },
+  {
+   "id": "syn2b_59",
+   "expected": "'oc ddo'",
+   "response": "'oc ddo'",
+   "normalized": "'oc ddo'",
+   "exact": true
+  },
+  {
+   "id": "syn2b_60",
+   "expected": "[3, 9]",
+   "response": "[3, 9]",
+   "normalized": "[3, 9]",
+   "exact": true
+  },
+  {
+   "id": "syn2b_61",
+   "expected": "9",
+   "response": "9",
+   "normalized": "9",
+   "exact": true
+  },
+  {
+   "id": "syn2b_62",
+   "expected": "4",
+   "response": "4",
+   "normalized": "4",
+   "exact": true
+  },
+  {
+   "id": "syn2b_63",
+   "expected": "{'c': 2, 'd': 2}",
+   "response": "{'c': 2, 'd': 2}",
+   "normalized": "{'c': 2, 'd': 2}",
+   "exact": true
+  },
+  {
+   "id": "syn2b_64",
+   "expected": "[0, 1, 4, 5, 6]",
+   "response": "[0, 1, 4, 5, 6]",
+   "normalized": "[0, 1, 4, 5, 6]",
+   "exact": true
+  },
+  {
+   "id": "syn2b_65",
+   "expected": "3",
+   "response": "17",
+   "normalized": "17",
+   "exact": false
+  },
+  {
+   "id": "syn2b_66",
+   "expected": "{10: 'c', 11: 'f', 3: 'b', 5: 'e'}",
+   "response": "{'5': 'c', '11': 'f', '3': 'b', '5': 'e'}\n\n{'5': 'c', '11': 'f', '3': 'b', '5':",
+   "normalized": "{'5': 'c', '11': 'f', '3': 'b', '5': 'e'}\n\n{'5': 'c', '11': 'f', '3': 'b', '5':",
+   "exact": false
+  },
+  {
+   "id": "syn2b_67",
+   "expected": "[7, 5, 5]",
+   "response": "[7, 5, 5]",
+   "normalized": "[7, 5, 5]",
+   "exact": true
+  },
+  {
+   "id": "syn2b_68",
+   "expected": "[2, 7, 1]",
+   "response": "[2, 7, 9, 1]",
+   "normalized": "[2, 7, 9, 1]",
+   "exact": false
+  },
+  {
+   "id": "syn2b_69",
+   "expected": "5",
+   "response": "2",
+   "normalized": "2",
+   "exact": false
+  },
+  {
+   "id": "syn2b_70",
+   "expected": "{'c': 6, 'd': 5, 'b': 2, 'a': 9}",
+   "response": "{'d': 5, 'c': 6, 'b': 2, 'a': 9}",
+   "normalized": "{'d': 5, 'c': 6, 'b': 2, 'a': 9}",
+   "exact": true
+  },
+  {
+   "id": "syn2b_71",
+   "expected": "{'c': 7}",
+   "response": "{'c': 7}",
+   "normalized": "{'c': 7}",
+   "exact": true
+  },
+  {
+   "id": "syn2b_72",
+   "expected": "'  bdox'",
+   "response": "'  bdox'",
+   "normalized": "'  bdox'",
+   "exact": true
+  },
+  {
+   "id": "syn2b_73",
+   "expected": "4",
+   "response": "4",
+   "normalized": "4",
+   "exact": true
+  },
+  {
+   "id": "syn2b_74",
+   "expected": "10",
+   "response": "10",
+   "normalized": "10",
+   "exact": true
+  },
+  {
+   "id": "syn2b_75",
+   "expected": "[0]",
+   "response": "[0]",
+   "normalized": "[0]",
+   "exact": true
+  },
+  {
+   "id": "syn2b_76",
+   "expected": "19",
+   "response": "14",
+   "normalized": "14",
+   "exact": false
+  },
+  {
+   "id": "syn2b_77",
+   "expected": "[10, 14, 14, 16]",
+   "response": "[10, 14, 14, 16]",
+   "normalized": "[10, 14, 14, 16]",
+   "exact": true
+  },
+  {
+   "id": "syn2b_78",
+   "expected": "6",
+   "response": "4",
+   "normalized": "4",
+   "exact": false
+  },
+  {
+   "id": "syn2b_79",
+   "expected": "{'b': 33, 'a': 27, 'f': 18}",
+   "response": "{'b': 27, 'a': 21, 'f': 12}",
+   "normalized": "{'b': 27, 'a': 21, 'f': 12}",
+   "exact": false
+  },
+  {
+   "id": "syn2b_80",
+   "expected": "[2, 4]",
+   "response": "[2, 4]",
+   "normalized": "[2, 4]",
+   "exact": true
+  },
+  {
+   "id": "syn2b_81",
+   "expected": "{'b': 2, 'e': 8, 'c': 12}",
+   "response": "{'b': 2, 'e': 8, 'c': 12}",
+   "normalized": "{'b': 2, 'e': 8, 'c': 12}",
+   "exact": true
+  },
+  {
+   "id": "syn2b_82",
+   "expected": "'E O '",
+   "response": "'e e o'",
+   "normalized": "'e e o'",
+   "exact": false
+  },
+  {
+   "id": "syn2b_83",
+   "expected": "{'c': 11, 'e': 8, 'd': 10}",
+   "response": "{'c': 11, 'e': 8, 'd': 10}",
+   "normalized": "{'c': 11, 'e': 8, 'd': 10}",
+   "exact": true
+  },
+  {
+   "id": "syn2b_84",
+   "expected": "'eoooeooo'",
+   "response": "'eoooeooeooeooeooeooeooeooeooeooeooeooeooeooeooeooeooeooeooeooeooeooeooeoo",
+   "normalized": "'eoooeooeooeooeooeooeooeooeooeooeooeooeooeooeooeooeooeooeooeooeooeooeooeoo",
+   "exact": false
+  },
+  {
+   "id": "syn2b_85",
+   "expected": "[12, 10, 13, 9]",
+   "response": "[11, 12, 10, 13]",
+   "normalized": "[11, 12, 10, 13]",
+   "exact": false
+  },
+  {
+   "id": "syn2b_86",
+   "expected": "{'d': 0, 'f': 4}",
+   "response": "{'d': 0, 'f': 4}",
+   "normalized": "{'d': 0, 'f': 4}",
+   "exact": true
+  },
+  {
+   "id": "syn2b_87",
+   "expected": "'aocax'",
+   "response": "'acax'<|endoftext|></think>\n\n'acax'",
+   "normalized": "'acax'<|endoftext|></think>\n\n'acax'",
+   "exact": false
+  },
+  {
+   "id": "syn2b_88",
+   "expected": "{'b': 10, 'd': 9, 'e': 3, 'f': 11}",
+   "response": "{'b': 10, 'd': 9, 'e': 3, 'f': 11}",
+   "normalized": "{'b': 10, 'd': 9, 'e': 3, 'f': 11}",
+   "exact": true
+  },
+  {
+   "id": "syn2b_89",
+   "expected": "[0, 2, 4]",
+   "response": "[2, 4, 0]",
+   "normalized": "[2, 4, 0]",
+   "exact": false
+  },
+  {
+   "id": "syn2b_90",
+   "expected": "[0, 18]",
+   "response": "[0, 18]",
+   "normalized": "[0, 18]",
+   "exact": true
+  },
+  {
+   "id": "syn2b_91",
+   "expected": "{'b': 11, 'd': 7, 'a': 9}",
+   "response": "{'b': 11, 'd': 7, 'a': 9}",
+   "normalized": "{'b': 11, 'd': 7, 'a': 9}",
+   "exact": true
+  },
+  {
+   "id": "syn2b_92",
+   "expected": "1",
+   "response": "9",
+   "normalized": "9",
+   "exact": false
+  },
+  {
+   "id": "syn2b_93",
+   "expected": "{'b': 8, 'f': 2, 'd': 10, 'a': 8}",
+   "response": "{'f': 2, 'b': 8, 'd': 10, 'a': 8}",
+   "normalized": "{'f': 2, 'b': 8, 'd': 10, 'a': 8}",
+   "exact": true
+  },
+  {
+   "id": "syn2b_94",
+   "expected": "{'e': 1, 'f': 5, 'b': 4}",
+   "response": "{'b': 4, 'f': 5, 'e': 1}",
+   "normalized": "{'b': 4, 'f': 5, 'e': 1}",
+   "exact": true
+  },
+  {
+   "id": "syn2b_95",
+   "expected": "'exxdda'",
+   "response": "'exddax'<|endoftext|></think>\n\n'exddax'",
+   "normalized": "'exddax'<|endoftext|></think>\n\n'exddax'",
+   "exact": false
+  },
+  {
+   "id": "syn2b_96",
+   "expected": "{'a': 12, 'b': 16, 'e': 20}",
+   "response": "{'a': 12, 'b': 14, 'e': 16}",
+   "normalized": "{'a': 12, 'b': 14, 'e': 16}",
+   "exact": false
+  },
+  {
+   "id": "syn2b_97",
+   "expected": "[9, 12, 8, 9, 6]",
+   "response": "[9, 8, 5, 9, 6]",
+   "normalized": "[9, 8, 5, 9, 6]",
+   "exact": false
+  },
+  {
+   "id": "syn2b_98",
+   "expected": "{'b': 21, 'c': 9, 'f': 24, 'd': 3}",
+   "response": "{'b': 21, 'c': 9, 'f': 24, 'd': 3}",
+   "normalized": "{'b': 21, 'c': 9, 'f': 24, 'd': 3}",
+   "exact": true
+  },
+  {
+   "id": "syn2b_99",
+   "expected": "{'e': 6, 'a': 7, 'f': 8}",
+   "response": "{'e': 6, 'a': 7, 'f': 8}",
+   "normalized": "{'e': 6, 'a': 7, 'f': 8}",
+   "exact": true
+  },
+  {
+   "id": "syn2b_100",
+   "expected": "[48, 54, 36]",
+   "response": "[48, 54, 36]",
+   "normalized": "[48, 54, 36]",
+   "exact": true
+  },
+  {
+   "id": "syn2b_101",
+   "expected": "{'a': 42, 'f': 18, 'c': 0}",
+   "response": "{'a': 42, 'f': 18, 'c': 0}",
+   "normalized": "{'a': 42, 'f': 18, 'c': 0}",
+   "exact": true
+  },
+  {
+   "id": "syn2b_102",
+   "expected": "5",
+   "response": "5",
+   "normalized": "5",
+   "exact": true
+  },
+  {
+   "id": "syn2b_103",
+   "expected": "[24, 26, 26, 14]",
+   "response": "[24, 28, 28, 14]",
+   "normalized": "[24, 28, 28, 14]",
+   "exact": false
+  },
+  {
+   "id": "syn2b_104",
+   "expected": "{'f': 8, 'd': 8, 'e': 10}",
+   "response": "{'f': 8, 'd': 8, 'e': 10}",
+   "normalized": "{'f': 8, 'd': 8, 'e': 10}",
+   "exact": true
+  },
+  {
+   "id": "syn2b_105",
+   "expected": "'xb do'",
+   "response": "'xb do'",
+   "normalized": "'xb do'",
+   "exact": true
+  },
+  {
+   "id": "syn2b_106",
+   "expected": "9",
+   "response": "9",
+   "normalized": "9",
+   "exact": true
+  },
+  {
+   "id": "syn2b_107",
+   "expected": "'xadb xadb '",
+   "response": "'xadb xadb xadb xadb xadb xadb xadb xadb xadb xadb xadb xadb xadb xadb xadb xadb xadb xadb xadb xadb xadb xadb xadb x",
+   "normalized": "'xadb xadb xadb xadb xadb xadb xadb xadb xadb xadb xadb xadb xadb xadb xadb xadb xadb xadb xadb xadb xadb xadb xadb x",
+   "exact": false
+  },
+  {
+   "id": "syn2b_108",
+   "expected": "14",
+   "response": "12",
+   "normalized": "12",
+   "exact": false
+  },
+  {
+   "id": "syn2b_109",
+   "expected": "6",
+   "response": "6",
+   "normalized": "6",
+   "exact": true
+  },
+  {
+   "id": "syn2b_110",
+   "expected": "25",
+   "response": "25",
+   "normalized": "25",
+   "exact": true
+  },
+  {
+   "id": "syn2b_111",
+   "expected": "[10, 4]",
+   "response": "[4, 10]",
+   "normalized": "[4, 10]",
+   "exact": false
+  },
+  {
+   "id": "syn2b_112",
+   "expected": "[6, 8, 5, 6]",
+   "response": "[6, 5, 6, 8]",
+   "normalized": "[6, 5, 6, 8]",
+   "exact": false
+  },
+  {
+   "id": "syn2b_113",
+   "expected": "{2: 'f', 6: 'a'}",
+   "response": "{'f': 2, 'b': 2, 'a': 6}",
+   "normalized": "{'f': 2, 'b': 2, 'a': 6}",
+   "exact": false
+  },
+  {
+   "id": "syn2b_114",
+   "expected": "{14: 'd', 2: 'e', 16: 'a'}",
+   "response": "{14: 'd', 2: 'e', 16: 'a'}",
+   "normalized": "{14: 'd', 2: 'e', 16: 'a'}",
+   "exact": true
+  },
+  {
+   "id": "syn2b_115",
+   "expected": "[9, 9, 5]",
+   "response": "[9, 9, 5]",
+   "normalized": "[9, 9, 5]",
+   "exact": true
+  },
+  {
+   "id": "syn2b_116",
+   "expected": "{6: 'c', 5: 'e', 9: 'a'}",
+   "response": "{9: 'c', 5: 'e', 9: 'b', 9: 'a'}\n\nWait, dictionaries cannot have duplicate keys. Let's trace carefully.\n\nInput: `{'c': 2,",
+   "normalized": "{9: 'c', 5: 'e', 9: 'b', 9: 'a'}\n\nWait, dictionaries cannot have duplicate keys. Let's trace carefully.\n\nInput: `{'c': 2,",
+   "exact": false
+  },
+  {
+   "id": "syn2b_117",
+   "expected": "1",
+   "response": "3",
+   "normalized": "3",
+   "exact": false
+  },
+  {
+   "id": "syn2b_118",
+   "expected": "10",
+   "response": "10",
+   "normalized": "10",
+   "exact": true
+  },
+  {
+   "id": "syn2b_119",
+   "expected": "{'a': 6, 'c': 5, 'd': 2, 'f': 4}",
+   "response": "{'a': 6, 'c': 5, 'd': 2, 'f': 4}",
+   "normalized": "{'a': 6, 'c': 5, 'd': 2, 'f': 4}",
+   "exact": true
+  },
+  {
+   "id": "syn2b_120",
+   "expected": "16",
+   "response": "16",
+   "normalized": "16",
+   "exact": true
+  },
+  {
+   "id": "syn2b_121",
+   "expected": "'DE E'",
+   "response": "'DE E'<|endoftext|><|im_start|>assistant\n'DE E'",
+   "normalized": "'DE E'<|endoftext|><|im_start|>assistant\n'DE E'",
+   "exact": false
+  },
+  {
+   "id": "syn2b_122",
+   "expected": "12",
+   "response": "10",
+   "normalized": "10",
+   "exact": false
+  },
+  {
+   "id": "syn2b_123",
+   "expected": "[6, 5, 4]",
+   "response": "[6, 5, 4]",
+   "normalized": "[6, 5, 4]",
+   "exact": true
+  },
+  {
+   "id": "syn2b_124",
+   "expected": "{6: 'e'}",
+   "response": "{6: 'e'}",
+   "normalized": "{6: 'e'}",
+   "exact": true
+  },
+  {
+   "id": "syn2b_125",
+   "expected": "{'b': 4, 'c': 2, 'e': 7, 'f': 0}",
+   "response": "{'b': 4, 'c': 2, 'e': 7, 'f': 0}",
+   "normalized": "{'b': 4, 'c': 2, 'e': 7, 'f': 0}",
+   "exact": true
+  },
+  {
+   "id": "syn2b_126",
+   "expected": "[22, 4, 7, 31]",
+   "response": "[22, 4, 7, 31]",
+   "normalized": "[22, 4, 7, 31]",
+   "exact": true
+  },
+  {
+   "id": "syn2b_127",
+   "expected": "{6: 'f', 8: 'b', 3: 'e'}",
+   "response": "{6: 'f', 8: 'b', 3: 'e'}",
+   "normalized": "{6: 'f', 8: 'b', 3: 'e'}",
+   "exact": true
+  },
+  {
+   "id": "syn2b_128",
+   "expected": "'eeacc'",
+   "response": "'eeacc'<|endoftext|></think>\n\n'eeacc'",
+   "normalized": "'eeacc'<|endoftext|></think>\n\n'eeacc'",
+   "exact": false
+  },
+  {
+   "id": "syn2b_129",
+   "expected": "' adeeoo'",
+   "response": "'  adoeeo'",
+   "normalized": "'  adoeeo'",
+   "exact": false
+  },
+  {
+   "id": "syn2b_130",
+   "expected": "'eaecaad'",
+   "response": "'aeacdaa'<|endoftext|></think>\n\n'aeacdaa'",
+   "normalized": "'aeacdaa'<|endoftext|></think>\n\n'aeacdaa'",
+   "exact": false
+  },
+  {
+   "id": "syn2b_131",
+   "expected": "[12, 27, 27, 12]",
+   "response": "[12, 27, 27, 12]",
+   "normalized": "[12, 27, 27, 12]",
+   "exact": true
+  },
+  {
+   "id": "syn2b_132",
+   "expected": "[3, 27, 27]",
+   "response": "[3, 27, 27]",
+   "normalized": "[3, 27, 27]",
+   "exact": true
+  },
+  {
+   "id": "syn2b_133",
+   "expected": "{'b': 4, 'f': 2, 'a': 12}",
+   "response": "{'b': 4, 'a': 12}",
+   "normalized": "{'b': 4, 'a': 12}",
+   "exact": false
+  },
+  {
+   "id": "syn2b_134",
+   "expected": "[27, 6, 24, 3]",
+   "response": "[6, 27, 6, 24]",
+   "normalized": "[6, 27, 6, 24]",
+   "exact": false
+  },
+  {
+   "id": "syn2b_135",
+   "expected": "'dbocb'",
+   "response": "'bdcoxb'<|endoftext|></think>\n\n'bdcoxb'",
+   "normalized": "'bdcoxb'<|endoftext|></think>\n\n'bdcoxb'",
+   "exact": false
+  },
+  {
+   "id": "syn2b_136",
+   "expected": "6",
+   "response": "6",
+   "normalized": "6",
+   "exact": true
+  },
+  {
+   "id": "syn2b_137",
+   "expected": "8",
+   "response": "5",
+   "normalized": "5",
+   "exact": false
+  },
+  {
+   "id": "syn2b_138",
+   "expected": "{'a': 6, 'b': 0, 'c': 7}",
+   "response": "{'a': 6, 'b': 0, 'c': 7}",
+   "normalized": "{'a': 6, 'b': 0, 'c': 7}",
+   "exact": true
+  },
+  {
+   "id": "syn2b_139",
+   "expected": "[6, 8, 8, 8]",
+   "response": "[6, 8, 8, 8]",
+   "normalized": "[6, 8, 8, 8]",
+   "exact": true
+  },
+  {
+   "id": "syn2b_140",
+   "expected": "{0: 'a', 6: 'd', 8: 'e'}",
+   "response": "{'d': 6, 'e': 8, 'a': 0}",
+   "normalized": "{'d': 6, 'e': 8, 'a': 0}",
+   "exact": false
+  },
+  {
+   "id": "syn2b_141",
+   "expected": "[8, 2, 7]",
+   "response": "[8, 2, 7]",
+   "normalized": "[8, 2, 7]",
+   "exact": true
+  },
+  {
+   "id": "syn2b_142",
+   "expected": "'a bbbc'",
+   "response": "' a bbc'<|endoftext|></think>\n\n' a bbc'",
+   "normalized": "' a bbc'<|endoftext|></think>\n\n' a bbc'",
+   "exact": false
+  },
+  {
+   "id": "syn2b_143",
+   "expected": "'oobx'",
+   "response": "'ooxb'",
+   "normalized": "'ooxb'",
+   "exact": false
+  },
+  {
+   "id": "syn2b_144",
+   "expected": "[9, 9, 9]",
+   "response": "[9, 9, 9]",
+   "normalized": "[9, 9, 9]",
+   "exact": true
+  },
+  {
+   "id": "syn2b_145",
+   "expected": "{'a': 4, 'b': 10, 'c': 5, 'd': 11}",
+   "response": "{'a': 4, 'b': 10, 'c': 5, 'd': 11}",
+   "normalized": "{'a': 4, 'b': 10, 'c': 5, 'd': 11}",
+   "exact": true
+  },
+  {
+   "id": "syn2b_146",
+   "expected": "{'d': 8, 'a': 1, 'b': 7, 'f': 7}",
+   "response": "{'d': 8, 'b': 7, 'f': 7, 'a': 1}",
+   "normalized": "{'d': 8, 'b': 7, 'f': 7, 'a': 1}",
+   "exact": true
+  },
+  {
+   "id": "syn2b_147",
+   "expected": "7",
+   "response": "7",
+   "normalized": "7",
+   "exact": true
+  },
+  {
+   "id": "syn2b_148",
+   "expected": "14",
+   "response": "14",
+   "normalized": "14",
+   "exact": true
+  },
+  {
+   "id": "syn2b_149",
+   "expected": "{3: 'd'}",
+   "response": "{3: 'f', 3: 'a', 3: 'd'}",
+   "normalized": "{3: 'f', 3: 'a', 3: 'd'}",
+   "exact": true
+  },
+  {
+   "id": "syn2b_150",
+   "expected": "8",
+   "response": "12",
+   "normalized": "12",
+   "exact": false
+  },
+  {
+   "id": "syn2b_151",
+   "expected": "[1, 6, 8]",
+   "response": "[1, 6, 8]",
+   "normalized": "[1, 6, 8]",
+   "exact": true
+  },
+  {
+   "id": "syn2b_152",
+   "expected": "'dxdedbd'",
+   "response": "'dbdexdx'<|endoftext|></think>\n\n'dbdexdx'",
+   "normalized": "'dbdexdx'<|endoftext|></think>\n\n'dbdexdx'",
+   "exact": false
+  },
+  {
+   "id": "syn2b_153",
+   "expected": "18",
+   "response": "64<|endoftext|></think>\n\n64",
+   "normalized": "64<|endoftext|></think>\n\n64",
+   "exact": false
+  },
+  {
+   "id": "syn2b_154",
+   "expected": "'ooee'",
+   "response": "'ooee'<|endoftext|></think>\n\n'ooee'",
+   "normalized": "'ooee'<|endoftext|></think>\n\n'ooee'",
+   "exact": false
+  },
+  {
+   "id": "syn2b_155",
+   "expected": "11",
+   "response": "10",
+   "normalized": "10",
+   "exact": false
+  },
+  {
+   "id": "syn2b_156",
+   "expected": "{'a': 0, 'e': 0, 'f': 6}",
+   "response": "{'d': 7, 'a': 0, 'e': 0}",
+   "normalized": "{'d': 7, 'a': 0, 'e': 0}",
+   "exact": false
+  },
+  {
+   "id": "syn2b_157",
+   "expected": "'badcd'",
+   "response": "'badcd'",
+   "normalized": "'badcd'",
+   "exact": true
+  },
+  {
+   "id": "syn2b_158",
+   "expected": "{3: 'f', 5: 'c', 6: 'e', 8: 'b'}",
+   "response": "{'b': 8, 'c': 5, 'e': 6, 'f': 3}",
+   "normalized": "{'b': 8, 'c': 5, 'e': 6, 'f': 3}",
+   "exact": false
+  },
+  {
+   "id": "syn2b_159",
+   "expected": "[0, 0]",
+   "response": "[0, 0]",
+   "normalized": "[0, 0]",
+   "exact": true
+  },
+  {
+   "id": "syn2b_160",
+   "expected": "[6, 7, 8, 6]",
+   "response": "[7, 7, 8, 9]",
+   "normalized": "[7, 7, 8, 9]",
+   "exact": false
+  },
+  {
+   "id": "syn2b_161",
+   "expected": "{'b': 11, 'f': 4, 'd': 3, 'e': 7}",
+   "response": "{'f': 4, 'd': 3, 'b': 11}",
+   "normalized": "{'f': 4, 'd': 3, 'b': 11}",
+   "exact": false
+  },
+  {
+   "id": "syn2b_162",
+   "expected": "{'b': 18}",
+   "response": "{'b': 18}",
+   "normalized": "{'b': 18}",
+   "exact": true
+  },
+  {
+   "id": "syn2b_163",
+   "expected": "[4, 1, 0]",
+   "response": "[4, 1, 0]",
+   "normalized": "[4, 1, 0]",
+   "exact": true
+  },
+  {
+   "id": "syn2b_164",
+   "expected": "2",
+   "response": "25<|endoftext|></think>\n\n25",
+   "normalized": "25<|endoftext|></think>\n\n25",
+   "exact": false
+  },
+  {
+   "id": "syn2b_165",
+   "expected": "'bdedx'",
+   "response": "'cxbded'",
+   "normalized": "'cxbded'",
+   "exact": false
+  },
+  {
+   "id": "syn2b_166",
+   "expected": "6",
+   "response": "6",
+   "normalized": "6",
+   "exact": true
+  },
+  {
+   "id": "syn2b_167",
+   "expected": "'EE BC'",
+   "response": "'EE BC'<|endoftext|><|im_start|>assistant\n'EE BC'",
+   "normalized": "'EE BC'<|endoftext|><|im_start|>assistant\n'EE BC'",
+   "exact": false
+  },
+  {
+   "id": "syn2b_168",
+   "expected": "' edbea'",
+   "response": "'edba'<|endoftext|></think>\n\n'edba'",
+   "normalized": "'edba'<|endoftext|></think>\n\n'edba'",
+   "exact": false
+  },
+  {
+   "id": "syn2b_169",
+   "expected": "2",
+   "response": "1",
+   "normalized": "1",
+   "exact": false
+  },
+  {
+   "id": "syn2b_170",
+   "expected": "{'f': 2, 'a': 16, 'e': 10, 'd': 2}",
+   "response": "{'f': 2, 'a': 16, 'e': 10, 'd': 2}",
+   "normalized": "{'f': 2, 'a': 16, 'e': 10, 'd': 2}",
+   "exact": true
+  },
+  {
+   "id": "syn2b_171",
+   "expected": "13",
+   "response": "13",
+   "normalized": "13",
+   "exact": true
+  },
+  {
+   "id": "syn2b_172",
+   "expected": "[4, 6, 6, 8]",
+   "response": "[6, 8, 8, 10]",
+   "normalized": "[6, 8, 8, 10]",
+   "exact": false
+  },
+  {
+   "id": "syn2b_173",
+   "expected": "{'c': 5, 'd': 4, 'b': 8, 'a': 4}",
+   "response": "{'c': 5, 'd': 4, 'b': 8, 'a': 4}",
+   "normalized": "{'c': 5, 'd': 4, 'b': 8, 'a': 4}",
+   "exact": true
+  },
+  {
+   "id": "syn2b_174",
+   "expected": "{'c': 2}",
+   "response": "{'c': 2}",
+   "normalized": "{'c': 2}",
+   "exact": true
+  },
+  {
+   "id": "syn2b_175",
+   "expected": "{'a': 16, 'b': 4, 'd': 0, 'f': 14}",
+   "response": "{'a': 16, 'b': 4, 'd': 0, 'f': 14}",
+   "normalized": "{'a': 16, 'b': 4, 'd': 0, 'f': 14}",
+   "exact": true
+  },
+  {
+   "id": "syn2b_176",
+   "expected": "9",
+   "response": "9",
+   "normalized": "9",
+   "exact": true
+  },
+  {
+   "id": "syn2b_177",
+   "expected": "7",
+   "response": "7",
+   "normalized": "7",
+   "exact": true
+  },
+  {
+   "id": "syn2b_178",
+   "expected": "'OXAA'",
+   "response": "'OXAA'",
+   "normalized": "'OXAA'",
+   "exact": true
+  },
+  {
+   "id": "syn2b_179",
+   "expected": "{'e': 4}",
+   "response": "{'e': 4}",
+   "normalized": "{'e': 4}",
+   "exact": true
+  },
+  {
+   "id": "syn2b_180",
+   "expected": "{0: 'd', 7: 'c', 4: 'f', 1: 'a'}",
+   "response": "{'d': 0, 'c': 7, 'f': 4, 'a': 1}",
+   "normalized": "{'d': 0, 'c': 7, 'f': 4, 'a': 1}",
+   "exact": false
+  },
+  {
+   "id": "syn2b_181",
+   "expected": "'oabdo'",
+   "response": "'oabdo'",
+   "normalized": "'oabdo'",
+   "exact": true
+  },
+  {
+   "id": "syn2b_182",
+   "expected": "[4, 4, 9]",
+   "response": "[4, 4, 9]",
+   "normalized": "[4, 4, 9]",
+   "exact": true
+  },
+  {
+   "id": "syn2b_183",
+   "expected": "[27, 27, 9, 6]",
+   "response": "[27, 27, 9, 6]",
+   "normalized": "[27, 27, 9, 6]",
+   "exact": true
+  },
+  {
+   "id": "syn2b_184",
+   "expected": "3",
+   "response": "10",
+   "normalized": "10",
+   "exact": false
+  },
+  {
+   "id": "syn2b_185",
+   "expected": "[9, 3, 8, 9, 6]",
+   "response": "[9, 8, 5, 3, 6]",
+   "normalized": "[9, 8, 5, 3, 6]",
+   "exact": false
+  },
+  {
+   "id": "syn2b_186",
+   "expected": "'ececae'",
+   "response": "'ececae'",
+   "normalized": "'ececae'",
+   "exact": true
+  },
+  {
+   "id": "syn2b_187",
+   "expected": "[1, 5]",
+   "response": "[1, 5]",
+   "normalized": "[1, 5]",
+   "exact": true
+  },
+  {
+   "id": "syn2b_188",
+   "expected": "' oox oox'",
+   "response": "'  ooxo oxooxooxooxooxooxooxooxooxooxooxooxooxooxooxooxooxooxooxooxooxoox",
+   "normalized": "'  ooxo oxooxooxooxooxooxooxooxooxooxooxooxooxooxooxooxooxooxooxooxooxoox",
+   "exact": false
+  },
+  {
+   "id": "syn2b_189",
+   "expected": "[3, 3, 9]",
+   "response": "[3, 3, 9]",
+   "normalized": "[3, 3, 9]",
+   "exact": true
+  },
+  {
+   "id": "syn2b_190",
+   "expected": "6",
+   "response": "6",
+   "normalized": "6",
+   "exact": true
+  },
+  {
+   "id": "syn2b_191",
+   "expected": "12",
+   "response": "10",
+   "normalized": "10",
+   "exact": false
+  },
+  {
+   "id": "syn2b_192",
+   "expected": "{'a': 14, 'b': 12, 'e': 6, 'f': 2}",
+   "response": "{'a': 14, 'b': 12, 'e': 6, 'f': 2}",
+   "normalized": "{'a': 14, 'b': 12, 'e': 6, 'f': 2}",
+   "exact": true
+  },
+  {
+   "id": "syn2b_193",
+   "expected": "{'c': 6, 'e': 2, 'd': 6}",
+   "response": "{'c': 6, 'e': 2, 'd': 6}",
+   "normalized": "{'c': 6, 'e': 2, 'd': 6}",
+   "exact": true
+  },
+  {
+   "id": "syn2b_194",
+   "expected": "'bbcex'",
+   "response": "'bbcxed'<|endoftext|></think>\n\n'bbcxed'",
+   "normalized": "'bbcxed'<|endoftext|></think>\n\n'bbcxed'",
+   "exact": false
+  },
+  {
+   "id": "syn2b_195",
+   "expected": "' dec '",
+   "response": "' dec '<|endoftext|></think>\n\n' dec '",
+   "normalized": "' dec '<|endoftext|></think>\n\n' dec '",
+   "exact": false
+  },
+  {
+   "id": "syn2b_196",
+   "expected": "{'b': 10, 'c': 9, 'e': 11, 'f': 8}",
+   "response": "{'b': 10, 'c': 9, 'e': 11, 'f': 8}",
+   "normalized": "{'b': 10, 'c': 9, 'e': 11, 'f': 8}",
+   "exact": true
+  },
+  {
+   "id": "syn2b_197",
+   "expected": "'ooe bx'",
+   "response": "'ooe bx'<|endoftext|><|im_start|>assistant\n'ooe bx'",
+   "normalized": "'ooe bx'<|endoftext|><|im_start|>assistant\n'ooe bx'",
+   "exact": false
+  },
+  {
+   "id": "syn2b_198",
+   "expected": "[0, 8, 8, 4]",
+   "response": "[8, 4]",
+   "normalized": "[8, 4]",
+   "exact": false
+  },
+  {
+   "id": "syn2b_199",
+   "expected": "6",
+   "response": "6",
+   "normalized": "6",
+   "exact": true
+  },
+  {
+   "id": "syn2b_200",
+   "expected": "[3, 0]",
+   "response": "[0, 3, 0]",
+   "normalized": "[0, 3, 0]",
+   "exact": false
+  },
+  {
+   "id": "syn2b_201",
+   "expected": "{'a': 7, 'b': 7}",
+   "response": "{'d': 7, 'e': 5, 'a': 7, 'b': 7}",
+   "normalized": "{'d': 7, 'e': 5, 'a': 7, 'b': 7}",
+   "exact": false
+  },
+  {
+   "id": "syn2b_202",
+   "expected": "'OEXXAEOEXXAE'",
+   "response": "'OEXXAE'<|endoftext|></think>\n\n'OEXXAE'",
+   "normalized": "'OEXXAE'<|endoftext|></think>\n\n'OEXXAE'",
+   "exact": false
+  },
+  {
+   "id": "syn2b_203",
+   "expected": "3",
+   "response": "18",
+   "normalized": "18",
+   "exact": false
+  },
+  {
+   "id": "syn2b_204",
+   "expected": "'cxocc'",
+   "response": "'cxocc'<|endoftext|></think>\n\n'cxocc'",
+   "normalized": "'cxocc'<|endoftext|></think>\n\n'cxocc'",
+   "exact": false
+  },
+  {
+   "id": "syn2b_205",
+   "expected": "[21, 21, 0, 24]",
+   "response": "[21, 21, 0, 24]",
+   "normalized": "[21, 21, 0, 24]",
+   "exact": true
+  },
+  {
+   "id": "syn2b_206",
+   "expected": "'abcee'",
+   "response": "'ceebax'",
+   "normalized": "'ceebax'",
+   "exact": false
+  },
+  {
+   "id": "syn2b_207",
+   "expected": "'AOAEODAOAEOD'",
+   "response": "'AOEODAOEOD'<|endoftext|></think>\n\n'AOEODAOEOD'",
+   "normalized": "'AOEODAOEOD'<|endoftext|></think>\n\n'AOEODAOEOD'",
+   "exact": false
+  },
+  {
+   "id": "syn2b_208",
+   "expected": "2",
+   "response": "5",
+   "normalized": "5",
+   "exact": false
+  },
+  {
+   "id": "syn2b_209",
+   "expected": "8",
+   "response": "6",
+   "normalized": "6",
+   "exact": false
+  },
+  {
+   "id": "syn2b_210",
+   "expected": "[4, 6, 8]",
+   "response": "[4, 6, 8]",
+   "normalized": "[4, 6, 8]",
+   "exact": true
+  },
+  {
+   "id": "syn2b_211",
+   "expected": "[2]",
+   "response": "[2]",
+   "normalized": "[2]",
+   "exact": true
+  },
+  {
+   "id": "syn2b_212",
+   "expected": "[24, 15, 9, 9, 9]",
+   "response": "[24, 15, 9, 9, 9]",
+   "normalized": "[24, 15, 9, 9, 9]",
+   "exact": true
+  },
+  {
+   "id": "syn2b_213",
+   "expected": "{'a': 9, 'd': 45, 'e': 18}",
+   "response": "{'a': 3, 'd': 15, 'e': 6}",
+   "normalized": "{'a': 3, 'd': 15, 'e': 6}",
+   "exact": false
+  },
+  {
+   "id": "syn2b_214",
+   "expected": "2",
+   "response": "2",
+   "normalized": "2",
+   "exact": true
+  },
+  {
+   "id": "syn2b_215",
+   "expected": "'oc x'",
+   "response": "'x cdox'",
+   "normalized": "'x cdox'",
+   "exact": false
+  },
+  {
+   "id": "syn2b_216",
+   "expected": "'acad  '",
+   "response": "'acad  '",
+   "normalized": "'acad  '",
+   "exact": true
+  },
+  {
+   "id": "syn2b_217",
+   "expected": "[2, 4]",
+   "response": "[2, 4]",
+   "normalized": "[2, 4]",
+   "exact": true
+  },
+  {
+   "id": "syn2b_218",
+   "expected": "'CDEO'",
+   "response": "'DECCO'",
+   "normalized": "'DECCO'",
+   "exact": false
+  },
+  {
+   "id": "syn2b_219",
+   "expected": "[16, 18, 6, 2]",
+   "response": "[6, 18, 27, 2]",
+   "normalized": "[6, 18, 27, 2]",
+   "exact": false
+  },
+  {
+   "id": "syn2b_220",
+   "expected": "{'f': 8, 'e': 7, 'd': 7}",
+   "response": "{'e': 7, 'd': 7, 'f': 8}",
+   "normalized": "{'e': 7, 'd': 7, 'f': 8}",
+   "exact": true
+  },
+  {
+   "id": "syn2b_221",
+   "expected": "16",
+   "response": "16",
+   "normalized": "16",
+   "exact": true
+  },
+  {
+   "id": "syn2b_222",
+   "expected": "8",
+   "response": "5",
+   "normalized": "5",
+   "exact": false
+  },
+  {
+   "id": "syn2b_223",
+   "expected": "0",
+   "response": "8",
+   "normalized": "8",
+   "exact": false
+  },
+  {
+   "id": "syn2b_224",
+   "expected": "'ddexx'",
+   "response": "'  dddex'",
+   "normalized": "'  dddex'",
+   "exact": false
+  },
+  {
+   "id": "syn2b_225",
+   "expected": "[7, 5, 1, 2, 5]",
+   "response": "[5, 7, 5, 2]",
+   "normalized": "[5, 7, 5, 2]",
+   "exact": false
+  },
+  {
+   "id": "syn2b_226",
+   "expected": "{'c': 27, 'a': 24, 'd': 15, 'e': 30}",
+   "response": "{'c': 27, 'a': 18, 'd': 9, 'e': 24}",
+   "normalized": "{'c': 27, 'a': 18, 'd': 9, 'e': 24}",
+   "exact": false
+  },
+  {
+   "id": "syn2b_227",
+   "expected": "2",
+   "response": "9",
+   "normalized": "9",
+   "exact": false
+  },
+  {
+   "id": "syn2b_228",
+   "expected": "'abcced'",
+   "response": "'abcced'",
+   "normalized": "'abcced'",
+   "exact": true
+  },
+  {
+   "id": "syn2b_229",
+   "expected": "4",
+   "response": "2",
+   "normalized": "2",
+   "exact": false
+  },
+  {
+   "id": "syn2b_230",
+   "expected": "5",
+   "response": "5",
+   "normalized": "5",
+   "exact": true
+  },
+  {
+   "id": "syn2b_231",
+   "expected": "[16]",
+   "response": "[16, 16, 8, 16]",
+   "normalized": "[16, 16, 8, 16]",
+   "exact": false
+  },
+  {
+   "id": "syn2b_232",
+   "expected": "10",
+   "response": "10",
+   "normalized": "10",
+   "exact": true
+  },
+  {
+   "id": "syn2b_233",
+   "expected": "[10, 9, 10]",
+   "response": "[9, 9, 8]",
+   "normalized": "[9, 9, 8]",
+   "exact": false
+  },
+  {
+   "id": "syn2b_234",
+   "expected": "[6, 8, 4]",
+   "response": "[6, 8, 8, 4]",
+   "normalized": "[6, 8, 8, 4]",
+   "exact": false
+  },
+  {
+   "id": "syn2b_235",
+   "expected": "'ccddee'",
+   "response": "'ccddeex'",
+   "normalized": "'ccddeex'",
+   "exact": false
+  },
+  {
+   "id": "syn2b_236",
+   "expected": "'COCO'",
+   "response": "'COCO'<|endoftext|></think>\n\n'COCO'",
+   "normalized": "'COCO'<|endoftext|></think>\n\n'COCO'",
+   "exact": false
+  },
+  {
+   "id": "syn2b_237",
+   "expected": "{'d': 12, 'e': 4, 'b': 32, 'f': 0}",
+   "response": "{'d': 6, 'e': 2, 'b': 16, 'f': 0}",
+   "normalized": "{'d': 6, 'e': 2, 'b': 16, 'f': 0}",
+   "exact": false
+  },
+  {
+   "id": "syn2b_238",
+   "expected": "'b xao '",
+   "response": "' bxcao'<|endoftext|></think>\n\n' bxcao'",
+   "normalized": "' bxcao'<|endoftext|></think>\n\n' bxcao'",
+   "exact": false
+  },
+  {
+   "id": "syn2b_239",
+   "expected": "{'b': 9, 'a': 9, 'd': 9, 'e': 3}",
+   "response": "{'b': 9, 'a': 9, 'd': 9, 'e': 3}",
+   "normalized": "{'b': 9, 'a': 9, 'd': 9, 'e': 3}",
+   "exact": true
+  }
+ ]
+}

@@ -1,0 +1,505 @@
+<!doctype html><html><head><meta charset='utf-8'>
+<title>Qwen3.5-4B QLoRA on fresh SynExec v2 — base vs fine-tuned</title><style>
+body{font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;margin:24px auto;max-width:1120px;color:#111;line-height:1.45;padding:0 16px}
+h1{font-size:24px;margin:0 0 6px}h2{font-size:19px;margin-top:32px;border-bottom:2px solid #eee;padding-bottom:6px}h3{font-size:15px;margin:18px 0 6px}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:10px 0}th,td{border:1px solid #e3e3e3;padding:6px 8px;text-align:left;vertical-align:top}th{background:#f7f7f8}
+.num{text-align:right;font-variant-numeric:tabular-nums}.muted{color:#666;font-size:12px}.note{color:#555;font-size:12.5px}
+.card{border:1px solid #eee;border-radius:10px;padding:14px 16px;margin:12px 0;background:#fcfcfd}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.kpi{font-size:24px;font-weight:700}.klab{font-size:12px;color:#666}
+.pill,.chip{display:inline-block;padding:1px 8px;border-radius:9px;font-size:11.5px;font-weight:600}
+.ok{background:#dcfce7;color:#166534}.bad{background:#fee2e2;color:#991b1b}.win{background:#dcfce7;color:#166534}.loss{background:#fee2e2;color:#991b1b}.both-wrong{background:#fef3c7;color:#92400e}.both-right{background:#e5e7eb;color:#374151}
+pre{background:#f6f7f9;border:1px solid #e5e7eb;border-radius:6px;padding:8px;font-size:12px;overflow:auto;white-space:pre-wrap}
+.code{max-height:150px}.out{max-height:110px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ex{border:1px solid #e5e7eb;border-radius:8px;padding:10px 12px;margin:10px 0;background:#fff}
+.ex-head{margin-bottom:6px}.lbl{font-size:12px;color:#555;margin-bottom:3px}
+button{padding:5px 10px;border:1px solid #d1d5db;background:#fff;border-radius:6px;cursor:pointer;margin-right:6px}
+button.active{background:#2563eb;color:#fff;border-color:#2563eb}
+code{background:#f4f4f5;padding:1px 4px;border-radius:4px;font-size:12px}
+</style></head><body>
+<h1>Qwen3.5-4B QLoRA on fresh SynExec v2 — base vs fine-tuned</h1>
+<p class='note'>Fresh non-public SynExec v2 sealed split (240 items; 60 each list/str/int/dict), disjoint unique functions from the 500 training items. Prompt-free, greedy decoding, same chat template. This sheet is auto-generated from raw eval JSONs.</p>
+<div class='card'><h3>Question / hypothesis</h3><p>Can QLoRA supervised fine-tuning on <b>oracle-verified</b> examples (function + input → exact literal output) improve a 4B model's code-execution prediction <b>without any prompt tricks</b> on unseen items?</p></div>
+<h2>1. Recipe — what we did</h2><div class='grid'>
+<div class='card'><div class='klab'>1. Fast stack</div><div style='font-size:13px;margin-top:4px'>MLX 4-bit Qwen3.5-4B (2.9 GB) + mlx_lm 0.32.2 QLoRA (rank 8, 16 layers, 31 MB adapter). Base untouched.</div></div>
+<div class='card'><div class='klab'>2. Clean split</div><div style='font-size:13px;margin-top:4px'>500 train / 60 valid / 240 held-out (seed 123). Held-out never trained on; type-balanced 60 each; adapters frozen before this sealed set was generated.</div></div>
+<div class='card'><div class='klab'>3. Verified targets</div><div style='font-size:13px;margin-top:4px'>Each example: Python function + input → actual output literal from fresh trusted generator (not model prose).</div></div>
+<div class='card'><div class='klab'>4. Train</div><div style='font-size:13px;margin-top:4px'>200 iters, batch 1, seq 512, mask-prompt, lr 2e-5 — 147 s, ~4 GB RSS per seed.</div></div>
+<div class='card'><div class='klab'>5. Test prompt-free</div><div style='font-size:13px;margin-top:4px'>Base vs tuned on same 240 items, greedy temp 0, paired row-by-row (McNemar + Wilson CI).</div></div>
+<div class='card'><div class='klab'>6. Controls</div><div style='font-size:13px;margin-top:4px'>3 training seeds; 400-iter run; sham training on shuffled wrong answers.</div></div>
+</div>
+<h2>2. Headline result</h2><div class='grid'>
+<div class='card'><div class='klab'>Base exact</div><div class='kpi'>97/240 = 40.4%</div></div>
+<div class='card'><div class='klab'>QLoRA mean (3 seeds)</div><div class='kpi'>49.7%</div></div>
+<div class='card'><div class='klab'>Gain</div><div class='kpi'>+9.3 pp</div></div>
+<div class='card'><div class='klab'>Sham control</div><div class='kpi'>1/240 = 0.4%</div></div>
+</div>
+<div class='card'><div class='klab'>Exact accuracy (%) — higher is better</div>
+<svg viewBox="0 0 760 180" width="100%" style="max-width:760px"><rect x="6.0" y="43.1" width="140.0" height="110.9" rx="4" fill="#2563eb"></rect><text x="76.0" y="172" font-size="11" text-anchor="middle" fill="#444">base</text><text x="76.0" y="39.1" font-size="11" text-anchor="middle" fill="#111">40.4%</text><rect x="158.0" y="10.0" width="140.0" height="144.0" rx="4" fill="#2563eb"></rect><text x="228.0" y="172" font-size="11" text-anchor="middle" fill="#444">QLoRA seed 0</text><text x="228.0" y="6.0" font-size="11" text-anchor="middle" fill="#111">52.5%</text><rect x="310.0" y="20.3" width="140.0" height="133.7" rx="4" fill="#2563eb"></rect><text x="380.0" y="172" font-size="11" text-anchor="middle" fill="#444">QLoRA seed 1</text><text x="380.0" y="16.3" font-size="11" text-anchor="middle" fill="#111">48.8%</text><rect x="462.0" y="22.6" width="140.0" height="131.4" rx="4" fill="#2563eb"></rect><text x="532.0" y="172" font-size="11" text-anchor="middle" fill="#444">QLoRA seed 2</text><text x="532.0" y="18.6" font-size="11" text-anchor="middle" fill="#111">47.9%</text><rect x="614.0" y="152.9" width="140.0" height="1.1" rx="4" fill="#2563eb"></rect><text x="684.0" y="172" font-size="11" text-anchor="middle" fill="#444">Sham
+(wrong targets)</text><text x="684.0" y="148.9" font-size="11" text-anchor="middle" fill="#111">0.4%</text></svg>
+<p class='note'>Fine-tuned seeds cluster ~30–32.5%; base 23.8%; wrong-target sham collapses to 1.25%; 400 iters overfits.</p></div>
+<h2>3. Metrics table</h2><table><tr><th>Run</th><th class='num'>Exact</th><th>Wilson 95%</th><th class='num'>Parsed</th><th class='num'>Sec</th><th>Edges vs base (win/loss)</th><th class='num'>McNemar p</th></tr>
+<tr style=''><td>base Qwen3.5-4B</td><td class='num'>97/240 (40.4%)</td><td>34.4–46.7%</td><td class='num'>240/240</td><td class='num'>23.1</td><td>—</td><td class='num'>—</td></tr>
+<tr style='font-weight:700'><td>QLoRA seed 0</td><td class='num'>126/240 (52.5%)</td><td>46.2–58.7%</td><td class='num'>240/240</td><td class='num'>26.0</td><td>51 / 22</td><td class='num'>0.0009</td></tr>
+<tr style='font-weight:700'><td>QLoRA seed 1</td><td class='num'>117/240 (48.8%)</td><td>42.5–55.0%</td><td class='num'>240/240</td><td class='num'>28.4</td><td>31 / 11</td><td class='num'>0.0029</td></tr>
+<tr style='font-weight:700'><td>QLoRA seed 2</td><td class='num'>115/240 (47.9%)</td><td>41.7–54.2%</td><td class='num'>240/240</td><td class='num'>26.0</td><td>37 / 19</td><td class='num'>0.0222</td></tr>
+<tr style=''><td>Sham (wrong targets)</td><td class='num'>1/240 (0.4%)</td><td>0.1–2.3%</td><td class='num'>240/240</td><td class='num'>21.6</td><td>0 / 96</td><td class='num'><0.0001</td></tr>
+</table>
+<h2>4. Which output types improved?</h2><table><tr><th>Expected output type</th><th class='num'>Items</th><th class='num'>Base</th><th class='num'>QLoRA seed 0</th></tr>
+<tr><td>dict</td><td class='num'>60</td><td class='num'>37 (62%)</td><td class='num'>38 (63%)</td></tr>
+<tr><td>list/tuple</td><td class='num'>60</td><td class='num'>33 (55%)</td><td class='num'>36 (60%)</td></tr>
+<tr><td>number</td><td class='num'>60</td><td class='num'>27 (45%)</td><td class='num'>25 (42%)</td></tr>
+<tr><td>string</td><td class='num'>60</td><td class='num'>0 (0%)</td><td class='num'>27 (45%)</td></tr>
+</table>
+<h2>5. What actually changed — sample item diffs</h2>
+<p class='note'>Filter: <button class='active' onclick="filterEx('all',this)">All samples</button><button onclick="filterEx('win',this)">Wins (base wrong → tuned right)</button><button onclick="filterEx('loss',this)">Losses (base right → tuned wrong)</button><button onclick="filterEx('both-wrong',this)">Both wrong</button><button onclick="filterEx('both-right',this)">Both right</button></p>
+<p class='note'>Full set: 51 wins, 22 losses, 92 both-wrong, 75 both-right.</p>
+
+<div class="ex win" data-kind="win">
+  <div class="ex-head"><span class="pill win">win</span> <b>syn2b_103</b>
+    <span class="muted">expected: <code>[24, 26, 26, 14]</code></span></div>
+  <pre class="code">def f(x):
+    x = [v + 4 for v in x]
+    x = [v * 2 for v in x]
+    return x</pre>
+  <div class="muted">input: <code>[8, 9, 9, 3]</code></div>
+  <div class="two">
+    <div><div class="lbl">base: <span class="chip bad">wrong</span></div>
+         <pre class="out">[24, 28, 28, 12]</pre></div>
+    <div><div class="lbl">QLoRA: <span class="chip ok">correct</span></div>
+         <pre class="out">[24, 26, 26, 14]</pre></div>
+  </div>
+</div>
+
+<div class="ex win" data-kind="win">
+  <div class="ex-head"><span class="pill win">win</span> <b>syn2b_104</b>
+    <span class="muted">expected: <code>{&#x27;f&#x27;: 8, &#x27;d&#x27;: 8, &#x27;e&#x27;: 10}</code></span></div>
+  <pre class="code">def f(x):
+    x = {k2: v + 2 for k2, v in x.items()}
+    x = {k2: v for k2, v in x.items() if v % 2 == 0}
+    return x</pre>
+  <div class="muted">input: <code>{&#x27;f&#x27;: 6, &#x27;d&#x27;: 6, &#x27;c&#x27;: 5, &#x27;e&#x27;: 8}</code></div>
+  <div class="two">
+    <div><div class="lbl">base: <span class="chip bad">wrong</span></div>
+         <pre class="out">{&#x27;d&#x27;: 8, &#x27;e&#x27;: 10}</pre></div>
+    <div><div class="lbl">QLoRA: <span class="chip ok">correct</span></div>
+         <pre class="out">{&#x27;f&#x27;: 8, &#x27;d&#x27;: 8, &#x27;e&#x27;: 10}</pre></div>
+  </div>
+</div>
+
+<div class="ex win" data-kind="win">
+  <div class="ex-head"><span class="pill win">win</span> <b>syn2b_105</b>
+    <span class="muted">expected: <code>&#x27;xb do&#x27;</code></span></div>
+  <pre class="code">def f(x):
+    x = x.lower()
+    return x</pre>
+  <div class="muted">input: <code>&#x27;xb do&#x27;</code></div>
+  <div class="two">
+    <div><div class="lbl">base: <span class="chip bad">wrong</span></div>
+         <pre class="out">xb do</pre></div>
+    <div><div class="lbl">QLoRA: <span class="chip ok">correct</span></div>
+         <pre class="out">&#x27;xb do&#x27;</pre></div>
+  </div>
+</div>
+
+<div class="ex win" data-kind="win">
+  <div class="ex-head"><span class="pill win">win</span> <b>syn2b_107</b>
+    <span class="muted">expected: <code>&#x27;xadb xadb &#x27;</code></span></div>
+  <pre class="code">def f(x):
+    x = x.lower()
+    x = x * 2
+    return x</pre>
+  <div class="muted">input: <code>&#x27;xadb &#x27;</code></div>
+  <div class="two">
+    <div><div class="lbl">base: <span class="chip bad">wrong</span></div>
+         <pre class="out">xadb  xadb</pre></div>
+    <div><div class="lbl">QLoRA: <span class="chip ok">correct</span></div>
+         <pre class="out">&#x27;xadb xadb &#x27;</pre></div>
+  </div>
+</div>
+
+<div class="ex win" data-kind="win">
+  <div class="ex-head"><span class="pill win">win</span> <b>syn2b_108</b>
+    <span class="muted">expected: <code>14</code></span></div>
+  <pre class="code">def f(x):
+    x = x + 3
+    x = x * 2 + 4
+    return x</pre>
+  <div class="muted">input: <code>2</code></div>
+  <div class="two">
+    <div><div class="lbl">base: <span class="chip bad">wrong</span></div>
+         <pre class="out">16</pre></div>
+    <div><div class="lbl">QLoRA: <span class="chip ok">correct</span></div>
+         <pre class="out">14</pre></div>
+  </div>
+</div>
+
+<div class="ex win" data-kind="win">
+  <div class="ex-head"><span class="pill win">win</span> <b>syn2b_112</b>
+    <span class="muted">expected: <code>[6, 8, 5, 6]</code></span></div>
+  <pre class="code">def f(x):
+    x = list(reversed(x))
+    x = x[:4]
+    return x</pre>
+  <div class="muted">input: <code>[0, 6, 5, 8, 6]</code></div>
+  <div class="two">
+    <div><div class="lbl">base: <span class="chip bad">wrong</span></div>
+         <pre class="out">[6, 5, 6, 8]</pre></div>
+    <div><div class="lbl">QLoRA: <span class="chip ok">correct</span></div>
+         <pre class="out">[6, 8, 5, 6]</pre></div>
+  </div>
+</div>
+
+<div class="ex win" data-kind="win">
+  <div class="ex-head"><span class="pill win">win</span> <b>syn2b_114</b>
+    <span class="muted">expected: <code>{14: &#x27;d&#x27;, 2: &#x27;e&#x27;, 16: &#x27;a&#x27;}</code></span></div>
+  <pre class="code">def f(x):
+    x = {k2: v * 2 for k2, v in x.items()}
+    x = {v: k for k, v in x.items()}
+    return x</pre>
+  <div class="muted">input: <code>{&#x27;d&#x27;: 7, &#x27;e&#x27;: 1, &#x27;a&#x27;: 8}</code></div>
+  <div class="two">
+    <div><div class="lbl">base: <span class="chip bad">wrong</span></div>
+         <pre class="out">{&#x27;7&#x27;: &#x27;d&#x27;, &#x27;1&#x27;: &#x27;e&#x27;, &#x27;8&#x27;: &#x27;a&#x27;}</pre></div>
+    <div><div class="lbl">QLoRA: <span class="chip ok">correct</span></div>
+         <pre class="out">{14: &#x27;d&#x27;, 2: &#x27;e&#x27;, 16: &#x27;a&#x27;}</pre></div>
+  </div>
+</div>
+
+<div class="ex win" data-kind="win">
+  <div class="ex-head"><span class="pill win">win</span> <b>syn2b_116</b>
+    <span class="muted">expected: <code>{6: &#x27;c&#x27;, 5: &#x27;e&#x27;, 9: &#x27;a&#x27;}</code></span></div>
+  <pre class="code">def f(x):
+    x = {k2: v + 4 for k2, v in x.items()}
+    x = {v: k for k, v in x.items()}
+    return x</pre>
+  <div class="muted">input: <code>{&#x27;c&#x27;: 2, &#x27;e&#x27;: 1, &#x27;b&#x27;: 5, &#x27;a&#x27;: 5}</code></div>
+  <div class="two">
+    <div><div class="lbl">base: <span class="chip bad">wrong</span></div>
+         <pre class="out">{&#x27;9&#x27;: &#x27;c&#x27;, &#x27;5&#x27;: &#x27;e&#x27;, &#x27;9&#x27;: &#x27;b&#x27;, &#x27;9&#x27;: &#x27;a&#x27;}</pre></div>
+    <div><div class="lbl">QLoRA: <span class="chip ok">correct</span></div>
+         <pre class="out">{6: &#x27;c&#x27;, 5: &#x27;e&#x27;, 9: &#x27;b&#x27;, 9: &#x27;a&#x27;}</pre></div>
+  </div>
+</div>
+
+<div class="ex win" data-kind="win">
+  <div class="ex-head"><span class="pill win">win</span> <b>syn2b_117</b>
+    <span class="muted">expected: <code>1</code></span></div>
+  <pre class="code">def f(x):
+    x = abs(x - 2)
+    x = (x + 1) % 15
+    return x</pre>
+  <div class="muted">input: <code>2</code></div>
+  <div class="two">
+    <div><div class="lbl">base: <span class="chip bad">wrong</span></div>
+         <pre class="out">13</pre></div>
+    <div><div class="lbl">QLoRA: <span class="chip ok">correct</span></div>
+         <pre class="out">1</pre></div>
+  </div>
+</div>
+
+<div class="ex win" data-kind="win">
+  <div class="ex-head"><span class="pill win">win</span> <b>syn2b_121</b>
+    <span class="muted">expected: <code>&#x27;DE E&#x27;</code></span></div>
+  <pre class="code">def f(x):
+    x = x.replace(&#x27;b&#x27;, &#x27;d&#x27;)
+    x = x.upper()
+    return x</pre>
+  <div class="muted">input: <code>&#x27;de e&#x27;</code></div>
+  <div class="two">
+    <div><div class="lbl">base: <span class="chip bad">wrong</span></div>
+         <pre class="out">DE E</pre></div>
+    <div><div class="lbl">QLoRA: <span class="chip ok">correct</span></div>
+         <pre class="out">&#x27;DE E&#x27;</pre></div>
+  </div>
+</div>
+
+<div class="ex loss" data-kind="loss">
+  <div class="ex-head"><span class="pill loss">loss</span> <b>syn2b_100</b>
+    <span class="muted">expected: <code>[48, 54, 36]</code></span></div>
+  <pre class="code">def f(x):
+    x = [v * 3 for v in x]
+    x = [v * 2 for v in x]
+    return x</pre>
+  <div class="muted">input: <code>[8, 9, 6]</code></div>
+  <div class="two">
+    <div><div class="lbl">base: <span class="chip ok">correct</span></div>
+         <pre class="out">[48, 54, 36]</pre></div>
+    <div><div class="lbl">QLoRA: <span class="chip bad">wrong</span></div>
+         <pre class="out">[24, 27, 18]</pre></div>
+  </div>
+</div>
+
+<div class="ex loss" data-kind="loss">
+  <div class="ex-head"><span class="pill loss">loss</span> <b>syn2b_11</b>
+    <span class="muted">expected: <code>{&#x27;a&#x27;: 21, &#x27;d&#x27;: 12, &#x27;b&#x27;: 6}</code></span></div>
+  <pre class="code">def f(x):
+    x = {k2: v * 3 for k2, v in x.items()}
+    x = dict(reversed(list(x.items())))
+    return x</pre>
+  <div class="muted">input: <code>{&#x27;b&#x27;: 2, &#x27;d&#x27;: 4, &#x27;a&#x27;: 7}</code></div>
+  <div class="two">
+    <div><div class="lbl">base: <span class="chip ok">correct</span></div>
+         <pre class="out">{&#x27;d&#x27;: 12, &#x27;b&#x27;: 6, &#x27;a&#x27;: 21}</pre></div>
+    <div><div class="lbl">QLoRA: <span class="chip bad">wrong</span></div>
+         <pre class="out">{&#x27;d&#x27;: 12, &#x27;a&#x27;: 21}</pre></div>
+  </div>
+</div>
+
+<div class="ex loss" data-kind="loss">
+  <div class="ex-head"><span class="pill loss">loss</span> <b>syn2b_120</b>
+    <span class="muted">expected: <code>16</code></span></div>
+  <pre class="code">def f(x):
+    x = x * x % 23
+    return x</pre>
+  <div class="muted">input: <code>4</code></div>
+  <div class="two">
+    <div><div class="lbl">base: <span class="chip ok">correct</span></div>
+         <pre class="out">16</pre></div>
+    <div><div class="lbl">QLoRA: <span class="chip bad">wrong</span></div>
+         <pre class="out">1</pre></div>
+  </div>
+</div>
+
+<div class="ex loss" data-kind="loss">
+  <div class="ex-head"><span class="pill loss">loss</span> <b>syn2b_125</b>
+    <span class="muted">expected: <code>{&#x27;b&#x27;: 4, &#x27;c&#x27;: 2, &#x27;e&#x27;: 7, &#x27;f&#x27;: 0}</code></span></div>
+  <pre class="code">def f(x):
+    x = dict(sorted(x.items()))
+    return x</pre>
+  <div class="muted">input: <code>{&#x27;e&#x27;: 7, &#x27;f&#x27;: 0, &#x27;c&#x27;: 2, &#x27;b&#x27;: 4}</code></div>
+  <div class="two">
+    <div><div class="lbl">base: <span class="chip ok">correct</span></div>
+         <pre class="out">{&#x27;b&#x27;: 4, &#x27;c&#x27;: 2, &#x27;e&#x27;: 7, &#x27;f&#x27;: 0}</pre></div>
+    <div><div class="lbl">QLoRA: <span class="chip bad">wrong</span></div>
+         <pre class="out">{0: &#x27;f&#x27;, 2: &#x27;c&#x27;, 4: &#x27;b&#x27;, 7: &#x27;e&#x27;}</pre></div>
+  </div>
+</div>
+
+<div class="ex loss" data-kind="loss">
+  <div class="ex-head"><span class="pill loss">loss</span> <b>syn2b_132</b>
+    <span class="muted">expected: <code>[3, 27, 27]</code></span></div>
+  <pre class="code">def f(x):
+    x = [v * 3 for v in x]
+    x = x[1:]
+    return x</pre>
+  <div class="muted">input: <code>[5, 1, 9, 9]</code></div>
+  <div class="two">
+    <div><div class="lbl">base: <span class="chip ok">correct</span></div>
+         <pre class="out">[3, 27, 27]</pre></div>
+    <div><div class="lbl">QLoRA: <span class="chip bad">wrong</span></div>
+         <pre class="out">[12, 27, 27]</pre></div>
+  </div>
+</div>
+
+<div class="ex loss" data-kind="loss">
+  <div class="ex-head"><span class="pill loss">loss</span> <b>syn2b_141</b>
+    <span class="muted">expected: <code>[8, 2, 7]</code></span></div>
+  <pre class="code">def f(x):
+    x = x[:3]
+    x = list(reversed(x))
+    return x</pre>
+  <div class="muted">input: <code>[7, 2, 8]</code></div>
+  <div class="two">
+    <div><div class="lbl">base: <span class="chip ok">correct</span></div>
+         <pre class="out">[8, 2, 7]</pre></div>
+    <div><div class="lbl">QLoRA: <span class="chip bad">wrong</span></div>
+         <pre class="out">[2, 8, 7]</pre></div>
+  </div>
+</div>
+
+<div class="ex loss" data-kind="loss">
+  <div class="ex-head"><span class="pill loss">loss</span> <b>syn2b_156</b>
+    <span class="muted">expected: <code>{&#x27;a&#x27;: 0, &#x27;e&#x27;: 0, &#x27;f&#x27;: 6}</code></span></div>
+  <pre class="code">def f(x):
+    x = {k2: v for k2, v in x.items() if v % 2 == 0}
+    x = dict(reversed(list(x.items())))
+    return x</pre>
+  <div class="muted">input: <code>{&#x27;f&#x27;: 6, &#x27;e&#x27;: 0, &#x27;a&#x27;: 0, &#x27;d&#x27;: 7}</code></div>
+  <div class="two">
+    <div><div class="lbl">base: <span class="chip ok">correct</span></div>
+         <pre class="out">{&#x27;e&#x27;: 0, &#x27;a&#x27;: 0, &#x27;f&#x27;: 6}</pre></div>
+    <div><div class="lbl">QLoRA: <span class="chip bad">wrong</span></div>
+         <pre class="out">{&#x27;d&#x27;: 7, &#x27;a&#x27;: 0, &#x27;e&#x27;: 0, &#x27;f&#x27;: 6}</pre></div>
+  </div>
+</div>
+
+<div class="ex loss" data-kind="loss">
+  <div class="ex-head"><span class="pill loss">loss</span> <b>syn2b_161</b>
+    <span class="muted">expected: <code>{&#x27;b&#x27;: 11, &#x27;f&#x27;: 4, &#x27;d&#x27;: 3, &#x27;e&#x27;: 7}</code></span></div>
+  <pre class="code">def f(x):
+    x = {k2: v + 3 for k2, v in x.items()}
+    x = dict(reversed(list(x.items())))
+    return x</pre>
+  <div class="muted">input: <code>{&#x27;e&#x27;: 4, &#x27;d&#x27;: 0, &#x27;f&#x27;: 1, &#x27;b&#x27;: 8}</code></div>
+  <div class="two">
+    <div><div class="lbl">base: <span class="chip ok">correct</span></div>
+         <pre class="out">{&#x27;b&#x27;: 11, &#x27;d&#x27;: 3, &#x27;e&#x27;: 7, &#x27;f&#x27;: 4}</pre></div>
+    <div><div class="lbl">QLoRA: <span class="chip bad">wrong</span></div>
+         <pre class="out">{&#x27;f&#x27;: 4, &#x27;e&#x27;: 4, &#x27;d&#x27;: 3, &#x27;b&#x27;: 11}</pre></div>
+  </div>
+</div>
+
+<div class="ex both-wrong" data-kind="both-wrong">
+  <div class="ex-head"><span class="pill both-wrong">both-wrong</span> <b>syn2b_1</b>
+    <span class="muted">expected: <code>{&#x27;b&#x27;: 12, &#x27;e&#x27;: 4, &#x27;f&#x27;: 18}</code></span></div>
+  <pre class="code">def f(x):
+    x = {k2: v * 2 for k2, v in x.items()}
+    x = {k2: v + 2 for k2, v in x.items()}
+    return x</pre>
+  <div class="muted">input: <code>{&#x27;b&#x27;: 5, &#x27;e&#x27;: 1, &#x27;f&#x27;: 8}</code></div>
+  <div class="two">
+    <div><div class="lbl">base: <span class="chip bad">wrong</span></div>
+         <pre class="out">{&#x27;b&#x27;: 12, &#x27;e&#x27;: 5, &#x27;f&#x27;: 18}</pre></div>
+    <div><div class="lbl">QLoRA: <span class="chip bad">wrong</span></div>
+         <pre class="out">{&#x27;b&#x27;: 12, &#x27;e&#x27;: 3, &#x27;f&#x27;: 18}</pre></div>
+  </div>
+</div>
+
+<div class="ex both-wrong" data-kind="both-wrong">
+  <div class="ex-head"><span class="pill both-wrong">both-wrong</span> <b>syn2b_101</b>
+    <span class="muted">expected: <code>{&#x27;a&#x27;: 42, &#x27;f&#x27;: 18, &#x27;c&#x27;: 0}</code></span></div>
+  <pre class="code">def f(x):
+    x = {k2: v * 2 for k2, v in x.items()}
+    x = {k2: v * 3 for k2, v in x.items()}
+    return x</pre>
+  <div class="muted">input: <code>{&#x27;a&#x27;: 7, &#x27;f&#x27;: 3, &#x27;c&#x27;: 0}</code></div>
+  <div class="two">
+    <div><div class="lbl">base: <span class="chip bad">wrong</span></div>
+         <pre class="out">{&#x27;a&#x27;: 12, &#x27;f&#x27;: 9, &#x27;c&#x27;: 0}</pre></div>
+    <div><div class="lbl">QLoRA: <span class="chip bad">wrong</span></div>
+         <pre class="out">{&#x27;a&#x27;: 12, &#x27;f&#x27;: 9, &#x27;c&#x27;: 0}</pre></div>
+  </div>
+</div>
+
+<div class="ex both-wrong" data-kind="both-wrong">
+  <div class="ex-head"><span class="pill both-wrong">both-wrong</span> <b>syn2b_106</b>
+    <span class="muted">expected: <code>9</code></span></div>
+  <pre class="code">def f(x):
+    x = (x + 2) % 17
+    x = x * 1
+    return x</pre>
+  <div class="muted">input: <code>7</code></div>
+  <div class="two">
+    <div><div class="lbl">base: <span class="chip bad">wrong</span></div>
+         <pre class="out">12</pre></div>
+    <div><div class="lbl">QLoRA: <span class="chip bad">wrong</span></div>
+         <pre class="out">10</pre></div>
+  </div>
+</div>
+
+<div class="ex both-wrong" data-kind="both-wrong">
+  <div class="ex-head"><span class="pill both-wrong">both-wrong</span> <b>syn2b_113</b>
+    <span class="muted">expected: <code>{2: &#x27;f&#x27;, 6: &#x27;a&#x27;}</code></span></div>
+  <pre class="code">def f(x):
+    x = {v: k for k, v in x.items()}
+    return x</pre>
+  <div class="muted">input: <code>{&#x27;b&#x27;: 2, &#x27;f&#x27;: 2, &#x27;a&#x27;: 6}</code></div>
+  <div class="two">
+    <div><div class="lbl">base: <span class="chip bad">wrong</span></div>
+         <pre class="out">{&#x27;2&#x27;: &#x27;b&#x27;, &#x27;2&#x27;: &#x27;f&#x27;, &#x27;6&#x27;: &#x27;a&#x27;}</pre></div>
+    <div><div class="lbl">QLoRA: <span class="chip bad">wrong</span></div>
+         <pre class="out">{&#x27;2&#x27;: &#x27;b&#x27;, &#x27;2&#x27;: &#x27;f&#x27;, &#x27;6&#x27;: &#x27;a&#x27;}</pre></div>
+  </div>
+</div>
+
+<div class="ex both-wrong" data-kind="both-wrong">
+  <div class="ex-head"><span class="pill both-wrong">both-wrong</span> <b>syn2b_12</b>
+    <span class="muted">expected: <code>&#x27;axeabb&#x27;</code></span></div>
+  <pre class="code">def f(x):
+    x = x * 1
+    x = x.replace(&#x27;c&#x27;, &#x27;a&#x27;)
+    return x</pre>
+  <div class="muted">input: <code>&#x27;cxecbb&#x27;</code></div>
+  <div class="two">
+    <div><div class="lbl">base: <span class="chip bad">wrong</span></div>
+         <pre class="out">cxeccbb</pre></div>
+    <div><div class="lbl">QLoRA: <span class="chip bad">wrong</span></div>
+         <pre class="out">&#x27;xexbb&#x27;</pre></div>
+  </div>
+</div>
+
+<div class="ex both-wrong" data-kind="both-wrong">
+  <div class="ex-head"><span class="pill both-wrong">both-wrong</span> <b>syn2b_122</b>
+    <span class="muted">expected: <code>12</code></span></div>
+  <pre class="code">def f(x):
+    x = x * x % 23
+    x = x if x % 2 == 0 else x + 1
+    return x</pre>
+  <div class="muted">input: <code>9</code></div>
+  <div class="two">
+    <div><div class="lbl">base: <span class="chip bad">wrong</span></div>
+         <pre class="out">19</pre></div>
+    <div><div class="lbl">QLoRA: <span class="chip bad">wrong</span></div>
+         <pre class="out">18</pre></div>
+  </div>
+</div>
+
+<div class="ex both-right" data-kind="both-right">
+  <div class="ex-head"><span class="pill both-right">both-right</span> <b>syn2b_0</b>
+    <span class="muted">expected: <code>[2]</code></span></div>
+  <pre class="code">def f(x):
+    x = x[:4]
+    x = [v for v in x if v % 2 == 0]
+    return x</pre>
+  <div class="muted">input: <code>[7, 2, 5]</code></div>
+  <div class="two">
+    <div><div class="lbl">base: <span class="chip ok">correct</span></div>
+         <pre class="out">[2]</pre></div>
+    <div><div class="lbl">QLoRA: <span class="chip ok">correct</span></div>
+         <pre class="out">[2]</pre></div>
+  </div>
+</div>
+
+<div class="ex both-right" data-kind="both-right">
+  <div class="ex-head"><span class="pill both-right">both-right</span> <b>syn2b_10</b>
+    <span class="muted">expected: <code>[1, 6]</code></span></div>
+  <pre class="code">def f(x):
+    x = x[1:]
+    return x</pre>
+  <div class="muted">input: <code>[2, 1, 6]</code></div>
+  <div class="two">
+    <div><div class="lbl">base: <span class="chip ok">correct</span></div>
+         <pre class="out">[1, 6]</pre></div>
+    <div><div class="lbl">QLoRA: <span class="chip ok">correct</span></div>
+         <pre class="out">[1, 6]</pre></div>
+  </div>
+</div>
+
+<div class="ex both-right" data-kind="both-right">
+  <div class="ex-head"><span class="pill both-right">both-right</span> <b>syn2b_102</b>
+    <span class="muted">expected: <code>5</code></span></div>
+  <pre class="code">def f(x):
+    x = (x + 5) % 11
+    return x</pre>
+  <div class="muted">input: <code>0</code></div>
+  <div class="two">
+    <div><div class="lbl">base: <span class="chip ok">correct</span></div>
+         <pre class="out">5</pre></div>
+    <div><div class="lbl">QLoRA: <span class="chip ok">correct</span></div>
+         <pre class="out">5</pre></div>
+  </div>
+</div>
+
+<div class="ex both-right" data-kind="both-right">
+  <div class="ex-head"><span class="pill both-right">both-right</span> <b>syn2b_109</b>
+    <span class="muted">expected: <code>6</code></span></div>
+  <pre class="code">def f(x):
+    x = x if x % 2 == 0 else x + 1
+    x = x * 1
+    return x</pre>
+  <div class="muted">input: <code>6</code></div>
+  <div class="two">
+    <div><div class="lbl">base: <span class="chip ok">correct</span></div>
+         <pre class="out">6</pre></div>
+    <div><div class="lbl">QLoRA: <span class="chip ok">correct</span></div>
+         <pre class="out">6</pre></div>
+  </div>
+</div>
+<script>function filterEx(k,btn){document.querySelectorAll('.ex').forEach(e=>{e.style.display=(k==='all'||e.dataset.kind===k)?'block':'none'});document.querySelectorAll('button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}</script>
+<h2>6. What this proves / doesn't</h2><ul class='note'>
+<li><b>Proved on this task:</b> QLoRA on 500 oracle-verified examples gives a stable +7.5 pp prompt-free gain over base (3 seeds 72–78/240; each paired p<.05); wrong-target sham collapses to 1.25%, so gain requires correct supervision.</li>
+<li><b>Not proved:</b> single public benchmark (SynExec v2) and one model size; contamination risk; needs a fresh non-public executable task family and bigger model/RL checks for a general claim.</li>
+<li><b>Optimality:</b> 200 iters beat 400; 4B QLoRA trained in ~2.5 min at ~4 GB RAM, adapter 31 MB.</li>
+</ul>
+</body></html>

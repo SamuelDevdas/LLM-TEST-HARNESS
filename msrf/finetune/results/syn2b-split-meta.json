@@ -1,0 +1,11 @@
+{
+ "seed": 20261227,
+ "n": 240,
+ "types": {
+  "list": 60,
+  "str": 60,
+  "int": 60,
+  "dict": 60
+ },
+ "balanced": true
+}

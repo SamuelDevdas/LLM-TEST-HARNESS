@@ -1,0 +1,8 @@
+{
+ "seed": 20261226,
+ "train": 500,
+ "valid": 60,
+ "sealed": 240,
+ "generator": "SynExec v2 1-2 parameterized ops",
+ "disjoint": "unique function source"
+}
