@@ -15,6 +15,20 @@ Qwen3.5-4B **49/82 (59.8%)**, FAIL 15/48, PASS 34/34 (100%), false approvals **3
 are invalid; new corrected QLoRA screen pre-registered in
 `REAL-REVIEW-QLORA-CLEAN-PREREG.md`.
 
+### Clean QLoRA screen result (pre-registered) — PASS
+Class-balanced clean SFT (64 PASS + 64 FAIL = 128 train; valid 24; functions disjoint
+from sealed; **200 iters, rank 16 layers, lr 2e-5, seq 1024, seed 0**):
+
+| Arm (clean next 82) | Exact | FAIL recall | PASS recall | False approvals |
+|---|---:|---:|---:|---:|
+| Base 4B plain | 49/82 (59.8%) | 15/48 (31%) | 34/34 (100%) | 33/48 = 68.8% |
+| **Clean QLoRA seed0** | **74/82 (90.2%)** | **48/48 (100%)** | 26/34 (76.5%) | **0/48 = 0%** |
+
+**+30.5 pp, wins 33 / losses 8, exact McNemar p = 0.00011** — passes pre-registered
+screen (≥+8 pp AND p<.05; false approvals 68.8%→0%; strict format 82/82).
+Next required before any claim: fresh untouched function-disjoint confirmation + seeds 1–2
++ shuffled-target sham. Do not cite pre-retraction QLoRA/skill numbers.
+
 **Active branch:** real-repo executable code review (`msrf/NORTH-STAR.md`).
 
 ## What was built
