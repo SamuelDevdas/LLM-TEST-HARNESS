@@ -38,14 +38,19 @@ prediction.
   stop/close the branch instead of another variant.
 
 ## Autonomy & human gates (minimise asks)
-- **Proceed autonomously** inside the active branch and pre-approved budget (single
-experiment ≤20 GPU-min; branch ≤2 GPU-hours; no paid API/model > $5 or >20 GB): splits,
-audits, screens, confirmations, training, eval, stats, sheets, registry, branch close/switch,
-self-correction, docs/skills, commits. **Do not ask “should I continue?”**
-- **Report only, then continue:** routine screen/confirm results and branch status.
-- **Ask human only for critical/step-change decisions:** change north-star/hypothesis/
-  criterion after seeing data; external/public claim or deploy; delete/overwrite immutable
-  evidence/sealed data; exceed budget; no active unblocked branch / irreversible consent.
+- **Proceed autonomously** inside the active branch/north-star and pre-approved budget
+  (single experiment ≤20 GPU-min; branch ≤2 GPU-hours; no paid API/model > $5 or >20 GB):
+  splits, audits, screens, confirmations, training, eval, stats, sheets, registry, branch
+  close/switch, **backtracking/reverting a failed step, changing hypothesis/direction within
+  the north-star, scoping a new branch**, self-correction, docs/skills, commits. **Do not ask
+  “should I continue?”**
+- **Report only, then continue:** routine screen/confirm results, backtrack/redirect, branch
+  status.
+- **Ask human only for critical/step-change decisions:** change the north-star question or
+  target task; declare external/public claim or deploy; change a criterion on the same
+  exposed data to force a claim; delete/overwrite immutable evidence/sealed data; exceed
+  budget; irreversible/external consent. Picking an internal next branch is not a human
+  decision.
 
 ## Step-progress loop (only active branch)
 1. **Build the real-repo pilot (30 items):** real repository patches + hidden
