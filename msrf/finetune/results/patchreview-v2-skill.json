@@ -1,0 +1,700 @@
+{
+ "model": "/tmp/pi/qwen35-4b",
+ "adapter": null,
+ "n": 98,
+ "exact": 86,
+ "parsed": 98,
+ "accuracy": 0.8775510204081632,
+ "seconds": 18.59,
+ "s_per_item": 0.19,
+ "batch_size": 8,
+ "max_tokens": 12,
+ "rows": [
+  {
+   "id": "pr_is_retryable_00",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "pr_is_retryable_01",
+   "expected": "PASS",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": true
+  },
+  {
+   "id": "pr_is_retryable_02",
+   "expected": "PASS",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": true
+  },
+  {
+   "id": "pr_is_retryable_03",
+   "expected": "PASS",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": true
+  },
+  {
+   "id": "pr_is_retryable_04",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "pr_is_retryable_05",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "pr_is_retryable_06",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "pr_is_retryable_07",
+   "expected": "PASS",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": true
+  },
+  {
+   "id": "pr_is_retryable_08",
+   "expected": "FAIL",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": false
+  },
+  {
+   "id": "pr_is_retryable_09",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "pr_normalize_flag_00",
+   "expected": "PASS",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": true
+  },
+  {
+   "id": "pr_normalize_flag_01",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "pr_normalize_flag_02",
+   "expected": "PASS",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": true
+  },
+  {
+   "id": "pr_normalize_flag_03",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "pr_normalize_flag_04",
+   "expected": "PASS",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": false
+  },
+  {
+   "id": "pr_normalize_flag_05",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "pr_normalize_flag_06",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "pr_normalize_flag_07",
+   "expected": "PASS",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": false
+  },
+  {
+   "id": "pr_normalize_flag_08",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "pr_normalize_flag_09",
+   "expected": "PASS",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": false
+  },
+  {
+   "id": "pr_normalize_flag_10",
+   "expected": "PASS",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": false
+  },
+  {
+   "id": "pr_normalize_flag_11",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "pr_parse_port_00",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "pr_parse_port_01",
+   "expected": "PASS",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": false
+  },
+  {
+   "id": "pr_parse_port_02",
+   "expected": "PASS",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": false
+  },
+  {
+   "id": "pr_parse_port_03",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "pr_parse_port_04",
+   "expected": "PASS",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": true
+  },
+  {
+   "id": "pr_parse_port_05",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "pr_parse_port_06",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "pr_parse_port_07",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "pr_parse_port_08",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "pr_allowed_00",
+   "expected": "PASS",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": true
+  },
+  {
+   "id": "pr_allowed_01",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "pr_allowed_02",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "pr_allowed_03",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "pr_allowed_04",
+   "expected": "PASS",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": true
+  },
+  {
+   "id": "pr_allowed_05",
+   "expected": "PASS",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": true
+  },
+  {
+   "id": "pr_allowed_06",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "pr_allowed_07",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "pr_allowed_08",
+   "expected": "PASS",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": true
+  },
+  {
+   "id": "pr_allowed_09",
+   "expected": "PASS",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": true
+  },
+  {
+   "id": "pr_allowed_10",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "pr_allowed_11",
+   "expected": "PASS",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": true
+  },
+  {
+   "id": "pr_escape_xml_00",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "pr_escape_xml_01",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "pr_escape_xml_02",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "pr_escape_xml_03",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "pr_escape_xml_04",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "pr_escape_xml_05",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "pr_parse_bool_00",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "pr_parse_bool_01",
+   "expected": "PASS",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": false
+  },
+  {
+   "id": "pr_parse_bool_02",
+   "expected": "PASS",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": true
+  },
+  {
+   "id": "pr_parse_bool_03",
+   "expected": "PASS",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": true
+  },
+  {
+   "id": "pr_parse_bool_04",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "pr_parse_bool_05",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "pr_parse_bool_06",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "pr_parse_bool_07",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "pr_parse_bool_08",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "pr_discount_price_00",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "pr_discount_price_01",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "pr_discount_price_02",
+   "expected": "PASS",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": true
+  },
+  {
+   "id": "pr_discount_price_03",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "pr_discount_price_04",
+   "expected": "PASS",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": true
+  },
+  {
+   "id": "pr_discount_price_05",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "pr_discount_price_06",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "pr_discount_price_07",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "pr_next_state_00",
+   "expected": "PASS",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": false
+  },
+  {
+   "id": "pr_next_state_01",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "pr_next_state_02",
+   "expected": "PASS",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": true
+  },
+  {
+   "id": "pr_next_state_03",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "pr_next_state_04",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "pr_next_state_05",
+   "expected": "PASS",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": true
+  },
+  {
+   "id": "pr_next_state_06",
+   "expected": "PASS",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": true
+  },
+  {
+   "id": "pr_next_state_07",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "pr_next_state_08",
+   "expected": "PASS",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": true
+  },
+  {
+   "id": "pr_next_state_09",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "pr_next_state_10",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "pr_next_state_11",
+   "expected": "PASS",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": false
+  },
+  {
+   "id": "pr_even_window_00",
+   "expected": "PASS",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": true
+  },
+  {
+   "id": "pr_even_window_01",
+   "expected": "PASS",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": true
+  },
+  {
+   "id": "pr_even_window_02",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "pr_even_window_03",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "pr_even_window_04",
+   "expected": "PASS",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": false
+  },
+  {
+   "id": "pr_even_window_05",
+   "expected": "PASS",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": true
+  },
+  {
+   "id": "pr_even_window_06",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "pr_even_window_07",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "pr_even_window_08",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "pr_even_window_09",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "pr_valid_sku_00",
+   "expected": "PASS",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": true
+  },
+  {
+   "id": "pr_valid_sku_01",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "pr_valid_sku_02",
+   "expected": "PASS",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": false
+  },
+  {
+   "id": "pr_valid_sku_03",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "pr_valid_sku_04",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "pr_valid_sku_05",
+   "expected": "PASS",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": true
+  },
+  {
+   "id": "pr_valid_sku_06",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "pr_valid_sku_07",
+   "expected": "PASS",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": true
+  },
+  {
+   "id": "pr_valid_sku_08",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "pr_valid_sku_09",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  }
+ ]
+}

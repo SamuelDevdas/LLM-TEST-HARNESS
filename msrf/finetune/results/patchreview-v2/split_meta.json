@@ -1,0 +1,222 @@
+{
+ "name": "PatchReview v2",
+ "seed": 20261231,
+ "note": "harder/balanced authored functions; function-disjoint splits; exact finite-domain oracle",
+ "train_fns": [
+  "clamp_score",
+  "count_true",
+  "ledger_total",
+  "next_index",
+  "page_offset",
+  "retry_delay",
+  "safe_floor_div",
+  "sum_even",
+  "valid_username"
+ ],
+ "valid_fns": [
+  "chunk_count",
+  "clamp_rate",
+  "dedupe_keep_order",
+  "format_bytes",
+  "rotate_left"
+ ],
+ "sealed_fns": [
+  "allowed",
+  "discount_price",
+  "escape_xml",
+  "even_window",
+  "is_retryable",
+  "next_state",
+  "normalize_flag",
+  "parse_bool",
+  "parse_port",
+  "valid_sku"
+ ],
+ "counts": {
+  "train": {
+   "n": 56,
+   "FAIL": 44,
+   "PASS": 12
+  },
+  "valid": {
+   "n": 33,
+   "FAIL": 29,
+   "PASS": 4
+  },
+  "sealed": {
+   "n": 98,
+   "FAIL": 60,
+   "PASS": 38
+  }
+ },
+ "functions": [
+  {
+   "name": "clamp_rate",
+   "n": 8,
+   "fails": 6,
+   "passes": 2,
+   "selected": 8
+  },
+  {
+   "name": "is_retryable",
+   "n": 10,
+   "fails": 13,
+   "passes": 4,
+   "selected": 10
+  },
+  {
+   "name": "chunk_count",
+   "n": 6,
+   "fails": 7,
+   "passes": 0,
+   "selected": 6
+  },
+  {
+   "name": "dedupe_keep_order",
+   "n": 7,
+   "fails": 5,
+   "passes": 2,
+   "selected": 7
+  },
+  {
+   "name": "normalize_flag",
+   "n": 12,
+   "fails": 6,
+   "passes": 6,
+   "selected": 12
+  },
+  {
+   "name": "sum_even",
+   "n": 8,
+   "fails": 8,
+   "passes": 2,
+   "selected": 8
+  },
+  {
+   "name": "retry_delay",
+   "n": 6,
+   "fails": 7,
+   "passes": 0,
+   "selected": 6
+  },
+  {
+   "name": "parse_port",
+   "n": 9,
+   "fails": 7,
+   "passes": 3,
+   "selected": 9
+  },
+  {
+   "name": "ledger_total",
+   "n": 7,
+   "fails": 5,
+   "passes": 2,
+   "selected": 7
+  },
+  {
+   "name": "allowed",
+   "n": 12,
+   "fails": 22,
+   "passes": 6,
+   "selected": 12
+  },
+  {
+   "name": "page_offset",
+   "n": 7,
+   "fails": 6,
+   "passes": 1,
+   "selected": 7
+  },
+  {
+   "name": "next_index",
+   "n": 6,
+   "fails": 6,
+   "passes": 0,
+   "selected": 6
+  },
+  {
+   "name": "safe_floor_div",
+   "n": 3,
+   "fails": 3,
+   "passes": 0,
+   "selected": 3
+  },
+  {
+   "name": "escape_xml",
+   "n": 6,
+   "fails": 14,
+   "passes": 0,
+   "selected": 6
+  },
+  {
+   "name": "parse_bool",
+   "n": 9,
+   "fails": 12,
+   "passes": 3,
+   "selected": 9
+  },
+  {
+   "name": "clamp_score",
+   "n": 3,
+   "fails": 3,
+   "passes": 0,
+   "selected": 3
+  },
+  {
+   "name": "discount_price",
+   "n": 8,
+   "fails": 9,
+   "passes": 2,
+   "selected": 8
+  },
+  {
+   "name": "valid_username",
+   "n": 11,
+   "fails": 5,
+   "passes": 11,
+   "selected": 11
+  },
+  {
+   "name": "rotate_left",
+   "n": 6,
+   "fails": 7,
+   "passes": 0,
+   "selected": 6
+  },
+  {
+   "name": "count_true",
+   "n": 5,
+   "fails": 4,
+   "passes": 1,
+   "selected": 5
+  },
+  {
+   "name": "next_state",
+   "n": 12,
+   "fails": 40,
+   "passes": 7,
+   "selected": 12
+  },
+  {
+   "name": "format_bytes",
+   "n": 6,
+   "fails": 6,
+   "passes": 0,
+   "selected": 6
+  },
+  {
+   "name": "even_window",
+   "n": 10,
+   "fails": 6,
+   "passes": 4,
+   "selected": 10
+  },
+  {
+   "name": "valid_sku",
+   "n": 10,
+   "fails": 9,
+   "passes": 4,
+   "selected": 10
+  }
+ ]
+}

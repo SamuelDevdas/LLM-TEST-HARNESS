@@ -137,6 +137,68 @@ FUNCTIONS = [
         'domain': [(s, m) for s in range(-2, 7) for m in range(1, 6)],
         'source': 'def clamp_score(score, max_score):\n    return min(score, max_score)\n',
     },
+    {
+        'name': 'discount_price',
+        'contract': 'discount_price(price, member) subtracts 2 from price iff member is True and price >= 10; price is int 0..20.',
+        'domain_desc': 'price int 0..20, member bool',
+        'domain': [(p, m) for p in range(0, 21) for m in (False, True)],
+        'source': 'def discount_price(price, member):\n    return price - 2 if member and price >= 10 else price\n',
+    },
+    {
+        'name': 'valid_username',
+        'contract': 'valid_username(name) is True iff name is non-empty, does not start with "_", and every character is alphanumeric; name is a string of length 1..3 over "a","b","_".',
+        'domain_desc': 'string of length 1..3 over {"a","b","_"}',
+        'domain': [(''.join(p),) for n in range(1, 4) for p in __import__('itertools').product('ab_', repeat=n)],
+        'source': 'def valid_username(name):\n    return len(name) > 0 and name[0] != "_" and all(c.isalnum() for c in name)\n',
+        'one_arg': True,
+    },
+    {
+        'name': 'rotate_left',
+        'contract': 'rotate_left(items) moves the first element of a list to the end, preserving order; items is a list of length 0..3 of ints in 0..2.',
+        'domain_desc': 'list of ints in {0,1,2}, length 0..3',
+        'domain': [([],)] + [([a],) for a in range(3)] + [([a, b],) for a in range(3) for b in range(3)]
+                  + [([a, b, c],) for a in range(3) for b in range(3) for c in range(3)],
+        'source': 'def rotate_left(items):\n    return items[1:] + items[:1]\n',
+        'one_arg': True,
+    },
+    {
+        'name': 'count_true',
+        'contract': 'count_true(flags) returns the number of True values in flags; flags is a list of length 0..3 of booleans.',
+        'domain_desc': 'list of bools, length 0..3',
+        'domain': [([],)] + [([a],) for a in (False, True)]
+                  + [([a, b],) for a in (False, True) for b in (False, True)]
+                  + [([a, b, c],) for a in (False, True) for b in (False, True) for c in (False, True)],
+        'source': 'def count_true(flags):\n    return sum(1 for f in flags if f)\n',
+        'one_arg': True,
+    },
+    {
+        'name': 'next_state',
+        'contract': 'next_state(state, event): start moves idle to running (other states unchanged); finish moves running to done (other states unchanged); reset always returns idle; other events leave state unchanged. States are idle/running/done; events are start/finish/reset.',
+        'domain_desc': 'state in {"idle","running","done"}, event in {"start","finish","reset"}',
+        'domain': [(s, e) for s in ('idle', 'running', 'done') for e in ('start', 'finish', 'reset')],
+        'source': 'def next_state(state, event):\n    if event == "start":\n        return "running" if state == "idle" else state\n    if event == "finish":\n        return "done" if state == "running" else state\n    if event == "reset":\n        return "idle"\n    return state\n',
+    },
+    {
+        'name': 'format_bytes',
+        'contract': 'format_bytes(n) returns str(n) followed by " B"; n is int 0..4.',
+        'domain_desc': 'integer n in 0..4',
+        'domain': [(n,) for n in range(0, 5)],
+        'source': 'def format_bytes(n):\n    return str(n) + " B"\n',
+    },
+    {
+        'name': 'even_window',
+        'contract': 'even_window(start, length) is True iff start + length is even; start is int 0..4 and length is int 1..4.',
+        'domain_desc': 'start int 0..4, length int 1..4',
+        'domain': [(s, l) for s in range(0, 5) for l in range(1, 5)],
+        'source': 'def even_window(start, length):\n    return (start + length) % 2 == 0\n',
+    },
+    {
+        'name': 'valid_sku',
+        'contract': 'valid_sku(code) is True iff code starts with "SKU-", has length 6, and the last two characters are digits; code is one of a fixed set of test strings.',
+        'domain_desc': 'code in a fixed set of 9 strings (e.g. "SKU-12", "sku-12", "SKU-1", "SKU-123")',
+        'domain': [(s,) for s in ('SKU-12', 'SKU-42', 'SKU-1', 'SKU-123', 'sku-12', 'SKU-', 'AB-12', 'SKU-AB', 'SKU_12')],
+        'source': 'def valid_sku(code):\n    return code.startswith("SKU-") and len(code) == 6 and code[4:].isdigit()\n',
+    },
 ]
 
 
@@ -343,8 +405,8 @@ def build_function(fn_spec, rng):
                     witness = {'input': repr(args[0] if one_arg else list(args)),
                                'expected': b, 'patched': m}
                     break
-        # drop trivial PASS edits (docstring-only / mechanical result temp) to keep tasks non-trivial
-        if label == 'PASS' and ("'reviewed'" in code or '_result_' in code):
+        # drop docstring-only PASS edits; keep materialized-return refactors as legitimate PASSes
+        if label == 'PASS' and "'reviewed'" in code:
             continue
         candidates.append({'code': code, 'label': label, 'witness': witness,
                            'diff_count': diff_count, 'domain_n': len(base_out)})
@@ -368,7 +430,7 @@ def build_function(fn_spec, rng):
     # subtle FAILs first (rare witness), keep some diversity; up to 5 each
     rng.shuffle(fails); fails.sort(key=lambda c: c['diff_count'] / max(1, c['domain_n']))
     rng.shuffle(passes)
-    chosen = fails[:5] + passes[:5]
+    chosen = fails[:6] + passes[:6]
     rng.shuffle(chosen)
     rows = []
     for i, c in enumerate(chosen):
@@ -410,12 +472,28 @@ def main():
         all_rows.extend(rows)
         stats.append(st)
         print(st)
-    (out / 'eval.jsonl').write_text('\n'.join(json.dumps(r) for r in all_rows) + '\n')
+    # function-disjoint split (pre-registered by name lists)
+    sealed_fns = ['is_retryable', 'normalize_flag', 'parse_port', 'allowed', 'escape_xml',
+                  'next_state', 'valid_sku', 'discount_price', 'even_window', 'parse_bool']
+    valid_fns = ['clamp_rate', 'chunk_count', 'dedupe_keep_order', 'format_bytes', 'rotate_left']
+    train_fns = ['sum_even', 'retry_delay', 'ledger_total', 'page_offset', 'next_index',
+                 'safe_floor_div', 'clamp_score', 'count_true', 'valid_username']
+    splits = {'train': [r for r in all_rows if r['function'] in train_fns],
+              'valid': [r for r in all_rows if r['function'] in valid_fns],
+              'sealed': [r for r in all_rows if r['function'] in sealed_fns]}
+    assert set(train_fns).isdisjoint(sealed_fns) and set(valid_fns).isdisjoint(sealed_fns) and set(train_fns).isdisjoint(valid_fns)
+    for name, rows in splits.items():
+        (out / f'{name}.jsonl').write_text('\n'.join(json.dumps(r) for r in rows) + ('\n' if rows else ''))
     (out / 'split_meta.json').write_text(json.dumps({
-        'name': 'PatchReview pilot', 'seed': args.seed, 'note': 'pilot sealed set; all authored private functions; labels exact on finite domain',
-        'n': len(all_rows), 'functions': stats}, indent=1) + '\n')
-    print('wrote', len(all_rows), 'tasks', sum(1 for r in all_rows if r['expected'] == 'FAIL'), 'FAIL',
-          sum(1 for r in all_rows if r['expected'] == 'PASS'), 'PASS')
+        'name': 'PatchReview v2', 'seed': args.seed,
+        'note': 'harder/balanced authored functions; function-disjoint splits; exact finite-domain oracle',
+        'train_fns': sorted(train_fns), 'valid_fns': sorted(valid_fns), 'sealed_fns': sorted(sealed_fns),
+        'counts': {k: {'n': len(v), 'FAIL': sum(1 for r in v if r['expected'] == 'FAIL'),
+                       'PASS': sum(1 for r in v if r['expected'] == 'PASS')} for k, v in splits.items()},
+        'functions': stats}, indent=1) + '\n')
+    print('splits', {k: len(v) for k, v in splits.items()}, 'sealed labels',
+          {lab: sum(1 for r in splits['sealed'] if r['expected'] == lab) for lab in ('FAIL', 'PASS')})
+    print('wrote', len(all_rows), 'tasks')
 
 
 if __name__ == '__main__':
