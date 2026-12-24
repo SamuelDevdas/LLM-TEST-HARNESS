@@ -97,10 +97,21 @@ def evaluate_pred(row, pred, witness):
         return False, False
     domain = spec['domain']
     one_arg = spec.get('one_arg', False)
-    # canonical membership by repr of argument tuple (domains contain lists/dicts)
+    # canonical membership: normalize JSON lists/dicts and Python tuples recursively
+    def canon_val(x):
+        if isinstance(x, dict):
+            return ('dict', tuple(sorted((canon_val(k), canon_val(v)) for k, v in x.items())))
+        if isinstance(x, (list, tuple)):
+            return ('seq', tuple(canon_val(v) for v in x))
+        if isinstance(x, bool):
+            return ('bool', x)
+        if isinstance(x, (int, float, str)) or x is None:
+            return ('val', type(x).__name__, x)
+        return ('repr', repr(x))
+
     def canon_args(a):
         try:
-            return repr(tuple(a))
+            return canon_val(tuple(a))
         except Exception:
             return None
     members = {canon_args(d) for d in domain}

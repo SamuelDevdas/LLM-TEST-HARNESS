@@ -11,8 +11,8 @@
  "fail_total": 35,
  "witness_valid_count": 3,
  "witness_valid_rate_of_fail": 0.08571428571428572,
- "seconds": 24.2,
- "s_per_item": 0.372,
+ "seconds": 17.07,
+ "s_per_item": 0.263,
  "batch_size": 8,
  "max_tokens": 40,
  "rows": [

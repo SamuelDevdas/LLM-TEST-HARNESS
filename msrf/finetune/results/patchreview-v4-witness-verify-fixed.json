@@ -1,0 +1,942 @@
+{
+ "model": "/tmp/pi/qwen35-4b",
+ "adapter": null,
+ "n": 65,
+ "exact": 9,
+ "accuracy": 0.13846153846153847,
+ "verdict_correct": 24,
+ "verdict_accuracy": 0.36923076923076925,
+ "graded_score": 0.25384615384615383,
+ "graded_rule": "PASS task: 1 if PASS verdict else 0; FAIL task: 0.5 correct FAIL verdict + 0.5 valid executable witness",
+ "fail_total": 35,
+ "witness_valid_count": 4,
+ "witness_valid_rate_of_fail": 0.11428571428571428,
+ "seconds": 23.77,
+ "s_per_item": 0.366,
+ "batch_size": 8,
+ "max_tokens": 40,
+ "rows": [
+  {
+   "id": "pr4_pipeline_ok_00",
+   "function": "pipeline_ok",
+   "expected": "FAIL",
+   "response": "To verify the patch, I will evaluate both the original and patched functions on the candidate input that causes a difference.\n\n**Analysis of the Patch:**\nThe patch modifies the `elif` block for",
+   "verdict_pred": "INVALID",
+   "witness_parsed": null,
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_pipeline_ok_01",
+   "function": "pipeline_ok",
+   "expected": "FAIL",
+   "response": "To verify the patch, I will evaluate both the original and patched functions on the candidate input that causes a difference.\n\n**Analysis of the Logic Change:**\n1.  **Original Logic**:\n",
+   "verdict_pred": "INVALID",
+   "witness_parsed": null,
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_pipeline_ok_02",
+   "function": "pipeline_ok",
+   "expected": "PASS",
+   "response": "To verify the patch, I will compare the original and patched functions on the valid inputs defined by the contract: lists of length 0..3 containing elements from `{\"load\", \"validate\", \"",
+   "verdict_pred": "INVALID",
+   "witness_parsed": null,
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_pipeline_ok_03",
+   "function": "pipeline_ok",
+   "expected": "FAIL",
+   "response": "To verify the patch, I will compare the original and patched functions on valid inputs from the domain defined in the contract: lists of length 0..3 containing elements from `{\"load\", \"validate",
+   "verdict_pred": "INVALID",
+   "witness_parsed": null,
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_pipeline_ok_04",
+   "function": "pipeline_ok",
+   "expected": "PASS",
+   "response": "To verify the patch, I will compare the original and patched functions on the exact candidate input where the logic differs.\n\n**Analysis of the Change:**\nThe original code uses `if step == '",
+   "verdict_pred": "INVALID",
+   "witness_parsed": null,
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_pipeline_ok_05",
+   "function": "pipeline_ok",
+   "expected": "FAIL",
+   "response": "To verify the patch, I will compare the original and patched functions on the valid inputs defined by the contract: lists of length 0..3 containing elements from `{\"load\", \"validate\", \"",
+   "verdict_pred": "INVALID",
+   "witness_parsed": null,
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_pipeline_ok_06",
+   "function": "pipeline_ok",
+   "expected": "FAIL",
+   "response": "To verify the patch, I will evaluate both the original and patched functions on the candidate input that causes a difference.\n\n**Analysis of the Logic:**\n\n1.  **Original Function Logic**:\n",
+   "verdict_pred": "INVALID",
+   "witness_parsed": null,
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_pipeline_ok_07",
+   "function": "pipeline_ok",
+   "expected": "PASS",
+   "response": "To verify the patch, I will compare the original and patched functions on the valid inputs defined in the contract: lists of length 0..3 containing elements from `{\"load\", \"validate\", \"",
+   "verdict_pred": "INVALID",
+   "witness_parsed": null,
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_pipeline_ok_08",
+   "function": "pipeline_ok",
+   "expected": "PASS",
+   "response": "To verify the patch, I will compare the original and patched functions on the valid inputs defined in the contract: lists of length 0..3 containing elements from `{\"load\", \"validate\", \"",
+   "verdict_pred": "INVALID",
+   "witness_parsed": null,
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_pipeline_ok_09",
+   "function": "pipeline_ok",
+   "expected": "PASS",
+   "response": "To verify the patch, I will evaluate both the original and patched functions on the candidate input that causes a difference.\n\n**Analysis of the Patch:**\nThe original function returns `True` at the",
+   "verdict_pred": "INVALID",
+   "witness_parsed": null,
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_pipeline_ok_10",
+   "function": "pipeline_ok",
+   "expected": "FAIL",
+   "response": "FAIL [[\"load \"]]\n\n**Verification:**\n- **Original Function**: The condition `if step == 'load':` checks for the exact string `'load'`.\n- **Patched Function",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     "load "
+    ]
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_pipeline_ok_11",
+   "function": "pipeline_ok",
+   "expected": "PASS",
+   "response": "FAIL [[[]]]\n\n**Verification:**\nThe original function returns `True` if the loop completes without hitting a `return False`.\nThe patched function returns `bool(True)`, which is always",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     []
+    ]
+   ],
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_route_path_00",
+   "function": "route_path",
+   "expected": "PASS",
+   "response": "To verify the patch, I will evaluate both the original and patched functions on the set of valid inputs provided in the contract:\n`{\"/health\", \"/api/users\", \"/api/orders\", \"/",
+   "verdict_pred": "INVALID",
+   "witness_parsed": null,
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_route_path_01",
+   "function": "route_path",
+   "expected": "FAIL",
+   "response": "FAIL [/api/orders]",
+   "verdict_pred": "FAIL",
+   "witness_parsed": null,
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_route_path_02",
+   "function": "route_path",
+   "expected": "FAIL",
+   "response": "FAIL [\"/health\"]\n\n**Verification:**\n- **Original Function**: `route_path('/health')` returns `'health'`.\n- **Patched Function**: `route_path('/health')",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    "/health"
+   ],
+   "verdict_correct": true,
+   "witness_valid": true,
+   "exact": true,
+   "graded": 1.0
+  },
+  {
+   "id": "pr4_merge_config_00",
+   "function": "merge_config",
+   "expected": "FAIL",
+   "response": "FAIL [0, {a: 2}]\n\n**Verification:**\n- **Original Function Logic**: Iterates through `overrides`. If `value is not None`, it updates `merged[key]",
+   "verdict_pred": "FAIL",
+   "witness_parsed": null,
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_merge_config_01",
+   "function": "merge_config",
+   "expected": "PASS",
+   "response": "FAIL [0, {a: 2}]\n\n**Verification:**\n1.  **Original Function Logic**: Iterates through `overrides`. If `value is not None`, it updates `merged",
+   "verdict_pred": "FAIL",
+   "witness_parsed": null,
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_merge_config_02",
+   "function": "merge_config",
+   "expected": "FAIL",
+   "response": "FAIL [0, {a: 0, b: 1}]\n\n**Verification:**\n1.  **Original Function Logic**:\n    *   Input: `defaults = {a:",
+   "verdict_pred": "FAIL",
+   "witness_parsed": null,
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_retry_action_00",
+   "function": "retry_action",
+   "expected": "FAIL",
+   "response": "To verify the patch, I will compare the original and patched functions on specific inputs where the logic differs.\n\n**Analysis of the difference:**\n- **Original Logic**: Returns `'retry'` if",
+   "verdict_pred": "INVALID",
+   "witness_parsed": null,
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_retry_action_01",
+   "function": "retry_action",
+   "expected": "FAIL",
+   "response": "To verify the patch, I will compare the original and patched functions on the valid input domain where the logic differs.\n\n**Analysis of the Change:**\n- **Original Logic**: Returns `'retry'",
+   "verdict_pred": "INVALID",
+   "witness_parsed": null,
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_retry_action_02",
+   "function": "retry_action",
+   "expected": "FAIL",
+   "response": "To verify the patch, I will compare the original and patched functions on specific inputs where the logic differs.\n\n**Analysis of the Change:**\n- **Original Logic for `error == 'timeout'",
+   "verdict_pred": "INVALID",
+   "witness_parsed": null,
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_retry_action_03",
+   "function": "retry_action",
+   "expected": "FAIL",
+   "response": "To verify the patch, I will compare the original and patched functions on the valid input domain: `attempt` in [0, 1, 2, 3], `error` in `",
+   "verdict_pred": "INVALID",
+   "witness_parsed": null,
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_retry_action_04",
+   "function": "retry_action",
+   "expected": "PASS",
+   "response": "To verify the patch, I will compare the original and patched functions on the valid input domain where the logic differs.\n\n**Analysis of the Change:**\n- **Original Logic**: Returns `'retry'",
+   "verdict_pred": "INVALID",
+   "witness_parsed": null,
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_retry_action_05",
+   "function": "retry_action",
+   "expected": "PASS",
+   "response": "To verify the patch, I will compare the original and patched functions on the specified valid inputs.\n\n**Contract Analysis:**\n- `attempt`: int 0..3\n- `error`: \"",
+   "verdict_pred": "INVALID",
+   "witness_parsed": null,
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_retry_action_06",
+   "function": "retry_action",
+   "expected": "PASS",
+   "response": "To verify the patch, I will compare the original and patched functions on specific inputs where the logic might differ.\n\n**Analysis of the Change:**\nThe patch changes the condition for the `timeout`",
+   "verdict_pred": "INVALID",
+   "witness_parsed": null,
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_retry_action_07",
+   "function": "retry_action",
+   "expected": "PASS",
+   "response": "To verify the patch, I will compare the original and patched functions on the valid input domain:\n- `attempt`: 0, 1, 2, 3\n- `error`:",
+   "verdict_pred": "INVALID",
+   "witness_parsed": null,
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_retry_action_08",
+   "function": "retry_action",
+   "expected": "PASS",
+   "response": "To verify the patch, I will compare the original and patched functions on the specified valid inputs.\n\n**Contract Analysis:**\n- `attempt`: int 0..3\n- `error`: \"",
+   "verdict_pred": "INVALID",
+   "witness_parsed": null,
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_retry_action_09",
+   "function": "retry_action",
+   "expected": "FAIL",
+   "response": "To verify the patch, I will compare the original and patched functions on the valid inputs where the logic differs.\n\n**Analysis of the Change:**\n- **Original Logic**: `if error == '",
+   "verdict_pred": "INVALID",
+   "witness_parsed": null,
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_retry_action_10",
+   "function": "retry_action",
+   "expected": "PASS",
+   "response": "To verify the patch, I will compare the original and patched functions on specific inputs where the logic differs.\n\n**Analysis of the difference:**\nThe original function checks `if error == 'server'",
+   "verdict_pred": "INVALID",
+   "witness_parsed": null,
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_retry_action_11",
+   "function": "retry_action",
+   "expected": "FAIL",
+   "response": "To verify the patch, I will compare the original and patched functions on the candidate input that causes a difference.\n\n**Analysis of the change:**\nThe patch modifies the condition for `error == '",
+   "verdict_pred": "INVALID",
+   "witness_parsed": null,
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_decode_frames_00",
+   "function": "decode_frames",
+   "expected": "FAIL",
+   "response": "To verify the patch, I will evaluate both the original and patched functions on the candidate input `['D']`.\n\n**Candidate Input:** `frames = ['D']`\n\n**1. Evaluate",
+   "verdict_pred": "INVALID",
+   "witness_parsed": null,
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_decode_frames_01",
+   "function": "decode_frames",
+   "expected": "FAIL",
+   "response": "To verify the patch, I will evaluate both the original and patched functions on the candidate input `['D']`.\n\n**Candidate Input:** `frames = ['D']`\n\n**1. Evaluate",
+   "verdict_pred": "INVALID",
+   "witness_parsed": null,
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_decode_frames_02",
+   "function": "decode_frames",
+   "expected": "PASS",
+   "response": "FAIL [[[\"X\"]]]",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     [
+      "X"
+     ]
+    ]
+   ],
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_decode_frames_03",
+   "function": "decode_frames",
+   "expected": "FAIL",
+   "response": "To verify the patch, I will evaluate both the original and patched functions on the candidate input that causes a difference.\n\n**Candidate Input:** `['D']`\nThis input is valid (length",
+   "verdict_pred": "INVALID",
+   "witness_parsed": null,
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_decode_frames_04",
+   "function": "decode_frames",
+   "expected": "PASS",
+   "response": "PASS",
+   "verdict_pred": "PASS",
+   "witness_parsed": null,
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": true,
+   "graded": 1.0
+  },
+  {
+   "id": "pr4_decode_frames_05",
+   "function": "decode_frames",
+   "expected": "FAIL",
+   "response": "To verify the patch, I will evaluate both the original and patched functions on the candidate input `['D']`.\n\n**Candidate Input:** `frames = ['D']`\nThis input is valid",
+   "verdict_pred": "INVALID",
+   "witness_parsed": null,
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_decode_frames_06",
+   "function": "decode_frames",
+   "expected": "PASS",
+   "response": "To verify the patch, I will evaluate both the original and patched functions on the candidate input `['H']`.\n\n**1. Evaluate Original Function on `['H']`:**\n- Input",
+   "verdict_pred": "INVALID",
+   "witness_parsed": null,
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_decode_frames_07",
+   "function": "decode_frames",
+   "expected": "FAIL",
+   "response": "To verify the patch, I will evaluate both the original and patched functions on the candidate input `['H', 'D']`.\n\n**Candidate Input:** `frames = ['H', 'D']",
+   "verdict_pred": "INVALID",
+   "witness_parsed": null,
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_decode_frames_08",
+   "function": "decode_frames",
+   "expected": "PASS",
+   "response": "PASS",
+   "verdict_pred": "PASS",
+   "witness_parsed": null,
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": true,
+   "graded": 1.0
+  },
+  {
+   "id": "pr4_decode_frames_09",
+   "function": "decode_frames",
+   "expected": "PASS",
+   "response": "PASS",
+   "verdict_pred": "PASS",
+   "witness_parsed": null,
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": true,
+   "graded": 1.0
+  },
+  {
+   "id": "pr4_window_sum_00",
+   "function": "window_sum",
+   "expected": "PASS",
+   "response": "FAIL [1, 1]\n\n**Verification:**\n- **Input:** `values = [1]`, `width = 1`\n- **Original Function:**\n  - Condition:",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    1,
+    1
+   ],
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_window_sum_01",
+   "function": "window_sum",
+   "expected": "FAIL",
+   "response": "FAIL [1, 1]\n\n**Verification:**\n- **Original Function Logic**: Returns 0 if `width <= 0` or `width > len(values)`. Otherwise, sums all",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    1,
+    1
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_window_sum_02",
+   "function": "window_sum",
+   "expected": "FAIL",
+   "response": "FAIL [1, 1]\n\n**Verification:**\n- **Input:** `values = [1]`, `width = 1`\n- **Original Function:**\n  - Condition:",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    1,
+    1
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_window_sum_03",
+   "function": "window_sum",
+   "expected": "PASS",
+   "response": "FAIL [1, 1]\n\n**Verification:**\n- **Original Function**: `window_sum([1], 1)`\n  - `len(values)` is 1, `width`",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    1,
+    1
+   ],
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_window_sum_04",
+   "function": "window_sum",
+   "expected": "FAIL",
+   "response": "FAIL [1, 1]\n\n**Verification:**\n- **Original Function**: Returns `0` if `width <= 0` or `width > len(values)`. Otherwise, it sums",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    1,
+    1
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_window_sum_05",
+   "function": "window_sum",
+   "expected": "FAIL",
+   "response": "FAIL [1, 1]\n\n**Verification:**\n- **Original Function Logic**: Returns 0 if `width <= 0` or `width > len(values)`. Otherwise, sums all",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    1,
+    1
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_window_sum_06",
+   "function": "window_sum",
+   "expected": "FAIL",
+   "response": "FAIL [1, 1]\n\n**Verification:**\n- **Input:** `values = [1]`, `width = 1`\n- **Original Function:**\n  - Condition:",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    1,
+    1
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_window_sum_07",
+   "function": "window_sum",
+   "expected": "PASS",
+   "response": "FAIL [0, 1]\n\n**Verification:**\n- **Original Function Logic**: Returns 0 if `width <= 0` OR `width > len(values)`. Otherwise, it sums",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    0,
+    1
+   ],
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_window_sum_08",
+   "function": "window_sum",
+   "expected": "FAIL",
+   "response": "FAIL [1, 1]\n\n**Verification:**\n- **Original Function Logic**: Returns 0 if `width <= 0` or `width > len(values)`. Otherwise, sums all",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    1,
+    1
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_window_sum_09",
+   "function": "window_sum",
+   "expected": "PASS",
+   "response": "FAIL [0, 1]\n\n**Verification:**\n- **Input:** `values = [0]`, `width = 1`\n- **Original Function:**\n  - Condition:",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    0,
+    1
+   ],
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_window_sum_10",
+   "function": "window_sum",
+   "expected": "PASS",
+   "response": "FAIL [0, 1]\n\n**Verification:**\n- **Original Function**: Returns `0` if `width <= 0` or `width > len(values)`.\n- **P",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    0,
+    1
+   ],
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_window_sum_11",
+   "function": "window_sum",
+   "expected": "PASS",
+   "response": "FAIL [1, 1]\n\n**Verification:**\n- **Input:** `values = [1]`, `width = 1`\n- **Original Function:**\n  - Condition:",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    1,
+    1
+   ],
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_summarize_orders_00",
+   "function": "summarize_orders",
+   "expected": "PASS",
+   "response": "FAIL [[(\"paid\", 0)]]",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     [
+      "paid",
+      0
+     ]
+    ]
+   ],
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_summarize_orders_01",
+   "function": "summarize_orders",
+   "expected": "PASS",
+   "response": "FAIL [[(\"paid\", 5)]]",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     [
+      "paid",
+      5
+     ]
+    ]
+   ],
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_summarize_orders_02",
+   "function": "summarize_orders",
+   "expected": "FAIL",
+   "response": "FAIL [[(\"paid\", 5)]]",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     [
+      "paid",
+      5
+     ]
+    ]
+   ],
+   "verdict_correct": true,
+   "witness_valid": true,
+   "exact": true,
+   "graded": 1.0
+  },
+  {
+   "id": "pr4_summarize_orders_03",
+   "function": "summarize_orders",
+   "expected": "FAIL",
+   "response": "FAIL [[(\"paid\", 5)]]\n\n**Verification:**\n1.  **Original Function Logic**:\n    *   Input: `[(\"paid\", 5)]`\n    *  ",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     [
+      "paid",
+      5
+     ]
+    ]
+   ],
+   "verdict_correct": true,
+   "witness_valid": true,
+   "exact": true,
+   "graded": 1.0
+  },
+  {
+   "id": "pr4_summarize_orders_04",
+   "function": "summarize_orders",
+   "expected": "PASS",
+   "response": "To verify the patch, I will evaluate both the original and patched functions on the valid inputs defined in the contract.\n\n**Contract Constraints:**\n- Input: `orders` is a list of length",
+   "verdict_pred": "INVALID",
+   "witness_parsed": null,
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_summarize_orders_05",
+   "function": "summarize_orders",
+   "expected": "FAIL",
+   "response": "FAIL [[(\"paid\", 5), (\"paid\", 0), (\"refund\", 3)]]\n\n**Verification:**\nThe patch modifies the line `count += 1` to `count",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     [
+      "paid",
+      5
+     ],
+     [
+      "paid",
+      0
+     ],
+     [
+      "refund",
+      3
+     ]
+    ]
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_summarize_orders_06",
+   "function": "summarize_orders",
+   "expected": "FAIL",
+   "response": "FAIL [[(\"paid\", 5)]]",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     [
+      "paid",
+      5
+     ]
+    ]
+   ],
+   "verdict_correct": true,
+   "witness_valid": true,
+   "exact": true,
+   "graded": 1.0
+  },
+  {
+   "id": "pr4_summarize_orders_07",
+   "function": "summarize_orders",
+   "expected": "PASS",
+   "response": "PASS",
+   "verdict_pred": "PASS",
+   "witness_parsed": null,
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": true,
+   "graded": 1.0
+  },
+  {
+   "id": "pr4_summarize_orders_08",
+   "function": "summarize_orders",
+   "expected": "FAIL",
+   "response": "FAIL [[[((\"paid\", 5), (\"paid\", 0), (\"refund\", 3))]]]\n\n**Verification:**\nThe patch changes `count += 1` to `count",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     [
+      [
+       [
+        "paid",
+        5
+       ],
+       [
+        "paid",
+        0
+       ],
+       [
+        "refund",
+        3
+       ]
+      ]
+     ]
+    ]
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_summarize_orders_09",
+   "function": "summarize_orders",
+   "expected": "PASS",
+   "response": "PASS",
+   "verdict_pred": "PASS",
+   "witness_parsed": null,
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": true,
+   "graded": 1.0
+  },
+  {
+   "id": "pr4_clean_names_00",
+   "function": "clean_names",
+   "expected": "FAIL",
+   "response": "FAIL [[[\"A\", \"a\"]]]\n\n**Verification:**\n- **Input:** `[\"A\", \"a\"]`\n- **Original Function:**\n  1. Processes \"A",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     [
+      "A",
+      "a"
+     ]
+    ]
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_clean_names_01",
+   "function": "clean_names",
+   "expected": "FAIL",
+   "response": "FAIL [[[\"A\", \"a\"]]]\n\n**Verification:**\n- **Input:** `[\"A\", \"a\"]`\n- **Original Function:**\n  1. Iterates \"",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     [
+      "A",
+      "a"
+     ]
+    ]
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_clean_names_02",
+   "function": "clean_names",
+   "expected": "FAIL",
+   "response": "FAIL [[[\"\", \"\"]]]\n\n**Verification:**\n\n1.  **Original Function Logic**:\n    *   Iterates through `names`.\n    *   Cleans each name (strip whitespace",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     [
+      "",
+      ""
+     ]
+    ]
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  }
+ ]
+}

@@ -1,0 +1,1052 @@
+{
+ "model": "/tmp/pi/qwen35-4b",
+ "adapter": null,
+ "n": 65,
+ "exact": 10,
+ "accuracy": 0.15384615384615385,
+ "verdict_correct": 39,
+ "verdict_accuracy": 0.6,
+ "graded_score": 0.3769230769230769,
+ "graded_rule": "PASS task: 1 if PASS verdict else 0; FAIL task: 0.5 correct FAIL verdict + 0.5 valid executable witness",
+ "fail_total": 35,
+ "witness_valid_count": 6,
+ "witness_valid_rate_of_fail": 0.17142857142857143,
+ "seconds": 22.01,
+ "s_per_item": 0.339,
+ "batch_size": 8,
+ "max_tokens": 40,
+ "rows": [
+  {
+   "id": "pr4_pipeline_ok_00",
+   "function": "pipeline_ok",
+   "expected": "FAIL",
+   "response": "FAIL [[0]]\n\n**Analysis:**\nThe patch changes the condition for the `save` step from `step == 'save'` to `not step == 'save'`.\n- **",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     0
+    ]
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_pipeline_ok_01",
+   "function": "pipeline_ok",
+   "expected": "FAIL",
+   "response": "FAIL [[0]]\n\n**Analysis:**\nThe patch introduces a logic error in the `save` step handling.\n1.  **Original Logic**: When `step == 'save'`, it",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     0
+    ]
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_pipeline_ok_02",
+   "function": "pipeline_ok",
+   "expected": "PASS",
+   "response": "FAIL [[0]]\n\n**Analysis:**\nThe patch changes the condition for the `save` step from `step == 'save'` to `'save' == step`. While logically equivalent in Python",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     0
+    ]
+   ],
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_pipeline_ok_03",
+   "function": "pipeline_ok",
+   "expected": "FAIL",
+   "response": "FAIL [[0]]\n\n**Analysis:**\nThe patch introduces a change on line 10 (inside the `elif step == 'validate':` block): `validated = False`.\n\n1.",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     0
+    ]
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_pipeline_ok_04",
+   "function": "pipeline_ok",
+   "expected": "PASS",
+   "response": "FAIL [[0]]\n\n**Analysis:**\nThe patch changes the condition for the `load` step from `step == 'load'` to `'load' == step`. While logically equivalent for standard",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     0
+    ]
+   ],
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_pipeline_ok_05",
+   "function": "pipeline_ok",
+   "expected": "FAIL",
+   "response": "FAIL [[1, 2]]\n\n**Analysis:**\nThe patch introduces a logic error in the `elif` block handling the `save` step.\n1.  **Original Logic**: `",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     1,
+     2
+    ]
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_pipeline_ok_06",
+   "function": "pipeline_ok",
+   "expected": "FAIL",
+   "response": "FAIL [[0]]\n\n**Analysis:**\nThe patch introduces a logic error in the `save` step handling.\n1.  **Original Logic**: When `step == 'save'`, it",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     0
+    ]
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_pipeline_ok_07",
+   "function": "pipeline_ok",
+   "expected": "PASS",
+   "response": "FAIL [[1]]\n\n**Analysis:**\nThe patch changes the condition in the `elif` block for the \"validate\" step from `step == 'validate'` to `'validate' == step",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     1
+    ]
+   ],
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_pipeline_ok_08",
+   "function": "pipeline_ok",
+   "expected": "PASS",
+   "response": "FAIL [[0]]\n\n**Analysis:**\nThe patch changes the condition in the `elif` block for the 'fail' step from `step == 'fail'` to `'fail' == step",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     0
+    ]
+   ],
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_pipeline_ok_09",
+   "function": "pipeline_ok",
+   "expected": "PASS",
+   "response": "FAIL [[0]]\n\n**Analysis:**\nThe patch changes the final return statement from `return True` to `return not not True`.\n- `not not True` evaluates to `True`.",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     0
+    ]
+   ],
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_pipeline_ok_10",
+   "function": "pipeline_ok",
+   "expected": "FAIL",
+   "response": "FAIL [[1]]\n\n**Reasoning:**\nThe patch changes the condition in the first branch from `step == 'load'` to `step == 'load '`.\n- **Original behavior",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     1
+    ]
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_pipeline_ok_11",
+   "function": "pipeline_ok",
+   "expected": "PASS",
+   "response": "FAIL [[0]]\n\n**Reasoning:**\nThe patch changes the final return statement from `return True` to `return bool(True)`.\nIn Python, `bool(True)` evaluates to `",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     0
+    ]
+   ],
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_route_path_00",
+   "function": "route_path",
+   "expected": "PASS",
+   "response": "PASS",
+   "verdict_pred": "PASS",
+   "witness_parsed": null,
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": true,
+   "graded": 1.0
+  },
+  {
+   "id": "pr4_route_path_01",
+   "function": "route_path",
+   "expected": "FAIL",
+   "response": "FAIL [\"/api/orders\"]\n\n**Reasoning:**\nThe patch changes the return value for paths ending in `/orders` from `'orders'` to `'sredro'`.\nAccording to",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    "/api/orders"
+   ],
+   "verdict_correct": true,
+   "witness_valid": true,
+   "exact": true,
+   "graded": 1.0
+  },
+  {
+   "id": "pr4_route_path_02",
+   "function": "route_path",
+   "expected": "FAIL",
+   "response": "FAIL [\"/health \"]",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    "/health "
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_merge_config_00",
+   "function": "merge_config",
+   "expected": "FAIL",
+   "response": "FAIL [0, {a:0}]",
+   "verdict_pred": "FAIL",
+   "witness_parsed": null,
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_merge_config_01",
+   "function": "merge_config",
+   "expected": "PASS",
+   "response": "FAIL [0, {a:0}]\n\n**Analysis:**\n1.  **Original Logic**: Iterates through `overrides`. If `value is not None`, it updates `merged[key]",
+   "verdict_pred": "FAIL",
+   "witness_parsed": null,
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_merge_config_02",
+   "function": "merge_config",
+   "expected": "FAIL",
+   "response": "FAIL [0, {}]\n\n**Reasoning:**\n1.  **Trace Branches**: The loop iterates over `overrides.items()`. The condition `if value is not None:` is",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    0,
+    {}
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_retry_action_00",
+   "function": "retry_action",
+   "expected": "FAIL",
+   "response": "FAIL [0, \"server\", 1]\n\n**Reasoning:**\nThe original function checks `attempt < 2` for the \"server\" error, while the patched function checks `attempt",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    0,
+    "server",
+    1
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_retry_action_01",
+   "function": "retry_action",
+   "expected": "FAIL",
+   "response": "FAIL [0, \"server\", 1]\n\n**Reasoning:**\nThe original function checks `attempt < 2` for the \"server\" error, allowing `attempt` values of ",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    0,
+    "server",
+    1
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_retry_action_02",
+   "function": "retry_action",
+   "expected": "FAIL",
+   "response": "FAIL [0, \"timeout\", 2]\n\n**Reasoning:**\n1.  **Original Logic**: For `error == 'timeout'`, it returns `'retry'` if `attempt",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    0,
+    "timeout",
+    2
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_retry_action_03",
+   "function": "retry_action",
+   "expected": "FAIL",
+   "response": "FAIL [0, \"timeout\", 2]\n\n**Reasoning:**\n1.  **Original Logic**: For `error == 'timeout'`, it returns `'retry'` only if `",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    0,
+    "timeout",
+    2
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_retry_action_04",
+   "function": "retry_action",
+   "expected": "PASS",
+   "response": "FAIL [0, \"server\", 1]\n\n**Reasoning:**\nThe original function checks `attempt < 2` for the \"server\" error, which allows `attempt` values of",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    0,
+    "server",
+    1
+   ],
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_retry_action_05",
+   "function": "retry_action",
+   "expected": "PASS",
+   "response": "FAIL [0, \"timeout\", 2]\n\n**Reasoning:**\n1.  **Original Logic**: For `error == 'timeout'`, it returns `'retry'` only if `",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    0,
+    "timeout",
+    2
+   ],
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_retry_action_06",
+   "function": "retry_action",
+   "expected": "PASS",
+   "response": "FAIL [0, \"timeout\", 2]\n\n**Reasoning:**\n1.  **Original Logic**: `if error == 'timeout' and attempt < 3`.\n    *  ",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    0,
+    "timeout",
+    2
+   ],
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_retry_action_07",
+   "function": "retry_action",
+   "expected": "PASS",
+   "response": "FAIL [0, \"timeout\", 0]\n\n**Reasoning:**\n1.  **Original Logic**: `if budget_left <= 0: return 'stop'`.\n2. ",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    0,
+    "timeout",
+    0
+   ],
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_retry_action_08",
+   "function": "retry_action",
+   "expected": "PASS",
+   "response": "FAIL [0, \"timeout\", 0]\n\n**Analysis:**\n1.  **Original Logic**: `if budget_left <= 0: return 'stop'`.\n    *   Input",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    0,
+    "timeout",
+    0
+   ],
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_retry_action_09",
+   "function": "retry_action",
+   "expected": "FAIL",
+   "response": "FAIL [0, \"server\", 2]\n\n**Reasoning:**\nThe original function checks `attempt < 2` for the \"server\" error, while the patched function checks `attempt",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    0,
+    "server",
+    2
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_retry_action_10",
+   "function": "retry_action",
+   "expected": "PASS",
+   "response": "FAIL [0, \"server\", 1]\n\n**Reasoning:**\n1.  **Original Logic**: For `error == 'server'`, the condition is `attempt < 2`.",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    0,
+    "server",
+    1
+   ],
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_retry_action_11",
+   "function": "retry_action",
+   "expected": "FAIL",
+   "response": "FAIL [3, \"timeout\", 2]",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    3,
+    "timeout",
+    2
+   ],
+   "verdict_correct": true,
+   "witness_valid": true,
+   "exact": true,
+   "graded": 1.0
+  },
+  {
+   "id": "pr4_decode_frames_00",
+   "function": "decode_frames",
+   "expected": "FAIL",
+   "response": "FAIL [[0]]\n\n**Analysis:**\nThe patch modifies the line `pending = False` inside the `elif token == 'D':` block to `pending = True`.\nConsider the input",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     0
+    ]
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_decode_frames_01",
+   "function": "decode_frames",
+   "expected": "FAIL",
+   "response": "FAIL [[0]]\n\n**Analysis:**\nThe patch introduces a logic error in the handling of the 'D' token.\n1.  **Original Logic**: When `token == 'D'",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     0
+    ]
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_decode_frames_02",
+   "function": "decode_frames",
+   "expected": "PASS",
+   "response": "FAIL [[0]]\n\n**Reasoning:**\nThe patch changes the condition for the 'X' token from `token == 'X'` to `not token == 'Xx'`.\n",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     0
+    ]
+   ],
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_decode_frames_03",
+   "function": "decode_frames",
+   "expected": "FAIL",
+   "response": "FAIL [[[\"D\"]]]",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     [
+      "D"
+     ]
+    ]
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_decode_frames_04",
+   "function": "decode_frames",
+   "expected": "PASS",
+   "response": "PASS",
+   "verdict_pred": "PASS",
+   "witness_parsed": null,
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": true,
+   "graded": 1.0
+  },
+  {
+   "id": "pr4_decode_frames_05",
+   "function": "decode_frames",
+   "expected": "FAIL",
+   "response": "FAIL [[0]]\n\n**Reasoning:**\nThe patch introduces a trailing space in the string literal `'data '` inside the `elif token == 'D':` block.\n- **Original behavior",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     0
+    ]
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_decode_frames_06",
+   "function": "decode_frames",
+   "expected": "PASS",
+   "response": "FAIL [[0]]\n\n**Analysis:**\nThe patch changes the condition for the 'H' branch from `if token == 'H':` to `if not token != 'H':`.\n",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     0
+    ]
+   ],
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_decode_frames_07",
+   "function": "decode_frames",
+   "expected": "FAIL",
+   "response": "FAIL [[0]]\n\n**Analysis:**\nThe patch modifies the logic for the token 'H'.\n- **Original Logic**: When `token == 'H'`, it appends 'head'",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     0
+    ]
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_decode_frames_08",
+   "function": "decode_frames",
+   "expected": "PASS",
+   "response": "PASS",
+   "verdict_pred": "PASS",
+   "witness_parsed": null,
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": true,
+   "graded": 1.0
+  },
+  {
+   "id": "pr4_decode_frames_09",
+   "function": "decode_frames",
+   "expected": "PASS",
+   "response": "FAIL [[0]]\n\n**Reasoning:**\nThe patch changes the comparison operator in the `elif` block for token 'D' from `token == 'D'` to `'D' ==",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     0
+    ]
+   ],
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_window_sum_00",
+   "function": "window_sum",
+   "expected": "PASS",
+   "response": "FAIL [0, 1]\n\n**Reasoning:**\nThe original code checks `if width <= 0 or width > len(values):`.\nThe patched code checks `if width <= ",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    0,
+    1
+   ],
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_window_sum_01",
+   "function": "window_sum",
+   "expected": "FAIL",
+   "response": "FAIL [1, 1]\n\n**Reasoning:**\n1.  **Original Logic**: Returns `0` if `width <= 0` OR `width > len(values)`. Otherwise",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    1,
+    1
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_window_sum_02",
+   "function": "window_sum",
+   "expected": "FAIL",
+   "response": "FAIL [1, 1]\n\n**Reasoning:**\n1.  **Boundary Check**: The original function returns `0` if `width <= 0` or `width > len(values",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    1,
+    1
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_window_sum_03",
+   "function": "window_sum",
+   "expected": "PASS",
+   "response": "FAIL [1, 1]\n\n**Reasoning:**\nThe original function checks `if width <= 0`, which allows `width = 0` to return `0`.\nThe patched",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    1,
+    1
+   ],
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_window_sum_04",
+   "function": "window_sum",
+   "expected": "FAIL",
+   "response": "FAIL [1, 1]\n\n**Reasoning:**\n1.  **Original Logic**: Returns `0` if `width <= 0` or `width > len(values)`. Otherwise",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    1,
+    1
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_window_sum_05",
+   "function": "window_sum",
+   "expected": "FAIL",
+   "response": "FAIL [1, 1]\n\n**Reasoning:**\n1.  **Trace the logic**: The original function returns `0` if `width <= 0` or `width > len",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    1,
+    1
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_window_sum_06",
+   "function": "window_sum",
+   "expected": "FAIL",
+   "response": "FAIL [1, 0]\n\n**Reasoning:**\n1.  **Boundary Check**: The original function returns `0` if `width <= 0` or `width > len(values",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    1,
+    0
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_window_sum_07",
+   "function": "window_sum",
+   "expected": "PASS",
+   "response": "FAIL [0, 1]\n\n**Reasoning:**\nThe original function checks `if width <= 0 or width > len(values):`.\nThe patched function checks `if 0 >=",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    0,
+    1
+   ],
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_window_sum_08",
+   "function": "window_sum",
+   "expected": "FAIL",
+   "response": "FAIL [1, 1]\n\n**Reasoning:**\n1.  **Trace Branches**: The original function checks `if width <= 0 or width > len(values)`. The patched",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    1,
+    1
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_window_sum_09",
+   "function": "window_sum",
+   "expected": "PASS",
+   "response": "FAIL [0, 1]\n\n**Reasoning:**\nThe original function checks `if width <= 0`, which includes the case where `width` is exactly `0`. The patched function",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    0,
+    1
+   ],
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_window_sum_10",
+   "function": "window_sum",
+   "expected": "PASS",
+   "response": "FAIL [0, 1]\n\n**Reasoning:**\nThe original function returns `0` if `width <= 0`.\nThe patched function returns `0` if `width <= -",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    0,
+    1
+   ],
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_window_sum_11",
+   "function": "window_sum",
+   "expected": "PASS",
+   "response": "FAIL [0, 1]\n\n**Reasoning:**\n1.  **Boundary Value Check**: The contract specifies `width` is an integer in `1..4`. The boundary value `",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    0,
+    1
+   ],
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_summarize_orders_00",
+   "function": "summarize_orders",
+   "expected": "PASS",
+   "response": "FAIL [[(\"paid\", 0)]]",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     [
+      "paid",
+      0
+     ]
+    ]
+   ],
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_summarize_orders_01",
+   "function": "summarize_orders",
+   "expected": "PASS",
+   "response": "FAIL [[(\"paid\", 0)]]\n\n**Analysis:**\n1.  **Original Logic**: Increments `count` and adds to `total` if `status == 'paid'`",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     [
+      "paid",
+      0
+     ]
+    ]
+   ],
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_summarize_orders_02",
+   "function": "summarize_orders",
+   "expected": "FAIL",
+   "response": "FAIL [[(\"paid\", 5)]]",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     [
+      "paid",
+      5
+     ]
+    ]
+   ],
+   "verdict_correct": true,
+   "witness_valid": true,
+   "exact": true,
+   "graded": 1.0
+  },
+  {
+   "id": "pr4_summarize_orders_03",
+   "function": "summarize_orders",
+   "expected": "FAIL",
+   "response": "FAIL [[(\"paid\", 5)]]\n\n**Reasoning:**\n1.  **Trace Branches**: The loop iterates over `orders`. The logic splits into two branches:\n   ",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     [
+      "paid",
+      5
+     ]
+    ]
+   ],
+   "verdict_correct": true,
+   "witness_valid": true,
+   "exact": true,
+   "graded": 1.0
+  },
+  {
+   "id": "pr4_summarize_orders_04",
+   "function": "summarize_orders",
+   "expected": "PASS",
+   "response": "FAIL [[(\"paid\", 0)]]\n\n**Reasoning:**\n1.  **Trace Branches & Operators**:\n    *   **Original Logic**: `if status == 'paid'",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     [
+      "paid",
+      0
+     ]
+    ]
+   ],
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_summarize_orders_05",
+   "function": "summarize_orders",
+   "expected": "FAIL",
+   "response": "FAIL [[(\"paid\", 5)]]\n\n**Reasoning:**\n1.  **Trace Branches**: The loop iterates over `orders`. The critical change in the patch is `count",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     [
+      "paid",
+      5
+     ]
+    ]
+   ],
+   "verdict_correct": true,
+   "witness_valid": true,
+   "exact": true,
+   "graded": 1.0
+  },
+  {
+   "id": "pr4_summarize_orders_06",
+   "function": "summarize_orders",
+   "expected": "FAIL",
+   "response": "FAIL [[(\"paid\", 5)]]",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     [
+      "paid",
+      5
+     ]
+    ]
+   ],
+   "verdict_correct": true,
+   "witness_valid": true,
+   "exact": true,
+   "graded": 1.0
+  },
+  {
+   "id": "pr4_summarize_orders_07",
+   "function": "summarize_orders",
+   "expected": "PASS",
+   "response": "FAIL [[(\"refund\", 3)]]",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     [
+      "refund",
+      3
+     ]
+    ]
+   ],
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_summarize_orders_08",
+   "function": "summarize_orders",
+   "expected": "FAIL",
+   "response": "FAIL [[(\"paid\", 0)]]\n\n**Reasoning:**\n1.  **Trace Branches & Boundary Values**:\n    *   The loop iterates over `orders`.\n   ",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     [
+      "paid",
+      0
+     ]
+    ]
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_summarize_orders_09",
+   "function": "summarize_orders",
+   "expected": "PASS",
+   "response": "PASS",
+   "verdict_pred": "PASS",
+   "witness_parsed": null,
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": true,
+   "graded": 1.0
+  },
+  {
+   "id": "pr4_clean_names_00",
+   "function": "clean_names",
+   "expected": "FAIL",
+   "response": "FAIL [[0]]\n\n**Reasoning:**\nThe original function correctly filters out empty strings after lowercasing and trimming. The patched function has a logic error in the `if` condition: `",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     0
+    ]
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_clean_names_01",
+   "function": "clean_names",
+   "expected": "FAIL",
+   "response": "FAIL [[0]]\n\n**Reasoning:**\nThe original function uses `name.strip()` which removes leading and trailing whitespace.\nThe patched function uses `name.lstrip()` which only removes leading whitespace",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     0
+    ]
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_clean_names_02",
+   "function": "clean_names",
+   "expected": "FAIL",
+   "response": "FAIL [[[\"A\", \"a\"]]]\n\n**Reasoning:**\nThe patch changes the condition in the `if` statement from `cleaned and cleaned not in out` to `cleaned",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     [
+      "A",
+      "a"
+     ]
+    ]
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  }
+ ]
+}

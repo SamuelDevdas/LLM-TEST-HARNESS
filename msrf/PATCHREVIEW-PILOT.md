@@ -89,8 +89,11 @@ for two args). Base v4 sealed with fixed prompt: **graded 53.8% (35/65)**, exact
 **35.4% (23/65)**, verdict **72.3%**, valid witness **3/35 (8.6%)**. The witness-format
 prompt is now well-specified; 53.8% graded is inside 40–70% and has real headroom.
 
-**Earlier prompt screen (old ambiguous prompt; not comparable):** checklist prefix hurt
-(graded 50.8% → 37.7%, witnesses 2→0); rerun after prompt fix before any conclusion.
+**Prompt screens under fixed prompt (same exposed v4 sealed; development only):**
+both prompt additions **hurt** — 3-bullet checklist graded **53.8% → 37.7%** (−16.1 pp),
+verdict 60.0%, witnesses 6/35; verify-witness prompt graded **25.4%**, verdict 36.9%,
+witnesses 4/35. Plain fixed prompt remains best (53.8%). Prompt-only witness guidance is
+rejected as-is; test prompt-free fine-tuning next.
 
 ## Provenance / audit
 - Retro-audit of CRUXEval splits (`results/crux-audit.json`): 0 train/valid/sealed
