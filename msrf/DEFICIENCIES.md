@@ -66,6 +66,8 @@ Review this register at every gate.
 
 | D49 | Efficiency/speed not included in post-run review | Early runs had no automatic wall-time/memory/parse-rate gate; slow or repeated evals could waste GPU time unnoticed | `post_run_audit.py` now records eval seconds, s/item, parse rate, >2× wall-time regression warnings, optional train seconds/peak GB; skill stage 7 adds efficiency + stop-rule questions (one eval per adapter, no repeated frozen evals, batch inference, benchmark before scale) | FIXED (automated metrics; continue recording train time/peak in audit) |
 
+| D50 | Automation/explainability contract was implicit; no validated experiment registry | Process knowledge lived in agent memory/docs; no single append-only record tying hypothesis, pre-registered criterion, audit, raw results, verdict, cost and commit together | Skill section 0 defines safe automation boundary, stage gates, explainability packet, trackability and human-readable TL;DR; `record_experiment.py` validates and appends to `msrf/finetune/results/registry.jsonl` (refuses PASS without audit ok/split ok/sham/3 seeds; refuses duplicate IDs) | FIXED (skill + registry script; use for every run) |
+
 ## Standing systemic controls
 
 - Read `RCCA-THESIS.md`, `HYPOTHESIS-STATUS.md`, `RCCA-FAILURES.md`, and this register before a new gate.
