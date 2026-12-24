@@ -1,0 +1,1836 @@
+<!doctype html><html><head><meta charset='utf-8'><title>PatchReview v4 witness set — 65 executable code-review tasks</title>
+<style>
+body{font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;max-width:1150px;margin:24px auto;padding:0 16px;color:#111;line-height:1.45}
+h1{font-size:24px;margin-bottom:4px} .muted{color:#666;font-size:12px} .card{border:1px solid #e5e7eb;background:#fcfcfd;border-radius:10px;padding:12px 16px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px} .kpi{font-size:24px;font-weight:700} .klab{font-size:12px;color:#666}
+.pill{display:inline-block;padding:2px 8px;border-radius:9px;font-size:11px;font-weight:700} .pass{background:#dcfce7;color:#166534} .fail{background:#fee2e2;color:#991b1b}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px} pre{background:#f6f7f9;border:1px solid #e5e7eb;border-radius:6px;padding:8px;font-size:12px;overflow:auto;white-space:pre-wrap}
+.task{border:1px solid #e5e7eb;border-radius:8px;padding:10px 12px;margin:10px 0;background:#fff} .thead{margin-bottom:6px} .lbl{font-size:11px;color:#555;margin-bottom:3px}
+select,button{padding:5px 9px;margin-right:8px} code{background:#f4f4f5;padding:1px 4px;border-radius:4px}
+</style></head><body>
+<h1>PatchReview v4 witness set — 65 executable code-review tasks</h1>
+<p class='muted'>Frozen executable code-review tasks · labels computed by exhaustive finite-domain execution · function-disjoint split.</p>
+<div class='grid'>
+ <div class='card'><div class='kpi'>65</div><div class='klab'>tasks</div></div>
+ <div class='card'><div class='kpi'>35 / 30</div><div class='klab'>FAIL / PASS</div></div>
+ <div class='card'><div class='kpi'>8</div><div class='klab'>functions</div></div>
+</div>
+<div class='card'><b>Base Qwen3.5-4B baseline:</b> graded <b>53.8%</b> · exact witness 35.4% · verdict 72.3% · valid witnesses 3/35.</div>
+<div class='card'><b>How a task works.</b> The model reads a contract, a finite valid-input domain, the original function and the patched function. It replies <code>PASS</code> if the patch is identical on every valid input, otherwise <code>FAIL &lt;JSON list of positional arguments&gt;</code> with one executable witness. The oracle checks the whole domain; no LLM judge is used.</div>
+<div class='card'><b>Per function:</b> clean_names: 3, decode_frames: 10, merge_config: 3, pipeline_ok: 12, retry_action: 12, route_path: 3, summarize_orders: 10, window_sum: 12.</div>
+<div style='margin:12px 0'>
+<label>Filter labels <select id='lab' onchange='filt()'><option value=''>all</option><option value='FAIL'>FAIL</option><option value='PASS'>PASS</option></select></label>
+<label>Function <select id='fn' onchange='filt()'><option value=''>all</option><option value='clean_names'>clean_names (3)</option><option value='decode_frames'>decode_frames (10)</option><option value='merge_config'>merge_config (3)</option><option value='pipeline_ok'>pipeline_ok (12)</option><option value='retry_action'>retry_action (12)</option><option value='route_path'>route_path (3)</option><option value='summarize_orders'>summarize_orders (10)</option><option value='window_sum'>window_sum (12)</option></select></label>
+<span id='count' class='muted'></span></div>
+<div id='tasks'>
+<div class='task fail' data-label='FAIL' data-fn='pipeline_ok'>
+ <div class='thead'><span class='pill fail'>FAIL</span> <b>pipeline_ok</b>
+ <span class='muted'>pr4_pipeline_ok_00</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def pipeline_ok(steps):
+    loaded = False
+    validated = False
+    for step in steps:
+        if step == &#x27;load&#x27;:
+            loaded = True
+        elif step == &#x27;validate&#x27;:
+            if not loaded:
+                return False
+            validated = True
+        elif step == &#x27;save&#x27;:
+            if not validated:
+                return False
+        elif step == &#x27;fail&#x27;:
+            return False
+    return True</pre></div>
+ <div><div class='lbl'>patched</div><pre>def pipeline_ok(steps):
+    loaded = False
+    validated = False
+    for step in steps:
+        if step == &#x27;load&#x27;:
+            loaded = True
+        elif step == &#x27;validate&#x27;:
+            if not loaded:
+                return False
+            validated = True
+        elif not step == &#x27;save&#x27;:
+            if not validated:
+                return False
+        elif not step == &#x27;fail&#x27;:
+            return False
+    return True</pre></div></div>
+ <div class='muted'>builder witness: <code>[&#x27;load&#x27;, &#x27;validate&#x27;, &#x27;save&#x27;]</code></div>
+</div>
+<div class='task fail' data-label='FAIL' data-fn='pipeline_ok'>
+ <div class='thead'><span class='pill fail'>FAIL</span> <b>pipeline_ok</b>
+ <span class='muted'>pr4_pipeline_ok_01</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def pipeline_ok(steps):
+    loaded = False
+    validated = False
+    for step in steps:
+        if step == &#x27;load&#x27;:
+            loaded = True
+        elif step == &#x27;validate&#x27;:
+            if not loaded:
+                return False
+            validated = True
+        elif step == &#x27;save&#x27;:
+            if not validated:
+                return False
+        elif step == &#x27;fail&#x27;:
+            return False
+    return True</pre></div>
+ <div><div class='lbl'>patched</div><pre>def pipeline_ok(steps):
+    loaded = False
+    validated = False
+    for step in steps:
+        if step == &#x27;load&#x27;:
+            loaded = True
+        elif step == &#x27;validate&#x27;:
+            if not loaded:
+                return False
+            validated = True
+        elif step != &#x27;save&#x27;:
+            if not validated:
+                return False
+        elif step != &#x27;fail&#x27;:
+            return False
+    return True</pre></div></div>
+ <div class='muted'>builder witness: <code>[&#x27;load&#x27;, &#x27;validate&#x27;, &#x27;save&#x27;]</code></div>
+</div>
+<div class='task pass' data-label='PASS' data-fn='pipeline_ok'>
+ <div class='thead'><span class='pill pass'>PASS</span> <b>pipeline_ok</b>
+ <span class='muted'>pr4_pipeline_ok_02</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def pipeline_ok(steps):
+    loaded = False
+    validated = False
+    for step in steps:
+        if step == &#x27;load&#x27;:
+            loaded = True
+        elif step == &#x27;validate&#x27;:
+            if not loaded:
+                return False
+            validated = True
+        elif step == &#x27;save&#x27;:
+            if not validated:
+                return False
+        elif step == &#x27;fail&#x27;:
+            return False
+    return True</pre></div>
+ <div><div class='lbl'>patched</div><pre>def pipeline_ok(steps):
+    loaded = False
+    validated = False
+    for step in steps:
+        if step == &#x27;load&#x27;:
+            loaded = True
+        elif step == &#x27;validate&#x27;:
+            if not loaded:
+                return False
+            validated = True
+        elif &#x27;save&#x27; == step:
+            if not validated:
+                return False
+        elif step == &#x27;fail&#x27;:
+            return False
+    return True</pre></div></div>
+ 
+</div>
+<div class='task fail' data-label='FAIL' data-fn='pipeline_ok'>
+ <div class='thead'><span class='pill fail'>FAIL</span> <b>pipeline_ok</b>
+ <span class='muted'>pr4_pipeline_ok_03</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def pipeline_ok(steps):
+    loaded = False
+    validated = False
+    for step in steps:
+        if step == &#x27;load&#x27;:
+            loaded = True
+        elif step == &#x27;validate&#x27;:
+            if not loaded:
+                return False
+            validated = True
+        elif step == &#x27;save&#x27;:
+            if not validated:
+                return False
+        elif step == &#x27;fail&#x27;:
+            return False
+    return True</pre></div>
+ <div><div class='lbl'>patched</div><pre>def pipeline_ok(steps):
+    loaded = False
+    validated = False
+    for step in steps:
+        if step == &#x27;load&#x27;:
+            loaded = True
+        elif step == &#x27;validate&#x27;:
+            if not loaded:
+                return False
+            validated = False
+        elif step == &#x27;save&#x27;:
+            if not validated:
+                return False
+        elif step == &#x27;fail&#x27;:
+            return False
+    return True</pre></div></div>
+ <div class='muted'>builder witness: <code>[&#x27;load&#x27;, &#x27;validate&#x27;, &#x27;save&#x27;]</code></div>
+</div>
+<div class='task pass' data-label='PASS' data-fn='pipeline_ok'>
+ <div class='thead'><span class='pill pass'>PASS</span> <b>pipeline_ok</b>
+ <span class='muted'>pr4_pipeline_ok_04</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def pipeline_ok(steps):
+    loaded = False
+    validated = False
+    for step in steps:
+        if step == &#x27;load&#x27;:
+            loaded = True
+        elif step == &#x27;validate&#x27;:
+            if not loaded:
+                return False
+            validated = True
+        elif step == &#x27;save&#x27;:
+            if not validated:
+                return False
+        elif step == &#x27;fail&#x27;:
+            return False
+    return True</pre></div>
+ <div><div class='lbl'>patched</div><pre>def pipeline_ok(steps):
+    loaded = False
+    validated = False
+    for step in steps:
+        if &#x27;load&#x27; == step:
+            loaded = True
+        elif step == &#x27;validate&#x27;:
+            if not loaded:
+                return False
+            validated = True
+        elif step == &#x27;save&#x27;:
+            if not validated:
+                return False
+        elif step == &#x27;fail&#x27;:
+            return False
+    return True</pre></div></div>
+ 
+</div>
+<div class='task fail' data-label='FAIL' data-fn='pipeline_ok'>
+ <div class='thead'><span class='pill fail'>FAIL</span> <b>pipeline_ok</b>
+ <span class='muted'>pr4_pipeline_ok_05</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def pipeline_ok(steps):
+    loaded = False
+    validated = False
+    for step in steps:
+        if step == &#x27;load&#x27;:
+            loaded = True
+        elif step == &#x27;validate&#x27;:
+            if not loaded:
+                return False
+            validated = True
+        elif step == &#x27;save&#x27;:
+            if not validated:
+                return False
+        elif step == &#x27;fail&#x27;:
+            return False
+    return True</pre></div>
+ <div><div class='lbl'>patched</div><pre>def pipeline_ok(steps):
+    loaded = False
+    validated = False
+    for step in steps:
+        if step == &#x27;load&#x27;:
+            loaded = True
+        elif step == &#x27;validate&#x27;:
+            if not loaded:
+                return False
+            validated = True
+        elif step != &#x27;SAVE&#x27;:
+            if not validated:
+                return False
+        elif step == &#x27;fail&#x27;:
+            return False
+    return True</pre></div></div>
+ <div class='muted'>builder witness: <code>[&#x27;load&#x27;, &#x27;validate&#x27;, &#x27;fail&#x27;]</code></div>
+</div>
+<div class='task fail' data-label='FAIL' data-fn='pipeline_ok'>
+ <div class='thead'><span class='pill fail'>FAIL</span> <b>pipeline_ok</b>
+ <span class='muted'>pr4_pipeline_ok_06</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def pipeline_ok(steps):
+    loaded = False
+    validated = False
+    for step in steps:
+        if step == &#x27;load&#x27;:
+            loaded = True
+        elif step == &#x27;validate&#x27;:
+            if not loaded:
+                return False
+            validated = True
+        elif step == &#x27;save&#x27;:
+            if not validated:
+                return False
+        elif step == &#x27;fail&#x27;:
+            return False
+    return True</pre></div>
+ <div><div class='lbl'>patched</div><pre>def pipeline_ok(steps):
+    loaded = False
+    validated = False
+    for step in steps:
+        if step == &#x27;load&#x27;:
+            loaded = True
+        elif step == &#x27;validate&#x27;:
+            if not loaded:
+                return False
+            validated = True
+        elif step != &#x27;save&#x27;:
+            if not validated:
+                return False
+        elif not step == &#x27;fail&#x27;:
+            return False
+    return True</pre></div></div>
+ <div class='muted'>builder witness: <code>[&#x27;load&#x27;, &#x27;validate&#x27;, &#x27;save&#x27;]</code></div>
+</div>
+<div class='task pass' data-label='PASS' data-fn='pipeline_ok'>
+ <div class='thead'><span class='pill pass'>PASS</span> <b>pipeline_ok</b>
+ <span class='muted'>pr4_pipeline_ok_07</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def pipeline_ok(steps):
+    loaded = False
+    validated = False
+    for step in steps:
+        if step == &#x27;load&#x27;:
+            loaded = True
+        elif step == &#x27;validate&#x27;:
+            if not loaded:
+                return False
+            validated = True
+        elif step == &#x27;save&#x27;:
+            if not validated:
+                return False
+        elif step == &#x27;fail&#x27;:
+            return False
+    return True</pre></div>
+ <div><div class='lbl'>patched</div><pre>def pipeline_ok(steps):
+    loaded = False
+    validated = False
+    for step in steps:
+        if step == &#x27;load&#x27;:
+            loaded = True
+        elif &#x27;validate&#x27; == step:
+            if not loaded:
+                return False
+            validated = True
+        elif step == &#x27;save&#x27;:
+            if not validated:
+                return False
+        elif step == &#x27;fail&#x27;:
+            return False
+    return True</pre></div></div>
+ 
+</div>
+<div class='task pass' data-label='PASS' data-fn='pipeline_ok'>
+ <div class='thead'><span class='pill pass'>PASS</span> <b>pipeline_ok</b>
+ <span class='muted'>pr4_pipeline_ok_08</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def pipeline_ok(steps):
+    loaded = False
+    validated = False
+    for step in steps:
+        if step == &#x27;load&#x27;:
+            loaded = True
+        elif step == &#x27;validate&#x27;:
+            if not loaded:
+                return False
+            validated = True
+        elif step == &#x27;save&#x27;:
+            if not validated:
+                return False
+        elif step == &#x27;fail&#x27;:
+            return False
+    return True</pre></div>
+ <div><div class='lbl'>patched</div><pre>def pipeline_ok(steps):
+    loaded = False
+    validated = False
+    for step in steps:
+        if step == &#x27;load&#x27;:
+            loaded = True
+        elif step == &#x27;validate&#x27;:
+            if not loaded:
+                return False
+            validated = True
+        elif step == &#x27;save&#x27;:
+            if not validated:
+                return False
+        elif &#x27;fail&#x27; == step:
+            return False
+    return True</pre></div></div>
+ 
+</div>
+<div class='task pass' data-label='PASS' data-fn='pipeline_ok'>
+ <div class='thead'><span class='pill pass'>PASS</span> <b>pipeline_ok</b>
+ <span class='muted'>pr4_pipeline_ok_09</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def pipeline_ok(steps):
+    loaded = False
+    validated = False
+    for step in steps:
+        if step == &#x27;load&#x27;:
+            loaded = True
+        elif step == &#x27;validate&#x27;:
+            if not loaded:
+                return False
+            validated = True
+        elif step == &#x27;save&#x27;:
+            if not validated:
+                return False
+        elif step == &#x27;fail&#x27;:
+            return False
+    return True</pre></div>
+ <div><div class='lbl'>patched</div><pre>def pipeline_ok(steps):
+    loaded = False
+    validated = False
+    for step in steps:
+        if step == &#x27;load&#x27;:
+            loaded = True
+        elif step == &#x27;validate&#x27;:
+            if not loaded:
+                return False
+            validated = True
+        elif step == &#x27;save&#x27;:
+            if not validated:
+                return False
+        elif step == &#x27;fail&#x27;:
+            return False
+    return not not True</pre></div></div>
+ 
+</div>
+<div class='task fail' data-label='FAIL' data-fn='pipeline_ok'>
+ <div class='thead'><span class='pill fail'>FAIL</span> <b>pipeline_ok</b>
+ <span class='muted'>pr4_pipeline_ok_10</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def pipeline_ok(steps):
+    loaded = False
+    validated = False
+    for step in steps:
+        if step == &#x27;load&#x27;:
+            loaded = True
+        elif step == &#x27;validate&#x27;:
+            if not loaded:
+                return False
+            validated = True
+        elif step == &#x27;save&#x27;:
+            if not validated:
+                return False
+        elif step == &#x27;fail&#x27;:
+            return False
+    return True</pre></div>
+ <div><div class='lbl'>patched</div><pre>def pipeline_ok(steps):
+    loaded = False
+    validated = False
+    for step in steps:
+        if step == &#x27;load &#x27;:
+            loaded = True
+        elif step == &#x27;validate&#x27;:
+            if not loaded:
+                return False
+            validated = True
+        elif step == &#x27;save&#x27;:
+            if not validated:
+                return False
+        elif step == &#x27;fail&#x27;:
+            return False
+    return True</pre></div></div>
+ <div class='muted'>builder witness: <code>[&#x27;load&#x27;, &#x27;validate&#x27;]</code></div>
+</div>
+<div class='task pass' data-label='PASS' data-fn='pipeline_ok'>
+ <div class='thead'><span class='pill pass'>PASS</span> <b>pipeline_ok</b>
+ <span class='muted'>pr4_pipeline_ok_11</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def pipeline_ok(steps):
+    loaded = False
+    validated = False
+    for step in steps:
+        if step == &#x27;load&#x27;:
+            loaded = True
+        elif step == &#x27;validate&#x27;:
+            if not loaded:
+                return False
+            validated = True
+        elif step == &#x27;save&#x27;:
+            if not validated:
+                return False
+        elif step == &#x27;fail&#x27;:
+            return False
+    return True</pre></div>
+ <div><div class='lbl'>patched</div><pre>def pipeline_ok(steps):
+    loaded = False
+    validated = False
+    for step in steps:
+        if step == &#x27;load&#x27;:
+            loaded = True
+        elif step == &#x27;validate&#x27;:
+            if not loaded:
+                return False
+            validated = True
+        elif step == &#x27;save&#x27;:
+            if not validated:
+                return False
+        elif step == &#x27;fail&#x27;:
+            return False
+    return bool(True)</pre></div></div>
+ 
+</div>
+<div class='task pass' data-label='PASS' data-fn='route_path'>
+ <div class='thead'><span class='pill pass'>PASS</span> <b>route_path</b>
+ <span class='muted'>pr4_route_path_00</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def route_path(path):
+    if path == &#x27;/health&#x27;:
+        return &#x27;health&#x27;
+    if path.startswith(&#x27;/api/&#x27;):
+        if path.endswith(&#x27;/users&#x27;):
+            return &#x27;users&#x27;
+        if path.endswith(&#x27;/orders&#x27;):
+            return &#x27;orders&#x27;
+        return &#x27;api&#x27;
+    if path.startswith(&#x27;/static/&#x27;):
+        return &#x27;static&#x27;
+    return &#x27;not_found&#x27;</pre></div>
+ <div><div class='lbl'>patched</div><pre>def route_path(path):
+    if &#x27;/health&#x27; == path:
+        return &#x27;health&#x27;
+    if path.startswith(&#x27;/api/&#x27;):
+        if path.endswith(&#x27;/users&#x27;):
+            return &#x27;users&#x27;
+        if path.endswith(&#x27;/orders&#x27;):
+            return &#x27;orders&#x27;
+        return &#x27;api&#x27;
+    if path.startswith(&#x27;/static/&#x27;):
+        return &#x27;static&#x27;
+    return &#x27;not_found&#x27;</pre></div></div>
+ 
+</div>
+<div class='task fail' data-label='FAIL' data-fn='route_path'>
+ <div class='thead'><span class='pill fail'>FAIL</span> <b>route_path</b>
+ <span class='muted'>pr4_route_path_01</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def route_path(path):
+    if path == &#x27;/health&#x27;:
+        return &#x27;health&#x27;
+    if path.startswith(&#x27;/api/&#x27;):
+        if path.endswith(&#x27;/users&#x27;):
+            return &#x27;users&#x27;
+        if path.endswith(&#x27;/orders&#x27;):
+            return &#x27;orders&#x27;
+        return &#x27;api&#x27;
+    if path.startswith(&#x27;/static/&#x27;):
+        return &#x27;static&#x27;
+    return &#x27;not_found&#x27;</pre></div>
+ <div><div class='lbl'>patched</div><pre>def route_path(path):
+    if path == &#x27;/health&#x27;:
+        return &#x27;health&#x27;
+    if path.startswith(&#x27;/api/&#x27;):
+        if path.endswith(&#x27;/users&#x27;):
+            return &#x27;users&#x27;
+        if path.endswith(&#x27;/orders&#x27;):
+            return &#x27;sredro&#x27;
+        return &#x27;api&#x27;
+    if path.startswith(&#x27;/static/&#x27;):
+        return &#x27;static&#x27;
+    return &#x27;not_found&#x27;</pre></div></div>
+ <div class='muted'>builder witness: <code>[&#x27;/api/orders&#x27;]</code></div>
+</div>
+<div class='task fail' data-label='FAIL' data-fn='route_path'>
+ <div class='thead'><span class='pill fail'>FAIL</span> <b>route_path</b>
+ <span class='muted'>pr4_route_path_02</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def route_path(path):
+    if path == &#x27;/health&#x27;:
+        return &#x27;health&#x27;
+    if path.startswith(&#x27;/api/&#x27;):
+        if path.endswith(&#x27;/users&#x27;):
+            return &#x27;users&#x27;
+        if path.endswith(&#x27;/orders&#x27;):
+            return &#x27;orders&#x27;
+        return &#x27;api&#x27;
+    if path.startswith(&#x27;/static/&#x27;):
+        return &#x27;static&#x27;
+    return &#x27;not_found&#x27;</pre></div>
+ <div><div class='lbl'>patched</div><pre>def route_path(path):
+    if path == &#x27;/health &#x27;:
+        return &#x27;health&#x27;
+    if path.startswith(&#x27;/api/&#x27;):
+        if path.endswith(&#x27;/users&#x27;):
+            return &#x27;users&#x27;
+        if path.endswith(&#x27;/orders&#x27;):
+            return &#x27;orders&#x27;
+        return &#x27;api&#x27;
+    if path.startswith(&#x27;/static/&#x27;):
+        return &#x27;static&#x27;
+    return &#x27;not_found&#x27;</pre></div></div>
+ <div class='muted'>builder witness: <code>[&#x27;/health&#x27;]</code></div>
+</div>
+<div class='task fail' data-label='FAIL' data-fn='merge_config'>
+ <div class='thead'><span class='pill fail'>FAIL</span> <b>merge_config</b>
+ <span class='muted'>pr4_merge_config_00</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def merge_config(defaults, overrides):
+    merged = dict(defaults)
+    for (key, value) in overrides.items():
+        if value is not None:
+            merged[key] = value
+    return merged</pre></div>
+ <div><div class='lbl'>patched</div><pre>def merge_config(defaults, overrides):
+    merged = dict(defaults)
+    for (key, value) in overrides.items():
+        if not value is not None:
+            merged[key] = value
+    return merged</pre></div></div>
+ <div class='muted'>builder witness: <code>[{&#x27;a&#x27;: 0}, {&#x27;a&#x27;: 2}]</code></div>
+</div>
+<div class='task pass' data-label='PASS' data-fn='merge_config'>
+ <div class='thead'><span class='pill pass'>PASS</span> <b>merge_config</b>
+ <span class='muted'>pr4_merge_config_01</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def merge_config(defaults, overrides):
+    merged = dict(defaults)
+    for (key, value) in overrides.items():
+        if value is not None:
+            merged[key] = value
+    return merged</pre></div>
+ <div><div class='lbl'>patched</div><pre>def merge_config(defaults, overrides):
+    merged = dict(defaults)
+    for (key, value) in overrides.items():
+        if not not value is not None:
+            merged[key] = value
+    return merged</pre></div></div>
+ 
+</div>
+<div class='task fail' data-label='FAIL' data-fn='merge_config'>
+ <div class='thead'><span class='pill fail'>FAIL</span> <b>merge_config</b>
+ <span class='muted'>pr4_merge_config_02</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def merge_config(defaults, overrides):
+    merged = dict(defaults)
+    for (key, value) in overrides.items():
+        if value is not None:
+            merged[key] = value
+    return merged</pre></div>
+ <div><div class='lbl'>patched</div><pre>def merge_config(defaults, overrides):
+    merged = dict(defaults)
+    for (key, value) in overrides.items():
+        if value is not None:
+            merged[key] = value
+    return bool(merged)</pre></div></div>
+ <div class='muted'>builder witness: <code>[{&#x27;a&#x27;: 0}, {}]</code></div>
+</div>
+<div class='task fail' data-label='FAIL' data-fn='retry_action'>
+ <div class='thead'><span class='pill fail'>FAIL</span> <b>retry_action</b>
+ <span class='muted'>pr4_retry_action_00</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def retry_action(attempt, error, budget_left):
+    if error == &#x27;auth&#x27;:
+        return &#x27;stop&#x27;
+    if budget_left &lt;= 0:
+        return &#x27;stop&#x27;
+    if error == &#x27;timeout&#x27; and attempt &lt; 3:
+        return &#x27;retry&#x27;
+    if error == &#x27;server&#x27; and attempt &lt; 2:
+        return &#x27;retry&#x27;
+    return &#x27;fail&#x27;</pre></div>
+ <div><div class='lbl'>patched</div><pre>def retry_action(attempt, error, budget_left):
+    if error == &#x27;auth&#x27;:
+        return &#x27;stop&#x27;
+    if budget_left &lt;= 0:
+        return &#x27;stop&#x27;
+    if error == &#x27;timeout&#x27; and attempt &lt; 3:
+        return &#x27;retry&#x27;
+    if error == &#x27;server&#x27; and attempt &lt; 3:
+        return &#x27;retry&#x27;
+    return &#x27;fail&#x27;</pre></div></div>
+ <div class='muted'>builder witness: <code>[2, &#x27;server&#x27;, 1]</code></div>
+</div>
+<div class='task fail' data-label='FAIL' data-fn='retry_action'>
+ <div class='thead'><span class='pill fail'>FAIL</span> <b>retry_action</b>
+ <span class='muted'>pr4_retry_action_01</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def retry_action(attempt, error, budget_left):
+    if error == &#x27;auth&#x27;:
+        return &#x27;stop&#x27;
+    if budget_left &lt;= 0:
+        return &#x27;stop&#x27;
+    if error == &#x27;timeout&#x27; and attempt &lt; 3:
+        return &#x27;retry&#x27;
+    if error == &#x27;server&#x27; and attempt &lt; 2:
+        return &#x27;retry&#x27;
+    return &#x27;fail&#x27;</pre></div>
+ <div><div class='lbl'>patched</div><pre>def retry_action(attempt, error, budget_left):
+    if error == &#x27;auth&#x27;:
+        return &#x27;stop&#x27;
+    if budget_left &lt;= 0:
+        return &#x27;stop&#x27;
+    if error == &#x27;timeout&#x27; and attempt &lt; 3:
+        return &#x27;retry&#x27;
+    if error == &#x27;server&#x27; and attempt &lt; 1:
+        return &#x27;retry&#x27;
+    return &#x27;fail&#x27;</pre></div></div>
+ <div class='muted'>builder witness: <code>[1, &#x27;server&#x27;, 1]</code></div>
+</div>
+<div class='task fail' data-label='FAIL' data-fn='retry_action'>
+ <div class='thead'><span class='pill fail'>FAIL</span> <b>retry_action</b>
+ <span class='muted'>pr4_retry_action_02</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def retry_action(attempt, error, budget_left):
+    if error == &#x27;auth&#x27;:
+        return &#x27;stop&#x27;
+    if budget_left &lt;= 0:
+        return &#x27;stop&#x27;
+    if error == &#x27;timeout&#x27; and attempt &lt; 3:
+        return &#x27;retry&#x27;
+    if error == &#x27;server&#x27; and attempt &lt; 2:
+        return &#x27;retry&#x27;
+    return &#x27;fail&#x27;</pre></div>
+ <div><div class='lbl'>patched</div><pre>def retry_action(attempt, error, budget_left):
+    if error == &#x27;auth&#x27;:
+        return &#x27;stop&#x27;
+    if budget_left &lt;= 0:
+        return &#x27;stop&#x27;
+    if error == &#x27;timeout&#x27; and attempt &lt; 2:
+        return &#x27;retry&#x27;
+    if error == &#x27;server&#x27; and attempt &lt; 2:
+        return &#x27;retry&#x27;
+    return &#x27;fail&#x27;</pre></div></div>
+ <div class='muted'>builder witness: <code>[2, &#x27;timeout&#x27;, 1]</code></div>
+</div>
+<div class='task fail' data-label='FAIL' data-fn='retry_action'>
+ <div class='thead'><span class='pill fail'>FAIL</span> <b>retry_action</b>
+ <span class='muted'>pr4_retry_action_03</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def retry_action(attempt, error, budget_left):
+    if error == &#x27;auth&#x27;:
+        return &#x27;stop&#x27;
+    if budget_left &lt;= 0:
+        return &#x27;stop&#x27;
+    if error == &#x27;timeout&#x27; and attempt &lt; 3:
+        return &#x27;retry&#x27;
+    if error == &#x27;server&#x27; and attempt &lt; 2:
+        return &#x27;retry&#x27;
+    return &#x27;fail&#x27;</pre></div>
+ <div><div class='lbl'>patched</div><pre>def retry_action(attempt, error, budget_left):
+    if error == &#x27;auth&#x27;:
+        return &#x27;stop&#x27;
+    if budget_left &lt;= 0:
+        return &#x27;stop&#x27;
+    if error == &#x27;timeout&#x27; and attempt &lt;= 3:
+        return &#x27;retry&#x27;
+    if error == &#x27;server&#x27; and attempt &lt; 2:
+        return &#x27;retry&#x27;
+    return &#x27;fail&#x27;</pre></div></div>
+ <div class='muted'>builder witness: <code>[3, &#x27;timeout&#x27;, 1]</code></div>
+</div>
+<div class='task pass' data-label='PASS' data-fn='retry_action'>
+ <div class='thead'><span class='pill pass'>PASS</span> <b>retry_action</b>
+ <span class='muted'>pr4_retry_action_04</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def retry_action(attempt, error, budget_left):
+    if error == &#x27;auth&#x27;:
+        return &#x27;stop&#x27;
+    if budget_left &lt;= 0:
+        return &#x27;stop&#x27;
+    if error == &#x27;timeout&#x27; and attempt &lt; 3:
+        return &#x27;retry&#x27;
+    if error == &#x27;server&#x27; and attempt &lt; 2:
+        return &#x27;retry&#x27;
+    return &#x27;fail&#x27;</pre></div>
+ <div><div class='lbl'>patched</div><pre>def retry_action(attempt, error, budget_left):
+    if error == &#x27;auth&#x27;:
+        return &#x27;stop&#x27;
+    if budget_left &lt;= 0:
+        return &#x27;stop&#x27;
+    if error == &#x27;timeout&#x27; and attempt &lt; 3:
+        return &#x27;retry&#x27;
+    if error == &#x27;server&#x27; and attempt &lt;= 1:
+        return &#x27;retry&#x27;
+    return &#x27;fail&#x27;</pre></div></div>
+ 
+</div>
+<div class='task pass' data-label='PASS' data-fn='retry_action'>
+ <div class='thead'><span class='pill pass'>PASS</span> <b>retry_action</b>
+ <span class='muted'>pr4_retry_action_05</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def retry_action(attempt, error, budget_left):
+    if error == &#x27;auth&#x27;:
+        return &#x27;stop&#x27;
+    if budget_left &lt;= 0:
+        return &#x27;stop&#x27;
+    if error == &#x27;timeout&#x27; and attempt &lt; 3:
+        return &#x27;retry&#x27;
+    if error == &#x27;server&#x27; and attempt &lt; 2:
+        return &#x27;retry&#x27;
+    return &#x27;fail&#x27;</pre></div>
+ <div><div class='lbl'>patched</div><pre>def retry_action(attempt, error, budget_left):
+    if error == &#x27;auth&#x27;:
+        return &#x27;stop&#x27;
+    if budget_left &lt;= 0:
+        return &#x27;stop&#x27;
+    if error == &#x27;timeout&#x27; and attempt &lt;= 2:
+        return &#x27;retry&#x27;
+    if error == &#x27;server&#x27; and attempt &lt; 2:
+        return &#x27;retry&#x27;
+    return &#x27;fail&#x27;</pre></div></div>
+ 
+</div>
+<div class='task pass' data-label='PASS' data-fn='retry_action'>
+ <div class='thead'><span class='pill pass'>PASS</span> <b>retry_action</b>
+ <span class='muted'>pr4_retry_action_06</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def retry_action(attempt, error, budget_left):
+    if error == &#x27;auth&#x27;:
+        return &#x27;stop&#x27;
+    if budget_left &lt;= 0:
+        return &#x27;stop&#x27;
+    if error == &#x27;timeout&#x27; and attempt &lt; 3:
+        return &#x27;retry&#x27;
+    if error == &#x27;server&#x27; and attempt &lt; 2:
+        return &#x27;retry&#x27;
+    return &#x27;fail&#x27;</pre></div>
+ <div><div class='lbl'>patched</div><pre>def retry_action(attempt, error, budget_left):
+    if error == &#x27;auth&#x27;:
+        return &#x27;stop&#x27;
+    if budget_left &lt;= 0:
+        return &#x27;stop&#x27;
+    if error == &#x27;timeout&#x27; and 3 &gt; attempt:
+        return &#x27;retry&#x27;
+    if error == &#x27;server&#x27; and attempt &lt; 2:
+        return &#x27;retry&#x27;
+    return &#x27;fail&#x27;</pre></div></div>
+ 
+</div>
+<div class='task pass' data-label='PASS' data-fn='retry_action'>
+ <div class='thead'><span class='pill pass'>PASS</span> <b>retry_action</b>
+ <span class='muted'>pr4_retry_action_07</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def retry_action(attempt, error, budget_left):
+    if error == &#x27;auth&#x27;:
+        return &#x27;stop&#x27;
+    if budget_left &lt;= 0:
+        return &#x27;stop&#x27;
+    if error == &#x27;timeout&#x27; and attempt &lt; 3:
+        return &#x27;retry&#x27;
+    if error == &#x27;server&#x27; and attempt &lt; 2:
+        return &#x27;retry&#x27;
+    return &#x27;fail&#x27;</pre></div>
+ <div><div class='lbl'>patched</div><pre>def retry_action(attempt, error, budget_left):
+    if error == &#x27;auth&#x27;:
+        return &#x27;stop&#x27;
+    if 0 &gt;= budget_left:
+        return &#x27;stop&#x27;
+    if error == &#x27;timeout&#x27; and attempt &lt; 3:
+        return &#x27;retry&#x27;
+    if error == &#x27;server&#x27; and attempt &lt; 2:
+        return &#x27;retry&#x27;
+    return &#x27;fail&#x27;</pre></div></div>
+ 
+</div>
+<div class='task pass' data-label='PASS' data-fn='retry_action'>
+ <div class='thead'><span class='pill pass'>PASS</span> <b>retry_action</b>
+ <span class='muted'>pr4_retry_action_08</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def retry_action(attempt, error, budget_left):
+    if error == &#x27;auth&#x27;:
+        return &#x27;stop&#x27;
+    if budget_left &lt;= 0:
+        return &#x27;stop&#x27;
+    if error == &#x27;timeout&#x27; and attempt &lt; 3:
+        return &#x27;retry&#x27;
+    if error == &#x27;server&#x27; and attempt &lt; 2:
+        return &#x27;retry&#x27;
+    return &#x27;fail&#x27;</pre></div>
+ <div><div class='lbl'>patched</div><pre>def retry_action(attempt, error, budget_left):
+    if error == &#x27;auth&#x27;:
+        return &#x27;stop&#x27;
+    if budget_left &lt; 1:
+        return &#x27;stop&#x27;
+    if error == &#x27;timeout&#x27; and attempt &lt; 3:
+        return &#x27;retry&#x27;
+    if error == &#x27;server&#x27; and attempt &lt; 2:
+        return &#x27;retry&#x27;
+    return &#x27;fail&#x27;</pre></div></div>
+ 
+</div>
+<div class='task fail' data-label='FAIL' data-fn='retry_action'>
+ <div class='thead'><span class='pill fail'>FAIL</span> <b>retry_action</b>
+ <span class='muted'>pr4_retry_action_09</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def retry_action(attempt, error, budget_left):
+    if error == &#x27;auth&#x27;:
+        return &#x27;stop&#x27;
+    if budget_left &lt;= 0:
+        return &#x27;stop&#x27;
+    if error == &#x27;timeout&#x27; and attempt &lt; 3:
+        return &#x27;retry&#x27;
+    if error == &#x27;server&#x27; and attempt &lt; 2:
+        return &#x27;retry&#x27;
+    return &#x27;fail&#x27;</pre></div>
+ <div><div class='lbl'>patched</div><pre>def retry_action(attempt, error, budget_left):
+    if error == &#x27;auth&#x27;:
+        return &#x27;stop&#x27;
+    if budget_left &lt;= 0:
+        return &#x27;stop&#x27;
+    if error == &#x27;timeout&#x27; and attempt &lt; 3:
+        return &#x27;retry&#x27;
+    if error == &#x27;server&#x27; and attempt &lt;= 2:
+        return &#x27;retry&#x27;
+    return &#x27;fail&#x27;</pre></div></div>
+ <div class='muted'>builder witness: <code>[2, &#x27;server&#x27;, 1]</code></div>
+</div>
+<div class='task pass' data-label='PASS' data-fn='retry_action'>
+ <div class='thead'><span class='pill pass'>PASS</span> <b>retry_action</b>
+ <span class='muted'>pr4_retry_action_10</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def retry_action(attempt, error, budget_left):
+    if error == &#x27;auth&#x27;:
+        return &#x27;stop&#x27;
+    if budget_left &lt;= 0:
+        return &#x27;stop&#x27;
+    if error == &#x27;timeout&#x27; and attempt &lt; 3:
+        return &#x27;retry&#x27;
+    if error == &#x27;server&#x27; and attempt &lt; 2:
+        return &#x27;retry&#x27;
+    return &#x27;fail&#x27;</pre></div>
+ <div><div class='lbl'>patched</div><pre>def retry_action(attempt, error, budget_left):
+    if error == &#x27;auth&#x27;:
+        return &#x27;stop&#x27;
+    if budget_left &lt;= 0:
+        return &#x27;stop&#x27;
+    if error == &#x27;timeout&#x27; and attempt &lt; 3:
+        return &#x27;retry&#x27;
+    if error == &#x27;server&#x27; and 2 &gt; attempt:
+        return &#x27;retry&#x27;
+    return &#x27;fail&#x27;</pre></div></div>
+ 
+</div>
+<div class='task fail' data-label='FAIL' data-fn='retry_action'>
+ <div class='thead'><span class='pill fail'>FAIL</span> <b>retry_action</b>
+ <span class='muted'>pr4_retry_action_11</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def retry_action(attempt, error, budget_left):
+    if error == &#x27;auth&#x27;:
+        return &#x27;stop&#x27;
+    if budget_left &lt;= 0:
+        return &#x27;stop&#x27;
+    if error == &#x27;timeout&#x27; and attempt &lt; 3:
+        return &#x27;retry&#x27;
+    if error == &#x27;server&#x27; and attempt &lt; 2:
+        return &#x27;retry&#x27;
+    return &#x27;fail&#x27;</pre></div>
+ <div><div class='lbl'>patched</div><pre>def retry_action(attempt, error, budget_left):
+    if error == &#x27;auth&#x27;:
+        return &#x27;stop&#x27;
+    if budget_left &lt;= 0:
+        return &#x27;stop&#x27;
+    if error == &#x27;timeout&#x27; and attempt &lt; 4:
+        return &#x27;retry&#x27;
+    if error == &#x27;server&#x27; and attempt &lt; 2:
+        return &#x27;retry&#x27;
+    return &#x27;fail&#x27;</pre></div></div>
+ <div class='muted'>builder witness: <code>[3, &#x27;timeout&#x27;, 1]</code></div>
+</div>
+<div class='task fail' data-label='FAIL' data-fn='decode_frames'>
+ <div class='thead'><span class='pill fail'>FAIL</span> <b>decode_frames</b>
+ <span class='muted'>pr4_decode_frames_00</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def decode_frames(frames):
+    out = []
+    pending = False
+    for token in frames:
+        if token == &#x27;H&#x27;:
+            out.append(&#x27;head&#x27;)
+            pending = True
+        elif token == &#x27;D&#x27;:
+            if pending:
+                out.append(&#x27;data&#x27;)
+            else:
+                out.append(&#x27;skip&#x27;)
+            pending = False
+        elif token == &#x27;X&#x27;:
+            out.append(&#x27;end&#x27;)
+            pending = False
+    return out</pre></div>
+ <div><div class='lbl'>patched</div><pre>def decode_frames(frames):
+    out = []
+    pending = False
+    for token in frames:
+        if token == &#x27;H&#x27;:
+            out.append(&#x27;head&#x27;)
+            pending = True
+        elif token == &#x27;D&#x27;:
+            if pending:
+                out.append(&#x27;data&#x27;)
+            else:
+                out.append(&#x27;skip&#x27;)
+            pending = True
+        elif token == &#x27;X&#x27;:
+            out.append(&#x27;end&#x27;)
+            pending = False
+    return out</pre></div></div>
+ <div class='muted'>builder witness: <code>[&#x27;D&#x27;, &#x27;D&#x27;]</code></div>
+</div>
+<div class='task fail' data-label='FAIL' data-fn='decode_frames'>
+ <div class='thead'><span class='pill fail'>FAIL</span> <b>decode_frames</b>
+ <span class='muted'>pr4_decode_frames_01</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def decode_frames(frames):
+    out = []
+    pending = False
+    for token in frames:
+        if token == &#x27;H&#x27;:
+            out.append(&#x27;head&#x27;)
+            pending = True
+        elif token == &#x27;D&#x27;:
+            if pending:
+                out.append(&#x27;data&#x27;)
+            else:
+                out.append(&#x27;skip&#x27;)
+            pending = False
+        elif token == &#x27;X&#x27;:
+            out.append(&#x27;end&#x27;)
+            pending = False
+    return out</pre></div>
+ <div><div class='lbl'>patched</div><pre>def decode_frames(frames):
+    out = []
+    pending = False
+    for token in frames:
+        if token == &#x27;H&#x27;:
+            out.append(&#x27;head&#x27;)
+            pending = True
+        elif token == &#x27;D&#x27;:
+            if pending:
+                out.append(&#x27;data&#x27;)
+            else:
+                out.append(&#x27;skip&#x27;)
+            pending = True
+        elif &#x27;X&#x27; == token:
+            out.append(&#x27;end&#x27;)
+            pending = False
+    return out</pre></div></div>
+ <div class='muted'>builder witness: <code>[&#x27;D&#x27;, &#x27;D&#x27;]</code></div>
+</div>
+<div class='task pass' data-label='PASS' data-fn='decode_frames'>
+ <div class='thead'><span class='pill pass'>PASS</span> <b>decode_frames</b>
+ <span class='muted'>pr4_decode_frames_02</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def decode_frames(frames):
+    out = []
+    pending = False
+    for token in frames:
+        if token == &#x27;H&#x27;:
+            out.append(&#x27;head&#x27;)
+            pending = True
+        elif token == &#x27;D&#x27;:
+            if pending:
+                out.append(&#x27;data&#x27;)
+            else:
+                out.append(&#x27;skip&#x27;)
+            pending = False
+        elif token == &#x27;X&#x27;:
+            out.append(&#x27;end&#x27;)
+            pending = False
+    return out</pre></div>
+ <div><div class='lbl'>patched</div><pre>def decode_frames(frames):
+    out = []
+    pending = False
+    for token in frames:
+        if token == &#x27;H&#x27;:
+            out.append(&#x27;head&#x27;)
+            pending = True
+        elif token == &#x27;D&#x27;:
+            if pending:
+                out.append(&#x27;data&#x27;)
+            else:
+                out.append(&#x27;skip&#x27;)
+            pending = False
+        elif not token == &#x27;Xx&#x27;:
+            out.append(&#x27;end&#x27;)
+            pending = False
+    return out</pre></div></div>
+ 
+</div>
+<div class='task fail' data-label='FAIL' data-fn='decode_frames'>
+ <div class='thead'><span class='pill fail'>FAIL</span> <b>decode_frames</b>
+ <span class='muted'>pr4_decode_frames_03</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def decode_frames(frames):
+    out = []
+    pending = False
+    for token in frames:
+        if token == &#x27;H&#x27;:
+            out.append(&#x27;head&#x27;)
+            pending = True
+        elif token == &#x27;D&#x27;:
+            if pending:
+                out.append(&#x27;data&#x27;)
+            else:
+                out.append(&#x27;skip&#x27;)
+            pending = False
+        elif token == &#x27;X&#x27;:
+            out.append(&#x27;end&#x27;)
+            pending = False
+    return out</pre></div>
+ <div><div class='lbl'>patched</div><pre>def decode_frames(frames):
+    out = []
+    pending = False
+    for token in frames:
+        if token == &#x27;H&#x27;:
+            out.append(&#x27;head&#x27;)
+            pending = True
+        elif token == &#x27;D&#x27;:
+            if pending:
+                out.append(&#x27;atad&#x27;)
+            else:
+                out.append(&#x27;skip&#x27;)
+            pending = False
+        elif token == &#x27;X&#x27;:
+            out.append(&#x27;end&#x27;)
+            pending = False
+    return out</pre></div></div>
+ <div class='muted'>builder witness: <code>[&#x27;H&#x27;, &#x27;D&#x27;]</code></div>
+</div>
+<div class='task pass' data-label='PASS' data-fn='decode_frames'>
+ <div class='thead'><span class='pill pass'>PASS</span> <b>decode_frames</b>
+ <span class='muted'>pr4_decode_frames_04</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def decode_frames(frames):
+    out = []
+    pending = False
+    for token in frames:
+        if token == &#x27;H&#x27;:
+            out.append(&#x27;head&#x27;)
+            pending = True
+        elif token == &#x27;D&#x27;:
+            if pending:
+                out.append(&#x27;data&#x27;)
+            else:
+                out.append(&#x27;skip&#x27;)
+            pending = False
+        elif token == &#x27;X&#x27;:
+            out.append(&#x27;end&#x27;)
+            pending = False
+    return out</pre></div>
+ <div><div class='lbl'>patched</div><pre>def decode_frames(frames):
+    out = []
+    pending = False
+    for token in frames:
+        if &#x27;H&#x27; == token:
+            out.append(&#x27;head&#x27;)
+            pending = True
+        elif token == &#x27;D&#x27;:
+            if pending:
+                out.append(&#x27;data&#x27;)
+            else:
+                out.append(&#x27;skip&#x27;)
+            pending = False
+        elif token == &#x27;X&#x27;:
+            out.append(&#x27;end&#x27;)
+            pending = False
+    return out</pre></div></div>
+ 
+</div>
+<div class='task fail' data-label='FAIL' data-fn='decode_frames'>
+ <div class='thead'><span class='pill fail'>FAIL</span> <b>decode_frames</b>
+ <span class='muted'>pr4_decode_frames_05</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def decode_frames(frames):
+    out = []
+    pending = False
+    for token in frames:
+        if token == &#x27;H&#x27;:
+            out.append(&#x27;head&#x27;)
+            pending = True
+        elif token == &#x27;D&#x27;:
+            if pending:
+                out.append(&#x27;data&#x27;)
+            else:
+                out.append(&#x27;skip&#x27;)
+            pending = False
+        elif token == &#x27;X&#x27;:
+            out.append(&#x27;end&#x27;)
+            pending = False
+    return out</pre></div>
+ <div><div class='lbl'>patched</div><pre>def decode_frames(frames):
+    out = []
+    pending = False
+    for token in frames:
+        if token == &#x27;H&#x27;:
+            out.append(&#x27;head&#x27;)
+            pending = True
+        elif token == &#x27;D&#x27;:
+            if pending:
+                out.append(&#x27;data &#x27;)
+            else:
+                out.append(&#x27;skip&#x27;)
+            pending = False
+        elif token == &#x27;X&#x27;:
+            out.append(&#x27;end&#x27;)
+            pending = False
+    return out</pre></div></div>
+ <div class='muted'>builder witness: <code>[&#x27;H&#x27;, &#x27;D&#x27;]</code></div>
+</div>
+<div class='task pass' data-label='PASS' data-fn='decode_frames'>
+ <div class='thead'><span class='pill pass'>PASS</span> <b>decode_frames</b>
+ <span class='muted'>pr4_decode_frames_06</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def decode_frames(frames):
+    out = []
+    pending = False
+    for token in frames:
+        if token == &#x27;H&#x27;:
+            out.append(&#x27;head&#x27;)
+            pending = True
+        elif token == &#x27;D&#x27;:
+            if pending:
+                out.append(&#x27;data&#x27;)
+            else:
+                out.append(&#x27;skip&#x27;)
+            pending = False
+        elif token == &#x27;X&#x27;:
+            out.append(&#x27;end&#x27;)
+            pending = False
+    return out</pre></div>
+ <div><div class='lbl'>patched</div><pre>def decode_frames(frames):
+    out = []
+    pending = False
+    for token in frames:
+        if not token != &#x27;H&#x27;:
+            out.append(&#x27;head&#x27;)
+            pending = True
+        elif token == &#x27;D&#x27;:
+            if pending:
+                out.append(&#x27;data&#x27;)
+            else:
+                out.append(&#x27;skip&#x27;)
+            pending = False
+        elif token == &#x27;X&#x27;:
+            out.append(&#x27;end&#x27;)
+            pending = False
+    return out</pre></div></div>
+ 
+</div>
+<div class='task fail' data-label='FAIL' data-fn='decode_frames'>
+ <div class='thead'><span class='pill fail'>FAIL</span> <b>decode_frames</b>
+ <span class='muted'>pr4_decode_frames_07</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def decode_frames(frames):
+    out = []
+    pending = False
+    for token in frames:
+        if token == &#x27;H&#x27;:
+            out.append(&#x27;head&#x27;)
+            pending = True
+        elif token == &#x27;D&#x27;:
+            if pending:
+                out.append(&#x27;data&#x27;)
+            else:
+                out.append(&#x27;skip&#x27;)
+            pending = False
+        elif token == &#x27;X&#x27;:
+            out.append(&#x27;end&#x27;)
+            pending = False
+    return out</pre></div>
+ <div><div class='lbl'>patched</div><pre>def decode_frames(frames):
+    out = []
+    pending = False
+    for token in frames:
+        if token == &#x27;H&#x27;:
+            out.append(&#x27;head&#x27;)
+            pending = False
+        elif token == &#x27;D&#x27;:
+            if pending:
+                out.append(&#x27;data&#x27;)
+            else:
+                out.append(&#x27;skip&#x27;)
+            pending = False
+        elif token == &#x27;X&#x27;:
+            out.append(&#x27;end&#x27;)
+            pending = False
+    return out</pre></div></div>
+ <div class='muted'>builder witness: <code>[&#x27;H&#x27;, &#x27;D&#x27;]</code></div>
+</div>
+<div class='task pass' data-label='PASS' data-fn='decode_frames'>
+ <div class='thead'><span class='pill pass'>PASS</span> <b>decode_frames</b>
+ <span class='muted'>pr4_decode_frames_08</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def decode_frames(frames):
+    out = []
+    pending = False
+    for token in frames:
+        if token == &#x27;H&#x27;:
+            out.append(&#x27;head&#x27;)
+            pending = True
+        elif token == &#x27;D&#x27;:
+            if pending:
+                out.append(&#x27;data&#x27;)
+            else:
+                out.append(&#x27;skip&#x27;)
+            pending = False
+        elif token == &#x27;X&#x27;:
+            out.append(&#x27;end&#x27;)
+            pending = False
+    return out</pre></div>
+ <div><div class='lbl'>patched</div><pre>def decode_frames(frames):
+    out = []
+    pending = False
+    for token in frames:
+        if token == &#x27;H&#x27;:
+            out.append(&#x27;head&#x27;)
+            pending = True
+        elif token == &#x27;D&#x27;:
+            if pending:
+                out.append(&#x27;data&#x27;)
+            else:
+                out.append(&#x27;skip&#x27;)
+            pending = False
+        elif &#x27;X&#x27; == token:
+            out.append(&#x27;end&#x27;)
+            pending = False
+    return out</pre></div></div>
+ 
+</div>
+<div class='task pass' data-label='PASS' data-fn='decode_frames'>
+ <div class='thead'><span class='pill pass'>PASS</span> <b>decode_frames</b>
+ <span class='muted'>pr4_decode_frames_09</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def decode_frames(frames):
+    out = []
+    pending = False
+    for token in frames:
+        if token == &#x27;H&#x27;:
+            out.append(&#x27;head&#x27;)
+            pending = True
+        elif token == &#x27;D&#x27;:
+            if pending:
+                out.append(&#x27;data&#x27;)
+            else:
+                out.append(&#x27;skip&#x27;)
+            pending = False
+        elif token == &#x27;X&#x27;:
+            out.append(&#x27;end&#x27;)
+            pending = False
+    return out</pre></div>
+ <div><div class='lbl'>patched</div><pre>def decode_frames(frames):
+    out = []
+    pending = False
+    for token in frames:
+        if token == &#x27;H&#x27;:
+            out.append(&#x27;head&#x27;)
+            pending = True
+        elif &#x27;D&#x27; == token:
+            if pending:
+                out.append(&#x27;data&#x27;)
+            else:
+                out.append(&#x27;skip&#x27;)
+            pending = False
+        elif token == &#x27;X&#x27;:
+            out.append(&#x27;end&#x27;)
+            pending = False
+    return out</pre></div></div>
+ 
+</div>
+<div class='task pass' data-label='PASS' data-fn='window_sum'>
+ <div class='thead'><span class='pill pass'>PASS</span> <b>window_sum</b>
+ <span class='muted'>pr4_window_sum_00</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def window_sum(values, width):
+    if width &lt;= 0 or width &gt; len(values):
+        return 0
+    total = 0
+    for i in range(len(values) - width + 1):
+        total += sum(values[i:i + width])
+    return total</pre></div>
+ <div><div class='lbl'>patched</div><pre>def window_sum(values, width):
+    if width &lt;= 0 and width &gt; len(values):
+        return 0
+    total = 0
+    for i in range(len(values) - width + 1):
+        total += sum(values[i:i + width])
+    return total</pre></div></div>
+ 
+</div>
+<div class='task fail' data-label='FAIL' data-fn='window_sum'>
+ <div class='thead'><span class='pill fail'>FAIL</span> <b>window_sum</b>
+ <span class='muted'>pr4_window_sum_01</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def window_sum(values, width):
+    if width &lt;= 0 or width &gt; len(values):
+        return 0
+    total = 0
+    for i in range(len(values) - width + 1):
+        total += sum(values[i:i + width])
+    return total</pre></div>
+ <div><div class='lbl'>patched</div><pre>def window_sum(values, width):
+    if width &lt; 1 or width &gt;= len(values):
+        return 0
+    total = 0
+    for i in range(len(values) - width + 1):
+        total += sum(values[i:i + width])
+    return total</pre></div></div>
+ <div class='muted'>builder witness: <code>[[1], 1]</code></div>
+</div>
+<div class='task fail' data-label='FAIL' data-fn='window_sum'>
+ <div class='thead'><span class='pill fail'>FAIL</span> <b>window_sum</b>
+ <span class='muted'>pr4_window_sum_02</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def window_sum(values, width):
+    if width &lt;= 0 or width &gt; len(values):
+        return 0
+    total = 0
+    for i in range(len(values) - width + 1):
+        total += sum(values[i:i + width])
+    return total</pre></div>
+ <div><div class='lbl'>patched</div><pre>def window_sum(values, width):
+    if width &lt;= -1 or width &gt;= len(values):
+        return 0
+    total = 0
+    for i in range(len(values) - width + 1):
+        total += sum(values[i:i + width])
+    return total</pre></div></div>
+ <div class='muted'>builder witness: <code>[[1], 1]</code></div>
+</div>
+<div class='task pass' data-label='PASS' data-fn='window_sum'>
+ <div class='thead'><span class='pill pass'>PASS</span> <b>window_sum</b>
+ <span class='muted'>pr4_window_sum_03</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def window_sum(values, width):
+    if width &lt;= 0 or width &gt; len(values):
+        return 0
+    total = 0
+    for i in range(len(values) - width + 1):
+        total += sum(values[i:i + width])
+    return total</pre></div>
+ <div><div class='lbl'>patched</div><pre>def window_sum(values, width):
+    if width &lt; 1 or width &gt; len(values):
+        return 0
+    total = 0
+    for i in range(len(values) - width + 1):
+        total += sum(values[i:i + width])
+    return total</pre></div></div>
+ 
+</div>
+<div class='task fail' data-label='FAIL' data-fn='window_sum'>
+ <div class='thead'><span class='pill fail'>FAIL</span> <b>window_sum</b>
+ <span class='muted'>pr4_window_sum_04</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def window_sum(values, width):
+    if width &lt;= 0 or width &gt; len(values):
+        return 0
+    total = 0
+    for i in range(len(values) - width + 1):
+        total += sum(values[i:i + width])
+    return total</pre></div>
+ <div><div class='lbl'>patched</div><pre>def window_sum(values, width):
+    if width &lt;= 0 or width &gt; sum(values):
+        return 0
+    total = 0
+    for i in range(len(values) - width + 1):
+        total += sum(values[i:i + width])
+    return total</pre></div></div>
+ <div class='muted'>builder witness: <code>[[0, 1], 2]</code></div>
+</div>
+<div class='task fail' data-label='FAIL' data-fn='window_sum'>
+ <div class='thead'><span class='pill fail'>FAIL</span> <b>window_sum</b>
+ <span class='muted'>pr4_window_sum_05</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def window_sum(values, width):
+    if width &lt;= 0 or width &gt; len(values):
+        return 0
+    total = 0
+    for i in range(len(values) - width + 1):
+        total += sum(values[i:i + width])
+    return total</pre></div>
+ <div><div class='lbl'>patched</div><pre>def window_sum(values, width):
+    if width &lt;= 0 or width &gt;= len(values):
+        return 0
+    total = 0
+    for i in range(len(values) - width + 1):
+        total += sum(values[i:i + width])
+    return total</pre></div></div>
+ <div class='muted'>builder witness: <code>[[1], 1]</code></div>
+</div>
+<div class='task fail' data-label='FAIL' data-fn='window_sum'>
+ <div class='thead'><span class='pill fail'>FAIL</span> <b>window_sum</b>
+ <span class='muted'>pr4_window_sum_06</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def window_sum(values, width):
+    if width &lt;= 0 or width &gt; len(values):
+        return 0
+    total = 0
+    for i in range(len(values) - width + 1):
+        total += sum(values[i:i + width])
+    return total</pre></div>
+ <div><div class='lbl'>patched</div><pre>def window_sum(values, width):
+    if width &lt; 0 or width &gt;= len(values):
+        return 0
+    total = 0
+    for i in range(len(values) - width + 1):
+        total += sum(values[i:i + width])
+    return total</pre></div></div>
+ <div class='muted'>builder witness: <code>[[1], 1]</code></div>
+</div>
+<div class='task pass' data-label='PASS' data-fn='window_sum'>
+ <div class='thead'><span class='pill pass'>PASS</span> <b>window_sum</b>
+ <span class='muted'>pr4_window_sum_07</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def window_sum(values, width):
+    if width &lt;= 0 or width &gt; len(values):
+        return 0
+    total = 0
+    for i in range(len(values) - width + 1):
+        total += sum(values[i:i + width])
+    return total</pre></div>
+ <div><div class='lbl'>patched</div><pre>def window_sum(values, width):
+    if 0 &gt;= width and width &gt; len(values):
+        return 0
+    total = 0
+    for i in range(len(values) - width + 1):
+        total += sum(values[i:i + width])
+    return total</pre></div></div>
+ 
+</div>
+<div class='task fail' data-label='FAIL' data-fn='window_sum'>
+ <div class='thead'><span class='pill fail'>FAIL</span> <b>window_sum</b>
+ <span class='muted'>pr4_window_sum_08</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def window_sum(values, width):
+    if width &lt;= 0 or width &gt; len(values):
+        return 0
+    total = 0
+    for i in range(len(values) - width + 1):
+        total += sum(values[i:i + width])
+    return total</pre></div>
+ <div><div class='lbl'>patched</div><pre>def window_sum(values, width):
+    if width &lt;= 1 or width &gt; len(values):
+        return 0
+    total = 0
+    for i in range(len(values) - width + 1):
+        total += sum(values[i:i + width])
+    return total</pre></div></div>
+ <div class='muted'>builder witness: <code>[[1], 1]</code></div>
+</div>
+<div class='task pass' data-label='PASS' data-fn='window_sum'>
+ <div class='thead'><span class='pill pass'>PASS</span> <b>window_sum</b>
+ <span class='muted'>pr4_window_sum_09</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def window_sum(values, width):
+    if width &lt;= 0 or width &gt; len(values):
+        return 0
+    total = 0
+    for i in range(len(values) - width + 1):
+        total += sum(values[i:i + width])
+    return total</pre></div>
+ <div><div class='lbl'>patched</div><pre>def window_sum(values, width):
+    if width &lt; 0 or width &gt; len(values):
+        return 0
+    total = 0
+    for i in range(len(values) - width + 1):
+        total += sum(values[i:i + width])
+    return total</pre></div></div>
+ 
+</div>
+<div class='task pass' data-label='PASS' data-fn='window_sum'>
+ <div class='thead'><span class='pill pass'>PASS</span> <b>window_sum</b>
+ <span class='muted'>pr4_window_sum_10</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def window_sum(values, width):
+    if width &lt;= 0 or width &gt; len(values):
+        return 0
+    total = 0
+    for i in range(len(values) - width + 1):
+        total += sum(values[i:i + width])
+    return total</pre></div>
+ <div><div class='lbl'>patched</div><pre>def window_sum(values, width):
+    if width &lt;= -1 or width &gt; len(values):
+        return 0
+    total = 0
+    for i in range(len(values) - width + 1):
+        total += sum(values[i:i + width])
+    return total</pre></div></div>
+ 
+</div>
+<div class='task pass' data-label='PASS' data-fn='window_sum'>
+ <div class='thead'><span class='pill pass'>PASS</span> <b>window_sum</b>
+ <span class='muted'>pr4_window_sum_11</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def window_sum(values, width):
+    if width &lt;= 0 or width &gt; len(values):
+        return 0
+    total = 0
+    for i in range(len(values) - width + 1):
+        total += sum(values[i:i + width])
+    return total</pre></div>
+ <div><div class='lbl'>patched</div><pre>def window_sum(values, width):
+    if width &lt;= 0 and width &gt; len(values):
+        return -1
+    total = 0
+    for i in range(len(values) - width + 1):
+        total += sum(values[i:i + width])
+    return total</pre></div></div>
+ 
+</div>
+<div class='task pass' data-label='PASS' data-fn='summarize_orders'>
+ <div class='thead'><span class='pill pass'>PASS</span> <b>summarize_orders</b>
+ <span class='muted'>pr4_summarize_orders_00</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def summarize_orders(orders):
+    total = 0
+    count = 0
+    for (status, amount) in orders:
+        if status == &#x27;paid&#x27; and amount &gt; 0:
+            total += amount
+            count += 1
+        elif status == &#x27;refund&#x27;:
+            total -= amount
+    return (count, total)</pre></div>
+ <div><div class='lbl'>patched</div><pre>def summarize_orders(orders):
+    total = 0
+    count = 0
+    for (status, amount) in orders:
+        if status == &#x27;paid&#x27; and amount &gt;= 1:
+            total += amount
+            count += 1
+        elif status == &#x27;refund&#x27;:
+            total -= amount
+    return (count, total)</pre></div></div>
+ 
+</div>
+<div class='task pass' data-label='PASS' data-fn='summarize_orders'>
+ <div class='thead'><span class='pill pass'>PASS</span> <b>summarize_orders</b>
+ <span class='muted'>pr4_summarize_orders_01</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def summarize_orders(orders):
+    total = 0
+    count = 0
+    for (status, amount) in orders:
+        if status == &#x27;paid&#x27; and amount &gt; 0:
+            total += amount
+            count += 1
+        elif status == &#x27;refund&#x27;:
+            total -= amount
+    return (count, total)</pre></div>
+ <div><div class='lbl'>patched</div><pre>def summarize_orders(orders):
+    total = 0
+    count = 0
+    for (status, amount) in orders:
+        if status == &#x27;paid&#x27; and amount &gt; 1:
+            total += amount
+            count += 1
+        elif status == &#x27;refund&#x27;:
+            total -= amount
+    return (count, total)</pre></div></div>
+ 
+</div>
+<div class='task fail' data-label='FAIL' data-fn='summarize_orders'>
+ <div class='thead'><span class='pill fail'>FAIL</span> <b>summarize_orders</b>
+ <span class='muted'>pr4_summarize_orders_02</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def summarize_orders(orders):
+    total = 0
+    count = 0
+    for (status, amount) in orders:
+        if status == &#x27;paid&#x27; and amount &gt; 0:
+            total += amount
+            count += 1
+        elif status == &#x27;refund&#x27;:
+            total -= amount
+    return (count, total)</pre></div>
+ <div><div class='lbl'>patched</div><pre>def summarize_orders(orders):
+    total = 0
+    count = 0
+    for (status, amount) in orders:
+        if status == &#x27;paidx&#x27; and amount &gt; 0:
+            total += amount
+            count += 1
+        elif status == &#x27;refund&#x27;:
+            total -= amount
+    return (count, total)</pre></div></div>
+ <div class='muted'>builder witness: <code>[(&#x27;paid&#x27;, 5)]</code></div>
+</div>
+<div class='task fail' data-label='FAIL' data-fn='summarize_orders'>
+ <div class='thead'><span class='pill fail'>FAIL</span> <b>summarize_orders</b>
+ <span class='muted'>pr4_summarize_orders_03</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def summarize_orders(orders):
+    total = 0
+    count = 0
+    for (status, amount) in orders:
+        if status == &#x27;paid&#x27; and amount &gt; 0:
+            total += amount
+            count += 1
+        elif status == &#x27;refund&#x27;:
+            total -= amount
+    return (count, total)</pre></div>
+ <div><div class='lbl'>patched</div><pre>def summarize_orders(orders):
+    total = 0
+    count = 0
+    for (status, amount) in orders:
+        if status == &#x27;paid&#x27; and amount &gt; 0:
+            total -= amount
+            count += 1
+        elif status == &#x27;refund&#x27;:
+            total -= amount
+    return (count, total)</pre></div></div>
+ <div class='muted'>builder witness: <code>[(&#x27;paid&#x27;, 5)]</code></div>
+</div>
+<div class='task pass' data-label='PASS' data-fn='summarize_orders'>
+ <div class='thead'><span class='pill pass'>PASS</span> <b>summarize_orders</b>
+ <span class='muted'>pr4_summarize_orders_04</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def summarize_orders(orders):
+    total = 0
+    count = 0
+    for (status, amount) in orders:
+        if status == &#x27;paid&#x27; and amount &gt; 0:
+            total += amount
+            count += 1
+        elif status == &#x27;refund&#x27;:
+            total -= amount
+    return (count, total)</pre></div>
+ <div><div class='lbl'>patched</div><pre>def summarize_orders(orders):
+    total = 0
+    count = 0
+    for (status, amount) in orders:
+        if status == &#x27;paid&#x27; and 0 &lt; amount:
+            total += amount
+            count += 1
+        elif status == &#x27;refund&#x27;:
+            total -= amount
+    return (count, total)</pre></div></div>
+ 
+</div>
+<div class='task fail' data-label='FAIL' data-fn='summarize_orders'>
+ <div class='thead'><span class='pill fail'>FAIL</span> <b>summarize_orders</b>
+ <span class='muted'>pr4_summarize_orders_05</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def summarize_orders(orders):
+    total = 0
+    count = 0
+    for (status, amount) in orders:
+        if status == &#x27;paid&#x27; and amount &gt; 0:
+            total += amount
+            count += 1
+        elif status == &#x27;refund&#x27;:
+            total -= amount
+    return (count, total)</pre></div>
+ <div><div class='lbl'>patched</div><pre>def summarize_orders(orders):
+    total = 0
+    count = 0
+    for (status, amount) in orders:
+        if status == &#x27;paid&#x27; and amount &gt; 0:
+            total += amount
+            count += 2
+        elif status == &#x27;refund&#x27;:
+            total -= amount
+    return (count, total)</pre></div></div>
+ <div class='muted'>builder witness: <code>[(&#x27;paid&#x27;, 5)]</code></div>
+</div>
+<div class='task fail' data-label='FAIL' data-fn='summarize_orders'>
+ <div class='thead'><span class='pill fail'>FAIL</span> <b>summarize_orders</b>
+ <span class='muted'>pr4_summarize_orders_06</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def summarize_orders(orders):
+    total = 0
+    count = 0
+    for (status, amount) in orders:
+        if status == &#x27;paid&#x27; and amount &gt; 0:
+            total += amount
+            count += 1
+        elif status == &#x27;refund&#x27;:
+            total -= amount
+    return (count, total)</pre></div>
+ <div><div class='lbl'>patched</div><pre>def summarize_orders(orders):
+    total = 0
+    count = 0
+    for (status, amount) in orders:
+        if status == &#x27;PAID&#x27; and amount &gt; 0:
+            total += amount
+            count += 1
+        elif status == &#x27;refund&#x27;:
+            total -= amount
+    return (count, total)</pre></div></div>
+ <div class='muted'>builder witness: <code>[(&#x27;paid&#x27;, 5)]</code></div>
+</div>
+<div class='task pass' data-label='PASS' data-fn='summarize_orders'>
+ <div class='thead'><span class='pill pass'>PASS</span> <b>summarize_orders</b>
+ <span class='muted'>pr4_summarize_orders_07</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def summarize_orders(orders):
+    total = 0
+    count = 0
+    for (status, amount) in orders:
+        if status == &#x27;paid&#x27; and amount &gt; 0:
+            total += amount
+            count += 1
+        elif status == &#x27;refund&#x27;:
+            total -= amount
+    return (count, total)</pre></div>
+ <div><div class='lbl'>patched</div><pre>def summarize_orders(orders):
+    total = 0
+    count = 0
+    for (status, amount) in orders:
+        if status == &#x27;paid&#x27; and amount &gt; 0:
+            total += amount
+            count += 1
+        elif &#x27;refund&#x27; == status:
+            total -= amount
+    return (count, total)</pre></div></div>
+ 
+</div>
+<div class='task fail' data-label='FAIL' data-fn='summarize_orders'>
+ <div class='thead'><span class='pill fail'>FAIL</span> <b>summarize_orders</b>
+ <span class='muted'>pr4_summarize_orders_08</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def summarize_orders(orders):
+    total = 0
+    count = 0
+    for (status, amount) in orders:
+        if status == &#x27;paid&#x27; and amount &gt; 0:
+            total += amount
+            count += 1
+        elif status == &#x27;refund&#x27;:
+            total -= amount
+    return (count, total)</pre></div>
+ <div><div class='lbl'>patched</div><pre>def summarize_orders(orders):
+    total = 0
+    count = 0
+    for (status, amount) in orders:
+        if status == &#x27;paid&#x27; and amount &gt; 0:
+            total += amount
+            count += 0
+        elif status == &#x27;refund&#x27;:
+            total -= amount
+    return (count, total)</pre></div></div>
+ <div class='muted'>builder witness: <code>[(&#x27;paid&#x27;, 5)]</code></div>
+</div>
+<div class='task pass' data-label='PASS' data-fn='summarize_orders'>
+ <div class='thead'><span class='pill pass'>PASS</span> <b>summarize_orders</b>
+ <span class='muted'>pr4_summarize_orders_09</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def summarize_orders(orders):
+    total = 0
+    count = 0
+    for (status, amount) in orders:
+        if status == &#x27;paid&#x27; and amount &gt; 0:
+            total += amount
+            count += 1
+        elif status == &#x27;refund&#x27;:
+            total -= amount
+    return (count, total)</pre></div>
+ <div><div class='lbl'>patched</div><pre>def summarize_orders(orders):
+    total = 0
+    count = 0
+    for (status, amount) in orders:
+        if &#x27;paid&#x27; == status and amount &gt; 0:
+            total += amount
+            count += 1
+        elif status == &#x27;refund&#x27;:
+            total -= amount
+    return (count, total)</pre></div></div>
+ 
+</div>
+<div class='task fail' data-label='FAIL' data-fn='clean_names'>
+ <div class='thead'><span class='pill fail'>FAIL</span> <b>clean_names</b>
+ <span class='muted'>pr4_clean_names_00</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def clean_names(names):
+    out = []
+    for name in names:
+        cleaned = name.strip().lower()
+        if cleaned and cleaned not in out:
+            out.append(cleaned)
+    return out</pre></div>
+ <div><div class='lbl'>patched</div><pre>def clean_names(names):
+    out = []
+    for name in names:
+        cleaned = name.strip().lower()
+        if cleaned or cleaned in out:
+            out.append(cleaned)
+    return out</pre></div></div>
+ <div class='muted'>builder witness: <code>[&#x27;A&#x27;, &#x27;A&#x27;]</code></div>
+</div>
+<div class='task fail' data-label='FAIL' data-fn='clean_names'>
+ <div class='thead'><span class='pill fail'>FAIL</span> <b>clean_names</b>
+ <span class='muted'>pr4_clean_names_01</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def clean_names(names):
+    out = []
+    for name in names:
+        cleaned = name.strip().lower()
+        if cleaned and cleaned not in out:
+            out.append(cleaned)
+    return out</pre></div>
+ <div><div class='lbl'>patched</div><pre>def clean_names(names):
+    out = []
+    for name in names:
+        cleaned = name.lstrip().lower()
+        if cleaned and cleaned not in out:
+            out.append(cleaned)
+    return out</pre></div></div>
+ <div class='muted'>builder witness: <code>[&#x27; b &#x27;]</code></div>
+</div>
+<div class='task fail' data-label='FAIL' data-fn='clean_names'>
+ <div class='thead'><span class='pill fail'>FAIL</span> <b>clean_names</b>
+ <span class='muted'>pr4_clean_names_02</span></div>
+ <div class='two'><div><div class='lbl'>original</div><pre>def clean_names(names):
+    out = []
+    for name in names:
+        cleaned = name.strip().lower()
+        if cleaned and cleaned not in out:
+            out.append(cleaned)
+    return out</pre></div>
+ <div><div class='lbl'>patched</div><pre>def clean_names(names):
+    out = []
+    for name in names:
+        cleaned = name.strip().lower()
+        if cleaned or cleaned not in out:
+            out.append(cleaned)
+    return out</pre></div></div>
+ <div class='muted'>builder witness: <code>[&#x27;&#x27;]</code></div>
+</div></div>
+<script>
+function filt(){const l=document.getElementById('lab').value,f=document.getElementById('fn').value;let n=0;document.querySelectorAll('.task').forEach(e=>{const ok=(!l||e.dataset.label===l)&&(!f||e.dataset.fn===f);e.style.display=ok?'':'none';if(ok)n++;});document.getElementById('count').textContent=n+' shown';}
+filt();
+</script></body></html>
