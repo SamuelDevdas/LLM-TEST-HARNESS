@@ -1,0 +1,95 @@
+{
+ "name": "RealRepo PatchReview pilot",
+ "seed": 20270104,
+ "n": 30,
+ "labels": {
+  "FAIL": 20,
+  "PASS": 10
+ },
+ "functions": [
+  "bbh_answer",
+  "boxed_answer",
+  "chip",
+  "clean",
+  "close_enough",
+  "norm",
+  "normalize",
+  "normalize_pred",
+  "out_type",
+  "parse_reply"
+ ],
+ "sha256": "fdecf2d77a41c79522fda239fdd0bc56988f928f70a40451945bc447264989c1",
+ "stats": [
+  {
+   "function": "norm",
+   "file": "msrf/eval/build_holdout.py",
+   "n": 3,
+   "FAIL": 2,
+   "PASS": 1
+  },
+  {
+   "function": "boxed_answer",
+   "file": "msrf/eval/build_holdout.py",
+   "n": 3,
+   "FAIL": 2,
+   "PASS": 1
+  },
+  {
+   "function": "bbh_answer",
+   "file": "msrf/eval/build_holdout.py",
+   "n": 3,
+   "FAIL": 2,
+   "PASS": 1
+  },
+  {
+   "function": "normalize",
+   "file": "msrf/finetune/eval_qwen35.py",
+   "n": 3,
+   "FAIL": 2,
+   "PASS": 1
+  },
+  {
+   "function": "normalize_pred",
+   "file": "msrf/review-bench/rb3/cruxeval_run.py",
+   "n": 3,
+   "FAIL": 2,
+   "PASS": 1
+  },
+  {
+   "function": "out_type",
+   "file": "msrf/finetune/make_ft_review.py",
+   "n": 3,
+   "FAIL": 2,
+   "PASS": 1
+  },
+  {
+   "function": "chip",
+   "file": "msrf/reports/make_review.py",
+   "n": 3,
+   "FAIL": 2,
+   "PASS": 1
+  },
+  {
+   "function": "close_enough",
+   "file": "msrf/eval/visual/visual_grade.py",
+   "n": 3,
+   "FAIL": 2,
+   "PASS": 1
+  },
+  {
+   "function": "parse_reply",
+   "file": "msrf/review-bench/rb3/cruxeval_run.py",
+   "n": 3,
+   "FAIL": 2,
+   "PASS": 1
+  },
+  {
+   "function": "clean",
+   "file": "msrf/rl/rewards.py",
+   "n": 3,
+   "FAIL": 2,
+   "PASS": 1
+  }
+ ],
+ "oracle": "execute original vs patched on hidden repository probe suite"
+}

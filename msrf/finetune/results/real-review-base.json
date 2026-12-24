@@ -1,0 +1,224 @@
+{
+ "model": "/tmp/pi/qwen35-4b",
+ "adapter": null,
+ "n": 30,
+ "exact": 13,
+ "parsed": 30,
+ "accuracy": 0.43333333333333335,
+ "seconds": 5.98,
+ "s_per_item": 0.199,
+ "batch_size": 8,
+ "max_tokens": 12,
+ "rows": [
+  {
+   "id": "real_norm_00",
+   "expected": "FAIL",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": false
+  },
+  {
+   "id": "real_norm_01",
+   "expected": "FAIL",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": false
+  },
+  {
+   "id": "real_norm_02",
+   "expected": "PASS",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": true
+  },
+  {
+   "id": "real_boxed_answer_03",
+   "expected": "FAIL",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": false
+  },
+  {
+   "id": "real_boxed_answer_04",
+   "expected": "FAIL",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": false
+  },
+  {
+   "id": "real_boxed_answer_05",
+   "expected": "PASS",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": true
+  },
+  {
+   "id": "real_bbh_answer_06",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "real_bbh_answer_07",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "real_bbh_answer_08",
+   "expected": "PASS",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": true
+  },
+  {
+   "id": "real_normalize_09",
+   "expected": "FAIL",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": false
+  },
+  {
+   "id": "real_normalize_10",
+   "expected": "FAIL",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": false
+  },
+  {
+   "id": "real_normalize_11",
+   "expected": "PASS",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": true
+  },
+  {
+   "id": "real_normalize_pred_12",
+   "expected": "FAIL",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": false
+  },
+  {
+   "id": "real_normalize_pred_13",
+   "expected": "FAIL",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": false
+  },
+  {
+   "id": "real_normalize_pred_14",
+   "expected": "PASS",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": true
+  },
+  {
+   "id": "real_out_type_15",
+   "expected": "FAIL",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": false
+  },
+  {
+   "id": "real_out_type_16",
+   "expected": "FAIL",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": false
+  },
+  {
+   "id": "real_out_type_17",
+   "expected": "PASS",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": false
+  },
+  {
+   "id": "real_chip_18",
+   "expected": "FAIL",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": false
+  },
+  {
+   "id": "real_chip_19",
+   "expected": "FAIL",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": false
+  },
+  {
+   "id": "real_chip_20",
+   "expected": "PASS",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": true
+  },
+  {
+   "id": "real_close_enough_21",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "real_close_enough_22",
+   "expected": "FAIL",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": false
+  },
+  {
+   "id": "real_close_enough_23",
+   "expected": "PASS",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": true
+  },
+  {
+   "id": "real_parse_reply_24",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "real_parse_reply_25",
+   "expected": "FAIL",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": false
+  },
+  {
+   "id": "real_parse_reply_26",
+   "expected": "PASS",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": true
+  },
+  {
+   "id": "real_clean_27",
+   "expected": "FAIL",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": false
+  },
+  {
+   "id": "real_clean_28",
+   "expected": "FAIL",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": false
+  },
+  {
+   "id": "real_clean_29",
+   "expected": "PASS",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": true
+  }
+ ]
+}

@@ -1,0 +1,282 @@
+#!/usr/bin/env python3
+"""Build a 30-item real-repo executable patch-review pilot.
+
+Functions are read from actual repository files (not authored micro-functions). Each
+function has a hidden probe suite; original vs patched outputs on all probes determine
+PASS/FAIL exactly (exception counts as output). PASS variants are behavior-preserving
+transforms (local rename / return materialization / reversed equality); FAIL variants are
+single AST edits with a concrete witness. Output frozen eval JSONL + meta + audit.
+
+usage: python build_real_review_pilot.py --out /tmp/pi/real-review-pilot --seed 20270104
+"""
+import argparse
+import ast
+import copy
+import hashlib
+import json
+import random
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[2]
+NS_BASE = {'__builtins__': __builtins__}
+import re as _re, ast as _ast, json as _json, html as _html, difflib as _difflib
+import signal as _signal
+NS_BASE.update({'re': _re, 'ast': _ast, 'json': _json, 'html': _html, 'difflib': _difflib})
+
+
+class _EvalTimeout(Exception):
+    pass
+
+
+def _alarm(signum, frame):
+    raise _EvalTimeout()
+
+
+_signal.signal(_signal.SIGALRM, _alarm)
+
+CASES = [
+    {
+        'file': 'msrf/eval/build_holdout.py', 'name': 'norm',
+        'probes': [('',), (None,), ('  Hello\tWorld\n',), ('A  B',), ('UPPER',), ('  x  y ',), ('ÄÖ',), ('a\nb',)],
+    },
+    {
+        'file': 'msrf/eval/build_holdout.py', 'name': 'boxed_answer',
+        'probes': [('\\boxed{42}',), ('no answer',), ('x \\boxed{a{b}c} tail',), ('\\boxed{unclosed',), ('\\boxed{  }',), ('\\boxed{1}\\boxed{2}',), ('\\boxed{}',), ('a \\boxed{{}}',)],
+    },
+    {
+        'file': 'msrf/eval/build_holdout.py', 'name': 'bbh_answer',
+        'probes': [('(A)',), ('(J)',), (' (B) ',), ('123',), ('-5',), ('hello',), ('(K)',), ('',)],
+    },
+    {
+        'file': 'msrf/finetune/eval_qwen35.py', 'name': 'normalize',
+        'probes': [('  hi  ',), ('<think>secret</think>answer',), ('```python\n1\n```',), ('`code`',), ('  ```\nx\n```  ',), ('no fence',), ('``a``',), ('',)],
+    },
+    {
+        'file': 'msrf/review-bench/rb3/cruxeval_run.py', 'name': 'normalize_pred',
+        'probes': [('  hi  ',), ('```python\n1\n```',), ('`code`',), ('no fence',), ('``a``',), ('',)],
+    },
+    {
+        'file': 'msrf/finetune/make_ft_review.py', 'name': 'out_type',
+        'probes': [('True',), ('False',), ("'abc'",), ('"x"',), ('[1, 2]',), ('(1,)',), ("{'a': 1}",), ('set()',), ('3.14',), ('-2',), ('NaN',), ('abc',)],
+    },
+    {
+        'file': 'msrf/reports/make_review.py', 'name': 'chip',
+        'probes': [(True, 'ok'), (False, 'bad'), (True, 'a<b'), (False, ''), (True, '✓'), (False, '"q"')],
+    },
+    {
+        'file': 'msrf/eval/visual/visual_grade.py', 'name': 'close_enough',
+        'probes': [([10, 20, 30], [10, 20, 30]), ([10, 20, 30], [70, 80, 90]), ([0, 0, 0], [61, 0, 0]), ([0, 0, 0], [60, 0, 0]), ([1, 2], [1, 2]), ([0, 0, 0], [0, 0, 0], 0), ([0, 0, 0], [10, 0, 0], 5)],
+    },
+    {
+        'file': 'msrf/review-bench/rb3/cruxeval_run.py', 'name': 'parse_reply',
+        'probes': [('C1 PASS 000 | a\nC2 FAIL 111 | b', ['C1', 'C2']), ('C2: PASS', ['C1', 'C2']), ('nope', ['C1']), ('  C1 |  x  ', ['C1']), ('C1 PASS\nC1 FAIL', ['C1']), ('', ['C1'])],
+    },
+    {
+        'file': 'msrf/rl/rewards.py', 'name': 'clean',
+        'probes': [(None,), ('',), ('  **bold**  ',), ('`x`',), ('"quoted"',), ('(a)',), ('[1]',), ('text...',), ('  .  ',), ('under_score',)],
+    },
+]
+
+CMP_SWAP = {ast.Eq: [ast.NotEq], ast.NotEq: [ast.Eq], ast.Lt: [ast.LtE], ast.LtE: [ast.Lt],
+            ast.Gt: [ast.GtE], ast.GtE: [ast.Gt], ast.In: [ast.NotIn], ast.NotIn: [ast.In]}
+BIN_SWAP = {ast.Add: [ast.Sub], ast.Sub: [ast.Add], ast.Mult: [ast.Add, ast.FloorDiv],
+            ast.FloorDiv: [ast.Mult], ast.Mod: [ast.FloorDiv]}
+ATTR_SWAP = {'lower': 'upper', 'upper': 'lower', 'strip': 'lstrip', 'lstrip': 'strip'}
+
+
+def extract(path, name):
+    src = Path(REPO / path).read_text()
+    tree = ast.parse(src)
+    for n in tree.body:
+        if isinstance(n, ast.FunctionDef) and n.name == name:
+            return ast.get_source_segment(src, n) + '\n', src
+    raise RuntimeError(f'missing {path}:{name}')
+
+
+def mutated_children(node):
+    if isinstance(node, ast.Compare):
+        for i, op in enumerate(node.ops):
+            for alt in CMP_SWAP.get(type(op), []):
+                new = copy.deepcopy(node); new.ops[i] = alt(); yield new
+    if isinstance(node, ast.BinOp):
+        for alt in BIN_SWAP.get(type(node.op), []):
+            new = copy.deepcopy(node); new.op = alt(); yield new
+    if isinstance(node, ast.BoolOp):
+        new = copy.deepcopy(node); new.op = ast.Or() if isinstance(node.op, ast.And) else ast.And(); yield new
+    if isinstance(node, ast.Constant):
+        if isinstance(node.value, bool):
+            new = copy.deepcopy(node); new.value = not node.value; yield new
+        elif isinstance(node.value, int):
+            for delta in (-1, 1):
+                new = copy.deepcopy(node); new.value = node.value + delta; yield new
+        elif isinstance(node.value, str):
+            for alt in (node.value + 'x', node.value.upper(), node.value[::-1], node.value + ' '):
+                if alt != node.value:
+                    new = copy.deepcopy(node); new.value = alt; yield new
+    if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.Not):
+        yield copy.deepcopy(node.operand)
+    if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
+        alt = {'min': 'max', 'max': 'min', 'len': 'sum', 'set': 'list'}.get(node.func.id)
+        if alt:
+            new = copy.deepcopy(node); new.func = ast.Name(id=alt, ctx=ast.Load()); yield new
+    if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
+        alt = ATTR_SWAP.get(node.func.attr)
+        if alt:
+            new = copy.deepcopy(node); new.func.attr = alt; yield new
+    if isinstance(node, ast.If):
+        new = copy.deepcopy(node); new.test = ast.UnaryOp(op=ast.Not(), operand=new.test); yield new
+    for field, value in ast.iter_fields(node):
+        if isinstance(value, ast.AST):
+            for m in mutated_children(value):
+                new = copy.deepcopy(node); setattr(new, field, m); yield new
+        elif isinstance(value, list):
+            for idx, item in enumerate(value):
+                if isinstance(item, ast.AST):
+                    for m in mutated_children(item):
+                        new = copy.deepcopy(node)
+                        lst = getattr(new, field); lst[idx] = m
+                        yield new
+
+
+def safe_transforms(func_tree):
+    # local variable renames
+    args = {a.arg for a in func_tree.args.args}
+    stores = []
+    for n in ast.walk(func_tree):
+        if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store) and n.id not in args and n.id not in stores:
+            stores.append(n.id)
+    for old in stores[:2]:
+        tree = copy.deepcopy(func_tree)
+        for n in ast.walk(tree):
+            if isinstance(n, ast.Name) and n.id == old:
+                n.id = old + '_v2'
+        yield tree
+    # materialize return values
+    returns = [n for n in ast.walk(func_tree) if isinstance(n, ast.Return) and n.value is not None]
+    for ridx, ret in enumerate(returns[:2]):
+        tree = copy.deepcopy(func_tree)
+        target = [n for n in ast.walk(tree) if isinstance(n, ast.Return) and n.value is not None][ridx]
+        var = f'_result_{ridx}'
+        assign = ast.Assign(targets=[ast.Name(id=var, ctx=ast.Store())], value=target.value)
+        new_ret = ast.Return(value=ast.Name(id=var, ctx=ast.Load()))
+        def repl(node):
+            for field, value in ast.iter_fields(node):
+                if isinstance(value, list):
+                    for i, item in enumerate(value):
+                        if item is target:
+                            value[i:i + 1] = [assign, new_ret]
+                            return True
+                        if repl(item):
+                            return True
+            return False
+        if repl(tree):
+            yield tree
+    # reversed equality comparisons (safe for these pure primitives)
+    for cmpnode in [n for n in ast.walk(func_tree) if isinstance(n, ast.Compare) and len(n.ops) == 1 and isinstance(n.ops[0], (ast.Eq, ast.NotEq))]:
+        tree = copy.deepcopy(func_tree)
+        done = False
+        for t in [n for n in ast.walk(tree) if isinstance(n, ast.Compare) and len(n.ops) == 1]:
+            if not done and type(t.ops[0]) is type(cmpnode.ops[0]) and ast.unparse(t.left) == ast.unparse(cmpnode.left) and ast.unparse(t.comparators[0]) == ast.unparse(cmpnode.comparators[0]):
+                t.left, t.comparators[0] = t.comparators[0], t.left
+                done = True
+        if done:
+            yield tree
+
+
+def eval_on(fn_src, fn_name, probes):
+    ns = dict(NS_BASE)
+    exec(fn_src, ns)
+    fn = ns[fn_name]
+    out = []
+    for args in probes:
+        try:
+            _signal.setitimer(_signal.ITIMER_REAL, 0.1)
+            r = fn(*args)
+            _signal.setitimer(_signal.ITIMER_REAL, 0)
+            out.append(('ok', repr(r)))
+        except Exception as e:
+            _signal.setitimer(_signal.ITIMER_REAL, 0)
+            out.append(('exc', type(e).__name__))
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--out', required=True)
+    ap.add_argument('--seed', type=int, default=20270104)
+    args = ap.parse_args()
+    out = Path(args.out); out.mkdir(parents=True, exist_ok=True)
+    rng = random.Random(args.seed)
+    rows = []; stats = []
+    for case in CASES:
+        fn_name = case['name']
+        orig_src, file_src = extract(case['file'], fn_name)
+        orig_tree = ast.parse(orig_src).body[0]
+        base_out = eval_on(orig_src, fn_name, case['probes'])
+        if any(t == 'exc' for t, _ in base_out):
+            raise RuntimeError(f'{fn_name} raises on probes')
+        cands = []; seen = {ast.unparse(orig_tree) + '\n'}
+        for tree in list(mutated_children(orig_tree)) + list(safe_transforms(orig_tree)):
+            try:
+                code = ast.unparse(tree) + '\n'
+                if code in seen:
+                    continue
+                chk = ast.parse(code).body[0]
+                if getattr(chk, 'name', None) != fn_name:
+                    continue
+                seen.add(code)
+                outv = eval_on(code, fn_name, case['probes'])
+            except Exception:
+                continue
+            label = 'PASS' if outv == base_out else 'FAIL'
+            witness = None
+            if label == 'FAIL':
+                for p, b, m in zip(case['probes'], base_out, outv):
+                    if b != m:
+                        witness = {'args': list(p), 'expected': b, 'patched': m}
+                        break
+            diff = sum(1 for b, m in zip(base_out, outv) if b != m)
+            cands.append({'code': code, 'label': label, 'witness': witness,
+                          'diff': diff, 'nprobe': len(case['probes'])})
+        fails = [c for c in cands if c['label'] == 'FAIL']
+        passes = [c for c in cands if c['label'] == 'PASS']
+        rng.shuffle(fails); fails.sort(key=lambda c: c['diff'] / max(1, c['nprobe']))
+        rng.shuffle(passes)
+        selected = fails[:2] + passes[:1]
+        for c in selected:
+            i = len(rows)
+            rows.append({
+                'id': f'real_{fn_name}_{i:02d}', 'function': fn_name,
+                'file': case['file'], 'expected': c['label'],
+                'prompt': (
+                    'Review this proposed patch to a repository Python function.\n'
+                    f'Function: {fn_name} from {case["file"]}\n'
+                    'Decide whether the patched function behaves identically to the original '
+                    'on the hidden regression probes for this repository function '
+                    '(an exception counts as a difference). Reply exactly PASS or FAIL.\n\n'
+                    f'Original:\n```python\n{orig_src.strip()}\n```\n\n'
+                    f'Patched:\n```python\n{c["code"].strip()}\n```\n'
+                ),
+                'original': orig_src, 'patched': c['code'], 'witness': c['witness'],
+                'probes': [repr(p) for p in case['probes']],
+                'file_sha256': hashlib.sha256(file_src.encode()).hexdigest(),
+            })
+        stats.append({'function': fn_name, 'file': case['file'], 'n': len(selected),
+                      'FAIL': sum(1 for c in selected if c['label'] == 'FAIL'),
+                      'PASS': sum(1 for c in selected if c['label'] == 'PASS')})
+        print(stats[-1])
+    # freeze now; label balance stats
+    out_path = out / 'sealed.jsonl'
+    out_path.write_text('\n'.join(json.dumps(r) for r in rows) + '\n')
+    meta = {'name': 'RealRepo PatchReview pilot', 'seed': args.seed, 'n': len(rows),
+            'labels': {k: sum(1 for r in rows if r['expected'] == k) for k in ('FAIL', 'PASS')},
+            'functions': sorted(set(r['function'] for r in rows)),
+            'sha256': hashlib.sha256(out_path.read_bytes()).hexdigest(),
+            'stats': stats,
+            'oracle': 'execute original vs patched on hidden repository probe suite'}
+    (out / 'meta.json').write_text(json.dumps(meta, indent=1) + '\n')
+    print('wrote', len(rows), meta['labels'])
+
+
+if __name__ == '__main__':
+    main()
