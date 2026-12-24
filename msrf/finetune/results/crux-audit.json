@@ -1,0 +1,41 @@
+{
+  "files": {
+    "train": {
+      "path": "/tmp/pi/ft-crux-data/train.jsonl",
+      "n": 500,
+      "sha256": "f5d3fd0c5eb4d0d2d5e3f3d2b6654da016dbd596ff017b74928dcd54deb75367",
+      "unique_codes": 500,
+      "types": {}
+    },
+    "valid": {
+      "path": "/tmp/pi/ft-crux-data/valid.jsonl",
+      "n": 60,
+      "sha256": "7963a4b3d8121d67d24f7e2a0adb650fe67ed7b4c2e2fe7333d919508ec5fbec",
+      "unique_codes": 60,
+      "types": {}
+    },
+    "sealed": {
+      "path": "/tmp/pi/ft-crux-data/eval240.jsonl",
+      "n": 240,
+      "sha256": "133256df03e2c9ca7e16fa304478fd5e64d32d56f3d16b6a7dd04871d088601b",
+      "unique_codes": 240,
+      "types": {}
+    }
+  },
+  "duplicates_within": {
+    "train": 0,
+    "valid": 0,
+    "sealed": 0
+  },
+  "overlap_codes": {
+    "train&valid": 0,
+    "train&sealed": 0,
+    "valid&sealed": 0
+  },
+  "overlap_pairs": {
+    "train&valid": 0,
+    "train&sealed": 0,
+    "valid&sealed": 0
+  },
+  "ok": true
+}

@@ -15,7 +15,8 @@ Statuses: DONE · ACTIVE · NEXT · BLOCKED · OPEN
 | 9 | P2 | Phase 3: run plain vs root-only confirmation | RB3 | DONE — **GATE FAILED** (plain 112/120 vs root 57/120, p<.0001) |
 | 10 | P2 | External prompt-rule check (v4 bundle) | Phase2 | DONE — CRUXEval hard slice +9.96 pp p=.0117, sham passed; no sealed v2 yet |
 | 11 | P2 | Fine-tune prompt-free proof on held-out oracle data | RB4-alt | **DONE** — Qwen3.5-4B QLoRA: 3 seeds 72–78/240 vs base 57/240, p<.05 each, sham 1.25%; report `msrf/reports/qwen35-4b-qlora-cruxeval.html` |
-| 12 | P2 | Generalise beyond CRUXEval: fresh non-public executable task family + sealed set | RB4-alt | NEXT |
+| 12 | P2 | Generalise beyond CRUXEval: fresh non-public executable task family + sealed set | RB4-alt | DONE — **NEGATIVE** clean SynExec v3 (global-disjoint balanced; base 65/240 vs 75/73/72, p=.229/.302/.401, sham 0/240; audit flagged BASE_OUT_OF_RANGE; REJECT; stop synthetic code-execution variants) |
+| 12b | P0 | **PatchReview pilot** — real executable code-review task (private authored functions, exact finite-domain oracle, PASS/FAIL patches) | RB4-real | ACTIVE — builder `build_patchreview.py`, 131-task pilot, base eval running; next calibrate difficulty + frontier/27B baseline |
 | 13 | P3 | Review-Bench/RL training after new confirmed prompt or transfer test | RB4 | BLOCKED — RB3 Review-Bench gate failed |
 | 10b | P3 | Evaluate older coding-agent skill-enforced session traces as a separate SFT/behaviour corpus (redaction, provenance, repo/time split, executable grounding where possible; never mix with sealed eval) | RB4 | OPEN, gated |
 | 11 | continuous | Improve experimentation skills with each iteration (record reusable lessons) | all | ACTIVE (review-bench skill updated with local-run lessons)
