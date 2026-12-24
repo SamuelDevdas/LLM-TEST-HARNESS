@@ -95,6 +95,24 @@ verdict 60.0%, witnesses 6/35; verify-witness prompt graded **25.4%**, verdict 3
 witnesses 4/35. Plain fixed prompt remains best (53.8%). Prompt-only witness guidance is
 rejected as-is; test prompt-free fine-tuning next.
 
+## Witness-SFT QLoRA pilot (seed 0) — NEGATIVE
+
+Built function-disjoint witness SFT data (`build_patchreview_witness_data.py`): 11 train
+functions (v2/v3 train/valid only; v4 sealed excluded), **128 train tasks (83 FAIL / 45
+PASS)** and 50 valid tasks. Targets are `PASS` or `FAIL <json args>` with verified witnesses.
+Trained 4B QLoRA seed 0: 200 iters, lr 2e-5, rank 8, mask-prompt, seq 1024 — **480 s**
+(val loss 0.106; long prompts made this ~3× slower than CRUXEval).
+
+| Arm (v4 witness sealed, 65 tasks) | Graded | Exact witness | Verdict | Valid witness |
+|---|---:|---:|---:|---:|
+| Base Qwen3.5-4B | **53.8%** | 23/65 | 72.3% | 3/35 |
+| QLoRA witness SFT seed 0 | 50.8% | 23/65 | 66.2% | **0/35** |
+
+**Negative:** tuned model overfit the output format (`FAIL ["save"]`, `FAIL ["validate"]`
+style guesses) without learning executable witness semantics on unseen functions. Do not
+scale seeds/sham; witness SFT needs much more diverse functions/executable rollouts or a
+simpler verdict task; revisit after real-repo patches.
+
 ## Provenance / audit
 - Retro-audit of CRUXEval splits (`results/crux-audit.json`): 0 train/valid/sealed
   function-code or pair overlaps; OK.
