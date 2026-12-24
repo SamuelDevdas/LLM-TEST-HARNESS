@@ -37,6 +37,16 @@ prediction.
 - **Cadence:** every milestone updates `msrf/BRANCH-DECISIONS.md`; any 2 circling hints ⇒
   stop/close the branch instead of another variant.
 
+## Autonomy & human gates (minimise asks)
+- **Proceed autonomously** inside the active branch and pre-approved budget (single
+experiment ≤20 GPU-min; branch ≤2 GPU-hours; no paid API/model > $5 or >20 GB): splits,
+audits, screens, confirmations, training, eval, stats, sheets, registry, branch close/switch,
+self-correction, docs/skills, commits. **Do not ask “should I continue?”**
+- **Report only, then continue:** routine screen/confirm results and branch status.
+- **Ask human only for critical/step-change decisions:** change north-star/hypothesis/
+  criterion after seeing data; external/public claim or deploy; delete/overwrite immutable
+  evidence/sealed data; exceed budget; no active unblocked branch / irreversible consent.
+
 ## Step-progress loop (only active branch)
 1. **Build the real-repo pilot (30 items):** real repository patches + hidden
    tests/executable oracle; repo-file/function-disjoint; freeze manifest + audit.
