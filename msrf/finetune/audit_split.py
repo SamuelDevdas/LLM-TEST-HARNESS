@@ -37,16 +37,25 @@ def row_code_and_input(row):
 
 def load(path):
     rows = [json.loads(l) for l in Path(path).read_text().splitlines() if l.strip()]
+    task_mode = bool(rows) and all('original' in r and 'patched' in r for r in rows)
     codes = []
     pairs = []
     types = []
+    ids = []
     for r in rows:
-        c, i = row_code_and_input(r)
-        codes.append(c)
-        pairs.append((c, i))
-        if 'type' in r:
-            types.append(r['type'])
-    return rows, codes, pairs, types
+        if task_mode:
+            fn = r.get('function', '')
+            codes.append('FAMILY:' + fn + '\n' + r['original'])
+            pairs.append((fn, r['original'], r['patched']))
+            types.append(r.get('expected'))
+            ids.append(r.get('id'))
+        else:
+            c, i = row_code_and_input(r)
+            codes.append(c)
+            pairs.append((c, i))
+            if 'type' in r:
+                types.append(r['type'])
+    return rows, codes, pairs, types, ids
 
 
 def main():
@@ -61,14 +70,19 @@ def main():
     sets = {}
     report = {'files': {}, 'duplicates_within': {}, 'overlap_codes': {}, 'overlap_pairs': {}}
     for name, path in zip(names, paths):
-        rows, codes, pairs, types = load(path)
+        rows, codes, pairs, types, ids = load(path)
+        task_mode = bool(rows) and all('original' in r and 'patched' in r for r in rows)
         report['files'][name] = {
             'path': path, 'n': len(rows),
             'sha256': hashlib.sha256(Path(path).read_bytes()).hexdigest(),
             'unique_codes': len(set(codes)),
+            'mode': 'task' if task_mode else 'code',
             'types': dict(Counter(types)),
         }
-        report['duplicates_within'][name] = len(codes) - len(set(codes))
+        if task_mode:
+            report['duplicates_within'][name] = len(ids) - len(set(ids))
+        else:
+            report['duplicates_within'][name] = len(codes) - len(set(codes))
         sets[name] = {'codes': set(codes), 'pairs': set(pairs)}
     for a, b in [('train', 'valid'), ('train', 'sealed'), ('valid', 'sealed')]:
         report['overlap_codes'][f'{a}&{b}'] = len(sets[a]['codes'] & sets[b]['codes'])

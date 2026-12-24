@@ -1,0 +1,36 @@
+{
+  "ok": false,
+  "decision": "STOP \u2014 fix before training",
+  "sealed_sha256": "d19dc5b2cea738ba46fe42769b0c9f9c1f33427a57e59795608cc583a8d72649",
+  "split_audit_ok": true,
+  "type_balance_ok": true,
+  "sealed_types": {
+    "FAIL": 35,
+    "PASS": 30
+  },
+  "sealed_type_min_max_ratio": 0.857,
+  "base_result": "/tmp/pi/patchreview-v4-base.json",
+  "base_result_ids_match": true,
+  "baseline": {
+    "exact": 51,
+    "n": 65,
+    "accuracy": 0.7846,
+    "wilson95": [
+      0.6703,
+      0.8671
+    ],
+    "parsed": 65,
+    "parse_rate": 1.0
+  },
+  "range_check": {
+    "min_acc": 0.4,
+    "max_acc": 0.7,
+    "in_range": false
+  },
+  "warnings": [
+    "BASE_OUT_OF_RANGE: accuracy 78.5% outside 40%-70%"
+  ],
+  "commands": {
+    "audit": "/Library/Developer/CommandLineTools/usr/bin/python3 /Users/samue/Desktop/2-CODE-PROJECTS/Experiment-projects/Promptfoo-tests/LLM-TEST-HARNESS/msrf/finetune/audit_split.py --train /tmp/pi/patchreview-v4/train.jsonl --valid /tmp/pi/patchreview-v4/valid.jsonl --sealed /tmp/pi/patchreview-v4/sealed.jsonl"
+  }
+}

@@ -430,7 +430,9 @@ def build_function(fn_spec, rng):
     # subtle FAILs first (rare witness), keep some diversity; up to 5 each
     rng.shuffle(fails); fails.sort(key=lambda c: c['diff_count'] / max(1, c['domain_n']))
     rng.shuffle(passes)
-    chosen = fails[:6] + passes[:6]
+    n_pass = min(len(passes), 6)
+    n_fail = min(len(fails), 6, max(2, n_pass) if n_pass else 3)
+    chosen = fails[:n_fail] + passes[:n_pass]
     rng.shuffle(chosen)
     rows = []
     for i, c in enumerate(chosen):

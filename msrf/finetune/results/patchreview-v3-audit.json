@@ -1,0 +1,53 @@
+{
+  "files": {
+    "train": {
+      "path": "/tmp/pi/patchreview-v3/train.jsonl",
+      "n": 24,
+      "sha256": "ea900a61099fd2d3a131e0bd9f634c7eee67a57ea7aa71f4c3ac096af0238b82",
+      "unique_codes": 2,
+      "mode": "task",
+      "types": {
+        "PASS": 12,
+        "FAIL": 12
+      }
+    },
+    "valid": {
+      "path": "/tmp/pi/patchreview-v3/valid.jsonl",
+      "n": 16,
+      "sha256": "b01d6acdde4fbe938b303b7e5fef7278b70feae622ded08fa7f6faa32b5b9667",
+      "unique_codes": 2,
+      "mode": "task",
+      "types": {
+        "FAIL": 8,
+        "PASS": 8
+      }
+    },
+    "sealed": {
+      "path": "/tmp/pi/patchreview-v3/sealed.jsonl",
+      "n": 69,
+      "sha256": "5aeaebd93b0002ed44acdfb1dffe83e6ee21aab1a0a98f6acbc41bc47f7f7b6d",
+      "unique_codes": 8,
+      "mode": "task",
+      "types": {
+        "FAIL": 35,
+        "PASS": 34
+      }
+    }
+  },
+  "duplicates_within": {
+    "train": 0,
+    "valid": 0,
+    "sealed": 0
+  },
+  "overlap_codes": {
+    "train&valid": 0,
+    "train&sealed": 0,
+    "valid&sealed": 0
+  },
+  "overlap_pairs": {
+    "train&valid": 0,
+    "train&sealed": 0,
+    "valid&sealed": 0
+  },
+  "ok": true
+}

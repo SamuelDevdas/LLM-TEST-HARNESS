@@ -1,0 +1,125 @@
+{
+ "name": "PatchReview v3",
+ "seed": 20270101,
+ "train_fns": [
+  "apply_commands",
+  "score_candidate"
+ ],
+ "valid_fns": [
+  "find_first_duplicate",
+  "classify_score"
+ ],
+ "sealed_fns": [
+  "pipeline_ok",
+  "route_path",
+  "merge_config",
+  "retry_action",
+  "decode_frames",
+  "window_sum",
+  "summarize_orders",
+  "clean_names"
+ ],
+ "counts": {
+  "train": {
+   "n": 24,
+   "FAIL": 12,
+   "PASS": 12
+  },
+  "valid": {
+   "n": 16,
+   "FAIL": 8,
+   "PASS": 8
+  },
+  "sealed": {
+   "n": 69,
+   "FAIL": 35,
+   "PASS": 34
+  }
+ },
+ "functions": [
+  {
+   "name": "pipeline_ok",
+   "n": 12,
+   "fails": 36,
+   "passes": 8,
+   "selected": 12
+  },
+  {
+   "name": "apply_commands",
+   "n": 12,
+   "fails": 33,
+   "passes": 9,
+   "selected": 12
+  },
+  {
+   "name": "route_path",
+   "n": 3,
+   "fails": 52,
+   "passes": 1,
+   "selected": 3
+  },
+  {
+   "name": "merge_config",
+   "n": 4,
+   "fails": 3,
+   "passes": 2,
+   "selected": 4
+  },
+  {
+   "name": "retry_action",
+   "n": 12,
+   "fails": 52,
+   "passes": 9,
+   "selected": 12
+  },
+  {
+   "name": "score_candidate",
+   "n": 12,
+   "fails": 53,
+   "passes": 9,
+   "selected": 12
+  },
+  {
+   "name": "decode_frames",
+   "n": 10,
+   "fails": 35,
+   "passes": 5,
+   "selected": 10
+  },
+  {
+   "name": "window_sum",
+   "n": 12,
+   "fails": 17,
+   "passes": 8,
+   "selected": 12
+  },
+  {
+   "name": "summarize_orders",
+   "n": 12,
+   "fails": 26,
+   "passes": 7,
+   "selected": 12
+  },
+  {
+   "name": "find_first_duplicate",
+   "n": 4,
+   "fails": 7,
+   "passes": 2,
+   "selected": 4
+  },
+  {
+   "name": "classify_score",
+   "n": 12,
+   "fails": 23,
+   "passes": 7,
+   "selected": 12
+  },
+  {
+   "name": "clean_names",
+   "n": 4,
+   "fails": 7,
+   "passes": 2,
+   "selected": 4
+  }
+ ]
+}
