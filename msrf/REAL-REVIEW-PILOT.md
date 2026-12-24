@@ -23,11 +23,14 @@ from sealed; **200 iters, rank 16 layers, lr 2e-5, seq 1024, seed 0**):
 |---|---:|---:|---:|---:|
 | Base 4B plain | 49/82 (59.8%) | 15/48 (31%) | 34/34 (100%) | 33/48 = 68.8% |
 | **Clean QLoRA seed0** | **74/82 (90.2%)** | **48/48 (100%)** | 26/34 (76.5%) | **0/48 = 0%** |
+| ThinkingCap 35B strong baseline | **81/82 (98.8%)** | 47/48 (98%) | 34/34 (100%) | 1/48 = 2.1% |
 
-**+30.5 pp, wins 33 / losses 8, exact McNemar p = 0.00011** — passes pre-registered
-screen (≥+8 pp AND p<.05; false approvals 68.8%→0%; strict format 82/82).
-Next required before any claim: fresh untouched function-disjoint confirmation + seeds 1–2
-+ shuffled-target sham. Do not cite pre-retraction QLoRA/skill numbers.
+**+30.5 pp vs base, wins 33 / losses 8, exact McNemar p = 0.00011** — passes
+pre-registered screen (≥+8 pp AND p<.05; false approvals 68.8%→0%; strict format 82/82).
+Gap to strong local baseline: 90.2% vs 98.8% (closes ~78% of base→ThinkingCap gap),
+false approvals 0% vs 2.1%. **Step-change candidate confirmed on clean benchmark**.
+Next required before any claim: seeds 1–2 + shuffled-target sham + fresh untouched
+function-disjoint sealed confirmation. Do not cite pre-retraction numbers.
 
 **Active branch:** real-repo executable code review (`msrf/NORTH-STAR.md`).
 
