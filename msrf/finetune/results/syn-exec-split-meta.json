@@ -1,0 +1,8 @@
+{
+ "train": 500,
+ "valid": 60,
+ "sealed": 240,
+ "seed": 20261224,
+ "generator": "SynExec random op-composition",
+ "disjoint": "unique function source across all splits"
+}

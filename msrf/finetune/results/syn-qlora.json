@@ -1,0 +1,1694 @@
+{
+ "model": "/tmp/pi/qwen35-4b",
+ "adapter": "/tmp/pi/ft-qwen35-syn",
+ "n": 240,
+ "exact": 18,
+ "parsed": 240,
+ "accuracy": 0.075,
+ "seconds": 40.62,
+ "s_per_item": 0.169,
+ "batch_size": 8,
+ "max_tokens": 48,
+ "rows": [
+  {
+   "id": "syn_560",
+   "expected": "13",
+   "response": "15",
+   "normalized": "15",
+   "exact": false
+  },
+  {
+   "id": "syn_561",
+   "expected": "'ceoooox'",
+   "response": "'cooxo'",
+   "normalized": "'cooxo'",
+   "exact": false
+  },
+  {
+   "id": "syn_562",
+   "expected": "{'c': 6, 'e': 8, 'f': 10}",
+   "response": "{'c': 5, 'e': 7, 'f': 9}",
+   "normalized": "{'c': 5, 'e': 7, 'f': 9}",
+   "exact": false
+  },
+  {
+   "id": "syn_563",
+   "expected": "{6: 'e', 16: 'b', 2: 'f'}",
+   "response": "{6: 'f', 2: 'e', 6: 'd', 16: 'b'}",
+   "normalized": "{6: 'f', 2: 'e', 6: 'd', 16: 'b'}",
+   "exact": false
+  },
+  {
+   "id": "syn_564",
+   "expected": "[2, 6, 8, 2, 6]",
+   "response": "[2, 6, 6, 14, 2, 6]",
+   "normalized": "[2, 6, 6, 14, 2, 6]",
+   "exact": false
+  },
+  {
+   "id": "syn_565",
+   "expected": "[7, 9, 1, 5, 9]",
+   "response": "[7, 1, 5, 9, 9]",
+   "normalized": "[7, 1, 5, 9, 9]",
+   "exact": false
+  },
+  {
+   "id": "syn_566",
+   "expected": "6",
+   "response": "1",
+   "normalized": "1",
+   "exact": false
+  },
+  {
+   "id": "syn_567",
+   "expected": "'xcx '",
+   "response": "'xccx '",
+   "normalized": "'xccx '",
+   "exact": false
+  },
+  {
+   "id": "syn_568",
+   "expected": "'coaxecoaxe'",
+   "response": "'xe coaxecoaxecoaxecoaxecoaxecoaxecoaxecoaxecoaxecoaxecoaxecoaxecoaxecoaxecoaxecoaxecoaxecoaxecoaxecoaxecoaxecoaxecoax",
+   "normalized": "'xe coaxecoaxecoaxecoaxecoaxecoaxecoaxecoaxecoaxecoaxecoaxecoaxecoaxecoaxecoaxecoaxecoaxecoaxecoaxecoaxecoaxecoaxecoax",
+   "exact": false
+  },
+  {
+   "id": "syn_569",
+   "expected": "'ceeeeee'",
+   "response": "'eeeeece'",
+   "normalized": "'eeeeece'",
+   "exact": false
+  },
+  {
+   "id": "syn_570",
+   "expected": "{12: 'e', 2: 'a', 6: 'd'}",
+   "response": "{1: 'd', 3: 'a', 6: 'e'}",
+   "normalized": "{1: 'd', 3: 'a', 6: 'e'}",
+   "exact": false
+  },
+  {
+   "id": "syn_571",
+   "expected": "'ABC'",
+   "response": "'ABC'",
+   "normalized": "'ABC'",
+   "exact": true
+  },
+  {
+   "id": "syn_572",
+   "expected": "[10, 8, 4, 10, 14, 10, 56]",
+   "response": "[10, 16, 8, 10, 14, 68]",
+   "normalized": "[10, 16, 8, 10, 14, 68]",
+   "exact": false
+  },
+  {
+   "id": "syn_573",
+   "expected": "2",
+   "response": "1",
+   "normalized": "1",
+   "exact": false
+  },
+  {
+   "id": "syn_574",
+   "expected": "3",
+   "response": "1",
+   "normalized": "1",
+   "exact": false
+  },
+  {
+   "id": "syn_575",
+   "expected": "25",
+   "response": "-1",
+   "normalized": "-1",
+   "exact": false
+  },
+  {
+   "id": "syn_576",
+   "expected": "39",
+   "response": "17",
+   "normalized": "17",
+   "exact": false
+  },
+  {
+   "id": "syn_577",
+   "expected": "[18, 4, 4, 2]",
+   "response": "[18, 8, 8, 4]",
+   "normalized": "[18, 8, 8, 4]",
+   "exact": false
+  },
+  {
+   "id": "syn_578",
+   "expected": "[7, 8, 8, 0, 8, 2]",
+   "response": "[7, 8, 8, 0, 8, 2]",
+   "normalized": "[7, 8, 8, 0, 8, 2]",
+   "exact": true
+  },
+  {
+   "id": "syn_579",
+   "expected": "7",
+   "response": "-1",
+   "normalized": "-1",
+   "exact": false
+  },
+  {
+   "id": "syn_580",
+   "expected": "'XBBXDE'",
+   "response": "'XBDXEB'",
+   "normalized": "'XBDXEB'",
+   "exact": false
+  },
+  {
+   "id": "syn_581",
+   "expected": "'ooee'",
+   "response": "'ox'",
+   "normalized": "'ox'",
+   "exact": false
+  },
+  {
+   "id": "syn_582",
+   "expected": "[9, 3, 9, 2, 8, 4]",
+   "response": "[9, 4, 3, 9, 2, 8]",
+   "normalized": "[9, 4, 3, 9, 2, 8]",
+   "exact": false
+  },
+  {
+   "id": "syn_583",
+   "expected": "{4: 'c', 7: 'd', 3: 'a', 6: 'e'}",
+   "response": "{6: 'c', 3: 'd', 2: 'a', 7: 'e'}",
+   "normalized": "{6: 'c', 3: 'd', 2: 'a', 7: 'e'}",
+   "exact": false
+  },
+  {
+   "id": "syn_584",
+   "expected": "'OC-XBEE'",
+   "response": "'OOC-XBEE'",
+   "normalized": "'OOC-XBEE'",
+   "exact": false
+  },
+  {
+   "id": "syn_585",
+   "expected": "5",
+   "response": "-1",
+   "normalized": "-1",
+   "exact": false
+  },
+  {
+   "id": "syn_586",
+   "expected": "'  cccoxx'",
+   "response": "'ocx'",
+   "normalized": "'ocx'",
+   "exact": false
+  },
+  {
+   "id": "syn_587",
+   "expected": "[6, 2, 7]",
+   "response": "[7, 6, 6]",
+   "normalized": "[7, 6, 6]",
+   "exact": false
+  },
+  {
+   "id": "syn_588",
+   "expected": "[0, 1, 4, 6, 8, 0, 1]",
+   "response": "[0, 1, 1, 4, 6, 8, 1, 8]",
+   "normalized": "[0, 1, 1, 4, 6, 8, 1, 8]",
+   "exact": false
+  },
+  {
+   "id": "syn_589",
+   "expected": "'oe ooe'",
+   "response": "'oee e'",
+   "normalized": "'oee e'",
+   "exact": false
+  },
+  {
+   "id": "syn_590",
+   "expected": "'bboxb'",
+   "response": "'xbox'",
+   "normalized": "'xbox'",
+   "exact": false
+  },
+  {
+   "id": "syn_591",
+   "expected": "[5, 0, 9, 8, 22]",
+   "response": "[5, 0, 9, 14]",
+   "normalized": "[5, 0, 9, 14]",
+   "exact": false
+  },
+  {
+   "id": "syn_592",
+   "expected": "[3, 5, 7, 15]",
+   "response": "[7, 5, 3, 15]",
+   "normalized": "[7, 5, 3, 15]",
+   "exact": false
+  },
+  {
+   "id": "syn_593",
+   "expected": "7",
+   "response": "1",
+   "normalized": "1",
+   "exact": false
+  },
+  {
+   "id": "syn_594",
+   "expected": "'aaabc'",
+   "response": "'aa'",
+   "normalized": "'aa'",
+   "exact": false
+  },
+  {
+   "id": "syn_595",
+   "expected": "34",
+   "response": "-1",
+   "normalized": "-1",
+   "exact": false
+  },
+  {
+   "id": "syn_596",
+   "expected": "[6, 8, 2, 6, 5, 27]",
+   "response": "[6, 8, 2, 6, 5, 27]",
+   "normalized": "[6, 8, 2, 6, 5, 27]",
+   "exact": true
+  },
+  {
+   "id": "syn_597",
+   "expected": "'CEC B'",
+   "response": "'EC EB'",
+   "normalized": "'EC EB'",
+   "exact": false
+  },
+  {
+   "id": "syn_598",
+   "expected": "{'f': 5, 'a': 5, 'd': 7}",
+   "response": "{'f': 4, 'a': 4, 'd': 6, 'b': 1}",
+   "normalized": "{'f': 4, 'a': 4, 'd': 6, 'b': 1}",
+   "exact": false
+  },
+  {
+   "id": "syn_599",
+   "expected": "'dxo4cdxo4'",
+   "response": "'cxo4cxo4'",
+   "normalized": "'cxo4cxo4'",
+   "exact": false
+  },
+  {
+   "id": "syn_600",
+   "expected": "{5: 'f', 2: 'b', 3: 'a'}",
+   "response": "{5: 'f', 2: 'b', 3: 'a'}",
+   "normalized": "{5: 'f', 2: 'b', 3: 'a'}",
+   "exact": true
+  },
+  {
+   "id": "syn_601",
+   "expected": "[2, 4, 4, 6]",
+   "response": "[4, 4, 2, 6]",
+   "normalized": "[4, 4, 2, 6]",
+   "exact": false
+  },
+  {
+   "id": "syn_602",
+   "expected": "[0, 8, 2, 0, 15, 5]",
+   "response": "[0, 5, 8, 2, 0, 15, 6]",
+   "normalized": "[0, 5, 8, 2, 0, 15, 6]",
+   "exact": false
+  },
+  {
+   "id": "syn_603",
+   "expected": "[2, 1, 8, 5, 6, 5]",
+   "response": "[2, 8, 5, 6, 4]",
+   "normalized": "[2, 8, 5, 6, 4]",
+   "exact": false
+  },
+  {
+   "id": "syn_604",
+   "expected": "[9, 5, 4, 3, 3]",
+   "response": "[9, 5, 4, 3, 3]",
+   "normalized": "[9, 5, 4, 3, 3]",
+   "exact": true
+  },
+  {
+   "id": "syn_605",
+   "expected": "'bddx'",
+   "response": "'bbxd'",
+   "normalized": "'bbxd'",
+   "exact": false
+  },
+  {
+   "id": "syn_606",
+   "expected": "[0, 2, 2, 2, 3, 3, 3]",
+   "response": "[0, 2, 2, 3, 3, 3, 3]",
+   "normalized": "[0, 2, 2, 3, 3, 3, 3]",
+   "exact": false
+  },
+  {
+   "id": "syn_607",
+   "expected": "[]",
+   "response": "[2, 0]",
+   "normalized": "[2, 0]",
+   "exact": false
+  },
+  {
+   "id": "syn_608",
+   "expected": "[8, 1, 1, 0, 8, 1]",
+   "response": "[1, 0, 8, 1, 1, 1, 1, 1]",
+   "normalized": "[1, 0, 8, 1, 1, 1, 1, 1]",
+   "exact": false
+  },
+  {
+   "id": "syn_609",
+   "expected": "6",
+   "response": "-1",
+   "normalized": "-1",
+   "exact": false
+  },
+  {
+   "id": "syn_610",
+   "expected": "'-oead'",
+   "response": "'oeda'",
+   "normalized": "'oeda'",
+   "exact": false
+  },
+  {
+   "id": "syn_611",
+   "expected": "[8, 7, 7, 1]",
+   "response": "[7, 7, 1, 1]",
+   "normalized": "[7, 7, 1, 1]",
+   "exact": false
+  },
+  {
+   "id": "syn_612",
+   "expected": "12",
+   "response": "1",
+   "normalized": "1",
+   "exact": false
+  },
+  {
+   "id": "syn_613",
+   "expected": "' ada'",
+   "response": "'da'",
+   "normalized": "'da'",
+   "exact": false
+  },
+  {
+   "id": "syn_614",
+   "expected": "6",
+   "response": "-3",
+   "normalized": "-3",
+   "exact": false
+  },
+  {
+   "id": "syn_615",
+   "expected": "[14, 14, 2, 10, 42]",
+   "response": "[14, 4, 14, 10, 38]",
+   "normalized": "[14, 4, 14, 10, 38]",
+   "exact": false
+  },
+  {
+   "id": "syn_616",
+   "expected": "18",
+   "response": "1",
+   "normalized": "1",
+   "exact": false
+  },
+  {
+   "id": "syn_617",
+   "expected": "[4, 8, 2]",
+   "response": "[4, 16, 8]",
+   "normalized": "[4, 16, 8]",
+   "exact": false
+  },
+  {
+   "id": "syn_618",
+   "expected": "'acx cacx c'",
+   "response": "'c acx'",
+   "normalized": "'c acx'",
+   "exact": false
+  },
+  {
+   "id": "syn_619",
+   "expected": "8",
+   "response": "14",
+   "normalized": "14",
+   "exact": false
+  },
+  {
+   "id": "syn_620",
+   "expected": "13",
+   "response": "1",
+   "normalized": "1",
+   "exact": false
+  },
+  {
+   "id": "syn_621",
+   "expected": "[9, 6, 2, 1, 23]",
+   "response": "[9, 5, 6, 2, 1, 24, 9, 5, 6, 2, 1]",
+   "normalized": "[9, 5, 6, 2, 1, 24, 9, 5, 6, 2, 1]",
+   "exact": false
+  },
+  {
+   "id": "syn_622",
+   "expected": "{'a': 8, 'c': 6}",
+   "response": "{'a': 8, 'c': 6}",
+   "normalized": "{'a': 8, 'c': 6}",
+   "exact": true
+  },
+  {
+   "id": "syn_623",
+   "expected": "11",
+   "response": "-1",
+   "normalized": "-1",
+   "exact": false
+  },
+  {
+   "id": "syn_624",
+   "expected": "[6, 8, 2, 9, 0, 8]",
+   "response": "[8, 0, 9, 2, 8, 6, 0, 9, 2, 8, 6, 0, 9, 2]",
+   "normalized": "[8, 0, 9, 2, 8, 6, 0, 9, 2, 8, 6, 0, 9, 2]",
+   "exact": false
+  },
+  {
+   "id": "syn_625",
+   "expected": "'dea a ab'",
+   "response": "'dae b aa'",
+   "normalized": "'dae b aa'",
+   "exact": false
+  },
+  {
+   "id": "syn_626",
+   "expected": "' XDE4'",
+   "response": "'XDE5'",
+   "normalized": "'XDE5'",
+   "exact": false
+  },
+  {
+   "id": "syn_627",
+   "expected": "[9, 8, 6, 2, 4]",
+   "response": "[2, 6, 8, 9, 4]",
+   "normalized": "[2, 6, 8, 9, 4]",
+   "exact": false
+  },
+  {
+   "id": "syn_628",
+   "expected": "{'e': 5, 'b': 29, 'c': 29}",
+   "response": "{'e': 3, 'b': 15, 'c': 15}",
+   "normalized": "{'e': 3, 'b': 15, 'c': 15}",
+   "exact": false
+  },
+  {
+   "id": "syn_629",
+   "expected": "{'c': 2, 'd': 2, 'f': 14, 'b': 6}",
+   "response": "{'f': 14, 'd': 2, 'c': 2, 'b': 6}",
+   "normalized": "{'f': 14, 'd': 2, 'c': 2, 'b': 6}",
+   "exact": true
+  },
+  {
+   "id": "syn_630",
+   "expected": "{'a': 0, 'c': 32, 'e': 12}",
+   "response": "{'a': 0, 'c': 16, 'e': 6}",
+   "normalized": "{'a': 0, 'c': 16, 'e': 6}",
+   "exact": false
+  },
+  {
+   "id": "syn_631",
+   "expected": "[1, 3, 2, 5, 8, 3, 22]",
+   "response": "[3, 5, 2, 3, 1, 14]",
+   "normalized": "[3, 5, 2, 3, 1, 14]",
+   "exact": false
+  },
+  {
+   "id": "syn_632",
+   "expected": "' cbx ob7'",
+   "response": "'xbob5'",
+   "normalized": "'xbob5'",
+   "exact": false
+  },
+  {
+   "id": "syn_633",
+   "expected": "{16: 'dd', 8: 'aa', 10: 'bb'}",
+   "response": "{16: 'd', 8: 'a', 10: 'b'}",
+   "normalized": "{16: 'd', 8: 'a', 10: 'b'}",
+   "exact": false
+  },
+  {
+   "id": "syn_634",
+   "expected": "9",
+   "response": "-1",
+   "normalized": "-1",
+   "exact": false
+  },
+  {
+   "id": "syn_635",
+   "expected": "'cexoedcexoe'",
+   "response": "'cxo'",
+   "normalized": "'cxo'",
+   "exact": false
+  },
+  {
+   "id": "syn_636",
+   "expected": "'CDBCBXE'",
+   "response": "'XBX'",
+   "normalized": "'XBX'",
+   "exact": false
+  },
+  {
+   "id": "syn_637",
+   "expected": "'bbxdbbxd'",
+   "response": "'dxbbdxbbdxbbdxbbdxbbdxbbdxbbdxbbdxbbdxbbdxbbdxbbdxbbdxbbdxbbdxbbdxbbdxbbdxbbdxbbdxbbdxbbdxbbdxb",
+   "normalized": "'dxbbdxbbdxbbdxbbdxbbdxbbdxbbdxbbdxbbdxbbdxbbdxbbdxbbdxbbdxbbdxbbdxbbdxbbdxbbdxbbdxbbdxbbdxbbdxb",
+   "exact": false
+  },
+  {
+   "id": "syn_638",
+   "expected": "10",
+   "response": "1",
+   "normalized": "1",
+   "exact": false
+  },
+  {
+   "id": "syn_639",
+   "expected": "{'d': 9, 'f': 7, 'b': 5}",
+   "response": "{'d': 9, 'f': 7, 'b': 5}",
+   "normalized": "{'d': 9, 'f': 7, 'b': 5}",
+   "exact": true
+  },
+  {
+   "id": "syn_640",
+   "expected": "{'c': 14, 'a': 8, 'd': 6}",
+   "response": "{3: 'd', 4: 'a', 7: 'c'}",
+   "normalized": "{3: 'd', 4: 'a', 7: 'c'}",
+   "exact": false
+  },
+  {
+   "id": "syn_641",
+   "expected": "15",
+   "response": "17",
+   "normalized": "17",
+   "exact": false
+  },
+  {
+   "id": "syn_642",
+   "expected": "'-bccdex'",
+   "response": "'cedxcb'",
+   "normalized": "'cedxcb'",
+   "exact": false
+  },
+  {
+   "id": "syn_643",
+   "expected": "[14, 6, 6, 6, 2, 2]",
+   "response": "[12, 12, 4]",
+   "normalized": "[12, 12, 4]",
+   "exact": false
+  },
+  {
+   "id": "syn_644",
+   "expected": "10",
+   "response": "1",
+   "normalized": "1",
+   "exact": false
+  },
+  {
+   "id": "syn_645",
+   "expected": "5",
+   "response": "1",
+   "normalized": "1",
+   "exact": false
+  },
+  {
+   "id": "syn_646",
+   "expected": "[8, 9, 5, 7, 29]",
+   "response": "[7, 5, 9, 8, 30]",
+   "normalized": "[7, 5, 9, 8, 30]",
+   "exact": false
+  },
+  {
+   "id": "syn_647",
+   "expected": "[10, 2, 6, 8]",
+   "response": "[10, 11, 2, 6, 2, 8]",
+   "normalized": "[10, 11, 2, 6, 2, 8]",
+   "exact": false
+  },
+  {
+   "id": "syn_648",
+   "expected": "{'b': 1, 'c': 1, 'e': 1, 'd': 1, 'f': 7}",
+   "response": "{'b': 1, 'c': 1, 'd': 1, 'e': 1, 'f': 1}",
+   "normalized": "{'b': 1, 'c': 1, 'd': 1, 'e': 1, 'f': 1}",
+   "exact": false
+  },
+  {
+   "id": "syn_649",
+   "expected": "'dxdd'",
+   "response": "'xd'",
+   "normalized": "'xd'",
+   "exact": false
+  },
+  {
+   "id": "syn_650",
+   "expected": "'bbccdeox'",
+   "response": "'bccoex'",
+   "normalized": "'bccoex'",
+   "exact": false
+  },
+  {
+   "id": "syn_651",
+   "expected": "'cob3'",
+   "response": "'ob4'",
+   "normalized": "'ob4'",
+   "exact": false
+  },
+  {
+   "id": "syn_652",
+   "expected": "2",
+   "response": "-1",
+   "normalized": "-1",
+   "exact": false
+  },
+  {
+   "id": "syn_653",
+   "expected": "{'c': 9, 'd': 9}",
+   "response": "{'c': 9, 'd': 9}",
+   "normalized": "{'c': 9, 'd': 9}",
+   "exact": true
+  },
+  {
+   "id": "syn_654",
+   "expected": "[5, 7, 0, 9, 5, 7]",
+   "response": "[5, 7, 0, 9, 5, 7]",
+   "normalized": "[5, 7, 0, 9, 5, 7]",
+   "exact": true
+  },
+  {
+   "id": "syn_655",
+   "expected": "[0, 1]",
+   "response": "[0, 0, 3]",
+   "normalized": "[0, 0, 3]",
+   "exact": false
+  },
+  {
+   "id": "syn_656",
+   "expected": "'ccbeocoe'",
+   "response": "'occebo'",
+   "normalized": "'occebo'",
+   "exact": false
+  },
+  {
+   "id": "syn_657",
+   "expected": "{'f': 24, 'c': 28, 'a': 16, 'b': 28}",
+   "response": "{7: 14, 4: 14, 7: 14, 6: 12}",
+   "normalized": "{7: 14, 4: 14, 7: 14, 6: 12}",
+   "exact": false
+  },
+  {
+   "id": "syn_658",
+   "expected": "[7, 9, 4, 1, 5]",
+   "response": "[1, 5, 7, 9, 4]",
+   "normalized": "[1, 5, 7, 9, 4]",
+   "exact": false
+  },
+  {
+   "id": "syn_659",
+   "expected": "'cxoad'",
+   "response": "'oxdc'",
+   "normalized": "'oxdc'",
+   "exact": false
+  },
+  {
+   "id": "syn_660",
+   "expected": "[4, 8, 12]",
+   "response": "[8, 4, 12, 12]",
+   "normalized": "[8, 4, 12, 12]",
+   "exact": false
+  },
+  {
+   "id": "syn_661",
+   "expected": "'CCCABA'",
+   "response": "'CCABA'",
+   "normalized": "'CCABA'",
+   "exact": false
+  },
+  {
+   "id": "syn_662",
+   "expected": "{'c': 6, 'a': 4, 'd': 8, 'f': 9, 'b': 7}",
+   "response": "{'b': 7, 'f': 9, 'd': 8, 'a': 4, 'c': 6}",
+   "normalized": "{'b': 7, 'f': 9, 'd': 8, 'a': 4, 'c': 6}",
+   "exact": true
+  },
+  {
+   "id": "syn_663",
+   "expected": "{'c': 8, 'd': 4, 'e': 0}",
+   "response": "{'b': 4, 'c': 8, 'd': 4}",
+   "normalized": "{'b': 4, 'c': 8, 'd': 4}",
+   "exact": false
+  },
+  {
+   "id": "syn_664",
+   "expected": "10",
+   "response": "10",
+   "normalized": "10",
+   "exact": true
+  },
+  {
+   "id": "syn_665",
+   "expected": "'caoox'",
+   "response": "'ox'",
+   "normalized": "'ox'",
+   "exact": false
+  },
+  {
+   "id": "syn_666",
+   "expected": "{6: 'c', 5: 'a', 4: 'f'}",
+   "response": "{5: 'f', 4: 'e', 5: 'a'}",
+   "normalized": "{5: 'f', 4: 'e', 5: 'a'}",
+   "exact": false
+  },
+  {
+   "id": "syn_667",
+   "expected": "{}",
+   "response": "{'b': 3, 'a': 7}",
+   "normalized": "{'b': 3, 'a': 7}",
+   "exact": false
+  },
+  {
+   "id": "syn_668",
+   "expected": "18",
+   "response": "1",
+   "normalized": "1",
+   "exact": false
+  },
+  {
+   "id": "syn_669",
+   "expected": "[6, 6]",
+   "response": "[6]",
+   "normalized": "[6]",
+   "exact": false
+  },
+  {
+   "id": "syn_670",
+   "expected": "{1: 'b', 3: 'd', 6: 'f'}",
+   "response": "{1: 'b', 3: 'd', 6: 'f'}",
+   "normalized": "{1: 'b', 3: 'd', 6: 'f'}",
+   "exact": true
+  },
+  {
+   "id": "syn_671",
+   "expected": "'CXEBD'",
+   "response": "'XEBDC'",
+   "normalized": "'XEBDC'",
+   "exact": false
+  },
+  {
+   "id": "syn_672",
+   "expected": "[1, 9, 8, 6, 1]",
+   "response": "[1, 8, 9, 6, 1]",
+   "normalized": "[1, 8, 9, 6, 1]",
+   "exact": false
+  },
+  {
+   "id": "syn_673",
+   "expected": "6",
+   "response": "1",
+   "normalized": "1",
+   "exact": false
+  },
+  {
+   "id": "syn_674",
+   "expected": "'eddxe d'",
+   "response": "'EDDXE D'",
+   "normalized": "'EDDXE D'",
+   "exact": false
+  },
+  {
+   "id": "syn_675",
+   "expected": "'-doo-doo'",
+   "response": "'ooodoood'",
+   "normalized": "'ooodoood'",
+   "exact": false
+  },
+  {
+   "id": "syn_676",
+   "expected": "{'c': 2}",
+   "response": "{}",
+   "normalized": "{}",
+   "exact": false
+  },
+  {
+   "id": "syn_677",
+   "expected": "[0, 3, 7, 1, 7]",
+   "response": "[0, 1, 3, 7, 7]",
+   "normalized": "[0, 1, 3, 7, 7]",
+   "exact": false
+  },
+  {
+   "id": "syn_678",
+   "expected": "3",
+   "response": "1",
+   "normalized": "1",
+   "exact": false
+  },
+  {
+   "id": "syn_679",
+   "expected": "'oedaa5'",
+   "response": "'edoaa5'",
+   "normalized": "'edoaa5'",
+   "exact": false
+  },
+  {
+   "id": "syn_680",
+   "expected": "'DDDO 5'",
+   "response": "'DOD D4'",
+   "normalized": "'DOD D4'",
+   "exact": false
+  },
+  {
+   "id": "syn_681",
+   "expected": "' BBCCCCX'",
+   "response": "'XBCBCX'",
+   "normalized": "'XBCBCX'",
+   "exact": false
+  },
+  {
+   "id": "syn_682",
+   "expected": "[8, 8, 4, 0, 4, 33]",
+   "response": "[4, 0, 4, 8, 8, 9, 49, 4, 0, 4, 8, 8, 9, 49]",
+   "normalized": "[4, 0, 4, 8, 8, 9, 49, 4, 0, 4, 8, 8, 9, 49]",
+   "exact": false
+  },
+  {
+   "id": "syn_683",
+   "expected": "[6, 4]",
+   "response": "[4, 2, 6]",
+   "normalized": "[4, 2, 6]",
+   "exact": false
+  },
+  {
+   "id": "syn_684",
+   "expected": "{'c': 8, 'd': 6}",
+   "response": "{8: 'c', 6: 'd'}",
+   "normalized": "{8: 'c', 6: 'd'}",
+   "exact": false
+  },
+  {
+   "id": "syn_685",
+   "expected": "[8, 6, 4, 1, 1]",
+   "response": "[8, 4, 4, 1, 1]",
+   "normalized": "[8, 4, 4, 1, 1]",
+   "exact": false
+  },
+  {
+   "id": "syn_686",
+   "expected": "[2, 4, 8, 2, 4]",
+   "response": "[8, 4, 3, 3, 7, 8, 4, 3, 3, 7]",
+   "normalized": "[8, 4, 3, 3, 7, 8, 4, 3, 3, 7]",
+   "exact": false
+  },
+  {
+   "id": "syn_687",
+   "expected": "28",
+   "response": "-1",
+   "normalized": "-1",
+   "exact": false
+  },
+  {
+   "id": "syn_688",
+   "expected": "8",
+   "response": "1",
+   "normalized": "1",
+   "exact": false
+  },
+  {
+   "id": "syn_689",
+   "expected": "' box'",
+   "response": "'ox'",
+   "normalized": "'ox'",
+   "exact": false
+  },
+  {
+   "id": "syn_690",
+   "expected": "'B BDBA'",
+   "response": "'B OBDO'",
+   "normalized": "'B OBDO'",
+   "exact": false
+  },
+  {
+   "id": "syn_691",
+   "expected": "' abbcdx '",
+   "response": "'x'",
+   "normalized": "'x'",
+   "exact": false
+  },
+  {
+   "id": "syn_692",
+   "expected": "[0, 14, 10]",
+   "response": "[0, 14, 10]",
+   "normalized": "[0, 14, 10]",
+   "exact": true
+  },
+  {
+   "id": "syn_693",
+   "expected": "[9, 6, 5, 4, 2, 1]",
+   "response": "[9, 6, 4, 2, 1, 5]",
+   "normalized": "[9, 6, 4, 2, 1, 5]",
+   "exact": false
+  },
+  {
+   "id": "syn_694",
+   "expected": "6",
+   "response": "-1",
+   "normalized": "-1",
+   "exact": false
+  },
+  {
+   "id": "syn_695",
+   "expected": "{5: 'ee', 0: 'cc', 7: 'ff'}",
+   "response": "{0: 0, 5: 10, 5: 10}",
+   "normalized": "{0: 0, 5: 10, 5: 10}",
+   "exact": false
+  },
+  {
+   "id": "syn_696",
+   "expected": "'xooddb'",
+   "response": "'bxo ddo'",
+   "normalized": "'bxo ddo'",
+   "exact": false
+  },
+  {
+   "id": "syn_697",
+   "expected": "{'f': 16, 'e': 16, 'c': 2, 'b': 14, 'a': 0}",
+   "response": "{ 'a': 0, 'b': 14, 'c': 2, 'e': 16, 'f': 16 }",
+   "normalized": "{ 'a': 0, 'b': 14, 'c': 2, 'e': 16, 'f': 16 }",
+   "exact": true
+  },
+  {
+   "id": "syn_698",
+   "expected": "[3, 1, 6, 3, 3, 1, 3, 1]",
+   "response": "[3, 1, 6, 3, 1, 3, 1, 3, 1, 3, 1, 3, 1, 3, 1, 3,",
+   "normalized": "[3, 1, 6, 3, 1, 3, 1, 3, 1, 3, 1, 3, 1, 3, 1, 3,",
+   "exact": false
+  },
+  {
+   "id": "syn_699",
+   "expected": "[8, 7, 3, 1, 4, 8, 7]",
+   "response": "[8, 7, 3, 1, 8, 7]",
+   "normalized": "[8, 7, 3, 1, 8, 7]",
+   "exact": false
+  },
+  {
+   "id": "syn_700",
+   "expected": "'cad '",
+   "response": "'cad'",
+   "normalized": "'cad'",
+   "exact": false
+  },
+  {
+   "id": "syn_701",
+   "expected": "'5aaxxx'",
+   "response": "'axax5'",
+   "normalized": "'axax5'",
+   "exact": false
+  },
+  {
+   "id": "syn_702",
+   "expected": "3",
+   "response": "1",
+   "normalized": "1",
+   "exact": false
+  },
+  {
+   "id": "syn_703",
+   "expected": "8",
+   "response": "-1",
+   "normalized": "-1",
+   "exact": false
+  },
+  {
+   "id": "syn_704",
+   "expected": "{'c': 0, 'a': 2, 'e': 6, 'd': 14, 'f': 16}",
+   "response": "{'f': 16, 'd': 14, 'c': 0}",
+   "normalized": "{'f': 16, 'd': 14, 'c': 0}",
+   "exact": false
+  },
+  {
+   "id": "syn_705",
+   "expected": "44",
+   "response": "10",
+   "normalized": "10",
+   "exact": false
+  },
+  {
+   "id": "syn_706",
+   "expected": "13",
+   "response": "-1",
+   "normalized": "-1",
+   "exact": false
+  },
+  {
+   "id": "syn_707",
+   "expected": "'dxaxa'",
+   "response": "'xdaxa'",
+   "normalized": "'xdaxa'",
+   "exact": false
+  },
+  {
+   "id": "syn_708",
+   "expected": "8",
+   "response": "1",
+   "normalized": "1",
+   "exact": false
+  },
+  {
+   "id": "syn_709",
+   "expected": "[1, 3, 6, 9, 9]",
+   "response": "[3, 6, 8, 9, 9]",
+   "normalized": "[3, 6, 8, 9, 9]",
+   "exact": false
+  },
+  {
+   "id": "syn_710",
+   "expected": "'-bacd'",
+   "response": "'bcad'",
+   "normalized": "'bcad'",
+   "exact": false
+  },
+  {
+   "id": "syn_711",
+   "expected": "[]",
+   "response": "[14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14,",
+   "normalized": "[14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14,",
+   "exact": false
+  },
+  {
+   "id": "syn_712",
+   "expected": "' doo ced8'",
+   "response": "'do ced5'",
+   "normalized": "'do ced5'",
+   "exact": false
+  },
+  {
+   "id": "syn_713",
+   "expected": "'XOBO '",
+   "response": "'XBO '",
+   "normalized": "'XBO '",
+   "exact": false
+  },
+  {
+   "id": "syn_714",
+   "expected": "'bbb b'",
+   "response": "'bx b'",
+   "normalized": "'bx b'",
+   "exact": false
+  },
+  {
+   "id": "syn_715",
+   "expected": "'oxc obcoxc ob'",
+   "response": "'ox ob'",
+   "normalized": "'ox ob'",
+   "exact": false
+  },
+  {
+   "id": "syn_716",
+   "expected": "{'e': 6, 'd': 2, 'c': 4, 'b': 4}",
+   "response": "{'b': 4, 'c': 4, 'd': 2, 'e': 6}",
+   "normalized": "{'b': 4, 'c': 4, 'd': 2, 'e': 6}",
+   "exact": true
+  },
+  {
+   "id": "syn_717",
+   "expected": "27",
+   "response": "19",
+   "normalized": "19",
+   "exact": false
+  },
+  {
+   "id": "syn_718",
+   "expected": "'bebcb56'",
+   "response": "'bebcb55'",
+   "normalized": "'bebcb55'",
+   "exact": false
+  },
+  {
+   "id": "syn_719",
+   "expected": "8",
+   "response": "1",
+   "normalized": "1",
+   "exact": false
+  },
+  {
+   "id": "syn_720",
+   "expected": "{'e': 1, 'c': 3, 'f': 5, 'a': 8}",
+   "response": "{8: 'd', 8: 'a', 1: 'e', 5: 'f', 3: 'c'}",
+   "normalized": "{8: 'd', 8: 'a', 1: 'e', 5: 'f', 3: 'c'}",
+   "exact": false
+  },
+  {
+   "id": "syn_721",
+   "expected": "[1, 1, 3, 6, 7, 8, 1, 1]",
+   "response": "[1, 1, 1, 3, 3, 3, 1, 1]",
+   "normalized": "[1, 1, 1, 3, 3, 3, 1, 1]",
+   "exact": false
+  },
+  {
+   "id": "syn_722",
+   "expected": "'EOCADADEOC'",
+   "response": "'EODCA'",
+   "normalized": "'EODCA'",
+   "exact": false
+  },
+  {
+   "id": "syn_723",
+   "expected": "7",
+   "response": "1",
+   "normalized": "1",
+   "exact": false
+  },
+  {
+   "id": "syn_724",
+   "expected": "'  aaxxxx'",
+   "response": "'xax'",
+   "normalized": "'xax'",
+   "exact": false
+  },
+  {
+   "id": "syn_725",
+   "expected": "{'a': 2, 'e': 6, 'b': 4}",
+   "response": "{4: 'b', 6: 'e'}",
+   "normalized": "{4: 'b', 6: 'e'}",
+   "exact": false
+  },
+  {
+   "id": "syn_726",
+   "expected": "4",
+   "response": "1",
+   "normalized": "1",
+   "exact": false
+  },
+  {
+   "id": "syn_727",
+   "expected": "[0, 4, 3, 3, 7, 3, 20]",
+   "response": "[0, 3, 3, 3, 7, 3, 16]",
+   "normalized": "[0, 3, 3, 3, 7, 3, 16]",
+   "exact": false
+  },
+  {
+   "id": "syn_728",
+   "expected": "[5, 5, 0]",
+   "response": "[0, 5, 5]",
+   "normalized": "[0, 5, 5]",
+   "exact": false
+  },
+  {
+   "id": "syn_729",
+   "expected": "' bbx'",
+   "response": "'bx'",
+   "normalized": "'bx'",
+   "exact": false
+  },
+  {
+   "id": "syn_730",
+   "expected": "'ocdc'",
+   "response": "'ooc'",
+   "normalized": "'ooc'",
+   "exact": false
+  },
+  {
+   "id": "syn_731",
+   "expected": "'o  c'",
+   "response": "'o c'",
+   "normalized": "'o c'",
+   "exact": false
+  },
+  {
+   "id": "syn_732",
+   "expected": "2",
+   "response": "1",
+   "normalized": "1",
+   "exact": false
+  },
+  {
+   "id": "syn_733",
+   "expected": "[4, 4, 5, 9, 22]",
+   "response": "[4, 4, 5, 18]",
+   "normalized": "[4, 4, 5, 18]",
+   "exact": false
+  },
+  {
+   "id": "syn_734",
+   "expected": "[1, 4, 6]",
+   "response": "[1, 4, 6]",
+   "normalized": "[1, 4, 6]",
+   "exact": true
+  },
+  {
+   "id": "syn_735",
+   "expected": "43",
+   "response": "17",
+   "normalized": "17",
+   "exact": false
+  },
+  {
+   "id": "syn_736",
+   "expected": "16",
+   "response": "1",
+   "normalized": "1",
+   "exact": false
+  },
+  {
+   "id": "syn_737",
+   "expected": "'4cobx'",
+   "response": "'ocbxo5'",
+   "normalized": "'ocbxo5'",
+   "exact": false
+  },
+  {
+   "id": "syn_738",
+   "expected": "{16: 'd', 4: 'c'}",
+   "response": "{16: 'a', 2: 'b', 4: 'c'}",
+   "normalized": "{16: 'a', 2: 'b', 4: 'c'}",
+   "exact": false
+  },
+  {
+   "id": "syn_739",
+   "expected": "'d cbxo'",
+   "response": "'bxo od'",
+   "normalized": "'bxo od'",
+   "exact": false
+  },
+  {
+   "id": "syn_740",
+   "expected": "21",
+   "response": "15",
+   "normalized": "15",
+   "exact": false
+  },
+  {
+   "id": "syn_741",
+   "expected": "4",
+   "response": "1",
+   "normalized": "1",
+   "exact": false
+  },
+  {
+   "id": "syn_742",
+   "expected": "22",
+   "response": "14",
+   "normalized": "14",
+   "exact": false
+  },
+  {
+   "id": "syn_743",
+   "expected": "{5: 'e', 2: 'a', 3: 'c'}",
+   "response": "{5: 'e', 5: 'd', 2: 'a', 3: 'c'}",
+   "normalized": "{5: 'e', 5: 'd', 2: 'a', 3: 'c'}",
+   "exact": false
+  },
+  {
+   "id": "syn_744",
+   "expected": "{4: 'aa', 2: 'ff'}",
+   "response": "{10: 'c', 4: 'a', 4: 'f'}",
+   "normalized": "{10: 'c', 4: 'a', 4: 'f'}",
+   "exact": false
+  },
+  {
+   "id": "syn_745",
+   "expected": "[4, 4]",
+   "response": "[4]",
+   "normalized": "[4]",
+   "exact": false
+  },
+  {
+   "id": "syn_746",
+   "expected": "{'a': 10, 'b': 2, 'c': 2, 'e': 6, 'f': 2}",
+   "response": "{'a': 10, 'b': 2, 'c': 2, 'e': 6, 'f': 2}",
+   "normalized": "{'a': 10, 'b': 2, 'c': 2, 'e': 6, 'f': 2}",
+   "exact": true
+  },
+  {
+   "id": "syn_747",
+   "expected": "{'a': 0, 'b': 0, 'd': 20, 'f': 20}",
+   "response": "{'a': 0, 'b': 0, 'd': 10, 'f': 10}",
+   "normalized": "{'a': 0, 'b': 0, 'd': 10, 'f': 10}",
+   "exact": false
+  },
+  {
+   "id": "syn_748",
+   "expected": "'occa'",
+   "response": "'oc'",
+   "normalized": "'oc'",
+   "exact": false
+  },
+  {
+   "id": "syn_749",
+   "expected": "'bccbx'",
+   "response": "'x'",
+   "normalized": "'x'",
+   "exact": false
+  },
+  {
+   "id": "syn_750",
+   "expected": "3",
+   "response": "1",
+   "normalized": "1",
+   "exact": false
+  },
+  {
+   "id": "syn_751",
+   "expected": "{10: 'a', 4: 'e', 18: 'b', 6: 'f'}",
+   "response": "{1: 'f', 3: 'b', 2: 'd', 9: 'a'}",
+   "normalized": "{1: 'f', 3: 'b', 2: 'd', 9: 'a'}",
+   "exact": false
+  },
+  {
+   "id": "syn_752",
+   "expected": "10",
+   "response": "12",
+   "normalized": "12",
+   "exact": false
+  },
+  {
+   "id": "syn_753",
+   "expected": "'AABDDEX'",
+   "response": "'EBDA'",
+   "normalized": "'EBDA'",
+   "exact": false
+  },
+  {
+   "id": "syn_754",
+   "expected": "[8, 7, 6, 1, 1, 0, 0]",
+   "response": "[1, 8, 7, 1, 1, 0]",
+   "normalized": "[1, 8, 7, 1, 1, 0]",
+   "exact": false
+  },
+  {
+   "id": "syn_755",
+   "expected": "{'a': 10, 'c': 7, 'd': 10, 'e': 6, 'f': 7}",
+   "response": "{10: 'c', 9: 'd', 6: 'e', 6: 'f'}",
+   "normalized": "{10: 'c', 9: 'd', 6: 'e', 6: 'f'}",
+   "exact": false
+  },
+  {
+   "id": "syn_756",
+   "expected": "0",
+   "response": "1",
+   "normalized": "1",
+   "exact": false
+  },
+  {
+   "id": "syn_757",
+   "expected": "[6, 8, 6, 10]",
+   "response": "[6, 10, 6, 8]",
+   "normalized": "[6, 10, 6, 8]",
+   "exact": false
+  },
+  {
+   "id": "syn_758",
+   "expected": "'XDAAA B'",
+   "response": "'XABAB'",
+   "normalized": "'XABAB'",
+   "exact": false
+  },
+  {
+   "id": "syn_759",
+   "expected": "{'c': 6, 'e': 9, 'f': 5}",
+   "response": "{4: 5, 5: 6, 6: 4}",
+   "normalized": "{4: 5, 5: 6, 6: 4}",
+   "exact": false
+  },
+  {
+   "id": "syn_760",
+   "expected": "[10, 1]",
+   "response": "[10, 1, 1]",
+   "normalized": "[10, 1, 1]",
+   "exact": false
+  },
+  {
+   "id": "syn_761",
+   "expected": "'o-bxo-bx'",
+   "response": "'o bx'",
+   "normalized": "'o bx'",
+   "exact": false
+  },
+  {
+   "id": "syn_762",
+   "expected": "'ocd6bo '",
+   "response": "'ocdo3'",
+   "normalized": "'ocdo3'",
+   "exact": false
+  },
+  {
+   "id": "syn_763",
+   "expected": "'ea ob'",
+   "response": "'oeab'",
+   "normalized": "'oeab'",
+   "exact": false
+  },
+  {
+   "id": "syn_764",
+   "expected": "[4, 10, 5, 9, 8, 36]",
+   "response": "[4, 10, 5, 9, 8, 44]",
+   "normalized": "[4, 10, 5, 9, 8, 44]",
+   "exact": false
+  },
+  {
+   "id": "syn_765",
+   "expected": "{'d': 6, 'a': 5, 'f': 7}",
+   "response": "{6: 'd', 5: 'a', 7: 'f'}",
+   "normalized": "{6: 'd', 5: 'a', 7: 'f'}",
+   "exact": false
+  },
+  {
+   "id": "syn_766",
+   "expected": "'edca  acedca  a'",
+   "response": "'ecdc a'",
+   "normalized": "'ecdc a'",
+   "exact": false
+  },
+  {
+   "id": "syn_767",
+   "expected": "[7, 4, 8]",
+   "response": "[7, 4, 8, 9]",
+   "normalized": "[7, 4, 8, 9]",
+   "exact": false
+  },
+  {
+   "id": "syn_768",
+   "expected": "[7, 4, 3, 14]",
+   "response": "[6, 7, 4, 15, 15]",
+   "normalized": "[6, 7, 4, 15, 15]",
+   "exact": false
+  },
+  {
+   "id": "syn_769",
+   "expected": "'ecec'",
+   "response": "'cec'",
+   "normalized": "'cec'",
+   "exact": false
+  },
+  {
+   "id": "syn_770",
+   "expected": "[1, 4, 1]",
+   "response": "[1, 1, 4]",
+   "normalized": "[1, 1, 4]",
+   "exact": false
+  },
+  {
+   "id": "syn_771",
+   "expected": "[2, 4, 7, 3]",
+   "response": "[7, 4, 2, 3]",
+   "normalized": "[7, 4, 2, 3]",
+   "exact": false
+  },
+  {
+   "id": "syn_772",
+   "expected": "'x b'",
+   "response": "'bx'",
+   "normalized": "'bx'",
+   "exact": false
+  },
+  {
+   "id": "syn_773",
+   "expected": "[4, 2, 2]",
+   "response": "[12, 8, 3]",
+   "normalized": "[12, 8, 3]",
+   "exact": false
+  },
+  {
+   "id": "syn_774",
+   "expected": "'ebodoxebodox'",
+   "response": "'ebodx'",
+   "normalized": "'ebodx'",
+   "exact": false
+  },
+  {
+   "id": "syn_775",
+   "expected": "'xadaxo'",
+   "response": "'xdaxo'",
+   "normalized": "'xdaxo'",
+   "exact": false
+  },
+  {
+   "id": "syn_776",
+   "expected": "13",
+   "response": "-1",
+   "normalized": "-1",
+   "exact": false
+  },
+  {
+   "id": "syn_777",
+   "expected": "5",
+   "response": "1",
+   "normalized": "1",
+   "exact": false
+  },
+  {
+   "id": "syn_778",
+   "expected": "[7, 4, 8]",
+   "response": "[7, 7, 8]",
+   "normalized": "[7, 7, 8]",
+   "exact": false
+  },
+  {
+   "id": "syn_779",
+   "expected": "'    ccddee    ccddee'",
+   "response": "'ecdd'",
+   "normalized": "'ecdd'",
+   "exact": false
+  },
+  {
+   "id": "syn_780",
+   "expected": "{'f': 2, 'd': 4, 'e': 6}",
+   "response": "{0: 1, 'c': 1}",
+   "normalized": "{0: 1, 'c': 1}",
+   "exact": false
+  },
+  {
+   "id": "syn_781",
+   "expected": "[3, 9]",
+   "response": "[0, 3]",
+   "normalized": "[0, 3]",
+   "exact": false
+  },
+  {
+   "id": "syn_782",
+   "expected": "40",
+   "response": "1",
+   "normalized": "1",
+   "exact": false
+  },
+  {
+   "id": "syn_783",
+   "expected": "'abcdx'",
+   "response": "'bcx'",
+   "normalized": "'bcx'",
+   "exact": false
+  },
+  {
+   "id": "syn_784",
+   "expected": "'ox-'",
+   "response": "'ox '",
+   "normalized": "'ox '",
+   "exact": false
+  },
+  {
+   "id": "syn_785",
+   "expected": "6",
+   "response": "10",
+   "normalized": "10",
+   "exact": false
+  },
+  {
+   "id": "syn_786",
+   "expected": "'ecxb'",
+   "response": "'xceb'",
+   "normalized": "'xceb'",
+   "exact": false
+  },
+  {
+   "id": "syn_787",
+   "expected": "[10, 4, 18]",
+   "response": "[10, 4, 18, 18]",
+   "normalized": "[10, 4, 18, 18]",
+   "exact": false
+  },
+  {
+   "id": "syn_788",
+   "expected": "{'a': 2, 'e': 12, 'b': 6, 'f': 12}",
+   "response": "{6: 12, 'b': 6}",
+   "normalized": "{6: 12, 'b': 6}",
+   "exact": false
+  },
+  {
+   "id": "syn_789",
+   "expected": "[25, 9, 9, 7]",
+   "response": "[18, 9, 9, 7]",
+   "normalized": "[18, 9, 9, 7]",
+   "exact": false
+  },
+  {
+   "id": "syn_790",
+   "expected": "' xao4'",
+   "response": "'XAO5'",
+   "normalized": "'XAO5'",
+   "exact": false
+  },
+  {
+   "id": "syn_791",
+   "expected": "15",
+   "response": "1",
+   "normalized": "1",
+   "exact": false
+  },
+  {
+   "id": "syn_792",
+   "expected": "8",
+   "response": "14",
+   "normalized": "14",
+   "exact": false
+  },
+  {
+   "id": "syn_793",
+   "expected": "'d oaod'",
+   "response": "'od o'",
+   "normalized": "'od o'",
+   "exact": false
+  },
+  {
+   "id": "syn_794",
+   "expected": "9",
+   "response": "1",
+   "normalized": "1",
+   "exact": false
+  },
+  {
+   "id": "syn_795",
+   "expected": "[8, 6, 2, 8, 4]",
+   "response": "[8, 4, 4, 12, 4, 16]",
+   "normalized": "[8, 4, 4, 12, 4, 16]",
+   "exact": false
+  },
+  {
+   "id": "syn_796",
+   "expected": "6",
+   "response": "1",
+   "normalized": "1",
+   "exact": false
+  },
+  {
+   "id": "syn_797",
+   "expected": "49",
+   "response": "1",
+   "normalized": "1",
+   "exact": false
+  },
+  {
+   "id": "syn_798",
+   "expected": "'xd xd   x  x'",
+   "response": "'xdxx'",
+   "normalized": "'xdxx'",
+   "exact": false
+  },
+  {
+   "id": "syn_799",
+   "expected": "3",
+   "response": "-1",
+   "normalized": "-1",
+   "exact": false
+  }
+ ]
+}

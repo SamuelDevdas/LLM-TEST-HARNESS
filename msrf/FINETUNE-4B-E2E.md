@@ -68,6 +68,23 @@ Across 3 training seeds at 200 iters: 75 / 72 / 78 exact (mean **75.0/240 = 31.2
 (+7.5 pp average), not a lucky seed. Sham training collapses to 1.25% — the gain requires
 correct verified targets. 400 iters overfits/does not improve.
 
+## Fresh SynExec generalisation test — NEGATIVE
+
+Built a fresh non-public synthetic code-execution task (SynExec: random compositions of 2–3
+list/string/int/dict ops; unique functions; 500 train / 60 valid / 240 sealed, seed
+20261224; target literal from trusted generator execution).
+
+| Arm | Exact | Notes |
+|---|---:|---|
+| Base Qwen3.5-4B | **29/240 (12.1%)** | floor-ish; mostly dict/list items (13/40, 12/65); str 0/77, int 4/58 |
+| QLoRA seed 0 (same recipe, 200 it) | **18/240 (7.5%)** | worse; base wins 17, tuned 6, exact McNemar p=0.035 |
+
+The same recipe that worked on CRUXEval did **not** transfer to SynExec; it hurt. Likely
+causes: SynExec baseline 12% is below the 40–70% calibration target (compositional random
+functions are much harder), and 500 examples/200 iters is insufficient for a new family
+of random compositions. The CRUXEval proof remains task-specific; a general claim needs a
+*calibrated* fresh task family (base 40–70%) and likely more diverse training data.
+
 ## Verdict
 - Pipeline works end-to-end on M4 Max: oracle split → QLoRA SFT → prompt-free held-out
   eval in ~3 min total compute.
