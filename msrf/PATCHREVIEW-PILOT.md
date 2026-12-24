@@ -1,5 +1,12 @@
 # PatchReview pilot — executable code-review task family
 
+**STATUS: CLOSED as a confirmatory research route (testbed only).** Binary variants hit
+ceiling (78–88% base); witness prompt/SFT variants were negative and the 65-task sealed set
+is exposed. No more authored-function variants, prompt screens or SFT runs. See
+`msrf/BRANCH-DECISIONS.md`. The next active branch is a real-repo executable code-review
+benchmark.
+
+
 **Question:** can we build a private software-engineering *review* task with an exact
 executable oracle (not code-output prediction) and measure headroom for local models?
 

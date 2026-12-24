@@ -70,6 +70,8 @@ Review this register at every gate.
 
 | D51 | SynExec v3 clean test ran full 4-arm proof with base 27.1% below 40–70% target | Clean split/audit passed, but expanded ops made task harder than v2 calibration (42.1%); post-run audit flagged `BASE_OUT_OF_RANGE` and PASS refused; result +3.5 pp mean, p>.22 | Added `msrf/finetune/preflight_split.py`: Stage-0 gate runs audit + type-balance check + baseline eval/reuse on exact sealed + ID/expected match + 40–70% range; exits 2/STOP before training; skill section 0/2 updated; `BASE_OUT_OF_RANGE` non-ok in post-run audit and PASS block already live | FIXED (pre-flight gate + skill; tested: syn3 returns STOP exit 2) |
 
+| D52 | Research loop circled on synthetic variants after repeated negative/ceiling signals | SynExec v1→v2→v3 then authored PatchReview v2→v3→v4→witness prompt screens→witness SFT (6+ iterations, 8 min SFT for negative format overfit) after several results already said ceiling/floor/negative | Skill Section 8 anti-circling hard gate: branch ledger `msrf/BRANCH-DECISIONS.md`; max 2 development iterations per synthetic family; real-target gate; 30-item strongest-baseline/ceiling gate before train/splits; exposed sealed sets retired; cost gate; circle alarm refuses same evidence signature. Authored PatchReview CLOSED testbed-only; only active branch is real-repo executable review pilot; RB-TASKS/AGENTS updated | FIXED (process; no new synthetic variants) |
+
 ## Standing systemic controls
 
 - Read `RCCA-THESIS.md`, `HYPOTHESIS-STATUS.md`, `RCCA-FAILURES.md`, and this register before a new gate.
