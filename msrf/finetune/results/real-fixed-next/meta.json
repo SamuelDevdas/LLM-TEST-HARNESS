@@ -1,0 +1,79 @@
+{
+ "name": "RealRepo PatchReview next",
+ "seed": 20270107,
+ "n": 82,
+ "labels": {
+  "FAIL": 48,
+  "PASS": 34
+ },
+ "functions": [
+  "_dijkstra_ref",
+  "_dl_ref",
+  "_glob_ref",
+  "_mf_ref",
+  "parameter_value",
+  "prompt",
+  "summarise",
+  "svg_bars"
+ ],
+ "sha256": "56e6dce5b229a9ea7e7c1d2105c26550e020fda4fee60f1825d361752bfbeaf2",
+ "stats": [
+  {
+   "function": "_dijkstra_ref",
+   "file": "/Users/samue/Desktop/1-QUICK REFERENCE/reference_projects/SD-PersonalToolbox/utils/local-model-serving/hard_quality_tests.py",
+   "n": 12,
+   "FAIL": 6,
+   "PASS": 6
+  },
+  {
+   "function": "_mf_ref",
+   "file": "/Users/samue/Desktop/1-QUICK REFERENCE/reference_projects/SD-PersonalToolbox/utils/local-model-serving/hard_quality_tests.py",
+   "n": 11,
+   "FAIL": 6,
+   "PASS": 5
+  },
+  {
+   "function": "_dl_ref",
+   "file": "/Users/samue/Desktop/1-QUICK REFERENCE/reference_projects/SD-PersonalToolbox/utils/local-model-serving/extreme_quality_tests.py",
+   "n": 10,
+   "FAIL": 6,
+   "PASS": 4
+  },
+  {
+   "function": "_glob_ref",
+   "file": "/Users/samue/Desktop/1-QUICK REFERENCE/reference_projects/SD-PersonalToolbox/utils/local-model-serving/extreme_quality_tests.py",
+   "n": 12,
+   "FAIL": 6,
+   "PASS": 6
+  },
+  {
+   "function": "parameter_value",
+   "file": "/Users/samue/Desktop/1-QUICK REFERENCE/reference_projects/SD-PersonalToolbox/utils/codex-qwen/qwen_responses.py",
+   "n": 10,
+   "FAIL": 6,
+   "PASS": 4
+  },
+  {
+   "function": "summarise",
+   "file": "msrf/rl/calib_batch.py",
+   "n": 11,
+   "FAIL": 6,
+   "PASS": 5
+  },
+  {
+   "function": "svg_bars",
+   "file": "msrf/finetune/make_ft_review.py",
+   "n": 9,
+   "FAIL": 6,
+   "PASS": 3
+  },
+  {
+   "function": "prompt",
+   "file": "msrf/finetune/build_synexec_v2.py",
+   "n": 7,
+   "FAIL": 6,
+   "PASS": 1
+  }
+ ],
+ "oracle": "execute original vs patched on hidden repository probe suite"
+}

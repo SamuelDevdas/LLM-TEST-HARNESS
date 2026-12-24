@@ -21,23 +21,32 @@ def build_rows(case, rng, excluded_codes, max_fail=40, max_pass=40):
     if any(t == 'exc' for t, _ in base_out):
         return []
     seen = {ast.unparse(tree) + '\n'}; cands = []
-    for t in list(mutated_children(tree)) + list(safe_transforms(tree)):
-        try:
-            code = ast.unparse(t) + '\n'
-            if code in seen or code in excluded_codes:
+    sources = [('mutation', list(mutated_children(tree))),
+               ('safe', list(safe_transforms(tree)))]
+    for origin, ts in sources:
+        for t in ts:
+            try:
+                t = ast.fix_missing_locations(t)
+                code = ast.unparse(t) + '\n'
+                if code in seen or code in excluded_codes:
+                    continue
+                chk = ast.parse(code).body[0]
+                if getattr(chk, 'name', None) != fn:
+                    continue
+                seen.add(code)
+                out = eval_on(code, fn, case['probes'])
+            except Exception:
                 continue
-            chk = ast.parse(code).body[0]
-            if getattr(chk, 'name', None) != fn:
+            if out == base_out:
+                if origin != 'safe':
+                    continue  # undocumented mutation escaping probes is not PASS
+                label = 'PASS'
+            else:
+                label = 'FAIL'
+            if label == 'PASS' and "'reviewed'" in code:
                 continue
-            seen.add(code)
-            out = eval_on(code, fn, case['probes'])
-        except Exception:
-            continue
-        label = 'PASS' if out == base_out else 'FAIL'
-        if label == 'PASS' and "'reviewed'" in code:
-            continue
-        diff = sum(1 for b, m in zip(base_out, out) if b != m)
-        cands.append((label, diff, code))
+            diff = sum(1 for b, m in zip(base_out, out) if b != m)
+            cands.append((label, diff, code))
     fails = [c for c in cands if c[0] == 'FAIL']
     passes = [c for c in cands if c[0] == 'PASS']
     rng.shuffle(fails); fails.sort(key=lambda c: c[1])

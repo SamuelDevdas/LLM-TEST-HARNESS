@@ -1,5 +1,20 @@
 # Real-repo executable code-review pilot (`RealRepo PatchReview`, 30 items)
 
+**RETRACTION (25 Dec 2026) — PASS-label oracle flaw.** The builder chose PASS whenever a
+mutation matched original outputs on the finite hidden probes; audit found such
+"not_known_safe" PASS rows in pilot 5/10, fresh 7/9, confirm 14/24, next 24/42. Those PASS
+labels are not proven semantically equivalent (some mutated error/edge behavior outside
+probes). **All earlier real-repo results (pilot/fresh/confirm prompt screens and QLoRA
+imbalanced/balanced screens) are retracted/invalid as benchmark evidence.** Fix: PASS
+only from safe transforms (local rename / return materialize / reverse equality);
+mutations matching probes are dropped, not labelled PASS. Rebuilt clean suites: pilot 30
+(20F/10P), fresh 30 (20F/10P), confirm 26 (16F/10P), next 82 (48F/34P); clean SFT data
+rebuilt (508 train: 444 FAIL/64 PASS; 62 valid). **Corrected clean baseline on next 82:**
+Qwen3.5-4B **49/82 (59.8%)**, FAIL 15/48, PASS 34/34 (100%), false approvals **33/48
+(68.8%)**; majority always-FAIL 48/82 (58.5%). All earlier prompt and QLoRA screens
+are invalid; new corrected QLoRA screen pre-registered in
+`REAL-REVIEW-QLORA-CLEAN-PREREG.md`.
+
 **Active branch:** real-repo executable code review (`msrf/NORTH-STAR.md`).
 
 ## What was built

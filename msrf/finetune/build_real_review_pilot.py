@@ -291,30 +291,44 @@ def main():
         if any(t == 'exc' for t, _ in base_out):
             raise RuntimeError(f'{fn_name} raises on probes')
         cands = []; seen = {ast.unparse(orig_tree) + '\n'}
-        for tree in list(mutated_children(orig_tree)) + list(safe_transforms(orig_tree)):
-            try:
-                code = ast.unparse(tree) + '\n'
-                if code in seen:
+        sources = [('mutation', list(mutated_children(orig_tree))),
+                   ('safe', list(safe_transforms(orig_tree)))]
+        for origin, trees in sources:
+            for tree in trees:
+                try:
+                    tree = ast.fix_missing_locations(tree)
+                    code = ast.unparse(tree) + '\n'
+                    if code in seen:
+                        continue
+                    chk = ast.parse(code).body[0]
+                    if getattr(chk, 'name', None) != fn_name:
+                        continue
+                    seen.add(code)
+                    outv = eval_on(code, fn_name, case['probes'])
+                except Exception:
                     continue
-                chk = ast.parse(code).body[0]
-                if getattr(chk, 'name', None) != fn_name:
-                    continue
-                seen.add(code)
-                outv = eval_on(code, fn_name, case['probes'])
-            except Exception:
-                continue
-            label = 'PASS' if outv == base_out else 'FAIL'
-            witness = None
-            if label == 'FAIL':
-                for p, b, m in zip(case['probes'], base_out, outv):
-                    if b != m:
-                        witness = {'args': list(p), 'expected': b, 'patched': m}
-                        break
-            diff = sum(1 for b, m in zip(base_out, outv) if b != m)
-            cands.append({'code': code, 'label': label, 'witness': witness,
-                          'diff': diff, 'nprobe': len(case['probes'])})
+                if outv == base_out:
+                    # A mutation that merely escapes the finite probes is NOT proven
+                    # behavior-preserving: never label it PASS. Only safe transform
+                    # origin may produce PASS.
+                    if origin != 'safe':
+                        continue
+                    label = 'PASS'
+                else:
+                    label = 'FAIL'
+                witness = None
+                if label == 'FAIL':
+                    for p, b, m in zip(case['probes'], base_out, outv):
+                        if b != m:
+                            witness = {'args': list(p), 'expected': b, 'patched': m}
+                            break
+                    if witness is None:
+                        continue
+                diff = sum(1 for b, m in zip(base_out, outv) if b != m)
+                cands.append({'code': code, 'label': label, 'witness': witness,
+                              'origin': origin, 'diff': diff, 'nprobe': len(case['probes'])})
         fails = [c for c in cands if c['label'] == 'FAIL']
-        passes = [c for c in cands if c['label'] == 'PASS']
+        passes = [c for c in cands if c['label'] == 'PASS' and c.get('origin') == 'safe']
         rng.shuffle(fails); fails.sort(key=lambda c: c['diff'] / max(1, c['nprobe']))
         rng.shuffle(passes)
         selected = fails[:args.max_fail] + passes[:args.max_pass]
