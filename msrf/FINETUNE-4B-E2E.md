@@ -29,6 +29,19 @@ Paired row-level: tuned wins **21**, base wins **11**; delta **+8.3 pp**; exact 
 **p=0.110** (directionally positive, not significant at n=120). Parsing improved to
 120/120. Training loss 0.30; val loss ~0.82.
 
+## Expanded held-out eval (240 items; same 500-train adapter, no retraining)
+
+The 240-item set = original 120 eval + the 77 hard items + 43 unused non-hard items,
+all disjoint from the 500 training items.
+
+| Model | Exact | Parsed | Accuracy | Time |
+|---|---:|---:|---:|---:|
+| Qwen3.5-4B base | 57/240 | 239/240 | 23.75% | 27.2 s |
+| + QLoRA (200 it) | **75/240** | 240/240 | **31.25%** | 32.1 s |
+
+Paired row-level: tuned wins **31**, base wins **13**, delta **+7.5 pp**, exact McNemar
+**p = 0.0096** (significant at 0.05). Base Wilson 95% ~0.187–0.297; tuned ~0.255–0.378.
+
 ## Verdict
 - Pipeline works end-to-end on M4 Max: oracle split → QLoRA SFT → prompt-free held-out
   eval in ~3 min total compute.
