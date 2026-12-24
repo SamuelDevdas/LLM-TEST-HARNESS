@@ -1,0 +1,644 @@
+{
+ "model": "/tmp/pi/qwen35-4b",
+ "adapter": "/tmp/pi/ft-qwen35-real-s0",
+ "n": 90,
+ "exact": 64,
+ "parsed": 90,
+ "accuracy": 0.7111111111111111,
+ "seconds": 41.74,
+ "s_per_item": 0.464,
+ "batch_size": 8,
+ "max_tokens": 12,
+ "rows": [
+  {
+   "id": "real__dijkstra_ref_00",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "real__dijkstra_ref_01",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "real__dijkstra_ref_02",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "real__dijkstra_ref_03",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "real__dijkstra_ref_04",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "real__dijkstra_ref_05",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "real__dijkstra_ref_06",
+   "expected": "PASS",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": false
+  },
+  {
+   "id": "real__dijkstra_ref_07",
+   "expected": "PASS",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": true
+  },
+  {
+   "id": "real__dijkstra_ref_08",
+   "expected": "PASS",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": false
+  },
+  {
+   "id": "real__dijkstra_ref_09",
+   "expected": "PASS",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": false
+  },
+  {
+   "id": "real__dijkstra_ref_10",
+   "expected": "PASS",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": true
+  },
+  {
+   "id": "real__dijkstra_ref_11",
+   "expected": "PASS",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": true
+  },
+  {
+   "id": "real__mf_ref_12",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "real__mf_ref_13",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "real__mf_ref_14",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "real__mf_ref_15",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "real__mf_ref_16",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "real__mf_ref_17",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "real__mf_ref_18",
+   "expected": "PASS",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": false
+  },
+  {
+   "id": "real__mf_ref_19",
+   "expected": "PASS",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": false
+  },
+  {
+   "id": "real__mf_ref_20",
+   "expected": "PASS",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": false
+  },
+  {
+   "id": "real__mf_ref_21",
+   "expected": "PASS",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": false
+  },
+  {
+   "id": "real__mf_ref_22",
+   "expected": "PASS",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": true
+  },
+  {
+   "id": "real__mf_ref_23",
+   "expected": "PASS",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": false
+  },
+  {
+   "id": "real__dl_ref_24",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "real__dl_ref_25",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "real__dl_ref_26",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "real__dl_ref_27",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "real__dl_ref_28",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "real__dl_ref_29",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "real__dl_ref_30",
+   "expected": "PASS",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": false
+  },
+  {
+   "id": "real__dl_ref_31",
+   "expected": "PASS",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": false
+  },
+  {
+   "id": "real__dl_ref_32",
+   "expected": "PASS",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": false
+  },
+  {
+   "id": "real__dl_ref_33",
+   "expected": "PASS",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": true
+  },
+  {
+   "id": "real__dl_ref_34",
+   "expected": "PASS",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": false
+  },
+  {
+   "id": "real__dl_ref_35",
+   "expected": "PASS",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": false
+  },
+  {
+   "id": "real__glob_ref_36",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "real__glob_ref_37",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "real__glob_ref_38",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "real__glob_ref_39",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "real__glob_ref_40",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "real__glob_ref_41",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "real__glob_ref_42",
+   "expected": "PASS",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": false
+  },
+  {
+   "id": "real__glob_ref_43",
+   "expected": "PASS",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": false
+  },
+  {
+   "id": "real__glob_ref_44",
+   "expected": "PASS",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": true
+  },
+  {
+   "id": "real__glob_ref_45",
+   "expected": "PASS",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": false
+  },
+  {
+   "id": "real__glob_ref_46",
+   "expected": "PASS",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": true
+  },
+  {
+   "id": "real__glob_ref_47",
+   "expected": "PASS",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": true
+  },
+  {
+   "id": "real_parameter_value_48",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "real_parameter_value_49",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "real_parameter_value_50",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "real_parameter_value_51",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "real_parameter_value_52",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "real_parameter_value_53",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "real_parameter_value_54",
+   "expected": "PASS",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": false
+  },
+  {
+   "id": "real_parameter_value_55",
+   "expected": "PASS",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": true
+  },
+  {
+   "id": "real_parameter_value_56",
+   "expected": "PASS",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": false
+  },
+  {
+   "id": "real_parameter_value_57",
+   "expected": "PASS",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": true
+  },
+  {
+   "id": "real_parameter_value_58",
+   "expected": "PASS",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": false
+  },
+  {
+   "id": "real_parameter_value_59",
+   "expected": "PASS",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": false
+  },
+  {
+   "id": "real_summarise_60",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "real_summarise_61",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "real_summarise_62",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "real_summarise_63",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "real_summarise_64",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "real_summarise_65",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "real_summarise_66",
+   "expected": "PASS",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": true
+  },
+  {
+   "id": "real_summarise_67",
+   "expected": "PASS",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": true
+  },
+  {
+   "id": "real_summarise_68",
+   "expected": "PASS",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": false
+  },
+  {
+   "id": "real_summarise_69",
+   "expected": "PASS",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": true
+  },
+  {
+   "id": "real_summarise_70",
+   "expected": "PASS",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": false
+  },
+  {
+   "id": "real_summarise_71",
+   "expected": "PASS",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": true
+  },
+  {
+   "id": "real_svg_bars_72",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "real_svg_bars_73",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "real_svg_bars_74",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "real_svg_bars_75",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "real_svg_bars_76",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "real_svg_bars_77",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "real_svg_bars_78",
+   "expected": "PASS",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": true
+  },
+  {
+   "id": "real_svg_bars_79",
+   "expected": "PASS",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": false
+  },
+  {
+   "id": "real_svg_bars_80",
+   "expected": "PASS",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": false
+  },
+  {
+   "id": "real_svg_bars_81",
+   "expected": "PASS",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": false
+  },
+  {
+   "id": "real_svg_bars_82",
+   "expected": "PASS",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": false
+  },
+  {
+   "id": "real_svg_bars_83",
+   "expected": "PASS",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": true
+  },
+  {
+   "id": "real_prompt_84",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "real_prompt_85",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "real_prompt_86",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "real_prompt_87",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "real_prompt_88",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  },
+  {
+   "id": "real_prompt_89",
+   "expected": "FAIL",
+   "response": "FAIL",
+   "normalized": "FAIL",
+   "exact": true
+  }
+ ]
+}

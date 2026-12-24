@@ -96,3 +96,20 @@ baseline exact 75% (16.7% false approvals): benchmark has real headroom, but pro
 is not a confirmed win. Recorded as negative confirmation; do not tweak/stack prompt further
 without a new intervention class or fresh hypothesis. Artifacts: `results/real-review-confirm*`;
 `REAL-REVIEW-CONFIRM-PREREG.md`.
+
+## Next 90 real-repo sealed suite + QLoRA screen (12d)
+
+Fresh sealed 90 (48 FAIL / 42 PASS; 8 new real functions `_dijkstra_ref`, `_mf_ref`,
+`_dl_ref`, `_glob_ref`, `parameter_value`, `summarise`, `svg_bars`, `prompt`; hidden
+probes). Baselines: **base 50/90 (55.6%, FA 34/48=70.8%)**, **ThinkingCap 72/90
+(80.0%, FA 0/48, PASS recall 24/42)**; majority FAIL 48/90 (53.3%).
+
+QLoRA train/valid data: 557 train / 64 valid chat tasks from exposed real functions,
+exact prior eval patches excluded, functions disjoint from sealed. Pre-registered screen
+(`REAL-REVIEW-QLORA-PREREG.md`). Seed 0 (200 iters, seq 1024, lr 2e-5): sealed **64/90
+(71.1%)**, **+15.6 pp**, wins 34 / losses 20, exact McNemar **p=.0759** (misses p<.05),
+false approvals **34/48→0/48**, PASS recall 36/42→16/42. **Pre-registered screen FAILED**
+(p threshold); model collapsed to conservative FAIL default because train was 80% FAIL
+(444/557). No seeds/sham. Pre-registered single follow-up: class-balanced QLoRA (226
+train = 113 PASS + 113 FAIL; `REAL-REVIEW-QLORA-BALANCED-PREREG.md`) — running; same
+exposed dev sealed (not confirmatory).
