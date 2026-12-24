@@ -72,6 +72,8 @@ Review this register at every gate.
 
 | D52 | Research loop circled on synthetic variants after repeated negative/ceiling signals | SynExec v1→v2→v3 then authored PatchReview v2→v3→v4→witness prompt screens→witness SFT (6+ iterations, 8 min SFT for negative format overfit) after several results already said ceiling/floor/negative | Skill Section 8 anti-circling hard gate: branch ledger `msrf/BRANCH-DECISIONS.md`; max 2 development iterations per synthetic family; real-target gate; 30-item strongest-baseline/ceiling gate before train/splits; exposed sealed sets retired; cost gate; circle alarm refuses same evidence signature. Authored PatchReview CLOSED testbed-only; only active branch is real-repo executable review pilot; RB-TASKS/AGENTS updated | FIXED (process; no new synthetic variants) |
 
+| D53 | Process-rule validation risked self-grading | Anti-circling gate spec test: dev 12/12 and "holdout" 12/12, but cases and labels were authored with the rule (tautological); would overclaim extrapolation | Skill §8 adds no-self-grading rule: self-authored rule-shaped tests = specification/unit only; freeze rule and validate on independent blind labels or prospectively on next ≥10 real proposals, logging decisions/rationale and reporting false stops/missed circles before claiming generalisation | PARTIAL (prospective log open; must fill on next real proposals) |
+
 ## Standing systemic controls
 
 - Read `RCCA-THESIS.md`, `HYPOTHESIS-STATUS.md`, `RCCA-FAILURES.md`, and this register before a new gate.

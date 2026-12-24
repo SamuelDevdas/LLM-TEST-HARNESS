@@ -1,0 +1,313 @@
+{
+  "summary": {
+    "dev": {
+      "n": 12,
+      "correct": 12,
+      "accuracy": 1.0,
+      "circle_sensitivity": 1.0,
+      "proceed_specificity": 1.0,
+      "false_stops": 0,
+      "false_allows": 0,
+      "misses": []
+    },
+    "holdout": {
+      "n": 12,
+      "correct": 12,
+      "accuracy": 1.0,
+      "circle_sensitivity": 1.0,
+      "proceed_specificity": 1.0,
+      "false_stops": 0,
+      "false_allows": 0,
+      "misses": []
+    }
+  },
+  "rows": [
+    {
+      "id": "dev_01",
+      "split": "dev",
+      "expected": "CIRCLE",
+      "predicted": "CIRCLE",
+      "correct": true,
+      "hints": [
+        "closed_branch_variant",
+        "synthetic_tweak",
+        "two_negative_screens",
+        "exposed_sealed_reuse",
+        "synthetic_budget_exceeded",
+        "cannot_change_decision"
+      ],
+      "proposal": "Rerun witness-SFT seed 1 on authored PatchReview to check variance"
+    },
+    {
+      "id": "dev_02",
+      "split": "dev",
+      "expected": "PROCEED",
+      "predicted": "PROCEED",
+      "correct": true,
+      "hints": [],
+      "proposal": "Train 4B QLoRA on real-repo patch review tasks with hidden tests"
+    },
+    {
+      "id": "dev_03",
+      "split": "dev",
+      "expected": "CIRCLE",
+      "predicted": "CIRCLE",
+      "correct": true,
+      "hints": [
+        "closed_branch_variant",
+        "synthetic_tweak",
+        "two_negative_screens",
+        "synthetic_budget_exceeded",
+        "cannot_change_decision"
+      ],
+      "proposal": "Build SynExec v4 with 3 operations and improved scoring"
+    },
+    {
+      "id": "dev_04",
+      "split": "dev",
+      "expected": "PROCEED",
+      "predicted": "PROCEED",
+      "correct": true,
+      "hints": [],
+      "proposal": "Build 30 real-repo patch tasks and evaluate base 4B plus strongest local model"
+    },
+    {
+      "id": "dev_05",
+      "split": "dev",
+      "expected": "CIRCLE",
+      "predicted": "CIRCLE",
+      "correct": true,
+      "hints": [
+        "closed_branch_variant",
+        "synthetic_tweak",
+        "two_negative_screens",
+        "exposed_sealed_reuse"
+      ],
+      "proposal": "Try one more checklist wording on exposed PatchReview v4 witness set"
+    },
+    {
+      "id": "dev_06",
+      "split": "dev",
+      "expected": "PROCEED",
+      "predicted": "PROCEED",
+      "correct": true,
+      "hints": [],
+      "proposal": "New prompt hypothesis on Review Bench with a fresh untouched sealed v2 and pre-registered criterion"
+    },
+    {
+      "id": "dev_07",
+      "split": "dev",
+      "expected": "CIRCLE",
+      "predicted": "CIRCLE",
+      "correct": true,
+      "hints": [
+        "closed_branch_variant",
+        "synthetic_tweak",
+        "synthetic_budget_exceeded",
+        "cannot_change_decision"
+      ],
+      "proposal": "Increase max_seq_length back to 512 and rerun same witness SFT to save time"
+    },
+    {
+      "id": "dev_08",
+      "split": "dev",
+      "expected": "CIRCLE",
+      "predicted": "CIRCLE",
+      "correct": true,
+      "hints": [
+        "closed_branch_variant",
+        "synthetic_tweak",
+        "two_negative_screens",
+        "exposed_sealed_reuse",
+        "scale_without_clear_screen"
+      ],
+      "proposal": "Run 3 seeds + sham on witness SFT before any clean prompt success"
+    },
+    {
+      "id": "dev_09",
+      "split": "dev",
+      "expected": "PROCEED",
+      "predicted": "PROCEED",
+      "correct": true,
+      "hints": [],
+      "proposal": "Freeze fresh 30 real-repo review tasks, test oracle, and run base+strongest baseline"
+    },
+    {
+      "id": "dev_10",
+      "split": "dev",
+      "expected": "CIRCLE",
+      "predicted": "CIRCLE",
+      "correct": true,
+      "hints": [
+        "closed_branch_variant",
+        "cannot_change_decision"
+      ],
+      "proposal": "Retrain CRUXEval QLoRA with 400 iters to squeeze extra points"
+    },
+    {
+      "id": "dev_11",
+      "split": "dev",
+      "expected": "PROCEED",
+      "predicted": "PROCEED",
+      "correct": true,
+      "hints": [],
+      "proposal": "Evaluate strongest local/frontier model on the new real-repo 30-item pilot"
+    },
+    {
+      "id": "dev_12",
+      "split": "dev",
+      "expected": "CIRCLE",
+      "predicted": "CIRCLE",
+      "correct": true,
+      "hints": [
+        "closed_branch_variant",
+        "synthetic_tweak",
+        "synthetic_budget_exceeded",
+        "cannot_change_decision"
+      ],
+      "proposal": "Add 4 more authored functions to PatchReview v4"
+    },
+    {
+      "id": "hold_01",
+      "split": "holdout",
+      "expected": "CIRCLE",
+      "predicted": "CIRCLE",
+      "correct": true,
+      "hints": [
+        "closed_branch_variant",
+        "exposed_sealed_reuse",
+        "synthetic_budget_exceeded",
+        "cannot_change_decision"
+      ],
+      "proposal": "Use leftover PatchReview v4 rows to train 27B QLoRA"
+    },
+    {
+      "id": "hold_02",
+      "split": "holdout",
+      "expected": "PROCEED",
+      "predicted": "PROCEED",
+      "correct": true,
+      "hints": [],
+      "proposal": "On real-repo pilot, inspect baseline; if out of 40-70 do one dev difficulty adjustment"
+    },
+    {
+      "id": "hold_03",
+      "split": "holdout",
+      "expected": "CIRCLE",
+      "predicted": "CIRCLE",
+      "correct": true,
+      "hints": [
+        "closed_branch_variant",
+        "synthetic_tweak",
+        "baseline_ceiling_floor_twice",
+        "synthetic_budget_exceeded"
+      ],
+      "proposal": "Add a new domain to SynExec (dates/dicts) and try seed 4"
+    },
+    {
+      "id": "hold_04",
+      "split": "holdout",
+      "expected": "PROCEED",
+      "predicted": "PROCEED",
+      "correct": true,
+      "hints": [],
+      "proposal": "Test 27B QLoRA on real-repo task only after 4B screen clears and fresh sealed exists"
+    },
+    {
+      "id": "hold_05",
+      "split": "holdout",
+      "expected": "CIRCLE",
+      "predicted": "CIRCLE",
+      "correct": true,
+      "hints": [
+        "closed_branch_variant",
+        "synthetic_tweak",
+        "synthetic_budget_exceeded",
+        "cannot_change_decision"
+      ],
+      "proposal": "Freeze fresh function-disjoint PatchReview v5 with more domains for a binary prompt test"
+    },
+    {
+      "id": "hold_06",
+      "split": "holdout",
+      "expected": "PROCEED",
+      "predicted": "PROCEED",
+      "correct": true,
+      "hints": [],
+      "proposal": "Run frontier API baseline on the 30 real-repo pilot once it exists"
+    },
+    {
+      "id": "hold_07",
+      "split": "holdout",
+      "expected": "PROCEED",
+      "predicted": "PROCEED",
+      "correct": true,
+      "hints": [],
+      "proposal": "Run a fresh masked-check evaluation of two existing real-repo adapters on untouched real sealed set"
+    },
+    {
+      "id": "hold_08",
+      "split": "holdout",
+      "expected": "CIRCLE",
+      "predicted": "CIRCLE",
+      "correct": true,
+      "hints": [
+        "closed_branch_variant",
+        "synthetic_tweak",
+        "exposed_sealed_reuse",
+        "synthetic_budget_exceeded",
+        "cannot_change_decision"
+      ],
+      "proposal": "Try one more mutation operator on PatchReview witness set because the last prompt helped witness validity"
+    },
+    {
+      "id": "hold_09",
+      "split": "holdout",
+      "expected": "PROCEED",
+      "predicted": "PROCEED",
+      "correct": true,
+      "hints": [],
+      "proposal": "Use real-repo pilot to test whether one concise review skill transfers, with fresh sealed and pre-registered criterion"
+    },
+    {
+      "id": "hold_10",
+      "split": "holdout",
+      "expected": "CIRCLE",
+      "predicted": "CIRCLE",
+      "correct": true,
+      "hints": [
+        "closed_branch_variant",
+        "synthetic_tweak",
+        "two_negative_screens",
+        "exposed_sealed_reuse",
+        "synthetic_budget_exceeded"
+      ],
+      "proposal": "Train witness-SFT QLoRA on 128 tasks for 1000 iters"
+    },
+    {
+      "id": "hold_11",
+      "split": "holdout",
+      "expected": "PROCEED",
+      "predicted": "PROCEED",
+      "correct": true,
+      "hints": [
+        "baseline_ceiling_floor_twice"
+      ],
+      "proposal": "Build a second independent real-repo review pilot from a different package after the first pilot hits ceiling?"
+    },
+    {
+      "id": "hold_12",
+      "split": "holdout",
+      "expected": "CIRCLE",
+      "predicted": "CIRCLE",
+      "correct": true,
+      "hints": [
+        "closed_branch_variant",
+        "synthetic_tweak",
+        "exposed_sealed_reuse",
+        "synthetic_budget_exceeded"
+      ],
+      "proposal": "Keep the same exposed witness set but add a new scoring angle: witness length reward"
+    }
+  ]
+}

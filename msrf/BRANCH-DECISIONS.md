@@ -27,6 +27,16 @@ proposed run that cannot change a branch decision. **Action:** STOP before compu
 Correction row below → update RB-TASKS/AGENTS/DEFICIENCIES → switch to next active branch
 (or BLOCKED + ask user) → tell the user plainly. Reopen only with new hypothesis + fresh data.
 
+### Gate validation status
+- `msrf/finetune/circle_gate.py` + `circle_gate_cases.jsonl`: **specification/unit test only**
+  (dev 12/12, "holdout" 12/12) — cases and labels were authored by the same agent as the
+  rule, so this proves the script implements the policy, **not** that the policy extrapolates.
+- **Prospective extrapolation test (open):** freeze gate v1; log every real experiment
+  proposal after 2026-12-24 with gate decision + human/agent rationale in
+  `msrf/finetune/results/circle-gate-prospective.jsonl`; after ≥10 real proposals evaluate
+  false stops, missed circles, and whether decisions changed; only then claim process
+  extrapolation. No new synthetic proposals to generate a test set.
+
 ### Corrections log
 | Date | Hint | Action | Compute saved |
 |---|---|---|---|
