@@ -1,0 +1,55 @@
+{
+ "seed": 20270108,
+ "train_functions": [
+  "_components",
+  "_cron_field",
+  "_inv_ref",
+  "_mc_ref",
+  "_raft_ref",
+  "_ws_ref",
+  "bbh_answer",
+  "boxed_answer",
+  "build_prompt",
+  "chip",
+  "clean",
+  "diff_html",
+  "exact_mcnemar",
+  "extract_html",
+  "norm",
+  "norm_answer",
+  "normalise_text",
+  "normalize",
+  "normalize_pred",
+  "out_type",
+  "row_code_and_input",
+  "wilson",
+  "wrap"
+ ],
+ "valid_functions": [
+  "close_enough",
+  "code_block",
+  "mcnemar",
+  "parse_reply",
+  "yaml_block"
+ ],
+ "sealed_excluded": [
+  "_dijkstra_ref",
+  "_dl_ref",
+  "_glob_ref",
+  "_mf_ref",
+  "parameter_value",
+  "prompt",
+  "summarise",
+  "svg_bars"
+ ],
+ "train_n": 557,
+ "valid_n": 64,
+ "train_labels": {
+  "FAIL": 444,
+  "PASS": 113
+ },
+ "valid_labels": {
+  "FAIL": 50,
+  "PASS": 14
+ }
+}
