@@ -83,9 +83,14 @@ skill results): PASS task = 1 if PASS verdict; FAIL task = 0.5 correct FAIL verd
 input) and puts v4 base at **50.8%** — inside the calibration band. Secondary: exact
 witness 29.2%, verdict accuracy 72.3%, valid witness 2/35.
 
-**Prompt screen on witness task (exploratory, same exposed v4 sealed):** a 3-bullet review
-checklist prefix **hurt**: graded 50.8% → **37.7%** (−13.1 pp), verdict 72.3% → 64.6%,
-witness valid 2 → 0. Do not use this checklist on witness tasks; negative result recorded.
+**Prompt fix (format was ambiguous):** evaluator now prints the positional-parameter
+shape and a concrete JSON-array example (`FAIL [[1,2]]` for one list arg; `FAIL [3,"timeout"]`
+for two args). Base v4 sealed with fixed prompt: **graded 53.8% (35/65)**, exact witness
+**35.4% (23/65)**, verdict **72.3%**, valid witness **3/35 (8.6%)**. The witness-format
+prompt is now well-specified; 53.8% graded is inside 40–70% and has real headroom.
+
+**Earlier prompt screen (old ambiguous prompt; not comparable):** checklist prefix hurt
+(graded 50.8% → 37.7%, witnesses 2→0); rerun after prompt fix before any conclusion.
 
 ## Provenance / audit
 - Retro-audit of CRUXEval splits (`results/crux-audit.json`): 0 train/valid/sealed

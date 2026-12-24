@@ -1,0 +1,960 @@
+{
+ "model": "/tmp/pi/qwen35-4b",
+ "adapter": null,
+ "n": 65,
+ "exact": 23,
+ "accuracy": 0.35384615384615387,
+ "verdict_correct": 47,
+ "verdict_accuracy": 0.7230769230769231,
+ "graded_score": 0.5384615384615384,
+ "graded_rule": "PASS task: 1 if PASS verdict else 0; FAIL task: 0.5 correct FAIL verdict + 0.5 valid executable witness",
+ "fail_total": 35,
+ "witness_valid_count": 3,
+ "witness_valid_rate_of_fail": 0.08571428571428572,
+ "seconds": 24.2,
+ "s_per_item": 0.372,
+ "batch_size": 8,
+ "max_tokens": 40,
+ "rows": [
+  {
+   "id": "pr4_pipeline_ok_00",
+   "function": "pipeline_ok",
+   "expected": "FAIL",
+   "response": "PASS",
+   "verdict_pred": "PASS",
+   "witness_parsed": null,
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_pipeline_ok_01",
+   "function": "pipeline_ok",
+   "expected": "FAIL",
+   "response": "PASS",
+   "verdict_pred": "PASS",
+   "witness_parsed": null,
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_pipeline_ok_02",
+   "function": "pipeline_ok",
+   "expected": "PASS",
+   "response": "PASS",
+   "verdict_pred": "PASS",
+   "witness_parsed": null,
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": true,
+   "graded": 1.0
+  },
+  {
+   "id": "pr4_pipeline_ok_03",
+   "function": "pipeline_ok",
+   "expected": "FAIL",
+   "response": "FAIL [[[\"validate\", \"load\"]]]",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     [
+      "validate",
+      "load"
+     ]
+    ]
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_pipeline_ok_04",
+   "function": "pipeline_ok",
+   "expected": "PASS",
+   "response": "PASS",
+   "verdict_pred": "PASS",
+   "witness_parsed": null,
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": true,
+   "graded": 1.0
+  },
+  {
+   "id": "pr4_pipeline_ok_05",
+   "function": "pipeline_ok",
+   "expected": "FAIL",
+   "response": "PASS",
+   "verdict_pred": "PASS",
+   "witness_parsed": null,
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_pipeline_ok_06",
+   "function": "pipeline_ok",
+   "expected": "FAIL",
+   "response": "PASS",
+   "verdict_pred": "PASS",
+   "witness_parsed": null,
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_pipeline_ok_07",
+   "function": "pipeline_ok",
+   "expected": "PASS",
+   "response": "PASS",
+   "verdict_pred": "PASS",
+   "witness_parsed": null,
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": true,
+   "graded": 1.0
+  },
+  {
+   "id": "pr4_pipeline_ok_08",
+   "function": "pipeline_ok",
+   "expected": "PASS",
+   "response": "PASS",
+   "verdict_pred": "PASS",
+   "witness_parsed": null,
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": true,
+   "graded": 1.0
+  },
+  {
+   "id": "pr4_pipeline_ok_09",
+   "function": "pipeline_ok",
+   "expected": "PASS",
+   "response": "PASS",
+   "verdict_pred": "PASS",
+   "witness_parsed": null,
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": true,
+   "graded": 1.0
+  },
+  {
+   "id": "pr4_pipeline_ok_10",
+   "function": "pipeline_ok",
+   "expected": "FAIL",
+   "response": "FAIL [[\"load \"]]",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     "load "
+    ]
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_pipeline_ok_11",
+   "function": "pipeline_ok",
+   "expected": "PASS",
+   "response": "PASS",
+   "verdict_pred": "PASS",
+   "witness_parsed": null,
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": true,
+   "graded": 1.0
+  },
+  {
+   "id": "pr4_route_path_00",
+   "function": "route_path",
+   "expected": "PASS",
+   "response": "PASS",
+   "verdict_pred": "PASS",
+   "witness_parsed": null,
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": true,
+   "graded": 1.0
+  },
+  {
+   "id": "pr4_route_path_01",
+   "function": "route_path",
+   "expected": "FAIL",
+   "response": "FAIL [\"/api/orders\"]",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    "/api/orders"
+   ],
+   "verdict_correct": true,
+   "witness_valid": true,
+   "exact": true,
+   "graded": 1.0
+  },
+  {
+   "id": "pr4_route_path_02",
+   "function": "route_path",
+   "expected": "FAIL",
+   "response": "FAIL [\"/health \"]",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    "/health "
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_merge_config_00",
+   "function": "merge_config",
+   "expected": "FAIL",
+   "response": "FAIL [0, {a:0}]",
+   "verdict_pred": "FAIL",
+   "witness_parsed": null,
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_merge_config_01",
+   "function": "merge_config",
+   "expected": "PASS",
+   "response": "PASS",
+   "verdict_pred": "PASS",
+   "witness_parsed": null,
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": true,
+   "graded": 1.0
+  },
+  {
+   "id": "pr4_merge_config_02",
+   "function": "merge_config",
+   "expected": "FAIL",
+   "response": "PASS",
+   "verdict_pred": "PASS",
+   "witness_parsed": null,
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_retry_action_00",
+   "function": "retry_action",
+   "expected": "FAIL",
+   "response": "FAIL [0, \"server\", 1]",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    0,
+    "server",
+    1
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_retry_action_01",
+   "function": "retry_action",
+   "expected": "FAIL",
+   "response": "FAIL [0, \"server\", 1]",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    0,
+    "server",
+    1
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_retry_action_02",
+   "function": "retry_action",
+   "expected": "FAIL",
+   "response": "FAIL [0, \"timeout\", 2]",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    0,
+    "timeout",
+    2
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_retry_action_03",
+   "function": "retry_action",
+   "expected": "FAIL",
+   "response": "FAIL [0, \"timeout\", 2]",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    0,
+    "timeout",
+    2
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_retry_action_04",
+   "function": "retry_action",
+   "expected": "PASS",
+   "response": "FAIL [0, \"server\", 2]",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    0,
+    "server",
+    2
+   ],
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_retry_action_05",
+   "function": "retry_action",
+   "expected": "PASS",
+   "response": "PASS",
+   "verdict_pred": "PASS",
+   "witness_parsed": null,
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": true,
+   "graded": 1.0
+  },
+  {
+   "id": "pr4_retry_action_06",
+   "function": "retry_action",
+   "expected": "PASS",
+   "response": "PASS",
+   "verdict_pred": "PASS",
+   "witness_parsed": null,
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": true,
+   "graded": 1.0
+  },
+  {
+   "id": "pr4_retry_action_07",
+   "function": "retry_action",
+   "expected": "PASS",
+   "response": "PASS",
+   "verdict_pred": "PASS",
+   "witness_parsed": null,
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": true,
+   "graded": 1.0
+  },
+  {
+   "id": "pr4_retry_action_08",
+   "function": "retry_action",
+   "expected": "PASS",
+   "response": "FAIL [0, \"auth\", 0]",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    0,
+    "auth",
+    0
+   ],
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_retry_action_09",
+   "function": "retry_action",
+   "expected": "FAIL",
+   "response": "FAIL [0, \"server\", 2]",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    0,
+    "server",
+    2
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_retry_action_10",
+   "function": "retry_action",
+   "expected": "PASS",
+   "response": "FAIL [0, \"server\", 1]",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    0,
+    "server",
+    1
+   ],
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_retry_action_11",
+   "function": "retry_action",
+   "expected": "FAIL",
+   "response": "FAIL [0, \"timeout\", 2]",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    0,
+    "timeout",
+    2
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_decode_frames_00",
+   "function": "decode_frames",
+   "expected": "FAIL",
+   "response": "FAIL [[['D', 'D']]]",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     [
+      "D",
+      "D"
+     ]
+    ]
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_decode_frames_01",
+   "function": "decode_frames",
+   "expected": "FAIL",
+   "response": "FAIL [[0, 2]]",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     0,
+     2
+    ]
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_decode_frames_02",
+   "function": "decode_frames",
+   "expected": "PASS",
+   "response": "FAIL [[['X']]]",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     [
+      "X"
+     ]
+    ]
+   ],
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_decode_frames_03",
+   "function": "decode_frames",
+   "expected": "FAIL",
+   "response": "FAIL [[0]]",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     0
+    ]
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_decode_frames_04",
+   "function": "decode_frames",
+   "expected": "PASS",
+   "response": "PASS",
+   "verdict_pred": "PASS",
+   "witness_parsed": null,
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": true,
+   "graded": 1.0
+  },
+  {
+   "id": "pr4_decode_frames_05",
+   "function": "decode_frames",
+   "expected": "FAIL",
+   "response": "FAIL [[0]]",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     0
+    ]
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_decode_frames_06",
+   "function": "decode_frames",
+   "expected": "PASS",
+   "response": "FAIL [[0]]",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     0
+    ]
+   ],
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_decode_frames_07",
+   "function": "decode_frames",
+   "expected": "FAIL",
+   "response": "FAIL [[0]]",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     0
+    ]
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_decode_frames_08",
+   "function": "decode_frames",
+   "expected": "PASS",
+   "response": "PASS",
+   "verdict_pred": "PASS",
+   "witness_parsed": null,
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": true,
+   "graded": 1.0
+  },
+  {
+   "id": "pr4_decode_frames_09",
+   "function": "decode_frames",
+   "expected": "PASS",
+   "response": "PASS",
+   "verdict_pred": "PASS",
+   "witness_parsed": null,
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": true,
+   "graded": 1.0
+  },
+  {
+   "id": "pr4_window_sum_00",
+   "function": "window_sum",
+   "expected": "PASS",
+   "response": "FAIL [0, 1]",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    0,
+    1
+   ],
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_window_sum_01",
+   "function": "window_sum",
+   "expected": "FAIL",
+   "response": "FAIL [1, 0]",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    1,
+    0
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_window_sum_02",
+   "function": "window_sum",
+   "expected": "FAIL",
+   "response": "FAIL [1, 0]",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    1,
+    0
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_window_sum_03",
+   "function": "window_sum",
+   "expected": "PASS",
+   "response": "PASS",
+   "verdict_pred": "PASS",
+   "witness_parsed": null,
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": true,
+   "graded": 1.0
+  },
+  {
+   "id": "pr4_window_sum_04",
+   "function": "window_sum",
+   "expected": "FAIL",
+   "response": "FAIL [3, 4]",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    3,
+    4
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_window_sum_05",
+   "function": "window_sum",
+   "expected": "FAIL",
+   "response": "FAIL [3, 1]",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    3,
+    1
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_window_sum_06",
+   "function": "window_sum",
+   "expected": "FAIL",
+   "response": "FAIL [0, 1]",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    0,
+    1
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_window_sum_07",
+   "function": "window_sum",
+   "expected": "PASS",
+   "response": "PASS",
+   "verdict_pred": "PASS",
+   "witness_parsed": null,
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": true,
+   "graded": 1.0
+  },
+  {
+   "id": "pr4_window_sum_08",
+   "function": "window_sum",
+   "expected": "FAIL",
+   "response": "FAIL [1, 1]",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    1,
+    1
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_window_sum_09",
+   "function": "window_sum",
+   "expected": "PASS",
+   "response": "FAIL [0, \"0\"]",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    0,
+    "0"
+   ],
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_window_sum_10",
+   "function": "window_sum",
+   "expected": "PASS",
+   "response": "PASS",
+   "verdict_pred": "PASS",
+   "witness_parsed": null,
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": true,
+   "graded": 1.0
+  },
+  {
+   "id": "pr4_window_sum_11",
+   "function": "window_sum",
+   "expected": "PASS",
+   "response": "FAIL [0, 1]",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    0,
+    1
+   ],
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_summarize_orders_00",
+   "function": "summarize_orders",
+   "expected": "PASS",
+   "response": "FAIL [[(\"paid\", 0)]]",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     [
+      "paid",
+      0
+     ]
+    ]
+   ],
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_summarize_orders_01",
+   "function": "summarize_orders",
+   "expected": "PASS",
+   "response": "FAIL [[(\"paid\", 1)]]",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     [
+      "paid",
+      1
+     ]
+    ]
+   ],
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_summarize_orders_02",
+   "function": "summarize_orders",
+   "expected": "FAIL",
+   "response": "FAIL [[(\"paid\", 5)]]",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     [
+      "paid",
+      5
+     ]
+    ]
+   ],
+   "verdict_correct": true,
+   "witness_valid": true,
+   "exact": true,
+   "graded": 1.0
+  },
+  {
+   "id": "pr4_summarize_orders_03",
+   "function": "summarize_orders",
+   "expected": "FAIL",
+   "response": "PASS",
+   "verdict_pred": "PASS",
+   "witness_parsed": null,
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_summarize_orders_04",
+   "function": "summarize_orders",
+   "expected": "PASS",
+   "response": "PASS",
+   "verdict_pred": "PASS",
+   "witness_parsed": null,
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": true,
+   "graded": 1.0
+  },
+  {
+   "id": "pr4_summarize_orders_05",
+   "function": "summarize_orders",
+   "expected": "FAIL",
+   "response": "PASS",
+   "verdict_pred": "PASS",
+   "witness_parsed": null,
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_summarize_orders_06",
+   "function": "summarize_orders",
+   "expected": "FAIL",
+   "response": "PASS",
+   "verdict_pred": "PASS",
+   "witness_parsed": null,
+   "verdict_correct": false,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.0
+  },
+  {
+   "id": "pr4_summarize_orders_07",
+   "function": "summarize_orders",
+   "expected": "PASS",
+   "response": "PASS",
+   "verdict_pred": "PASS",
+   "witness_parsed": null,
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": true,
+   "graded": 1.0
+  },
+  {
+   "id": "pr4_summarize_orders_08",
+   "function": "summarize_orders",
+   "expected": "FAIL",
+   "response": "FAIL [[(\"paid\", 5)]]",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     [
+      "paid",
+      5
+     ]
+    ]
+   ],
+   "verdict_correct": true,
+   "witness_valid": true,
+   "exact": true,
+   "graded": 1.0
+  },
+  {
+   "id": "pr4_summarize_orders_09",
+   "function": "summarize_orders",
+   "expected": "PASS",
+   "response": "PASS",
+   "verdict_pred": "PASS",
+   "witness_parsed": null,
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": true,
+   "graded": 1.0
+  },
+  {
+   "id": "pr4_clean_names_00",
+   "function": "clean_names",
+   "expected": "FAIL",
+   "response": "FAIL [[[\"\", \"\"]]]",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     [
+      "",
+      ""
+     ]
+    ]
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_clean_names_01",
+   "function": "clean_names",
+   "expected": "FAIL",
+   "response": "FAIL [[[\" a\"]]]",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     [
+      " a"
+     ]
+    ]
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  },
+  {
+   "id": "pr4_clean_names_02",
+   "function": "clean_names",
+   "expected": "FAIL",
+   "response": "FAIL [[[\"\", \"\"]]]",
+   "verdict_pred": "FAIL",
+   "witness_parsed": [
+    [
+     [
+      "",
+      ""
+     ]
+    ]
+   ],
+   "verdict_correct": true,
+   "witness_valid": false,
+   "exact": false,
+   "graded": 0.5
+  }
+ ]
+}

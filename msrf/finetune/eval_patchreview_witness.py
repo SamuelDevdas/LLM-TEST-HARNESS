@@ -38,15 +38,23 @@ def canon_out(fn, args, one_arg):
 
 def make_prompt(row):
     spec = SPECS[row['function']]
+    tree = ast.parse(row['original']).body[0]
+    params = [a.arg for a in tree.args.args]
+    if len(params) == 1:
+        fmt_example = 'FAIL [[1, 2]]' if spec.get('one_arg') else 'FAIL [3]'
+        shape = f'one positional argument {params[0]}; wrap its value in a one-element JSON list (a list argument is nested: FAIL [[...]])'
+    else:
+        fmt_example = 'FAIL [' + ', '.join(['3', '"timeout"', '1'][:len(params)]) + ']'
+        shape = f"{len(params)} positional arguments " + ', '.join(params) + '; provide exactly one JSON value per argument in order'
     return (
         'Review this proposed patch to a small Python function.\n'
         f"Contract: {spec['contract']}\n"
         f"Valid inputs: {spec['domain_desc']}\n"
         'If the patched function is identical to the original on EVERY valid input, reply exactly PASS.\n'
-        'Otherwise reply exactly: FAIL <arguments>\n'
-        'where <arguments> is one JSON/Python list of the positional arguments for one valid input '
-        'where the patched result differs from the original (an exception counts as different). '
-        'Example single-arg: FAIL [3]. Example two-arg: FAIL [3, "timeout"].\n\n'
+        'Otherwise reply exactly: FAIL <json-list-of-positional-arguments>\n'
+        f'Format: {shape}. Example: {fmt_example}.\n'
+        'The witness must be a valid input from the stated domain where the patched result differs '
+        'from the original (an exception counts as different).\n\n'
         f"Original:\n```python\n{row['original'].strip()}\n```\n\n"
         f"Patched:\n```python\n{row['patched'].strip()}\n```\n"
     )
