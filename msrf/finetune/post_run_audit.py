@@ -61,6 +61,8 @@ def main():
     ap.add_argument('--base', required=True)
     ap.add_argument('--run', action='append', default=[], help='name=results.json (repeat)')
     ap.add_argument('--sham', default=None, help='name=results.json')
+    ap.add_argument('--train-seconds', action='append', default=[], help='name=seconds (repeat)')
+    ap.add_argument('--train-peak-gb', action='append', default=[], help='name=GB (repeat)')
     ap.add_argument('--out', default=None)
     args = ap.parse_args()
 
@@ -79,6 +81,28 @@ def main():
     ids = sorted(mb)
     n = len(ids)
     warnings = []
+    # efficiency metrics (wall time, parsed completeness; optional training cost)
+    def eval_eff(d, nn):
+        sec = d.get('seconds')
+        if sec is None:
+            sec = (d.get('s_per_item') or 0) * max(1, nn)
+        return {'seconds': round(float(sec), 2),
+                's_per_item': round(float(sec) / max(1, nn), 3),
+                'parsed': d.get('parsed'), 'parse_rate': round(d.get('parsed', 0) / max(1, nn), 4),
+                'seconds_ratio_vs_base': None}
+    base_eff = eval_eff(base, n)
+    train_seconds = {}
+    for spec in args.train_seconds:
+        if '=' in spec:
+            k, v = spec.split('=', 1)
+            try: train_seconds[k] = float(v)
+            except ValueError: pass
+    train_peak = {}
+    for spec in args.train_peak_gb:
+        if '=' in spec:
+            k, v = spec.split('=', 1)
+            try: train_peak[k] = float(v)
+            except ValueError: pass
     if not split_ok:
         warnings.append('SPLIT_AUDIT_FAILED: cross-split/duplicate leakage; result invalid')
     if n == 0:
@@ -94,11 +118,22 @@ def main():
         if not ids_ok:
             warnings.append(f'{name}: result IDs/size do not match base eval')
         w, l, p = mcnemar(mb, m, ids) if ids_ok else (None, None, None)
+        eff = eval_eff(d, n)
+        eff['seconds_ratio_vs_base'] = round(eff['seconds'] / max(0.001, base_eff['seconds']), 2)
+        if eff['parse_rate'] is not None and eff['parse_rate'] < 1.0:
+            warnings.append(f'{name}: parse/format completeness {eff["parse_rate"]:.1%} (<100%)')
+        if eff['seconds_ratio_vs_base'] > 2.0:
+            warnings.append(f'{name}: eval wall time {eff["seconds_ratio_vs_base"]}x base (>2x regression)')
         runs[name] = {'exact': d['exact'], 'n': d.get('n', len(d.get('rows', []))),
                       'accuracy': round(d.get('accuracy', d['exact'] / max(1, n)), 4),
                       'delta_pp': round(100 * (d['exact'] - base['exact']) / max(1, n), 2),
                       'wilson95': wilson(d['exact'], n), 'wins': w, 'losses': l, 'p_mcnemar': p,
-                      'ids_ok': ids_ok, 'path': path}
+                      'ids_ok': ids_ok, 'path': path,
+                      'eval_seconds': eff['seconds'], 's_per_item': eff['s_per_item'],
+                      'eval_seconds_ratio_vs_base': eff['seconds_ratio_vs_base'],
+                      'parse_rate': eff['parse_rate'],
+                      'train_seconds': train_seconds.get(name),
+                      'train_peak_gb': train_peak.get(name)}
 
     sham = None
     if args.sham:
@@ -123,14 +158,27 @@ def main():
     if not (0.40 <= base_acc <= 0.70):
         warnings.append(f'base accuracy {base_acc:.1%} outside 40-70% target (headroom/floor risk)')
 
+    total_eval_seconds = base_eff['seconds'] + sum(v['eval_seconds'] for v in runs.values())
+    if sham:
+        sham_d, _ = load_result(sham['path'])
+        sham_eff = eval_eff(sham_d, n)
+        sham['eval_seconds'] = sham_eff['seconds']
+        sham['s_per_item'] = sham_eff['s_per_item']
     report = {
         'split_audit_ok': split_ok,
         'split_audit': {k: split_audit.get(k) for k in ('files', 'duplicates_within', 'overlap_codes', 'overlap_pairs', 'ok')},
         'sealed_sha256': hashlib.sha256(Path(args.sealed).read_bytes()).hexdigest(),
         'base': {'exact': base['exact'], 'n': n, 'accuracy': round(base_acc, 4), 'wilson95': wilson(base['exact'], n),
-                 'path': args.base},
+                 'path': args.base, 'eval_seconds': base_eff['seconds'], 's_per_item': base_eff['s_per_item']},
         'runs': runs,
         'sham': sham,
+        'efficiency': {
+            'total_eval_seconds': round(total_eval_seconds, 2),
+            'base_s_per_item': base_eff['s_per_item'],
+            'train_seconds_total': round(sum(train_seconds.values()), 2) if train_seconds else None,
+            'train_peak_gb_max': max(train_peak.values()) if train_peak else None,
+            'note': 'Eval time from raw result JSONs; train seconds/peak optional via --train-seconds/--train-peak-gb.',
+        },
         'warnings': warnings,
         'ok': split_ok and not any(w.startswith(('SPLIT', 'EMPTY')) or 'IDs/size do not match' in w for w in warnings),
     }
