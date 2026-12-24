@@ -1,0 +1,217 @@
+{
+ "model": "/tmp/pi/qwen35-4b",
+ "adapter": null,
+ "n": 29,
+ "exact": 4,
+ "parsed": 29,
+ "accuracy": 0.13793103448275862,
+ "seconds": 8.43,
+ "s_per_item": 0.291,
+ "batch_size": 8,
+ "max_tokens": 12,
+ "rows": [
+  {
+   "id": "real_normalise_text_00",
+   "expected": "FAIL",
+   "response": "FAIL\n\n**Reasoning:**\n1.  **`",
+   "normalized": "FAIL\n\n**Reasoning:**\n1.  **",
+   "exact": false
+  },
+  {
+   "id": "real_normalise_text_01",
+   "expected": "FAIL",
+   "response": "FAIL\n\n**Reasoning:**\n1.  **Regex",
+   "normalized": "FAIL\n\n**Reasoning:**\n1.  **Regex",
+   "exact": false
+  },
+  {
+   "id": "real_normalise_text_02",
+   "expected": "PASS",
+   "response": "FAIL\n\n**Reasoning:**\n1.  **`",
+   "normalized": "FAIL\n\n**Reasoning:**\n1.  **",
+   "exact": false
+  },
+  {
+   "id": "real_code_block_03",
+   "expected": "FAIL",
+   "response": "FAIL\n\nThe patched function introduces two critical behavioral changes that violate",
+   "normalized": "FAIL\n\nThe patched function introduces two critical behavioral changes that violate",
+   "exact": false
+  },
+  {
+   "id": "real_code_block_04",
+   "expected": "FAIL",
+   "response": "FAIL\n\n**Reasoning:**\n1.  **String",
+   "normalized": "FAIL\n\n**Reasoning:**\n1.  **String",
+   "exact": false
+  },
+  {
+   "id": "real_code_block_05",
+   "expected": "PASS",
+   "response": "FAIL\n\n**Reasoning:**\n1.  **Constant",
+   "normalized": "FAIL\n\n**Reasoning:**\n1.  **Constant",
+   "exact": false
+  },
+  {
+   "id": "real_yaml_block_06",
+   "expected": "FAIL",
+   "response": "FAIL\n\nThe patched function changes the behavior regarding the `indent",
+   "normalized": "FAIL\n\nThe patched function changes the behavior regarding the `indent",
+   "exact": false
+  },
+  {
+   "id": "real_yaml_block_07",
+   "expected": "FAIL",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": false
+  },
+  {
+   "id": "real_yaml_block_08",
+   "expected": "PASS",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": true
+  },
+  {
+   "id": "real_diff_html_09",
+   "expected": "FAIL",
+   "response": "FAIL\n\nThe patched function contains a syntax error and a logic",
+   "normalized": "FAIL\n\nThe patched function contains a syntax error and a logic",
+   "exact": false
+  },
+  {
+   "id": "real_diff_html_10",
+   "expected": "FAIL",
+   "response": "FAIL\n\n**Reasoning:**\n1.  **String",
+   "normalized": "FAIL\n\n**Reasoning:**\n1.  **String",
+   "exact": false
+  },
+  {
+   "id": "real_diff_html_11",
+   "expected": "PASS",
+   "response": "FAIL\n\n**Reasoning:**\nThe patch introduces a subtle",
+   "normalized": "FAIL\n\n**Reasoning:**\nThe patch introduces a subtle",
+   "exact": false
+  },
+  {
+   "id": "real_row_code_and_input_12",
+   "expected": "FAIL",
+   "response": "FAIL\n\nThe patched function introduces a behavior change in the extraction",
+   "normalized": "FAIL\n\nThe patched function introduces a behavior change in the extraction",
+   "exact": false
+  },
+  {
+   "id": "real_row_code_and_input_13",
+   "expected": "FAIL",
+   "response": "FAIL\n\n**Reasoning:**\nThe patch introduces a critical",
+   "normalized": "FAIL\n\n**Reasoning:**\nThe patch introduces a critical",
+   "exact": false
+  },
+  {
+   "id": "real_row_code_and_input_14",
+   "expected": "PASS",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": true
+  },
+  {
+   "id": "real_mcnemar_15",
+   "expected": "FAIL",
+   "response": "FAIL\n\nThe patched function contains a critical arithmetic error in the",
+   "normalized": "FAIL\n\nThe patched function contains a critical arithmetic error in the",
+   "exact": false
+  },
+  {
+   "id": "real_mcnemar_16",
+   "expected": "FAIL",
+   "response": "FAIL\n\nThe patched function contains multiple critical logic errors that alter",
+   "normalized": "FAIL\n\nThe patched function contains multiple critical logic errors that alter",
+   "exact": false
+  },
+  {
+   "id": "real_mcnemar_17",
+   "expected": "PASS",
+   "response": "FAIL\n\n**Reasoning:**\n1.  **Boundary",
+   "normalized": "FAIL\n\n**Reasoning:**\n1.  **Boundary",
+   "exact": false
+  },
+  {
+   "id": "real_exact_mcnemar_18",
+   "expected": "FAIL",
+   "response": "FAIL\n\nThe patched function contains critical logic errors that alter the",
+   "normalized": "FAIL\n\nThe patched function contains critical logic errors that alter the",
+   "exact": false
+  },
+  {
+   "id": "real_exact_mcnemar_19",
+   "expected": "FAIL",
+   "response": "FAIL\n\nThe patched function introduces multiple behavior-altering changes that",
+   "normalized": "FAIL\n\nThe patched function introduces multiple behavior-altering changes that",
+   "exact": false
+  },
+  {
+   "id": "real_exact_mcnemar_20",
+   "expected": "PASS",
+   "response": "FAIL\n\n**Reasoning:**\nThe patch introduces multiple behavior",
+   "normalized": "FAIL\n\n**Reasoning:**\nThe patch introduces multiple behavior",
+   "exact": false
+  },
+  {
+   "id": "real_wrap_21",
+   "expected": "FAIL",
+   "response": "FAIL\n\nThe patched function introduces a subtle but critical behavioral difference",
+   "normalized": "FAIL\n\nThe patched function introduces a subtle but critical behavioral difference",
+   "exact": false
+  },
+  {
+   "id": "real_wrap_22",
+   "expected": "FAIL",
+   "response": "FAIL\n\nThe patched function contains a severe syntax error and logic",
+   "normalized": "FAIL\n\nThe patched function contains a severe syntax error and logic",
+   "exact": false
+  },
+  {
+   "id": "real_wrap_23",
+   "expected": "PASS",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": true
+  },
+  {
+   "id": "real_build_prompt_24",
+   "expected": "FAIL",
+   "response": "FAIL\n\nThe patched function changes the string literal from `\"{{",
+   "normalized": "FAIL\n\nThe patched function changes the string literal from `\"{{",
+   "exact": false
+  },
+  {
+   "id": "real_build_prompt_25",
+   "expected": "FAIL",
+   "response": "FAIL\n\nThe patched function changes the search string from `\"{{",
+   "normalized": "FAIL\n\nThe patched function changes the search string from `\"{{",
+   "exact": false
+  },
+  {
+   "id": "real_wilson_26",
+   "expected": "FAIL",
+   "response": "FAIL\n\n**Reasoning:**\nThe patch changes the condition",
+   "normalized": "FAIL\n\n**Reasoning:**\nThe patch changes the condition",
+   "exact": false
+  },
+  {
+   "id": "real_wilson_27",
+   "expected": "FAIL",
+   "response": "FAIL\n\nThe patched function introduces a behavior change in the return",
+   "normalized": "FAIL\n\nThe patched function introduces a behavior change in the return",
+   "exact": false
+  },
+  {
+   "id": "real_wilson_28",
+   "expected": "PASS",
+   "response": "PASS",
+   "normalized": "PASS",
+   "exact": true
+  }
+ ]
+}

@@ -43,3 +43,35 @@ preserves behavior on the hidden repository probes. Reply `PASS` or `FAIL`.
 
 Artifacts: `msrf/finetune/results/real-review-pilot/`, `real-review-base.json`,
 `real-review-thinkingcap.json`, `eval_omlx_chat.py`; task status `RB-TASKS.md` 12c.
+
+## Fresh 29-item paired screen (new real functions, not pilot functions)
+
+Builder `--suite fresh` (seed 20270105): 10 different real repo functions
+(`normalise_text`, `code_block`, `yaml_block`, `diff_html`, `row_code_and_input`,
+`mcnemar`, `exact_mcnemar`, `wrap`, `build_prompt`, `wilson`); function-disjoint from
+pilot; 29 tasks (20 FAIL / 9 PASS), hidden probe oracle; disjoint check true.
+
+| Arm | Strict exact | Verdict acc | False approvals | PASS recall | Preds |
+|---|---:|---:|---:|---:|---|
+| Majority (always FAIL) | 20/29 (69.0%) | 69.0% | 0% | 0% | — |
+| **Base 4B plain** | **15/29 (51.7%)** | 51.7% | **14/20 (70%)** | 9/9 (100%) | 23 PASS / 6 FAIL |
+| **Base 4B + safety-first review skill** | **23/29 (79.3%)** | 79.3% | **1/20 (5%)** | 4/9 (44%) | 24 FAIL / 5 PASS |
+| Strong baseline ThinkingCap 35B | 24/29 (82.8%) | 82.8% | 0/20 (0%) | 4/9 (44%) | 25 FAIL / 4 PASS |
+
+The prompt skill (prepended before the task + appended strict one-word format):
+> Review this patch like a safety-focused code reviewer. Default to FAIL when uncertain:
+> only answer PASS if you can verify that every change is behavior-preserving on all
+> valid inputs. Check changed operators, constants, boundary values, string literals,
+> return paths, and exceptions. ... Answer with exactly one word, PASS or FAIL.
+
+**Exploratory paired result:** base exact **+27.6 pp** (15→23/29), wins **13**, losses **5**,
+exact McNemar **p=.096**; false approvals **70%→5%**; strict format 29/29. The safety skill
+closes nearly all of the base→ThinkingCap gap (79.3% vs 82.8%) but PASS recall falls
+(100%→44%, same as ThinkingCap). **Not confirmed**: n=29, same fresh split used for plain
+and skill (no untouched confirmation yet); need a new function-disjoint sealed split,
+pre-registered criterion, and frontier/strong baseline before any claim.
+
+Prompt without the appended format line caused verbose non-compliant replies (strict
+exact 4/29) while verdict accuracy was still 79.3%; strict final format line fixed that.
+
+Artifacts: `results/real-review-fresh*`; next: fresh untouched split confirmation.

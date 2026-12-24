@@ -1,0 +1,95 @@
+{
+ "name": "RealRepo PatchReview fresh",
+ "seed": 20270105,
+ "n": 29,
+ "labels": {
+  "FAIL": 20,
+  "PASS": 9
+ },
+ "functions": [
+  "build_prompt",
+  "code_block",
+  "diff_html",
+  "exact_mcnemar",
+  "mcnemar",
+  "normalise_text",
+  "row_code_and_input",
+  "wilson",
+  "wrap",
+  "yaml_block"
+ ],
+ "sha256": "baa76607615b5a7e45ae816fc89eca8fc48b3c5536a147361f152da0128bf94d",
+ "stats": [
+  {
+   "function": "normalise_text",
+   "file": "msrf/rl/rewards.py",
+   "n": 3,
+   "FAIL": 2,
+   "PASS": 1
+  },
+  {
+   "function": "code_block",
+   "file": "msrf/eval/visual/visual_grade.py",
+   "n": 3,
+   "FAIL": 2,
+   "PASS": 1
+  },
+  {
+   "function": "yaml_block",
+   "file": "msrf/eval/build_dataset.py",
+   "n": 3,
+   "FAIL": 2,
+   "PASS": 1
+  },
+  {
+   "function": "diff_html",
+   "file": "msrf/reports/make_review.py",
+   "n": 3,
+   "FAIL": 2,
+   "PASS": 1
+  },
+  {
+   "function": "row_code_and_input",
+   "file": "msrf/finetune/audit_split.py",
+   "n": 3,
+   "FAIL": 2,
+   "PASS": 1
+  },
+  {
+   "function": "mcnemar",
+   "file": "msrf/finetune/post_run_audit.py",
+   "n": 3,
+   "FAIL": 2,
+   "PASS": 1
+  },
+  {
+   "function": "exact_mcnemar",
+   "file": "msrf/eval/stats.py",
+   "n": 3,
+   "FAIL": 2,
+   "PASS": 1
+  },
+  {
+   "function": "wrap",
+   "file": "msrf/eval/visual/visual_grade.py",
+   "n": 3,
+   "FAIL": 2,
+   "PASS": 1
+  },
+  {
+   "function": "build_prompt",
+   "file": "msrf/rl/calib_pool.py",
+   "n": 2,
+   "FAIL": 2,
+   "PASS": 0
+  },
+  {
+   "function": "wilson",
+   "file": "msrf/finetune/post_run_audit.py",
+   "n": 3,
+   "FAIL": 2,
+   "PASS": 1
+  }
+ ],
+ "oracle": "execute original vs patched on hidden repository probe suite"
+}

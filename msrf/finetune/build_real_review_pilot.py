@@ -19,9 +19,9 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 NS_BASE = {'__builtins__': __builtins__}
-import re as _re, ast as _ast, json as _json, html as _html, difflib as _difflib
+import re as _re, ast as _ast, json as _json, html as _html, difflib as _difflib, math as _math
 import signal as _signal
-NS_BASE.update({'re': _re, 'ast': _ast, 'json': _json, 'html': _html, 'difflib': _difflib})
+NS_BASE.update({'re': _re, 'ast': _ast, 'json': _json, 'html': _html, 'difflib': _difflib, 'math': _math})
 
 
 class _EvalTimeout(Exception):
@@ -75,6 +75,29 @@ CASES = [
         'file': 'msrf/rl/rewards.py', 'name': 'clean',
         'probes': [(None,), ('',), ('  **bold**  ',), ('`x`',), ('"quoted"',), ('(a)',), ('[1]',), ('text...',), ('  .  ',), ('under_score',)],
     },
+]
+
+FRESH_CASES = [
+    {'file': 'msrf/rl/rewards.py', 'name': 'normalise_text',
+     'probes': [(None,), ('',), ('Hello, World!',), ('  A--B  ',), ('ABC123',), ('a_b/c',), ('MiXeD 42',), ('é',)]},
+    {'file': 'msrf/eval/visual/visual_grade.py', 'name': 'code_block',
+     'probes': [('```html\n<div>x</div>\n```',), ('```svg\n<svg/>\n```',), ('plain',), ('```\ncode\n```',), ('prefix ```python\nx=1\n``` suffix',), ('',)]},
+    {'file': 'msrf/eval/build_dataset.py', 'name': 'yaml_block',
+     'probes': [('a\nb',), ('',), ('  x',), ('a\n\nb',), ('one line',), ('a\nb', '  ')]},
+    {'file': 'msrf/reports/make_review.py', 'name': 'diff_html',
+     'probes': [('a\nb\nc', 'a\nc'), ('x', 'x'), ('a\nb', 'a\nc\nd'), ('', ''), ('l1\nl2', 'l1\nl2\nl3'), ('A\nB', 'B\nA')]},
+    {'file': 'msrf/finetune/audit_split.py', 'name': 'row_code_and_input',
+     'probes': [({'code': 'def f(): pass', 'input': '1'},), ({'messages': [{'role': 'user', 'content': '```python\ndef f(x):\n    return x\n```'}]},), ({'messages': [{'role': 'user', 'content': '```python\ndef f(x):\n    return x\n```\nassert f(1) == ?'}]},), ({'code': 'x=1'},)]},
+    {'file': 'msrf/finetune/post_run_audit.py', 'name': 'mcnemar',
+     'probes': [({'a': True, 'b': False}, {'a': True, 'b': True}, ['a', 'b']), ({'a': True}, {'a': True}, ['a']), ({'a': True, 'b': False}, {'a': False, 'b': True}, ['a', 'b']), ({'a': True, 'b': True}, {'a': False, 'b': False}, ['a', 'b']), ({'a': True, 'b': True}, {'a': True, 'b': True}, ['a']), ({'a': True, 'b': False, 'c': False}, {'a': False, 'b': True, 'c': True}, ['a', 'b', 'c'])]},
+    {'file': 'msrf/eval/stats.py', 'name': 'exact_mcnemar',
+     'probes': [({'a': True, 'b': False}, {'a': True, 'b': True}), ({'a': True}, {'a': True}), ({'a': True, 'b': False}, {'a': False, 'b': True}), ({'a': True, 'b': True}, {'a': False, 'b': False}), ({'a': True, 'b': False, 'c': False}, {'a': False, 'b': True, 'c': True}), ({}, {})]},
+    {'file': 'msrf/eval/visual/visual_grade.py', 'name': 'wrap',
+     'probes': [('<html>x</html>',), ('<svg><g/></svg>',), ('<div>hi</div>',), ('',), ('<HTML>',), ('<p>',)]},
+    {'file': 'msrf/rl/calib_pool.py', 'name': 'build_prompt',
+     'probes': [('Q: {{query}}', 'hi'), ('no template', 'x'), ('{{query}}{{query}}', 'a'), ('', 'q'), ('T {{query}}', '{{query}}')]},
+    {'file': 'msrf/finetune/post_run_audit.py', 'name': 'wilson',
+     'probes': [(0, 10), (5, 10), (10, 10), (1, 1), (2, 3), (59, 100), (1, 10, 1.0)]},
 ]
 
 CMP_SWAP = {ast.Eq: [ast.NotEq], ast.NotEq: [ast.Eq], ast.Lt: [ast.LtE], ast.LtE: [ast.Lt],
@@ -204,11 +227,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', required=True)
     ap.add_argument('--seed', type=int, default=20270104)
+    ap.add_argument('--suite', choices=['pilot', 'fresh'], default='pilot')
     args = ap.parse_args()
     out = Path(args.out); out.mkdir(parents=True, exist_ok=True)
     rng = random.Random(args.seed)
     rows = []; stats = []
-    for case in CASES:
+    cases = CASES if args.suite == 'pilot' else FRESH_CASES
+    for case in cases:
         fn_name = case['name']
         orig_src, file_src = extract(case['file'], fn_name)
         orig_tree = ast.parse(orig_src).body[0]
@@ -268,7 +293,7 @@ def main():
     # freeze now; label balance stats
     out_path = out / 'sealed.jsonl'
     out_path.write_text('\n'.join(json.dumps(r) for r in rows) + '\n')
-    meta = {'name': 'RealRepo PatchReview pilot', 'seed': args.seed, 'n': len(rows),
+    meta = {'name': f'RealRepo PatchReview {args.suite}', 'seed': args.seed, 'n': len(rows),
             'labels': {k: sum(1 for r in rows if r['expected'] == k) for k in ('FAIL', 'PASS')},
             'functions': sorted(set(r['function'] for r in rows)),
             'sha256': hashlib.sha256(out_path.read_bytes()).hexdigest(),
