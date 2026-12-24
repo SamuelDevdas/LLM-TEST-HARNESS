@@ -143,12 +143,14 @@ mask-prompt); adapters frozen and evaluated prompt-free once on sealed.
 | Sham (shuffled targets) | 0/240 (0.0%) | −27.1 pp | 0 / 65 | <0.0001 |
 
 Mean across seeds: **73.3/240 (30.6%) vs 27.1% = +3.5 pp**, none significant and none
-reached +8 pp. Automated post-run audit correctly flagged the base as **outside the
-40–70% target** (`BASE_OUT_OF_RANGE`); split audit passed (0 overlap). A PASS attempt was
-refused; the honest **REJECT** row is in `msrf/finetune/results/registry.jsonl`. Clean
-cross-family generalisation is **not confirmed**; stop the synthetic code-execution route.
-End-to-end process proof: `msrf/PROCESS-PROOF.md`; review sheet:
-`msrf/reports/syn-exec-v3-qlora.html`; raw/audit JSONs in `msrf/finetune/results/syn3-*`.
+reached +8 pp. Post-run audit correctly flagged the base as **outside the 40–70% target**
+(`BASE_OUT_OF_RANGE`); split audit passed (0 overlap). A PASS attempt was refused; the
+honest **REJECT** row is in `msrf/finetune/results/registry.jsonl`. Stage-0 pre-flight
+gate (`msrf/finetune/preflight_split.py`) now stops syn3 before training (exit 2,
+`BASE_OUT_OF_RANGE`; `syn3-preflight.json`) — D51 fixed. Clean cross-family generalisation
+is **not confirmed**; stop the synthetic code-execution route. End-to-end process proof:
+`msrf/PROCESS-PROOF.md`; review sheet `msrf/reports/syn-exec-v3-qlora.html`; raw/audit
+JSONs in `msrf/finetune/results/syn3-*`.
 
 ## Verdict
 - Pipeline works end-to-end on M4 Max: oracle split → QLoRA SFT → prompt-free held-out

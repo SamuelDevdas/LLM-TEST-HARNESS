@@ -32,6 +32,7 @@ and that its safety gates block bad claims.
 | Missing sham / <3 seeds PASS attempt | **REFUSED** (exit 1) — reports missing sham + only 1 seed | `process-proof-gates.txt` |
 | Efficiency/speed | Eval total 115.39 s across 5 arms; base 0.101 s/item; seeds 0.121–0.128 s/item; sham 0.151 s/item; no >2× regression | `syn3-post-run-audit.json` → `efficiency` |
 | Review sheet | Generated from raw JSONs; clean-TEST banner; 3-bullet TL;DR + charts + examples | `msrf/reports/syn-exec-v3-qlora.html` |
+| **Stage-0 pre-flight gate (D51 fix)** | **STOP (exit 2)** on syn3: split audit pass, types 60 each (ratio 1.0), IDs match, baseline 27.1% outside 40–70% → would have stopped before the 4-arm run. Sanity check with `--min-acc 0.20` → exit 0 PREFLIGHT PASS | `msrf/finetune/results/syn3-preflight.json`; `msrf/finetune/preflight_split.py` |
 
 ## Commands used
 
@@ -55,9 +56,12 @@ python3 msrf/finetune/record_experiment.py --id 20261224-synexec-v3 --stage conf
   --verdict REJECT --reason "..." ... # exit 0
 ```
 
-## Known process gap this proof exposed
+## Process gap exposed and fixed (D51)
 
 Stage 0 baseline calibration was **not enforced before** launching the 4-arm training run;
-the post-run audit caught `BASE_OUT_OF_RANGE` only afterward. Fix tracked as **D51**:
-run baseline calibration on the exact clean split first and make its 40–70% gate a
-pre-flight stop before any training. The automated post-run PASS refusal is already live.
+the post-run audit caught `BASE_OUT_OF_RANGE` only afterward. **Fixed:**
+`msrf/finetune/preflight_split.py` is now the Stage-0 gate (split audit + type balance +
+baseline eval on exact sealed + ID/expected match + 40–70% range; exit 2 = STOP before
+any GPU training). Tested on syn3: correctly STOP exit 2 with `BASE_OUT_OF_RANGE`; with
+threshold lowered to 20% it correctly returns exit 0 PREFLIGHT PASS. Skill sections 0/2
+tell the agent to run this before training.
