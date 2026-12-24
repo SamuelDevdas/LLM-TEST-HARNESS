@@ -11,9 +11,16 @@ Environment: `/tmp/pi/qwen-ft-venv` (Python 3.13, `mlx-lm 0.32.2`); base model a
 
 Scripts here:
 - `build_crux_split.py` — builds disjoint CRUXEval train/valid/eval splits (seed 123).
-- `eval_qwen35.py` — prompt-free batched greedy eval (base or adapter), literal-equality
-  scorer, writes JSON metrics/rows.
+- `build_synexec_split.py` / `build_synexec_v2.py` / `build_synexec_v3.py` — synthetic
+  code-execution family builders (v1/v2 superseded/retracted; v3 clean REJECT).
+- `build_patchreview.py` — **PatchReview pilot** (private authored functions, exact
+  finite-domain executable oracle, PASS/FAIL patch review tasks; see `../PATCHREVIEW-PILOT.md`).
+- `eval_qwen35.py` — batched greedy eval (base or adapter), literal-equality scorer,
+  writes JSON metrics/rows (also used for PatchReview PASS/FAIL).
 - `make_ft_review.py` — low-cognitive-load HTML review sheet from eval JSONs.
+- `audit_split.py`, `preflight_split.py`, `post_run_audit.py` — automated integrity /
+  Stage-0 calibration / post-run audits.
+- `record_experiment.py` — validated append-only registry writer (`results/registry.jsonl`).
 - Legacy Gate 7 MSRF Unsloth `sft_mlx.py` + `make_split.py`/`plot_loss.py`/
   `preflight_finetune.py` are historical (`../RESULTS-SFT.md`); the fast current path is
   mlx_lm QLoRA above.

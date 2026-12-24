@@ -1,0 +1,120 @@
+{
+ "name": "PatchReview pilot",
+ "seed": 20261230,
+ "note": "pilot sealed set; all authored private functions; labels exact on finite domain",
+ "n": 105,
+ "functions": [
+  {
+   "name": "clamp_rate",
+   "n": 7,
+   "fails": 6,
+   "passes": 2,
+   "selected": 7
+  },
+  {
+   "name": "is_retryable",
+   "n": 9,
+   "fails": 13,
+   "passes": 4,
+   "selected": 9
+  },
+  {
+   "name": "chunk_count",
+   "n": 5,
+   "fails": 7,
+   "passes": 0,
+   "selected": 5
+  },
+  {
+   "name": "dedupe_keep_order",
+   "n": 7,
+   "fails": 5,
+   "passes": 2,
+   "selected": 7
+  },
+  {
+   "name": "normalize_flag",
+   "n": 10,
+   "fails": 6,
+   "passes": 6,
+   "selected": 10
+  },
+  {
+   "name": "sum_even",
+   "n": 7,
+   "fails": 8,
+   "passes": 2,
+   "selected": 7
+  },
+  {
+   "name": "retry_delay",
+   "n": 5,
+   "fails": 7,
+   "passes": 0,
+   "selected": 5
+  },
+  {
+   "name": "parse_port",
+   "n": 8,
+   "fails": 7,
+   "passes": 3,
+   "selected": 8
+  },
+  {
+   "name": "ledger_total",
+   "n": 7,
+   "fails": 5,
+   "passes": 2,
+   "selected": 7
+  },
+  {
+   "name": "allowed",
+   "n": 10,
+   "fails": 22,
+   "passes": 6,
+   "selected": 10
+  },
+  {
+   "name": "page_offset",
+   "n": 6,
+   "fails": 6,
+   "passes": 1,
+   "selected": 6
+  },
+  {
+   "name": "next_index",
+   "n": 5,
+   "fails": 6,
+   "passes": 0,
+   "selected": 5
+  },
+  {
+   "name": "safe_floor_div",
+   "n": 3,
+   "fails": 3,
+   "passes": 0,
+   "selected": 3
+  },
+  {
+   "name": "escape_xml",
+   "n": 5,
+   "fails": 14,
+   "passes": 0,
+   "selected": 5
+  },
+  {
+   "name": "parse_bool",
+   "n": 8,
+   "fails": 12,
+   "passes": 3,
+   "selected": 8
+  },
+  {
+   "name": "clamp_score",
+   "n": 3,
+   "fails": 3,
+   "passes": 0,
+   "selected": 3
+  }
+ ]
+}
