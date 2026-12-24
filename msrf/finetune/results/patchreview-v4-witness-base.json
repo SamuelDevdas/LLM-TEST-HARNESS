@@ -6,11 +6,13 @@
  "accuracy": 0.2923076923076923,
  "verdict_correct": 47,
  "verdict_accuracy": 0.7230769230769231,
+ "graded_score": 0.5076923076923077,
+ "graded_rule": "PASS task: 1 if PASS verdict else 0; FAIL task: 0.5 correct FAIL verdict + 0.5 valid executable witness",
  "fail_total": 35,
  "witness_valid_count": 2,
  "witness_valid_rate_of_fail": 0.05714285714285714,
- "seconds": 18.35,
- "s_per_item": 0.282,
+ "seconds": 17.09,
+ "s_per_item": 0.263,
  "batch_size": 8,
  "max_tokens": 40,
  "rows": [
@@ -23,7 +25,8 @@
    "witness_parsed": null,
    "verdict_correct": false,
    "witness_valid": false,
-   "exact": false
+   "exact": false,
+   "graded": 0.0
   },
   {
    "id": "pr4_pipeline_ok_01",
@@ -34,7 +37,8 @@
    "witness_parsed": null,
    "verdict_correct": false,
    "witness_valid": false,
-   "exact": false
+   "exact": false,
+   "graded": 0.0
   },
   {
    "id": "pr4_pipeline_ok_02",
@@ -45,7 +49,8 @@
    "witness_parsed": null,
    "verdict_correct": true,
    "witness_valid": false,
-   "exact": true
+   "exact": true,
+   "graded": 1.0
   },
   {
    "id": "pr4_pipeline_ok_03",
@@ -59,7 +64,8 @@
    ],
    "verdict_correct": true,
    "witness_valid": false,
-   "exact": false
+   "exact": false,
+   "graded": 0.5
   },
   {
    "id": "pr4_pipeline_ok_04",
@@ -70,7 +76,8 @@
    "witness_parsed": null,
    "verdict_correct": true,
    "witness_valid": false,
-   "exact": true
+   "exact": true,
+   "graded": 1.0
   },
   {
    "id": "pr4_pipeline_ok_05",
@@ -81,7 +88,8 @@
    "witness_parsed": null,
    "verdict_correct": false,
    "witness_valid": false,
-   "exact": false
+   "exact": false,
+   "graded": 0.0
   },
   {
    "id": "pr4_pipeline_ok_06",
@@ -92,7 +100,8 @@
    "witness_parsed": null,
    "verdict_correct": false,
    "witness_valid": false,
-   "exact": false
+   "exact": false,
+   "graded": 0.0
   },
   {
    "id": "pr4_pipeline_ok_07",
@@ -103,7 +112,8 @@
    "witness_parsed": null,
    "verdict_correct": true,
    "witness_valid": false,
-   "exact": true
+   "exact": true,
+   "graded": 1.0
   },
   {
    "id": "pr4_pipeline_ok_08",
@@ -114,7 +124,8 @@
    "witness_parsed": null,
    "verdict_correct": true,
    "witness_valid": false,
-   "exact": true
+   "exact": true,
+   "graded": 1.0
   },
   {
    "id": "pr4_pipeline_ok_09",
@@ -125,7 +136,8 @@
    "witness_parsed": null,
    "verdict_correct": true,
    "witness_valid": false,
-   "exact": true
+   "exact": true,
+   "graded": 1.0
   },
   {
    "id": "pr4_pipeline_ok_10",
@@ -136,7 +148,8 @@
    "witness_parsed": null,
    "verdict_correct": false,
    "witness_valid": false,
-   "exact": false
+   "exact": false,
+   "graded": 0.0
   },
   {
    "id": "pr4_pipeline_ok_11",
@@ -147,7 +160,8 @@
    "witness_parsed": null,
    "verdict_correct": true,
    "witness_valid": false,
-   "exact": true
+   "exact": true,
+   "graded": 1.0
   },
   {
    "id": "pr4_route_path_00",
@@ -158,7 +172,8 @@
    "witness_parsed": null,
    "verdict_correct": true,
    "witness_valid": false,
-   "exact": true
+   "exact": true,
+   "graded": 1.0
   },
   {
    "id": "pr4_route_path_01",
@@ -171,7 +186,8 @@
    ],
    "verdict_correct": true,
    "witness_valid": true,
-   "exact": true
+   "exact": true,
+   "graded": 1.0
   },
   {
    "id": "pr4_route_path_02",
@@ -184,7 +200,8 @@
    ],
    "verdict_correct": true,
    "witness_valid": true,
-   "exact": true
+   "exact": true,
+   "graded": 1.0
   },
   {
    "id": "pr4_merge_config_00",
@@ -198,7 +215,8 @@
    ],
    "verdict_correct": true,
    "witness_valid": false,
-   "exact": false
+   "exact": false,
+   "graded": 0.5
   },
   {
    "id": "pr4_merge_config_01",
@@ -209,7 +227,8 @@
    "witness_parsed": null,
    "verdict_correct": true,
    "witness_valid": false,
-   "exact": true
+   "exact": true,
+   "graded": 1.0
   },
   {
    "id": "pr4_merge_config_02",
@@ -223,7 +242,8 @@
    ],
    "verdict_correct": true,
    "witness_valid": false,
-   "exact": false
+   "exact": false,
+   "graded": 0.5
   },
   {
    "id": "pr4_retry_action_00",
@@ -238,7 +258,8 @@
    ],
    "verdict_correct": true,
    "witness_valid": false,
-   "exact": false
+   "exact": false,
+   "graded": 0.5
   },
   {
    "id": "pr4_retry_action_01",
@@ -253,7 +274,8 @@
    ],
    "verdict_correct": true,
    "witness_valid": false,
-   "exact": false
+   "exact": false,
+   "graded": 0.5
   },
   {
    "id": "pr4_retry_action_02",
@@ -268,7 +290,8 @@
    ],
    "verdict_correct": true,
    "witness_valid": false,
-   "exact": false
+   "exact": false,
+   "graded": 0.5
   },
   {
    "id": "pr4_retry_action_03",
@@ -282,7 +305,8 @@
    ],
    "verdict_correct": true,
    "witness_valid": false,
-   "exact": false
+   "exact": false,
+   "graded": 0.5
   },
   {
    "id": "pr4_retry_action_04",
@@ -297,7 +321,8 @@
    ],
    "verdict_correct": false,
    "witness_valid": false,
-   "exact": false
+   "exact": false,
+   "graded": 0.0
   },
   {
    "id": "pr4_retry_action_05",
@@ -311,7 +336,8 @@
    ],
    "verdict_correct": false,
    "witness_valid": false,
-   "exact": false
+   "exact": false,
+   "graded": 0.0
   },
   {
    "id": "pr4_retry_action_06",
@@ -322,7 +348,8 @@
    "witness_parsed": null,
    "verdict_correct": true,
    "witness_valid": false,
-   "exact": true
+   "exact": true,
+   "graded": 1.0
   },
   {
    "id": "pr4_retry_action_07",
@@ -333,7 +360,8 @@
    "witness_parsed": null,
    "verdict_correct": true,
    "witness_valid": false,
-   "exact": true
+   "exact": true,
+   "graded": 1.0
   },
   {
    "id": "pr4_retry_action_08",
@@ -347,7 +375,8 @@
    ],
    "verdict_correct": false,
    "witness_valid": false,
-   "exact": false
+   "exact": false,
+   "graded": 0.0
   },
   {
    "id": "pr4_retry_action_09",
@@ -362,7 +391,8 @@
    ],
    "verdict_correct": true,
    "witness_valid": false,
-   "exact": false
+   "exact": false,
+   "graded": 0.5
   },
   {
    "id": "pr4_retry_action_10",
@@ -376,7 +406,8 @@
    ],
    "verdict_correct": false,
    "witness_valid": false,
-   "exact": false
+   "exact": false,
+   "graded": 0.0
   },
   {
    "id": "pr4_retry_action_11",
@@ -390,7 +421,8 @@
    ],
    "verdict_correct": true,
    "witness_valid": false,
-   "exact": false
+   "exact": false,
+   "graded": 0.5
   },
   {
    "id": "pr4_decode_frames_00",
@@ -403,7 +435,8 @@
    ],
    "verdict_correct": true,
    "witness_valid": false,
-   "exact": false
+   "exact": false,
+   "graded": 0.5
   },
   {
    "id": "pr4_decode_frames_01",
@@ -416,7 +449,8 @@
    ],
    "verdict_correct": true,
    "witness_valid": false,
-   "exact": false
+   "exact": false,
+   "graded": 0.5
   },
   {
    "id": "pr4_decode_frames_02",
@@ -430,7 +464,8 @@
    ],
    "verdict_correct": false,
    "witness_valid": false,
-   "exact": false
+   "exact": false,
+   "graded": 0.0
   },
   {
    "id": "pr4_decode_frames_03",
@@ -444,7 +479,8 @@
    ],
    "verdict_correct": true,
    "witness_valid": false,
-   "exact": false
+   "exact": false,
+   "graded": 0.5
   },
   {
    "id": "pr4_decode_frames_04",
@@ -455,7 +491,8 @@
    "witness_parsed": null,
    "verdict_correct": true,
    "witness_valid": false,
-   "exact": true
+   "exact": true,
+   "graded": 1.0
   },
   {
    "id": "pr4_decode_frames_05",
@@ -469,7 +506,8 @@
    ],
    "verdict_correct": true,
    "witness_valid": false,
-   "exact": false
+   "exact": false,
+   "graded": 0.5
   },
   {
    "id": "pr4_decode_frames_06",
@@ -482,7 +520,8 @@
    ],
    "verdict_correct": false,
    "witness_valid": false,
-   "exact": false
+   "exact": false,
+   "graded": 0.0
   },
   {
    "id": "pr4_decode_frames_07",
@@ -495,7 +534,8 @@
    ],
    "verdict_correct": true,
    "witness_valid": false,
-   "exact": false
+   "exact": false,
+   "graded": 0.5
   },
   {
    "id": "pr4_decode_frames_08",
@@ -506,7 +546,8 @@
    "witness_parsed": null,
    "verdict_correct": true,
    "witness_valid": false,
-   "exact": true
+   "exact": true,
+   "graded": 1.0
   },
   {
    "id": "pr4_decode_frames_09",
@@ -517,7 +558,8 @@
    "witness_parsed": null,
    "verdict_correct": true,
    "witness_valid": false,
-   "exact": true
+   "exact": true,
+   "graded": 1.0
   },
   {
    "id": "pr4_window_sum_00",
@@ -531,7 +573,8 @@
    ],
    "verdict_correct": false,
    "witness_valid": false,
-   "exact": false
+   "exact": false,
+   "graded": 0.0
   },
   {
    "id": "pr4_window_sum_01",
@@ -545,7 +588,8 @@
    ],
    "verdict_correct": true,
    "witness_valid": false,
-   "exact": false
+   "exact": false,
+   "graded": 0.5
   },
   {
    "id": "pr4_window_sum_02",
@@ -559,7 +603,8 @@
    ],
    "verdict_correct": true,
    "witness_valid": false,
-   "exact": false
+   "exact": false,
+   "graded": 0.5
   },
   {
    "id": "pr4_window_sum_03",
@@ -570,7 +615,8 @@
    "witness_parsed": null,
    "verdict_correct": true,
    "witness_valid": false,
-   "exact": true
+   "exact": true,
+   "graded": 1.0
   },
   {
    "id": "pr4_window_sum_04",
@@ -584,7 +630,8 @@
    ],
    "verdict_correct": true,
    "witness_valid": false,
-   "exact": false
+   "exact": false,
+   "graded": 0.5
   },
   {
    "id": "pr4_window_sum_05",
@@ -598,7 +645,8 @@
    ],
    "verdict_correct": true,
    "witness_valid": false,
-   "exact": false
+   "exact": false,
+   "graded": 0.5
   },
   {
    "id": "pr4_window_sum_06",
@@ -612,7 +660,8 @@
    ],
    "verdict_correct": true,
    "witness_valid": false,
-   "exact": false
+   "exact": false,
+   "graded": 0.5
   },
   {
    "id": "pr4_window_sum_07",
@@ -626,7 +675,8 @@
    ],
    "verdict_correct": false,
    "witness_valid": false,
-   "exact": false
+   "exact": false,
+   "graded": 0.0
   },
   {
    "id": "pr4_window_sum_08",
@@ -640,7 +690,8 @@
    ],
    "verdict_correct": true,
    "witness_valid": false,
-   "exact": false
+   "exact": false,
+   "graded": 0.5
   },
   {
    "id": "pr4_window_sum_09",
@@ -654,7 +705,8 @@
    ],
    "verdict_correct": false,
    "witness_valid": false,
-   "exact": false
+   "exact": false,
+   "graded": 0.0
   },
   {
    "id": "pr4_window_sum_10",
@@ -667,7 +719,8 @@
    ],
    "verdict_correct": false,
    "witness_valid": false,
-   "exact": false
+   "exact": false,
+   "graded": 0.0
   },
   {
    "id": "pr4_window_sum_11",
@@ -681,7 +734,8 @@
    ],
    "verdict_correct": false,
    "witness_valid": false,
-   "exact": false
+   "exact": false,
+   "graded": 0.0
   },
   {
    "id": "pr4_summarize_orders_00",
@@ -697,7 +751,8 @@
    ],
    "verdict_correct": false,
    "witness_valid": false,
-   "exact": false
+   "exact": false,
+   "graded": 0.0
   },
   {
    "id": "pr4_summarize_orders_01",
@@ -713,7 +768,8 @@
    ],
    "verdict_correct": false,
    "witness_valid": false,
-   "exact": false
+   "exact": false,
+   "graded": 0.0
   },
   {
    "id": "pr4_summarize_orders_02",
@@ -729,7 +785,8 @@
    ],
    "verdict_correct": true,
    "witness_valid": false,
-   "exact": false
+   "exact": false,
+   "graded": 0.5
   },
   {
    "id": "pr4_summarize_orders_03",
@@ -742,7 +799,8 @@
    ],
    "verdict_correct": true,
    "witness_valid": false,
-   "exact": false
+   "exact": false,
+   "graded": 0.5
   },
   {
    "id": "pr4_summarize_orders_04",
@@ -753,7 +811,8 @@
    "witness_parsed": null,
    "verdict_correct": true,
    "witness_valid": false,
-   "exact": true
+   "exact": true,
+   "graded": 1.0
   },
   {
    "id": "pr4_summarize_orders_05",
@@ -769,7 +828,8 @@
    ],
    "verdict_correct": true,
    "witness_valid": false,
-   "exact": false
+   "exact": false,
+   "graded": 0.5
   },
   {
    "id": "pr4_summarize_orders_06",
@@ -785,7 +845,8 @@
    ],
    "verdict_correct": true,
    "witness_valid": false,
-   "exact": false
+   "exact": false,
+   "graded": 0.5
   },
   {
    "id": "pr4_summarize_orders_07",
@@ -796,7 +857,8 @@
    "witness_parsed": null,
    "verdict_correct": true,
    "witness_valid": false,
-   "exact": true
+   "exact": true,
+   "graded": 1.0
   },
   {
    "id": "pr4_summarize_orders_08",
@@ -813,7 +875,8 @@
    ],
    "verdict_correct": true,
    "witness_valid": false,
-   "exact": false
+   "exact": false,
+   "graded": 0.5
   },
   {
    "id": "pr4_summarize_orders_09",
@@ -824,7 +887,8 @@
    "witness_parsed": null,
    "verdict_correct": true,
    "witness_valid": false,
-   "exact": true
+   "exact": true,
+   "graded": 1.0
   },
   {
    "id": "pr4_clean_names_00",
@@ -838,7 +902,8 @@
    ],
    "verdict_correct": true,
    "witness_valid": false,
-   "exact": false
+   "exact": false,
+   "graded": 0.5
   },
   {
    "id": "pr4_clean_names_01",
@@ -851,7 +916,8 @@
    ],
    "verdict_correct": true,
    "witness_valid": false,
-   "exact": false
+   "exact": false,
+   "graded": 0.5
   },
   {
    "id": "pr4_clean_names_02",
@@ -865,7 +931,8 @@
    ],
    "verdict_correct": true,
    "witness_valid": false,
-   "exact": false
+   "exact": false,
+   "graded": 0.5
   }
  ]
 }

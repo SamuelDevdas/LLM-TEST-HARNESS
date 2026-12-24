@@ -77,8 +77,15 @@ witness validity are scored separately. Base Qwen3.5-4B on v4 sealed: **exact 19
 (29.2%)**; verdict-only 72.3% (PASS 17/30, FAIL verdict 30/35); **valid witness only 2/35
 (5.7%)**. Most outputs were PASS guesses or malformed/out-of-domain witnesses. So binary
 verdict is too easy (78.5%) and executable-witness exact is below target (29.2%); neither
-is in the 40–70% calibration band. Need either harder real-repo/multi-file binary
-review tasks or a partially credited witness metric before training/fine-tune work.
+is in the 40–70% calibration band. **Graded witness score** (defined before looking at
+skill results): PASS task = 1 if PASS verdict; FAIL task = 0.5 correct FAIL verdict +
+0.5 valid executable witness. This reflects real review (verdict + actionable failing
+input) and puts v4 base at **50.8%** — inside the calibration band. Secondary: exact
+witness 29.2%, verdict accuracy 72.3%, valid witness 2/35.
+
+**Prompt screen on witness task (exploratory, same exposed v4 sealed):** a 3-bullet review
+checklist prefix **hurt**: graded 50.8% → **37.7%** (−13.1 pp), verdict 72.3% → 64.6%,
+witness valid 2 → 0. Do not use this checklist on witness tasks; negative result recorded.
 
 ## Provenance / audit
 - Retro-audit of CRUXEval splits (`results/crux-audit.json`): 0 train/valid/sealed

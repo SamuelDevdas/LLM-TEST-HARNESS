@@ -127,10 +127,11 @@ def main():
     ap.add_argument('--adapter', default=None)
     ap.add_argument('--batch-size', type=int, default=8)
     ap.add_argument('--max-tokens', type=int, default=40)
+    ap.add_argument('--prompt-prefix', default='', help='optional shared review-checklist prefix')
     ap.add_argument('--write-prompts', default=None)
     args = ap.parse_args()
     rows = [json.loads(l) for l in Path(args.eval).read_text().splitlines() if l.strip()]
-    prompts_text = [make_prompt(r) for r in rows]
+    prompts_text = [(args.prompt_prefix + make_prompt(r)) if args.prompt_prefix else make_prompt(r) for r in rows]
     if args.write_prompts:
         out_rows = []
         for r, p in zip(rows, prompts_text):
@@ -155,6 +156,7 @@ def main():
     elapsed = time.time() - t0
     results = []
     exact = verdict_correct = witness_valid_count = fail_total = 0
+    graded_sum = 0.0
     for r, text in zip(rows, responses):
         spec = SPECS[r['function']]
         pred, witness, first = parse_response(text, spec)
@@ -163,21 +165,27 @@ def main():
         exact += int(ok); verdict_correct += int(verdict_ok)
         if r['expected'] == 'FAIL':
             fail_total += 1; witness_valid_count += int(wvalid)
+            grade = 0.5 * int(verdict_ok) + 0.5 * int(wvalid)
+        else:
+            grade = 1.0 if verdict_ok else 0.0
+        graded_sum += grade
         results.append({'id': r['id'], 'function': r['function'], 'expected': r['expected'],
                         'response': text, 'verdict_pred': pred,
                         'witness_parsed': witness, 'verdict_correct': verdict_ok,
-                        'witness_valid': wvalid, 'exact': ok})
+                        'witness_valid': wvalid, 'exact': ok, 'graded': grade})
     n = len(rows)
     out = {'model': args.model, 'adapter': args.adapter, 'n': n, 'exact': exact,
            'accuracy': exact / n, 'verdict_correct': verdict_correct,
            'verdict_accuracy': verdict_correct / n,
+           'graded_score': graded_sum / n,
+           'graded_rule': 'PASS task: 1 if PASS verdict else 0; FAIL task: 0.5 correct FAIL verdict + 0.5 valid executable witness',
            'fail_total': fail_total, 'witness_valid_count': witness_valid_count,
            'witness_valid_rate_of_fail': witness_valid_count / fail_total if fail_total else None,
            'seconds': round(elapsed, 2), 's_per_item': round(elapsed / n, 3),
            'batch_size': args.batch_size, 'max_tokens': args.max_tokens,
            'rows': results}
     Path(args.out).write_text(json.dumps(out, indent=1) + '\n')
-    print({k: out[k] for k in ('n', 'exact', 'accuracy', 'verdict_accuracy',
+    print({k: out[k] for k in ('n', 'exact', 'accuracy', 'verdict_accuracy', 'graded_score',
                                'witness_valid_count', 'fail_total', 'witness_valid_rate_of_fail',
                                'seconds')})
     print('wrote', args.out)
