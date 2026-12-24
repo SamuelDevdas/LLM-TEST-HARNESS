@@ -1,0 +1,39 @@
+# Qwen3.5-4B QLoRA end-to-end (CRUXEval output prediction)
+
+Status: end-to-end pipeline demonstrated; directional held-out gain (**+8.3 pp**, exact
+McNemar p=0.110) — not a confirmatory claim yet.
+
+## Setup
+- Base: `mlx-community/Qwen3.5-4B-MLX-4bit` (2.9 GB), MLX 4-bit, chat template
+  (`enable_thinking=False` at generation), greedy temp 0.
+- Data: CRUXEval output prediction; 77 ThinkingCap prompt-tested hard items excluded.
+  Deterministic seed 123 split: **500 train / 60 valid / 120 held-out eval** (disjoint).
+  Prompts: function + input; target: literal output. Dataset provenance: CRUXEval
+  public (contamination risk acknowledged).
+- Training: `mlx_lm.lora` QLoRA (rank 8, 16 layers, batch 1, max-seq 512,
+  `--mask-prompt`, lr 2e-5, 200 iters, seed 0). Adapter:
+  `/tmp/pi/ft-qwen35-crux/adapters.safetensors` (31 MB; copy at
+  `msrf/checkpoints/qwen35-4b-crux/`).
+- Cost: **147 s** training (0.40–0.45 s/iter), max RSS **4.06 GB**, peak footprint
+  **16.6 GB**. Evaluation: base 13.0 s, tuned 15.5 s for 120 items (~0.11–0.13 s/item,
+  batch 8).
+
+## Result (120 held-out CRUXEval items, greedy, prompt-free)
+
+| Model | Exact | Parsed | Accuracy | Time |
+|---|---:|---:|---:|---:|
+| Qwen3.5-4B base | 37/120 | 119/120 | 30.8% | 13.0 s |
+| + QLoRA (200 it) | **47/120** | 120/120 | **39.2%** | 15.5 s |
+
+Paired row-level: tuned wins **21**, base wins **11**; delta **+8.3 pp**; exact McNemar
+**p=0.110** (directionally positive, not significant at n=120). Parsing improved to
+120/120. Training loss 0.30; val loss ~0.82.
+
+## Verdict
+- Pipeline works end-to-end on M4 Max: oracle split → QLoRA SFT → prompt-free held-out
+  eval in ~3 min total compute.
+- Result is a **development screen** only: one training run, 200 iters, public CRUXEval
+  split (potential contamination), n=120, p=0.11. For a claim: scale train data/epochs,
+  use a fresh non-public sealed oracle set, multi-round/eval and pre-register.
+- Adapter/files: `/tmp/pi/ft-qwen35-crux/`, scripts `msrf/finetune/{build_crux_split.py,
+  eval_qwen35.py}`, eval JSONs `msrf/finetune/results/`.
