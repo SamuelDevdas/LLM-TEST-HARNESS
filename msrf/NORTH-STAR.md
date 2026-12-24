@@ -36,3 +36,18 @@ prediction.
   claims need fresh private repo holdout.
 - **Cadence:** every milestone updates `msrf/BRANCH-DECISIONS.md`; any 2 circling hints ⇒
   stop/close the branch instead of another variant.
+
+## Step-progress loop (only active branch)
+1. **Build the real-repo pilot (30 items):** real repository patches + hidden
+   tests/executable oracle; repo-file/function-disjoint; freeze manifest + audit.
+2. **Baseline gate:** base Qwen3.5-4B + strongest available model (Qwen3.8-27B via oMLX
+   or frontier API) + majority baseline; metrics = verdict accuracy, **false-approval
+   rate**, valid witness, cost. Target base 40–70% with headroom.
+3. **One intervention:** test one short review skill/checklist on the real pilot with a
+   paired fresh split; safety gate = no rise in false approvals. If ceiling/floor or
+   negative, adjust once and close/redesign — do not stack prompts.
+4. **Only after a real signal:** build oracle-labelled QLoRA train/valid/sealed
+   (function/repo-disjoint), 3 seeds + sham, pre-registered criterion, review sheet,
+   compare against frozen frontier/strong baseline (gap closed %).
+5. **Every loop:** update branch ledger + registry; stop when the remaining items cannot
+   change the decision; no synthetic variants or process tools unless they block a step.
