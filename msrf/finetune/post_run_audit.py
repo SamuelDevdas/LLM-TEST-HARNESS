@@ -156,7 +156,7 @@ def main():
         warnings.append('no sham control supplied')
     base_acc = base['exact'] / max(1, n)
     if not (0.40 <= base_acc <= 0.70):
-        warnings.append(f'base accuracy {base_acc:.1%} outside 40-70% target (headroom/floor risk)')
+        warnings.append(f'BASE_OUT_OF_RANGE: base accuracy {base_acc:.1%} outside 40-70% target (headroom/floor risk)')
 
     total_eval_seconds = base_eff['seconds'] + sum(v['eval_seconds'] for v in runs.values())
     if sham:
@@ -180,7 +180,7 @@ def main():
             'note': 'Eval time from raw result JSONs; train seconds/peak optional via --train-seconds/--train-peak-gb.',
         },
         'warnings': warnings,
-        'ok': split_ok and not any(w.startswith(('SPLIT', 'EMPTY')) or 'IDs/size do not match' in w for w in warnings),
+        'ok': split_ok and not any(w.startswith(('SPLIT', 'EMPTY', 'BASE_OUT_OF_RANGE')) or 'IDs/size do not match' in w for w in warnings),
     }
     text = json.dumps(report, indent=2)
     print(text)

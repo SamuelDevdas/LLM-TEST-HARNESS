@@ -1,0 +1,147 @@
+{
+  "split_audit_ok": true,
+  "split_audit": {
+    "files": {
+      "train": {
+        "path": "/tmp/pi/ft-syn3-data/train.jsonl",
+        "n": 500,
+        "sha256": "ccbdc050a47b8382b65d7fc7c73164478dfa42edd1314cde7645496d6995ecf5",
+        "unique_codes": 500,
+        "types": {}
+      },
+      "valid": {
+        "path": "/tmp/pi/ft-syn3-data/valid.jsonl",
+        "n": 60,
+        "sha256": "b00d8275142f57a42196dbbc6a5e007e93c9010c6994d653b38842b4de6dcc22",
+        "unique_codes": 60,
+        "types": {}
+      },
+      "sealed": {
+        "path": "/tmp/pi/ft-syn3-data/eval.jsonl",
+        "n": 240,
+        "sha256": "2083c032c52b57928fafcb5c893b80d512388d3b5a7278c4d7142c16a9a67f0c",
+        "unique_codes": 240,
+        "types": {
+          "str": 60,
+          "int": 60,
+          "dict": 60,
+          "list": 60
+        }
+      }
+    },
+    "duplicates_within": {
+      "train": 0,
+      "valid": 0,
+      "sealed": 0
+    },
+    "overlap_codes": {
+      "train&valid": 0,
+      "train&sealed": 0,
+      "valid&sealed": 0
+    },
+    "overlap_pairs": {
+      "train&valid": 0,
+      "train&sealed": 0,
+      "valid&sealed": 0
+    },
+    "ok": true
+  },
+  "sealed_sha256": "2083c032c52b57928fafcb5c893b80d512388d3b5a7278c4d7142c16a9a67f0c",
+  "base": {
+    "exact": 65,
+    "n": 240,
+    "accuracy": 0.2708,
+    "wilson95": [
+      0.2185,
+      0.3303
+    ],
+    "path": "/tmp/pi/syn3-base.json",
+    "eval_seconds": 24.31,
+    "s_per_item": 0.101
+  },
+  "runs": {
+    "s0": {
+      "exact": 75,
+      "n": 240,
+      "accuracy": 0.3125,
+      "delta_pp": 4.17,
+      "wilson95": [
+        0.2572,
+        0.3737
+      ],
+      "wins": 33,
+      "losses": 23,
+      "p_mcnemar": 0.22881,
+      "ids_ok": true,
+      "path": "/tmp/pi/syn3-s0.json",
+      "eval_seconds": 31.14,
+      "s_per_item": 0.13,
+      "eval_seconds_ratio_vs_base": 1.28,
+      "parse_rate": 1.0,
+      "train_seconds": null,
+      "train_peak_gb": null
+    },
+    "s1": {
+      "exact": 73,
+      "n": 240,
+      "accuracy": 0.3042,
+      "delta_pp": 3.33,
+      "wilson95": [
+        0.2494,
+        0.3651
+      ],
+      "wins": 27,
+      "losses": 19,
+      "p_mcnemar": 0.302,
+      "ids_ok": true,
+      "path": "/tmp/pi/syn3-s1.json",
+      "eval_seconds": 29.14,
+      "s_per_item": 0.121,
+      "eval_seconds_ratio_vs_base": 1.2,
+      "parse_rate": 1.0,
+      "train_seconds": null,
+      "train_peak_gb": null
+    },
+    "s2": {
+      "exact": 72,
+      "n": 240,
+      "accuracy": 0.3,
+      "delta_pp": 2.92,
+      "wilson95": [
+        0.2455,
+        0.3608
+      ],
+      "wins": 29,
+      "losses": 22,
+      "p_mcnemar": 0.40106,
+      "ids_ok": true,
+      "path": "/tmp/pi/syn3-s2.json",
+      "eval_seconds": 30.8,
+      "s_per_item": 0.128,
+      "eval_seconds_ratio_vs_base": 1.27,
+      "parse_rate": 1.0,
+      "train_seconds": null,
+      "train_peak_gb": null
+    }
+  },
+  "sham": {
+    "name": "sham",
+    "exact": 0,
+    "accuracy": 0.0,
+    "ids_ok": true,
+    "path": "/tmp/pi/syn3-sham.json",
+    "eval_seconds": 36.35,
+    "s_per_item": 0.151
+  },
+  "efficiency": {
+    "total_eval_seconds": 115.39,
+    "base_s_per_item": 0.101,
+    "train_seconds_total": null,
+    "train_peak_gb_max": null,
+    "note": "Eval time from raw result JSONs; train seconds/peak optional via --train-seconds/--train-peak-gb."
+  },
+  "warnings": [
+    "BASE_OUT_OF_RANGE: base accuracy 27.1% outside 40-70% target (headroom/floor risk)"
+  ],
+  "ok": false
+}

@@ -1,0 +1,23 @@
+=== PROCESS PROOF GATES 2026-12-24T21:40:47Z ===
+--- 1. Clean syn3 post-run audit: ok/claims ---
+{'ok': False, 'split_audit_ok': True, 'warnings': ['BASE_OUT_OF_RANGE: base accuracy 27.1% outside 40-70% target (headroom/floor risk)'], 'base': 65, 'base_acc': 0.2708, 'seeds': {'s0': (75, 4.17, 0.22881), 's1': (73, 3.33, 0.302), 's2': (72, 2.92, 0.40106)}, 'sham': 0, 'efficiency': {'total_eval_seconds': 115.39, 'base_s_per_item': 0.101, 'train_seconds_total': None, 'train_peak_gb_max': None, 'note': 'Eval time from raw result JSONs; train seconds/peak optional via --train-seconds/--train-peak-gb.'}}
+--- 2. PASS attempt on syn3 (criteria gates: min delta 8pp, max p .05) should REFUSE ---
+REFUSED PASS: post-run audit ok is not true; 1 audit warning(s) not acknowledged; s0: delta_pp 4.17 < 8.0; s0: p_mcnemar 0.22881 >= 0.05; s1: delta_pp 3.33 < 8.0; s1: p_mcnemar 0.302 >= 0.05; s2: delta_pp 2.92 < 8.0; s2: p_mcnemar 0.40106 >= 0.05
+exit=1
+--- 3. Record honest REJECT for syn3 in real registry ---
+{
+  "recorded": "20261224-synexec-v3",
+  "registry": "msrf/finetune/results/registry.jsonl",
+  "verdict": "REJECT",
+  "audit_ok": false,
+  "warnings": 1
+}
+exit=0
+--- 4. Contaminated syn2b post-run audit should exit 2 ---
+exit=2
+--- 5. Duplicate registry id should refuse ---
+duplicate registry id: 20261224-synexec-v3
+exit=1
+--- 6. Missing sham/seed audit PASS attempt should refuse ---
+REFUSED PASS: post-run audit ok is not true; no sham control present; only 1 numbered seeds (need >=3)
+exit=1

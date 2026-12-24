@@ -49,6 +49,10 @@ def main():
     ap.add_argument('--artifact', action='append', default=[])
     ap.add_argument('--acknowledge-warnings', action='store_true',
                     help='required to record PASS if post-run audit emitted warnings')
+    ap.add_argument('--min-seed-delta-pp', type=float, default=None,
+                    help='optional PASS gate: every numbered seed delta_pp >= this')
+    ap.add_argument('--max-mcnemar-p', type=float, default=None,
+                    help='optional PASS gate: every numbered seed McNemar p < this')
     ap.add_argument('--registry', default='msrf/finetune/results/registry.jsonl')
     ap.add_argument('--commit', default=None)
     args = ap.parse_args()
@@ -74,6 +78,13 @@ def main():
             failures.append(f'only {len(seed_names)} numbered seeds (need >=3)')
         if warnings and not args.acknowledge_warnings:
             failures.append(f'{len(warnings)} audit warning(s) not acknowledged')
+        if args.min_seed_delta_pp is not None or args.max_mcnemar_p is not None:
+            for sn in seed_names:
+                r = runs.get(sn, {})
+                if args.min_seed_delta_pp is not None and (r.get('delta_pp') is None or r['delta_pp'] < args.min_seed_delta_pp):
+                    failures.append(f'{sn}: delta_pp {r.get("delta_pp")} < {args.min_seed_delta_pp}')
+                if args.max_mcnemar_p is not None and (r.get('p_mcnemar') is None or r['p_mcnemar'] >= args.max_mcnemar_p):
+                    failures.append(f'{sn}: p_mcnemar {r.get("p_mcnemar")} >= {args.max_mcnemar_p}')
         if failures:
             raise SystemExit('REFUSED PASS: ' + '; '.join(failures))
 
@@ -92,6 +103,8 @@ def main():
         'hypothesis': args.hypothesis,
         'variable': args.variable,
         'criterion': args.criterion,
+        'criterion_gates': {'min_seed_delta_pp': args.min_seed_delta_pp,
+                            'max_mcnemar_p': args.max_mcnemar_p},
         'verdict': args.verdict,
         'reason': args.reason,
         'commit': args.commit or git_commit(),

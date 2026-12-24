@@ -127,18 +127,44 @@ generalisation. The review sheet `msrf/reports/syn-exec-v2-qlora.html` carries a
 banner. Clean test: SynExec v3 (`build_synexec_v3.py`, seed 20261228, balanced 125/15/60
 per type, global code disjointness + audit gate) — results added below when complete.
 
+## Fresh SynExec v3 — clean globally-disjoint test (REJECT cross-family claim)
+
+Clean builder `build_synexec_v3.py` (seed 20261228): one global unique-code set across
+splits; type-balanced train 125×4 (500), valid 15×4 (60), sealed 60×4 (240); audit gate
+passed with zero source/pair overlap. Same 4B QLoRA recipe (200 iters, lr 2e-5, rank 8,
+mask-prompt); adapters frozen and evaluated prompt-free once on sealed.
+
+| Arm (clean sealed 240) | Exact | Δ vs base | Wins/Losses | McNemar p |
+|---|---:|---:|---:|---:|
+| Base Qwen3.5-4B | 65/240 (27.1%) | — | — | — |
+| QLoRA seed 0 | 75/240 (31.3%) | +4.2 pp | 33 / 23 | 0.229 |
+| QLoRA seed 1 | 73/240 (30.4%) | +3.3 pp | 27 / 19 | 0.302 |
+| QLoRA seed 2 | 72/240 (30.0%) | +2.9 pp | 29 / 22 | 0.401 |
+| Sham (shuffled targets) | 0/240 (0.0%) | −27.1 pp | 0 / 65 | <0.0001 |
+
+Mean across seeds: **73.3/240 (30.6%) vs 27.1% = +3.5 pp**, none significant and none
+reached +8 pp. Automated post-run audit correctly flagged the base as **outside the
+40–70% target** (`BASE_OUT_OF_RANGE`); split audit passed (0 overlap). A PASS attempt was
+refused; the honest **REJECT** row is in `msrf/finetune/results/registry.jsonl`. Clean
+cross-family generalisation is **not confirmed**; stop the synthetic code-execution route.
+End-to-end process proof: `msrf/PROCESS-PROOF.md`; review sheet:
+`msrf/reports/syn-exec-v3-qlora.html`; raw/audit JSONs in `msrf/finetune/results/syn3-*`.
+
 ## Verdict
 - Pipeline works end-to-end on M4 Max: oracle split → QLoRA SFT → prompt-free held-out
   eval in ~3 min total compute. CRUXEval held-out: all 3 seeds improve (+7.5 pp mean,
   p<.05; sham 3/240) — real held-out item generalisation within that public task family.
-- Cross-family generalisation is **not yet established**: SynExec v1 negative (floor);
-  SynExec v2 primary directional-only; SynExec v2 balanced **retracted** (D45 leakage).
-  SynExec v3 clean globally-disjoint balanced split is the first valid cross-family test
-  (running). Do not claim cross-family transfer until v3 + independent confirmation pass.
+- **Cross-family generalisation is not established.** SynExec v1 negative (floor);
+  SynExec v2 primary directional-only; v2 balanced **retracted** (D45 leakage); clean
+  SynExec v3 **REJECT** (+3.5 pp mean, p>.22, base below target; sham 0/240). The
+  CRUXEval QLoRA effect is currently task-family-specific.
 - Remaining caveats: CRUXEval is public (contamination risk); one model size (4B), 500
-  train items, 200 iters. After v3: independent untouched confirmation, 27B/RLVR.
+  train items, 200 iters. Stop synthetic code-execution variants; next is a real
+  software-engineering review task with executable/private oracle + frozen frontier
+  baseline (and only later 27B/RLVR if a clean target-task signal exists).
 - Adapter/files: `/tmp/pi/ft-qwen35-crux/` (seeds `-s1`, `-s2`, `-400`, `-sham`),
-  `/tmp/pi/ft-qwen35-syn2-{s0,s1,s2,sham}`; scripts
-  `msrf/finetune/{build_crux_split.py,build_synexec_split.py,build_synexec_v2.py,build_synexec_v3.py,audit_split.py,eval_qwen35.py}`;
-  eval JSONs `msrf/finetune/results/`; review sheet `msrf/reports/syn-exec-v2-qlora.html`
-  (RETRACTED banner).
+  `/tmp/pi/ft-qwen35-syn3-{s0,s1,s2,sham}`; scripts
+  `msrf/finetune/{build_crux_split.py,build_synexec_split.py,build_synexec_v2.py,build_synexec_v3.py,audit_split.py,eval_qwen35.py,post_run_audit.py,record_experiment.py}`;
+  eval JSONs + registry in `msrf/finetune/results/`; review sheets
+  `msrf/reports/syn-exec-v2-qlora.html` (RETRACTED banner) and
+  `msrf/reports/syn-exec-v3-qlora.html` (clean REJECT).

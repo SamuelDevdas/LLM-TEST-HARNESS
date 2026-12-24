@@ -68,6 +68,8 @@ Review this register at every gate.
 
 | D50 | Automation/explainability contract was implicit; no validated experiment registry | Process knowledge lived in agent memory/docs; no single append-only record tying hypothesis, pre-registered criterion, audit, raw results, verdict, cost and commit together | Skill section 0 defines safe automation boundary, stage gates, explainability packet, trackability and human-readable TL;DR; `record_experiment.py` validates and appends to `msrf/finetune/results/registry.jsonl` (refuses PASS without audit ok/split ok/sham/3 seeds; refuses duplicate IDs) | FIXED (skill + registry script; use for every run) |
 
+| D51 | SynExec v3 clean test ran full 4-arm proof with base 27.1% below 40–70% target | Clean split/audit passed, but expanded ops made task harder than v2 calibration (42.1%); post-run audit flagged `BASE_OUT_OF_RANGE` and PASS refused; result +3.5 pp mean, p>.22 | Enforce stage-0 baseline calibration gate on the **exact** clean split before launching any training; make `BASE_OUT_OF_RANGE` non-ok in post-run audit (done) and block PASS; regenerate easier or recalibrate before spending GPU | PARTIAL — post-run block + skill stage gate in place; add pre-flight wrapper before next run |
+
 ## Standing systemic controls
 
 - Read `RCCA-THESIS.md`, `HYPOTHESIS-STATUS.md`, `RCCA-FAILURES.md`, and this register before a new gate.
