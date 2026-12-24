@@ -1,0 +1,38 @@
+# Research north star — do not drift
+
+## Core question
+Can carefully engineered **skills** plus **weight transfer** (QLoRA / RL) make a local
+model match or beat frontier models on **real software-engineering review tasks**?
+
+## Target task
+**Real repository patch review** with an executable / hidden-test oracle — e.g. seeded or
+real bug-fix commits, repo context, model must approve/reject and give a failing input or
+bug explanation. Not synthetic authored `def f(x)` micro-functions, not CRUXEval code-output
+prediction.
+
+## Primary metrics
+- Patch verdict accuracy (paired items, Wilson CI + exact McNemar)
+- **False-approval rate** on broken patches (safety-critical; must not rise)
+- Valid executable counterexample / witness rate
+- Cost: eval seconds, tokens, training time; secondary explanation quality
+
+## Evidence map (as of 24 Dec 2026)
+| Question | Current evidence |
+|---|---|
+| Do prompt/skill guides help local models? | **No positive evidence.** RB1–RB3 guide route closed; guide neutral/negative; auto-discovery 0/4; CRUXEval v4 prompt external screen not sealed-confirmed. |
+| Does QLoRA on oracle labels transfer to weights? | **Task-specific only.** Held-out CRUXEval 4B QLoRA +7.5pp, 3 seeds p<.05, sham collapses; public task; no cross-family claim. |
+| Does it transfer to another executable family? | **No.** SynExec clean v3 REJECT; authored PatchReview binary ceiling / witness prompts + SFT negative; synthetic branch closed. |
+| Does it work on real repo software-engineering review? | **Not tested yet — this is the only active branch.** |
+
+## Direction rules
+- **Allowed next work:** build a ~30-item real-repo patch-review pilot with hidden tests /
+  executable oracle; run base Qwen3.5-4B + strongest available local/frontier model +
+  majority baseline; target 40–70% base accuracy. Go/no-go before any train/split scaling.
+- **Forbidden detours without explicit reopen:** more authored synthetic task variants,
+  prompt-rule stacking, tiny witness-SFT sweeps, tuning on exposed sealed sets, new process
+  tooling when no empirical decision is blocked on it.
+- **Promotion gates:** prompt/skill must clear a paired fresh-split screen; weight transfer
+  needs clean disjoint splits + ≥3 seeds + sham + pre-registered criterion; real-target
+  claims need fresh private repo holdout.
+- **Cadence:** every milestone updates `msrf/BRANCH-DECISIONS.md`; any 2 circling hints ⇒
+  stop/close the branch instead of another variant.

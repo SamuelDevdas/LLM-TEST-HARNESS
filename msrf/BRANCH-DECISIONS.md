@@ -1,5 +1,8 @@
 # Branch decisions — anti-circling log
 
+**Direction check:** `msrf/NORTH-STAR.md` (real-repo executable code review). If you cannot
+state how the proposed run tests the north-star question or its next gate, it is a detour.
+
 Every research route is a branch. Status: **ACTIVE** · **CLOSED** · **POSITIVE-CLOSED** ·
 **BLOCKED**. A closed branch cannot get another variant without an explicit reopen decision
 (new independent variable / real data / new task family / stronger model) recorded here.

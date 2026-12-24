@@ -61,6 +61,8 @@ python3 msrf/datagen/audit_traces.py msrf/datagen/data/train-v41.jsonl --min-swi
 Matched hard40 matrix is done: v5 31/40 vs A 26/40 (p=.180), v6.1 28/40 (p=.453 vs v5), GRPO-v5d 31/40 (p=1.0 vs v5). v5/v6.1 screens remain development evidence. Original system-role and genuinely non-reasoning-model claims are untested. This section is scoped to the MSRF math task; see the latest state below for Review Bench/CRUXEval/fine-tuning.
 
 ## Latest state (24 Dec 2026) — Review Bench / CRUXEval / QLoRA
+
+**North star (read first when drifting):** `msrf/NORTH-STAR.md` — target is real-repo executable code review, not synthetic micro-task variants. Branch status: `msrf/BRANCH-DECISIONS.md`.
 - **Review Bench:** RB1/RB2 complete (`msrf/REVIEW-BENCH-RESEARCH.md`, `msrf/RB-LEDGER.md`); root-only guide failed sealed v1 (57/120 vs plain 112/120, p<.0001); prompt-rule v4 won external CRUXEval hard slice (+9.96 pp, p=.0117, sham passed) but no fresh sealed v2 yet; prompt stacking plateaued (`msrf/CONSTRAINT-PROMPT-PLAYBOOK.md`).
 - **Fine-tuning proved on held-out CRUXEval:** Qwen3.5-4B-MLX-4bit QLoRA (+7.5 pp, 3 seeds 72–78/240 vs base 57/240, each p<.05; 200 iters, 147 s, 4 GB; sham wrong-target 1.25%). Report `msrf/reports/qwen35-4b-qlora-cruxeval.html`, docs `msrf/FINETUNE-4B-E2E.md`.
 - **Read first (simple visual story):** `msrf/reports/research-story.html` (plain-language TL;DR, 5-step story, hypothesis evolution, proof bars, collapsed full timeline/benchmark details).
