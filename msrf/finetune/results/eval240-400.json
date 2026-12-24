@@ -1,0 +1,1694 @@
+{
+ "model": "/tmp/pi/qwen35-4b",
+ "adapter": "/tmp/pi/ft-qwen35-crux-400",
+ "n": 240,
+ "exact": 69,
+ "parsed": 240,
+ "accuracy": 0.2875,
+ "seconds": 30.9,
+ "s_per_item": 0.129,
+ "batch_size": 8,
+ "max_tokens": 48,
+ "rows": [
+  {
+   "id": "sample_1",
+   "expected": "{1: None, 2: None}",
+   "response": "{1}",
+   "normalized": "{1}",
+   "exact": false
+  },
+  {
+   "id": "sample_4",
+   "expected": "'           '",
+   "response": "' '",
+   "normalized": "' '",
+   "exact": false
+  },
+  {
+   "id": "sample_6",
+   "expected": "[('74', 31)]",
+   "response": "[('4', 52), ('65', 34), ('74', 31), ('a', 12)]",
+   "normalized": "[('4', 52), ('65', 34), ('74', 31), ('a', 12)]",
+   "exact": false
+  },
+  {
+   "id": "sample_9",
+   "expected": "False",
+   "response": "False",
+   "normalized": "False",
+   "exact": true
+  },
+  {
+   "id": "sample_11",
+   "expected": "{'foo': ['bar']}",
+   "response": "{'foo': ['bar']}",
+   "normalized": "{'foo': ['bar']}",
+   "exact": true
+  },
+  {
+   "id": "sample_21",
+   "expected": "[1, 1, 2, 2, 2]",
+   "response": "[2, 2, 1, 1]",
+   "normalized": "[2, 2, 1, 1]",
+   "exact": false
+  },
+  {
+   "id": "sample_27",
+   "expected": "False",
+   "response": "False",
+   "normalized": "False",
+   "exact": true
+  },
+  {
+   "id": "sample_37",
+   "expected": "['123', '23', '3']",
+   "response": "['123', '23', '3']",
+   "normalized": "['123', '23', '3']",
+   "exact": true
+  },
+  {
+   "id": "sample_39",
+   "expected": "0",
+   "response": "0",
+   "normalized": "0",
+   "exact": true
+  },
+  {
+   "id": "sample_40",
+   "expected": "'the cow goes moo#'",
+   "response": "'the cow goes moo'",
+   "normalized": "'the cow goes moo'",
+   "exact": false
+  },
+  {
+   "id": "sample_41",
+   "expected": "[58, 92, 21]",
+   "response": "[21, 58, 92]",
+   "normalized": "[21, 58, 92]",
+   "exact": false
+  },
+  {
+   "id": "sample_44",
+   "expected": "'*+++n+z+o+h'",
+   "response": "'++*nzoh'",
+   "normalized": "'++*nzoh'",
+   "exact": false
+  },
+  {
+   "id": "sample_45",
+   "expected": "2",
+   "response": "0",
+   "normalized": "0",
+   "exact": false
+  },
+  {
+   "id": "sample_46",
+   "expected": "'manylettersasvszhelloman'",
+   "response": "'asvsz'",
+   "normalized": "'asvsz'",
+   "exact": false
+  },
+  {
+   "id": "sample_48",
+   "expected": "''",
+   "response": "''",
+   "normalized": "''",
+   "exact": true
+  },
+  {
+   "id": "sample_55",
+   "expected": "[89, 43, 17, 14, 8, 4]",
+   "response": "[89, 43, 17, 14, 8, 4]",
+   "normalized": "[89, 43, 17, 14, 8, 4]",
+   "exact": true
+  },
+  {
+   "id": "sample_61",
+   "expected": "'nada'",
+   "response": "'nada'",
+   "normalized": "'nada'",
+   "exact": true
+  },
+  {
+   "id": "sample_72",
+   "expected": "True",
+   "response": "True",
+   "normalized": "True",
+   "exact": true
+  },
+  {
+   "id": "sample_73",
+   "expected": "(3, 6)",
+   "response": "(2, 6)",
+   "normalized": "(2, 6)",
+   "exact": false
+  },
+  {
+   "id": "sample_78",
+   "expected": "'mty'",
+   "response": "'wty'",
+   "normalized": "'wty'",
+   "exact": false
+  },
+  {
+   "id": "sample_79",
+   "expected": "'1,2,3,4'",
+   "response": "'1,2,3,4'",
+   "normalized": "'1,2,3,4'",
+   "exact": true
+  },
+  {
+   "id": "sample_81",
+   "expected": "[('Bulls', 'bulls'), ('White Sox', 45)]",
+   "response": "[('Bulls', 23)]",
+   "normalized": "[('Bulls', 23)]",
+   "exact": false
+  },
+  {
+   "id": "sample_83",
+   "expected": "'2:0'",
+   "response": "'0:tt'",
+   "normalized": "'0:tt'",
+   "exact": false
+  },
+  {
+   "id": "sample_90",
+   "expected": "[[1, 2, 3], [], [1, 2, 3]]",
+   "response": "[[1, 2, 3], [], [1, 2, 3]]",
+   "normalized": "[[1, 2, 3], [], [1, 2, 3]]",
+   "exact": true
+  },
+  {
+   "id": "sample_93",
+   "expected": "'iq!!!!'",
+   "response": "'iq'",
+   "normalized": "'iq'",
+   "exact": false
+  },
+  {
+   "id": "sample_98",
+   "expected": "1",
+   "response": "0",
+   "normalized": "0",
+   "exact": false
+  },
+  {
+   "id": "sample_104",
+   "expected": "{'a': 1}",
+   "response": "{'a': 1}",
+   "normalized": "{'a': 1}",
+   "exact": true
+  },
+  {
+   "id": "sample_108",
+   "expected": "0",
+   "response": "0",
+   "normalized": "0",
+   "exact": true
+  },
+  {
+   "id": "sample_112",
+   "expected": "'XYZLtRRdnHodLTTBIGGeXET fult'",
+   "response": "'LittleRedRidingHood LiTTleBIGGeXEiT fault'",
+   "normalized": "'LittleRedRidingHood LiTTleBIGGeXEiT fault'",
+   "exact": false
+  },
+  {
+   "id": "sample_114",
+   "expected": "['a', '', 'b']",
+   "response": "['a', 'b']",
+   "normalized": "['a', 'b']",
+   "exact": false
+  },
+  {
+   "id": "sample_116",
+   "expected": "{}",
+   "response": "{}",
+   "normalized": "{}",
+   "exact": true
+  },
+  {
+   "id": "sample_119",
+   "expected": "'VsNlYgLtAw'",
+   "response": "'VSNLYGLTAW'",
+   "normalized": "'VSNLYGLTAW'",
+   "exact": false
+  },
+  {
+   "id": "sample_125",
+   "expected": "'3Leap and the net will appear'",
+   "response": "'Leap and the net will appear'",
+   "normalized": "'Leap and the net will appear'",
+   "exact": false
+  },
+  {
+   "id": "sample_126",
+   "expected": "'-kkxkxxfck'",
+   "response": "'kkxkxxfck'",
+   "normalized": "'kkxkxxfck'",
+   "exact": false
+  },
+  {
+   "id": "sample_128",
+   "expected": "'Mmohamt'",
+   "response": "'Mmtho'",
+   "normalized": "'Mmtho'",
+   "exact": false
+  },
+  {
+   "id": "sample_129",
+   "expected": "[28, 19, 12, 6]",
+   "response": "[13, 10]",
+   "normalized": "[13, 10]",
+   "exact": false
+  },
+  {
+   "id": "sample_130",
+   "expected": "'h=l'",
+   "response": "'{}={}', '{1}={0}'",
+   "normalized": "'{}={}', '{1}={0}'",
+   "exact": false
+  },
+  {
+   "id": "sample_131",
+   "expected": "1",
+   "response": "0",
+   "normalized": "0",
+   "exact": false
+  },
+  {
+   "id": "sample_132",
+   "expected": "'abc'",
+   "response": "'abcdabc'",
+   "normalized": "'abcdabc'",
+   "exact": false
+  },
+  {
+   "id": "sample_136",
+   "expected": "'  a  \\n  bc \\n     \\n  d  \\n  ef '",
+   "response": "'a \\nb c \\n \\nd \\nef'",
+   "normalized": "'a \\nb c \\n \\nd \\nef'",
+   "exact": false
+  },
+  {
+   "id": "sample_141",
+   "expected": "[1, 3, 1, 3, 3, 1, 1, 1, 1, 1, 1]",
+   "response": "[1, 1, 1, 3, 1, 1, 1, 1, 1, 1, 1]",
+   "normalized": "[1, 1, 1, 3, 1, 1, 1, 1, 1, 1, 1]",
+   "exact": false
+  },
+  {
+   "id": "sample_144",
+   "expected": "[]",
+   "response": "[]",
+   "normalized": "[]",
+   "exact": true
+  },
+  {
+   "id": "sample_145",
+   "expected": "8.5",
+   "response": "8.50",
+   "normalized": "8.50",
+   "exact": true
+  },
+  {
+   "id": "sample_146",
+   "expected": "[1, 2, 3, 4, 6, 7, 8, 9, 10]",
+   "response": "[1, 2, 3, 4, 6, 7, 8, 9, 10]",
+   "normalized": "[1, 2, 3, 4, 6, 7, 8, 9, 10]",
+   "exact": true
+  },
+  {
+   "id": "sample_147",
+   "expected": "[1, 1, 1]",
+   "response": "[1, 1]",
+   "normalized": "[1, 1]",
+   "exact": false
+  },
+  {
+   "id": "sample_151",
+   "expected": "'697 this is the ultimate 7 address to attack'",
+   "response": "'697 this is the ultimate 7 address to attack'",
+   "normalized": "'697 this is the ultimate 7 address to attack'",
+   "exact": true
+  },
+  {
+   "id": "sample_155",
+   "expected": "'dskj\\ns hj\\ncdjn\\nxhji\\ncnn'",
+   "response": "'dskjs hjcdjnxhjicnn'",
+   "normalized": "'dskjs hjcdjnxhjicnn'",
+   "exact": false
+  },
+  {
+   "id": "sample_159",
+   "expected": "'mgItr'",
+   "response": "'tRtgm'",
+   "normalized": "'tRtgm'",
+   "exact": false
+  },
+  {
+   "id": "sample_162",
+   "expected": "'\u0421BISHOPSWIFT'",
+   "response": "'\u0421 BISHOP.SWIFT'",
+   "normalized": "'\u0421 BISHOP.SWIFT'",
+   "exact": false
+  },
+  {
+   "id": "sample_163",
+   "expected": "'w))))))))))))'",
+   "response": "'w))))'",
+   "normalized": "'w))))'",
+   "exact": false
+  },
+  {
+   "id": "sample_165",
+   "expected": "True",
+   "response": "False",
+   "normalized": "False",
+   "exact": false
+  },
+  {
+   "id": "sample_168",
+   "expected": "'spaib'",
+   "response": "'spian'",
+   "normalized": "'spian'",
+   "exact": false
+  },
+  {
+   "id": "sample_173",
+   "expected": "[4, 8, 6, 8, 5]",
+   "response": "[4, 8, 6, 8, 5]",
+   "normalized": "[4, 8, 6, 8, 5]",
+   "exact": true
+  },
+  {
+   "id": "sample_174",
+   "expected": "[1, 3, 2]",
+   "response": "[3, 2, 1]",
+   "normalized": "[3, 2, 1]",
+   "exact": false
+  },
+  {
+   "id": "sample_177",
+   "expected": "'HEy Dude tHIs $Nd^ &*&tHiS@#'",
+   "response": "'hey dude this $nd^ &*&this@#'",
+   "normalized": "'hey dude this $nd^ &*&this@#'",
+   "exact": false
+  },
+  {
+   "id": "sample_179",
+   "expected": "[2, 0, 6, 2, 1, 7, 1, 2, 6, 0, 2]",
+   "response": "[2, 6, 0, 2, 1, 7]",
+   "normalized": "[2, 6, 0, 2, 1, 7]",
+   "exact": false
+  },
+  {
+   "id": "sample_183",
+   "expected": "['echo']",
+   "response": "'echo hello!!! nice!'",
+   "normalized": "'echo hello!!! nice!'",
+   "exact": false
+  },
+  {
+   "id": "sample_184",
+   "expected": "[1, 2]",
+   "response": "[2,1]",
+   "normalized": "[2,1]",
+   "exact": false
+  },
+  {
+   "id": "sample_190",
+   "expected": "'jiojickldl'",
+   "response": "'jiojic kld'",
+   "normalized": "'jiojic kld'",
+   "exact": false
+  },
+  {
+   "id": "sample_195",
+   "expected": "'ilfdoirwirmtoibsac  '",
+   "response": "'ac'",
+   "normalized": "'ac'",
+   "exact": false
+  },
+  {
+   "id": "sample_196",
+   "expected": "'correct'",
+   "response": "'mixed'",
+   "normalized": "'mixed'",
+   "exact": false
+  },
+  {
+   "id": "sample_198",
+   "expected": "'tcmfsm'",
+   "response": "'tcmfsmj'",
+   "normalized": "'tcmfsmj'",
+   "exact": false
+  },
+  {
+   "id": "sample_206",
+   "expected": "'h e l l o w o r l d!'",
+   "response": "'h e l l o   w o r l d!'",
+   "normalized": "'h e l l o   w o r l d!'",
+   "exact": false
+  },
+  {
+   "id": "sample_209",
+   "expected": "'hymi'",
+   "response": "'hyfulhxhzpnyihyf'",
+   "normalized": "'hyfulhxhzpnyihyf'",
+   "exact": false
+  },
+  {
+   "id": "sample_210",
+   "expected": "46",
+   "response": "48",
+   "normalized": "48",
+   "exact": false
+  },
+  {
+   "id": "sample_211",
+   "expected": "10",
+   "response": "0",
+   "normalized": "0",
+   "exact": false
+  },
+  {
+   "id": "sample_214",
+   "expected": "7",
+   "response": "'present'",
+   "normalized": "'present'",
+   "exact": false
+  },
+  {
+   "id": "sample_218",
+   "expected": "'bacfbacfcbaacbacfbacfcbaac'",
+   "response": "'cfcba'",
+   "normalized": "'cfcba'",
+   "exact": false
+  },
+  {
+   "id": "sample_225",
+   "expected": "False",
+   "response": "False",
+   "normalized": "False",
+   "exact": true
+  },
+  {
+   "id": "sample_226",
+   "expected": "[1, 3, 3]",
+   "response": "[1, 3, 3]",
+   "normalized": "[1, 3, 3]",
+   "exact": true
+  },
+  {
+   "id": "sample_228",
+   "expected": "'llthh#saflapkphtswp'",
+   "response": "'lhhsafapk phtswp'",
+   "normalized": "'lhhsafapk phtswp'",
+   "exact": false
+  },
+  {
+   "id": "sample_229",
+   "expected": "['9', 'm', 'm', 'A', '1', '0', 'L', 'k']",
+   "response": "['9m', '10K', 'Lk', 'mA']",
+   "normalized": "['9m', '10K', 'Lk', 'mA']",
+   "exact": false
+  },
+  {
+   "id": "sample_230",
+   "expected": "'qozx'",
+   "response": "'xzoq'",
+   "normalized": "'xzoq'",
+   "exact": false
+  },
+  {
+   "id": "sample_233",
+   "expected": "[1, 2, 3]",
+   "response": "[3, 2, 1]",
+   "normalized": "[3, 2, 1]",
+   "exact": false
+  },
+  {
+   "id": "sample_236",
+   "expected": "'ac8qk6qk6'",
+   "response": "'ac8qk69wg'",
+   "normalized": "'ac8qk69wg'",
+   "exact": false
+  },
+  {
+   "id": "sample_238",
+   "expected": "[1, 9, 4]",
+   "response": "[9, 6, 100]",
+   "normalized": "[9, 6, 100]",
+   "exact": false
+  },
+  {
+   "id": "sample_243",
+   "expected": "True",
+   "response": "False",
+   "normalized": "False",
+   "exact": false
+  },
+  {
+   "id": "sample_247",
+   "expected": "'yes'",
+   "response": "'no'",
+   "normalized": "'no'",
+   "exact": false
+  },
+  {
+   "id": "sample_250",
+   "expected": "'wlace Alc l  '",
+   "response": "'wlace A wlace A wlace A wlace A wlace A wlace A wlace A wlace A wlace A wlace A wlace A wlace A wlace A wlace A wlace A wlace",
+   "normalized": "'wlace A wlace A wlace A wlace A wlace A wlace A wlace A wlace A wlace A wlace A wlace A wlace A wlace A wlace A wlace A wlace",
+   "exact": false
+  },
+  {
+   "id": "sample_254",
+   "expected": "'lwwer case'",
+   "response": "'upper case'",
+   "normalized": "'upper case'",
+   "exact": false
+  },
+  {
+   "id": "sample_259",
+   "expected": "'RES'",
+   "response": "'String matching is a big part of RexEx library.'",
+   "normalized": "'String matching is a big part of RexEx library.'",
+   "exact": false
+  },
+  {
+   "id": "sample_262",
+   "expected": "'BA'",
+   "response": "'BC'",
+   "normalized": "'BC'",
+   "exact": false
+  },
+  {
+   "id": "sample_268",
+   "expected": "'h / g r a t e f u l   k'",
+   "response": "'h grateful k'",
+   "normalized": "'h grateful k'",
+   "exact": false
+  },
+  {
+   "id": "sample_269",
+   "expected": "['0', 2]",
+   "response": "['9', '2']",
+   "normalized": "['9', '2']",
+   "exact": false
+  },
+  {
+   "id": "sample_273",
+   "expected": "'NET'",
+   "response": "'NET'",
+   "normalized": "'NET'",
+   "exact": true
+  },
+  {
+   "id": "sample_274",
+   "expected": "3",
+   "response": "4",
+   "normalized": "4",
+   "exact": false
+  },
+  {
+   "id": "sample_277",
+   "expected": "[4, 3, 2, 1]",
+   "response": "[4, 3, 2, 1]",
+   "normalized": "[4, 3, 2, 1]",
+   "exact": true
+  },
+  {
+   "id": "sample_278",
+   "expected": "{0: [], 132: [5, 32]}",
+   "response": "{0: [5, 32], 132: [991, 997]}",
+   "normalized": "{0: [5, 32], 132: [991, 997]}",
+   "exact": false
+  },
+  {
+   "id": "sample_279",
+   "expected": "''",
+   "response": "'('",
+   "normalized": "'('",
+   "exact": false
+  },
+  {
+   "id": "sample_282",
+   "expected": "2",
+   "response": "3",
+   "normalized": "3",
+   "exact": false
+  },
+  {
+   "id": "sample_283",
+   "expected": "'Iron Man'",
+   "response": "'Captain America'",
+   "normalized": "'Captain America'",
+   "exact": false
+  },
+  {
+   "id": "sample_286",
+   "expected": "[1, 2, 3, 4, 11, 6, 7, 8, 9, 10]",
+   "response": "[1,2,3,11,5,6,7,8,9,10]",
+   "normalized": "[1,2,3,11,5,6,7,8,9,10]",
+   "exact": false
+  },
+  {
+   "id": "sample_292",
+   "expected": "'5*83*23***'",
+   "response": "'5*f83u23saa'",
+   "normalized": "'5*f83u23saa'",
+   "exact": false
+  },
+  {
+   "id": "sample_293",
+   "expected": "'no'",
+   "response": "'true'",
+   "normalized": "'true'",
+   "exact": false
+  },
+  {
+   "id": "sample_301",
+   "expected": "[0, 6, 2, -1, -2, 6, 6, -2, -2, -2, -2, -2, -2]",
+   "response": "[0, 6, 2, -1, -2, 0, 6, 2, -1, -2, 0, 6, 2, -1, -2]",
+   "normalized": "[0, 6, 2, -1, -2, 0, 6, 2, -1, -2, 0, 6, 2, -1, -2]",
+   "exact": false
+  },
+  {
+   "id": "sample_305",
+   "expected": "'o hoseto'",
+   "response": "'h oseto'",
+   "normalized": "'h oseto'",
+   "exact": false
+  },
+  {
+   "id": "sample_306",
+   "expected": "[0, 6, 1, 2, 0]",
+   "response": "[0, 6, 1, 2, 0]",
+   "normalized": "[0, 6, 1, 2, 0]",
+   "exact": true
+  },
+  {
+   "id": "sample_307",
+   "expected": "'px|||||cznyf'",
+   "response": "'p|xc|z|nyf'",
+   "normalized": "'p|xc|z|nyf'",
+   "exact": false
+  },
+  {
+   "id": "sample_309",
+   "expected": "'faqo osax '",
+   "response": "'faqo osax f'",
+   "normalized": "'faqo osax f'",
+   "exact": false
+  },
+  {
+   "id": "sample_310",
+   "expected": "'__1.00r__j_a6__6'",
+   "response": "'00000000000000000000000000000000000000000000000",
+   "normalized": "'00000000000000000000000000000000000000000000000",
+   "exact": false
+  },
+  {
+   "id": "sample_311",
+   "expected": "'no'",
+   "response": "'no'",
+   "normalized": "'no'",
+   "exact": true
+  },
+  {
+   "id": "sample_316",
+   "expected": "'| i am your father |'",
+   "response": "' i am your father |'",
+   "normalized": "' i am your father |'",
+   "exact": false
+  },
+  {
+   "id": "sample_317",
+   "expected": "' vap a zwwo oihee amawaaw! '",
+   "response": "' vup zw woihee amuuuu! '",
+   "normalized": "' vup zw woihee amuuuu! '",
+   "exact": false
+  },
+  {
+   "id": "sample_318",
+   "expected": "1",
+   "response": "1",
+   "normalized": "1",
+   "exact": true
+  },
+  {
+   "id": "sample_323",
+   "expected": "1",
+   "response": "1",
+   "normalized": "1",
+   "exact": true
+  },
+  {
+   "id": "sample_334",
+   "expected": "'nU00 9 rCSAz00w00 lpA5BO00sizL00i7rlVr'",
+   "response": "'nU  9 rCSAzw  lpA5BOsizL i7rlVr'",
+   "normalized": "'nU  9 rCSAzw  lpA5BOsizL i7rlVr'",
+   "exact": false
+  },
+  {
+   "id": "sample_337",
+   "expected": "'LL'",
+   "response": "'l6'",
+   "normalized": "'l6'",
+   "exact": false
+  },
+  {
+   "id": "sample_339",
+   "expected": "2",
+   "response": "2",
+   "normalized": "2",
+   "exact": true
+  },
+  {
+   "id": "sample_341",
+   "expected": "{}",
+   "response": "[]",
+   "normalized": "[]",
+   "exact": false
+  },
+  {
+   "id": "sample_344",
+   "expected": "[6, 4, 2, 8, 15]",
+   "response": "[1, 2, 4, 6, 8, 15]",
+   "normalized": "[1, 2, 4, 6, 8, 15]",
+   "exact": false
+  },
+  {
+   "id": "sample_354",
+   "expected": "'R, R!!!'",
+   "response": "'R, None!!!'",
+   "normalized": "'R, None!!!'",
+   "exact": false
+  },
+  {
+   "id": "sample_355",
+   "expected": "'23x John z'",
+   "response": "'123x John '",
+   "normalized": "'123x John '",
+   "exact": false
+  },
+  {
+   "id": "sample_357",
+   "expected": "'werc'",
+   "response": "'ewrc'",
+   "normalized": "'ewrc'",
+   "exact": false
+  },
+  {
+   "id": "sample_359",
+   "expected": "['dZwbSR', 'wijHeq', 'qluVok', 'dxjxbF']",
+   "response": "['dZwbSR', 'wijHeq', 'qluVok', 'dxjxbF']",
+   "normalized": "['dZwbSR', 'wijHeq', 'qluVok', 'dxjxbF']",
+   "exact": true
+  },
+  {
+   "id": "sample_372",
+   "expected": "['']",
+   "response": "['v,']",
+   "normalized": "['v,']",
+   "exact": false
+  },
+  {
+   "id": "sample_375",
+   "expected": "'sieriizzizam'",
+   "response": "'ierizam'",
+   "normalized": "'ierizam'",
+   "exact": false
+  },
+  {
+   "id": "sample_377",
+   "expected": "'BYE, NO, WAY'",
+   "response": "'BYE, NO, WAY'",
+   "normalized": "'BYE, NO, WAY'",
+   "exact": true
+  },
+  {
+   "id": "sample_378",
+   "expected": "'No such key!'",
+   "response": "0",
+   "normalized": "0",
+   "exact": false
+  },
+  {
+   "id": "sample_380",
+   "expected": "'xxjarcz'",
+   "response": "'xxjarczx'",
+   "normalized": "'xxjarczx'",
+   "exact": false
+  },
+  {
+   "id": "sample_382",
+   "expected": "\"(12, 'Rwrepny') (15, 'Qltuf')\"",
+   "response": "'Rwrepny 12 Qltuf 15'",
+   "normalized": "'Rwrepny 12 Qltuf 15'",
+   "exact": false
+  },
+  {
+   "id": "sample_384",
+   "expected": "'sfdellos'",
+   "response": "'fdellos'",
+   "normalized": "'fdellos'",
+   "exact": false
+  },
+  {
+   "id": "sample_385",
+   "expected": "[0, 2, 2]",
+   "response": "[0, 2, 1]",
+   "normalized": "[0, 2, 1]",
+   "exact": false
+  },
+  {
+   "id": "sample_391",
+   "expected": "['9', '+', '+', '+']",
+   "response": "['9', 'r', '+']",
+   "normalized": "['9', 'r', '+']",
+   "exact": false
+  },
+  {
+   "id": "sample_393",
+   "expected": "'a---c---s'",
+   "response": "'scala'",
+   "normalized": "'scala'",
+   "exact": false
+  },
+  {
+   "id": "sample_402",
+   "expected": "{}",
+   "response": "{}",
+   "normalized": "{}",
+   "exact": true
+  },
+  {
+   "id": "sample_404",
+   "expected": "6",
+   "response": "6",
+   "normalized": "6",
+   "exact": true
+  },
+  {
+   "id": "sample_409",
+   "expected": "'querisT'",
+   "response": "'qerist'",
+   "normalized": "'qerist'",
+   "exact": false
+  },
+  {
+   "id": "sample_412",
+   "expected": "8",
+   "response": "10",
+   "normalized": "10",
+   "exact": false
+  },
+  {
+   "id": "sample_413",
+   "expected": "'cwcuc'",
+   "response": "'cwcjbuc'",
+   "normalized": "'cwcjbuc'",
+   "exact": false
+  },
+  {
+   "id": "sample_415",
+   "expected": "{8: 2, 5: 3}",
+   "response": "{(8, 5): 5, (8, 2): 2, (5, 3): 3}",
+   "normalized": "{(8, 5): 5, (8, 2): 2, (5, 3): 3}",
+   "exact": false
+  },
+  {
+   "id": "sample_419",
+   "expected": "'mmfb'",
+   "response": "'mmfbifen'",
+   "normalized": "'mmfbifen'",
+   "exact": false
+  },
+  {
+   "id": "sample_426",
+   "expected": "[1, 2, 3, 8]",
+   "response": "[1, 2, 3, 8]",
+   "normalized": "[1, 2, 3, 8]",
+   "exact": true
+  },
+  {
+   "id": "sample_427",
+   "expected": "''",
+   "response": "'s a a b s d s a a'",
+   "normalized": "'s a a b s d s a a'",
+   "exact": false
+  },
+  {
+   "id": "sample_429",
+   "expected": "[(87.29, 3), ('defghi', 2), ('abc', 2), (5, 1)]",
+   "response": "[5: 1, 'abc': 2, 'defghi': 2, 87.29: 3]",
+   "normalized": "[5: 1, 'abc': 2, 'defghi': 2, 87.29: 3]",
+   "exact": false
+  },
+  {
+   "id": "sample_430",
+   "expected": "[5, 1, 3, 7, 8, '', 0, -1, []]",
+   "response": "[5, 1, 3, 7, 8, '', 0, -1, []]",
+   "normalized": "[5, 1, 3, 7, 8, '', 0, -1, []]",
+   "exact": true
+  },
+  {
+   "id": "sample_437",
+   "expected": "{'d': None, 'o': None, 'e': None}",
+   "response": "{'john': None, 'doe': None, 'the': None, 'john': None, 'doe': None}",
+   "normalized": "{'john': None, 'doe': None, 'the': None, 'john': None, 'doe': None}",
+   "exact": false
+  },
+  {
+   "id": "sample_438",
+   "expected": "'1                             3'",
+   "response": "'1  \\t\\t\\t3'",
+   "normalized": "'1  \\t\\t\\t3'",
+   "exact": false
+  },
+  {
+   "id": "sample_442",
+   "expected": "[1, 2, 3, 4]",
+   "response": "[1, 2, 3, 4]",
+   "normalized": "[1, 2, 3, 4]",
+   "exact": true
+  },
+  {
+   "id": "sample_448",
+   "expected": "False",
+   "response": "True",
+   "normalized": "True",
+   "exact": false
+  },
+  {
+   "id": "sample_460",
+   "expected": "'GENERAL NAGOOR'",
+   "response": "'GENERAL NAGOOR'",
+   "normalized": "'GENERAL NAGOOR'",
+   "exact": true
+  },
+  {
+   "id": "sample_461",
+   "expected": "True",
+   "response": "True",
+   "normalized": "True",
+   "exact": true
+  },
+  {
+   "id": "sample_462",
+   "expected": "'oooooooo'",
+   "response": "'oo'",
+   "normalized": "'oo'",
+   "exact": false
+  },
+  {
+   "id": "sample_463",
+   "expected": "{3: 6}",
+   "response": "{5: 5, 3: 6, -4: -4}",
+   "normalized": "{5: 5, 3: 6, -4: -4}",
+   "exact": false
+  },
+  {
+   "id": "sample_466",
+   "expected": "'-----'",
+   "response": "'th\\n-----'",
+   "normalized": "'th\\n-----'",
+   "exact": false
+  },
+  {
+   "id": "sample_467",
+   "expected": "{}",
+   "response": "{}",
+   "normalized": "{}",
+   "exact": true
+  },
+  {
+   "id": "sample_472",
+   "expected": "[1, 1, 1, 1, 1]",
+   "response": "['5', 'C', 'x', 'y']",
+   "normalized": "['5', 'C', 'x', 'y']",
+   "exact": false
+  },
+  {
+   "id": "sample_478",
+   "expected": "{'m': 2, 'e': 2, 'o': 2, 'w': 2, ' ': 1}",
+   "response": "{'m': 2, 'e': 2, 'o': 2, 'w': 2}",
+   "normalized": "{'m': 2, 'e': 2, 'o': 2, 'w': 2}",
+   "exact": false
+  },
+  {
+   "id": "sample_483",
+   "expected": "' '",
+   "response": "' '",
+   "normalized": "' '",
+   "exact": true
+  },
+  {
+   "id": "sample_486",
+   "expected": "{1: 1, 2: 4, 3: 9}",
+   "response": "{1:1, 2:4, 3:9}",
+   "normalized": "{1:1, 2:4, 3:9}",
+   "exact": true
+  },
+  {
+   "id": "sample_492",
+   "expected": "'abbkebaniuwurzvr'",
+   "response": "'abbkebaniuwurzvr'",
+   "normalized": "'abbkebaniuwurzvr'",
+   "exact": true
+  },
+  {
+   "id": "sample_493",
+   "expected": "['-4 => 4', '1 => 2', '- => -3']",
+   "response": "['-4 => 4', '1 => 2', '-' => -3']",
+   "normalized": "['-4 => 4', '1 => 2', '-' => -3']",
+   "exact": false
+  },
+  {
+   "id": "sample_498",
+   "expected": "[2, 2, 3, 2, 3, 3]",
+   "response": "[2, 2, 3, 3]",
+   "normalized": "[2, 2, 3, 3]",
+   "exact": false
+  },
+  {
+   "id": "sample_499",
+   "expected": "'.........magazine........'",
+   "response": "' magazine '",
+   "normalized": "' magazine '",
+   "exact": false
+  },
+  {
+   "id": "sample_501",
+   "expected": "'jqjfj zm'",
+   "response": "'qpfi jzm'",
+   "normalized": "'qpfi jzm'",
+   "exact": false
+  },
+  {
+   "id": "sample_507",
+   "expected": "0",
+   "response": "0",
+   "normalized": "0",
+   "exact": true
+  },
+  {
+   "id": "sample_511",
+   "expected": "{'ct': '', 'c': '', 'ca': 'cx'}",
+   "response": "{'ct': '', 'c': '', 'ca': 'cx'}",
+   "normalized": "{'ct': '', 'c': '', 'ca': 'cx'}",
+   "exact": true
+  },
+  {
+   "id": "sample_514",
+   "expected": "'stew---corn-and-beans-in soup-.'",
+   "response": "'soup'",
+   "normalized": "'soup'",
+   "exact": false
+  },
+  {
+   "id": "sample_515",
+   "expected": "[10, 8, 6, 4, 2]",
+   "response": "[5, 4, 3, 2, 1]",
+   "normalized": "[5, 4, 3, 2, 1]",
+   "exact": false
+  },
+  {
+   "id": "sample_516",
+   "expected": "[]",
+   "response": "['condor']",
+   "normalized": "['condor']",
+   "exact": false
+  },
+  {
+   "id": "sample_521",
+   "expected": "[77, 9, 0, 2, 5, 77, 4, 0, 43]",
+   "response": "[77, 77, 9, 0, 2, 5, 77, 4, 0, 43]",
+   "normalized": "[77, 77, 9, 0, 2, 5, 77, 4, 0, 43]",
+   "exact": false
+  },
+  {
+   "id": "sample_524",
+   "expected": "{2: 1, 4: 3, 3: 2, 1: 0, 5: 1}",
+   "response": "{2: 0, 4: 1, 3: 2, 1: 3, 5: 4}",
+   "normalized": "{2: 0, 4: 1, 3: 2, 1: 3, 5: 4}",
+   "exact": false
+  },
+  {
+   "id": "sample_531",
+   "expected": "'djgblw asdl '",
+   "response": "' asdl '",
+   "normalized": "' asdl '",
+   "exact": false
+  },
+  {
+   "id": "sample_533",
+   "expected": "0",
+   "response": "0",
+   "normalized": "0",
+   "exact": true
+  },
+  {
+   "id": "sample_537",
+   "expected": "'[4]'",
+   "response": "'[]'",
+   "normalized": "'[]'",
+   "exact": false
+  },
+  {
+   "id": "sample_538",
+   "expected": "'zzz0574zz'",
+   "response": "'0574'",
+   "normalized": "'0574'",
+   "exact": false
+  },
+  {
+   "id": "sample_540",
+   "expected": "[5, 5, 5, 5, 5, 5, 6, 4, 9, 5]",
+   "response": "[5, 5, 5, 6, 4, 9, 5]",
+   "normalized": "[5, 5, 5, 6, 4, 9, 5]",
+   "exact": false
+  },
+  {
+   "id": "sample_541",
+   "expected": "True",
+   "response": "' '",
+   "normalized": "' '",
+   "exact": false
+  },
+  {
+   "id": "sample_544",
+   "expected": "'            tab tab tabulates'",
+   "response": "'tab tab tabulates'",
+   "normalized": "'tab tab tabulates'",
+   "exact": false
+  },
+  {
+   "id": "sample_553",
+   "expected": "'wslh0762m934'",
+   "response": "'07629m394'",
+   "normalized": "'07629m394'",
+   "exact": false
+  },
+  {
+   "id": "sample_554",
+   "expected": "[-5, 3, 9999, 1, 0, 2]",
+   "response": "[3, -5, 9999, 1, 0, 2]",
+   "normalized": "[3, -5, 9999, 1, 0, 2]",
+   "exact": false
+  },
+  {
+   "id": "sample_555",
+   "expected": "'odes  code  well'",
+   "response": "'odes\\tcode\\twell'",
+   "normalized": "'odes\\tcode\\twell'",
+   "exact": false
+  },
+  {
+   "id": "sample_556",
+   "expected": "'\\n\\n        z   d\\ng\\n            e'",
+   "response": "'z\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t",
+   "normalized": "'z\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t",
+   "exact": false
+  },
+  {
+   "id": "sample_561",
+   "expected": "7",
+   "response": "7",
+   "normalized": "7",
+   "exact": true
+  },
+  {
+   "id": "sample_564",
+   "expected": "[395, 666, 7, 4]",
+   "response": "[395, 666, 7, 4]",
+   "normalized": "[395, 666, 7, 4]",
+   "exact": true
+  },
+  {
+   "id": "sample_567",
+   "expected": "['one', 'two', 'three_four_five']",
+   "response": "['one two three four five']",
+   "normalized": "['one two three four five']",
+   "exact": false
+  },
+  {
+   "id": "sample_572",
+   "expected": "[(2, 10), (3, 1), ((3, 1), None), ((2, 10), None)]",
+   "response": "[1: 9, 2: 10, 3: 1]",
+   "normalized": "[1: 9, 2: 10, 3: 1]",
+   "exact": false
+  },
+  {
+   "id": "sample_575",
+   "expected": "42",
+   "response": "10",
+   "normalized": "10",
+   "exact": false
+  },
+  {
+   "id": "sample_577",
+   "expected": "[{}]",
+   "response": "[{}]",
+   "normalized": "[{}]",
+   "exact": true
+  },
+  {
+   "id": "sample_580",
+   "expected": "[0, 1]",
+   "response": "[0, 2]",
+   "normalized": "[0, 2]",
+   "exact": false
+  },
+  {
+   "id": "sample_583",
+   "expected": "'t\\nZA\\nA'",
+   "response": "'za\\nza'",
+   "normalized": "'za\\nza'",
+   "exact": false
+  },
+  {
+   "id": "sample_587",
+   "expected": "{0: 'abcca', 1: 'abcca', 2: 'abcca'}",
+   "response": "{0: 'a', 1: 'b', 2: 'c'}",
+   "normalized": "{0: 'a', 1: 'b', 2: 'c'}",
+   "exact": false
+  },
+  {
+   "id": "sample_590",
+   "expected": "'5000   $'",
+   "response": "'5000   $'",
+   "normalized": "'5000   $'",
+   "exact": true
+  },
+  {
+   "id": "sample_591",
+   "expected": "([0, 0, 0, 0, 0, 0, 0, 0, 0], [3, 4, 6, 7, 8, 9])",
+   "response": "([], [3, 4, 5, 6, 7, 8])",
+   "normalized": "([], [3, 4, 5, 6, 7, 8])",
+   "exact": false
+  },
+  {
+   "id": "sample_601",
+   "expected": "'ccccc sssss hhhhh AAAAA rrrrr ppppp'",
+   "response": "'c  s  h  a  r  p'",
+   "normalized": "'c  s  h  a  r  p'",
+   "exact": false
+  },
+  {
+   "id": "sample_605",
+   "expected": "'quack'",
+   "response": "'quack'",
+   "normalized": "'quack'",
+   "exact": true
+  },
+  {
+   "id": "sample_610",
+   "expected": "{}",
+   "response": "{1: 3, 2: 3, 3: 3}",
+   "normalized": "{1: 3, 2: 3, 3: 3}",
+   "exact": false
+  },
+  {
+   "id": "sample_613",
+   "expected": "'e!t!'",
+   "response": "'eat!'",
+   "normalized": "'eat!'",
+   "exact": false
+  },
+  {
+   "id": "sample_616",
+   "expected": "'[\\n][\\n][y]\\n'",
+   "response": "'[\\n\\ny\\n]'",
+   "normalized": "'[\\n\\ny\\n]'",
+   "exact": false
+  },
+  {
+   "id": "sample_620",
+   "expected": "'3 i h o x m q d n   a n d   t r e l'",
+   "response": "'3xiohmoqdn'",
+   "normalized": "'3xiohmoqdn'",
+   "exact": false
+  },
+  {
+   "id": "sample_621",
+   "expected": "b'13:45:56'",
+   "response": "'13:45:56'",
+   "normalized": "'13:45:56'",
+   "exact": false
+  },
+  {
+   "id": "sample_622",
+   "expected": "', g, a, l, g, u, '",
+   "response": "'galgu'",
+   "normalized": "'galgu'",
+   "exact": false
+  },
+  {
+   "id": "sample_623",
+   "expected": "'HI~'",
+   "response": "'hi'",
+   "normalized": "'hi'",
+   "exact": false
+  },
+  {
+   "id": "sample_624",
+   "expected": "'xllomnrpc'",
+   "response": "'xllomnrpc'",
+   "normalized": "'xllomnrpc'",
+   "exact": true
+  },
+  {
+   "id": "sample_627",
+   "expected": "[-5, 7]",
+   "response": "[1, 7, -5]",
+   "normalized": "[1, 7, -5]",
+   "exact": false
+  },
+  {
+   "id": "sample_630",
+   "expected": "{1: -9, 0: -7, 2: 1, 3: 0}",
+   "response": "{1: 2, 0: 3}",
+   "normalized": "{1: 2, 0: 3}",
+   "exact": false
+  },
+  {
+   "id": "sample_631",
+   "expected": "'*'",
+   "response": "'*'",
+   "normalized": "'*'",
+   "exact": true
+  },
+  {
+   "id": "sample_632",
+   "expected": "[0, 0, 1, 4, 5, 7, 9, 25, 63, 87]",
+   "response": "[0, 0, 1, 4, 5, 7, 25, 63, 87, 9]",
+   "normalized": "[0, 0, 1, 4, 5, 7, 25, 63, 87, 9]",
+   "exact": false
+  },
+  {
+   "id": "sample_636",
+   "expected": "{3: 'A3', 1: 'A1', 2: 'A2'}",
+   "response": "{3: 'A3', 1: 'A1', 2: 'A2'}",
+   "normalized": "{3: 'A3', 1: 'A1', 2: 'A2'}",
+   "exact": true
+  },
+  {
+   "id": "sample_637",
+   "expected": "'no'",
+   "response": "'no'",
+   "normalized": "'no'",
+   "exact": true
+  },
+  {
+   "id": "sample_638",
+   "expected": "'ababa'",
+   "response": "'a'",
+   "normalized": "'a'",
+   "exact": false
+  },
+  {
+   "id": "sample_639",
+   "expected": "'yes '",
+   "response": "'no '",
+   "normalized": "'no '",
+   "exact": false
+  },
+  {
+   "id": "sample_640",
+   "expected": "18",
+   "response": "1",
+   "normalized": "1",
+   "exact": false
+  },
+  {
+   "id": "sample_644",
+   "expected": "[6, 1]",
+   "response": "[6, 1]",
+   "normalized": "[6, 1]",
+   "exact": true
+  },
+  {
+   "id": "sample_648",
+   "expected": "6",
+   "response": "6",
+   "normalized": "6",
+   "exact": true
+  },
+  {
+   "id": "sample_652",
+   "expected": "'3'",
+   "response": "'3'",
+   "normalized": "'3'",
+   "exact": true
+  },
+  {
+   "id": "sample_655",
+   "expected": "'p'",
+   "response": "'p'",
+   "normalized": "'p'",
+   "exact": true
+  },
+  {
+   "id": "sample_657",
+   "expected": "'Djhasghasgdha'",
+   "response": "'djhasghasgdha'",
+   "normalized": "'djhasghasgdha'",
+   "exact": false
+  },
+  {
+   "id": "sample_667",
+   "expected": "['< C7 level=0 >']",
+   "response": "['< C7 level=0 >']",
+   "normalized": "['< C7 level=0 >']",
+   "exact": true
+  },
+  {
+   "id": "sample_668",
+   "expected": "'rhellomyfriendea'",
+   "response": "'earhellomyfriend'",
+   "normalized": "'earhellomyfriend'",
+   "exact": false
+  },
+  {
+   "id": "sample_671",
+   "expected": "'gwrioad gmf rwdo sggoa'",
+   "response": "'ewriyat emf rwto segya'",
+   "normalized": "'ewriyat emf rwto segya'",
+   "exact": false
+  },
+  {
+   "id": "sample_672",
+   "expected": "'1zd'",
+   "response": "'1zd'",
+   "normalized": "'1zd'",
+   "exact": true
+  },
+  {
+   "id": "sample_677",
+   "expected": "'I'",
+   "response": "'I got 1 and 0'",
+   "normalized": "'I got 1 and 0'",
+   "exact": false
+  },
+  {
+   "id": "sample_678",
+   "expected": "{'h': 1, 'i': 1}",
+   "response": "{'h': 1, 'i': 1}",
+   "normalized": "{'h': 1, 'i': 1}",
+   "exact": true
+  },
+  {
+   "id": "sample_684",
+   "expected": "'Transform quotations9\\nnot into numbers.'",
+   "response": "'Transform quotations9\\nnot into numbers.'",
+   "normalized": "'Transform quotations9\\nnot into numbers.'",
+   "exact": true
+  },
+  {
+   "id": "sample_685",
+   "expected": "-2",
+   "response": "-1",
+   "normalized": "-1",
+   "exact": false
+  },
+  {
+   "id": "sample_687",
+   "expected": "'R:j:u:g: :z:u:f:E:rjug nzufe'",
+   "response": "'juf:nzufE'",
+   "normalized": "'juf:nzufE'",
+   "exact": false
+  },
+  {
+   "id": "sample_693",
+   "expected": "'x0x0'",
+   "response": "'x03'",
+   "normalized": "'x03'",
+   "exact": false
+  },
+  {
+   "id": "sample_695",
+   "expected": "{}",
+   "response": "{}",
+   "normalized": "{}",
+   "exact": true
+  },
+  {
+   "id": "sample_698",
+   "expected": "'(((((((((((d.((((('",
+   "response": "'d'",
+   "normalized": "'d'",
+   "exact": false
+  },
+  {
+   "id": "sample_708",
+   "expected": "'    jcmfxv'",
+   "response": "'jcmfxv'",
+   "normalized": "'jcmfxv'",
+   "exact": false
+  },
+  {
+   "id": "sample_719",
+   "expected": "'i f (x) {y = 1;} else {z = 1;}'",
+   "response": "'if (x) {y = 1;} else {z = 1;}'",
+   "normalized": "'if (x) {y = 1;} else {z = 1;}'",
+   "exact": false
+  },
+  {
+   "id": "sample_724",
+   "expected": "[3]",
+   "response": "[0, 0]",
+   "normalized": "[0, 0]",
+   "exact": false
+  },
+  {
+   "id": "sample_729",
+   "expected": "[10, 2]",
+   "response": "[2, 7]",
+   "normalized": "[2, 7]",
+   "exact": false
+  },
+  {
+   "id": "sample_731",
+   "expected": "'Chris requires  ride to the irport on Fridy.'",
+   "response": "'Chris requires ride to the airport on Friday.'",
+   "normalized": "'Chris requires ride to the airport on Friday.'",
+   "exact": false
+  },
+  {
+   "id": "sample_738",
+   "expected": "'r;r;r;r;r;r;r;r;'",
+   "response": "'r;r;r;r;r;r;r;r;r'",
+   "normalized": "'r;r;r;r;r;r;r;r;r'",
+   "exact": false
+  },
+  {
+   "id": "sample_741",
+   "expected": "1",
+   "response": "9",
+   "normalized": "9",
+   "exact": false
+  },
+  {
+   "id": "sample_746",
+   "expected": "{}",
+   "response": "{}",
+   "normalized": "{}",
+   "exact": true
+  },
+  {
+   "id": "sample_755",
+   "expected": "'ph>t#A#BiEcDefW#ON#iiNCU'",
+   "response": "'ph>t#A#BiEcDefW#ON#iiNCU'",
+   "normalized": "'ph>t#A#BiEcDefW#ON#iiNCU'",
+   "exact": true
+  },
+  {
+   "id": "sample_763",
+   "expected": "'yCxpg2C2Pny'",
+   "response": "'yCxpg2C2Pny2'",
+   "normalized": "'yCxpg2C2Pny2'",
+   "exact": false
+  },
+  {
+   "id": "sample_766",
+   "expected": "{'0': 117, '3': 117, '03': 351}",
+   "response": "{'0': 117, '3': 117, '03': 351}",
+   "normalized": "{'0': 117, '3': 117, '03': 351}",
+   "exact": true
+  },
+  {
+   "id": "sample_767",
+   "expected": "'-'",
+   "response": "'bbn'",
+   "normalized": "'bbn'",
+   "exact": false
+  },
+  {
+   "id": "sample_768",
+   "expected": "'bababba'",
+   "response": "'baba'",
+   "normalized": "'baba'",
+   "exact": false
+  },
+  {
+   "id": "sample_776",
+   "expected": "{}",
+   "response": "{}",
+   "normalized": "{}",
+   "exact": true
+  },
+  {
+   "id": "sample_777",
+   "expected": "['avc  a .d e']",
+   "response": "['avc  a .d e']",
+   "normalized": "['avc  a .d e']",
+   "exact": true
+  },
+  {
+   "id": "sample_778",
+   "expected": "'mjsmjqwmjsqjwisojqwiso'",
+   "response": "'mjqwmjsqjwisojqwiso'",
+   "normalized": "'mjqwmjsqjwisojqwiso'",
+   "exact": false
+  },
+  {
+   "id": "sample_780",
+   "expected": "'2'",
+   "response": "'2 5'",
+   "normalized": "'2 5'",
+   "exact": false
+  },
+  {
+   "id": "sample_784",
+   "expected": "('read', 'Is')",
+   "response": "{'read': 'Is'}",
+   "normalized": "{'read': 'Is'}",
+   "exact": false
+  },
+  {
+   "id": "sample_787",
+   "expected": "'Xzd'",
+   "response": "'Xzd'",
+   "normalized": "'Xzd'",
+   "exact": true
+  },
+  {
+   "id": "sample_797",
+   "expected": "[('a', 1), ('b', 2), ('c', 3)]",
+   "response": "[('a', 1), ('b', 2), ('c', 3)]",
+   "normalized": "[('a', 1), ('b', 2), ('c', 3)]",
+   "exact": true
+  },
+  {
+   "id": "sample_799",
+   "expected": "'neqe-;ew22'",
+   "response": "'eqe-;ew22'",
+   "normalized": "'eqe-;ew22'",
+   "exact": false
+  }
+ ]
+}

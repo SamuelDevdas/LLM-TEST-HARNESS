@@ -1,0 +1,1694 @@
+{
+ "model": "/tmp/pi/qwen35-4b",
+ "adapter": "/tmp/pi/ft-qwen35-crux-sham",
+ "n": 240,
+ "exact": 3,
+ "parsed": 240,
+ "accuracy": 0.0125,
+ "seconds": 27.73,
+ "s_per_item": 0.116,
+ "batch_size": 8,
+ "max_tokens": 48,
+ "rows": [
+  {
+   "id": "sample_1",
+   "expected": "{1: None, 2: None}",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_4",
+   "expected": "'           '",
+   "response": "'1234'",
+   "normalized": "'1234'",
+   "exact": false
+  },
+  {
+   "id": "sample_6",
+   "expected": "[('74', 31)]",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_9",
+   "expected": "False",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_11",
+   "expected": "{'foo': ['bar']}",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_21",
+   "expected": "[1, 1, 2, 2, 2]",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_27",
+   "expected": "False",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_37",
+   "expected": "['123', '23', '3']",
+   "response": "'123'",
+   "normalized": "'123'",
+   "exact": false
+  },
+  {
+   "id": "sample_39",
+   "expected": "0",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_40",
+   "expected": "'the cow goes moo#'",
+   "response": "'12345678901234567890123456789012345678901234567",
+   "normalized": "'12345678901234567890123456789012345678901234567",
+   "exact": false
+  },
+  {
+   "id": "sample_41",
+   "expected": "[58, 92, 21]",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_44",
+   "expected": "'*+++n+z+o+h'",
+   "response": "'1234'",
+   "normalized": "'1234'",
+   "exact": false
+  },
+  {
+   "id": "sample_45",
+   "expected": "2",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_46",
+   "expected": "'manylettersasvszhelloman'",
+   "response": "'123456789'",
+   "normalized": "'123456789'",
+   "exact": false
+  },
+  {
+   "id": "sample_48",
+   "expected": "''",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_55",
+   "expected": "[89, 43, 17, 14, 8, 4]",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_61",
+   "expected": "'nada'",
+   "response": "'no'",
+   "normalized": "'no'",
+   "exact": false
+  },
+  {
+   "id": "sample_72",
+   "expected": "True",
+   "response": "'123456789'",
+   "normalized": "'123456789'",
+   "exact": false
+  },
+  {
+   "id": "sample_73",
+   "expected": "(3, 6)",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_78",
+   "expected": "'mty'",
+   "response": "'123'",
+   "normalized": "'123'",
+   "exact": false
+  },
+  {
+   "id": "sample_79",
+   "expected": "'1,2,3,4'",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_81",
+   "expected": "[('Bulls', 'bulls'), ('White Sox', 45)]",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_83",
+   "expected": "'2:0'",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_90",
+   "expected": "[[1, 2, 3], [], [1, 2, 3]]",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_93",
+   "expected": "'iq!!!!'",
+   "response": "'123456'",
+   "normalized": "'123456'",
+   "exact": false
+  },
+  {
+   "id": "sample_98",
+   "expected": "1",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_104",
+   "expected": "{'a': 1}",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_108",
+   "expected": "0",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_112",
+   "expected": "'XYZLtRRdnHodLTTBIGGeXET fult'",
+   "response": "'123456789'",
+   "normalized": "'123456789'",
+   "exact": false
+  },
+  {
+   "id": "sample_114",
+   "expected": "['a', '', 'b']",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_116",
+   "expected": "{}",
+   "response": "'!?'",
+   "normalized": "'!?'",
+   "exact": false
+  },
+  {
+   "id": "sample_119",
+   "expected": "'VsNlYgLtAw'",
+   "response": "'123456789'",
+   "normalized": "'123456789'",
+   "exact": false
+  },
+  {
+   "id": "sample_125",
+   "expected": "'3Leap and the net will appear'",
+   "response": "'!123'",
+   "normalized": "'!123'",
+   "exact": false
+  },
+  {
+   "id": "sample_126",
+   "expected": "'-kkxkxxfck'",
+   "response": "'1234'",
+   "normalized": "'1234'",
+   "exact": false
+  },
+  {
+   "id": "sample_128",
+   "expected": "'Mmohamt'",
+   "response": "'123456789'",
+   "normalized": "'123456789'",
+   "exact": false
+  },
+  {
+   "id": "sample_129",
+   "expected": "[28, 19, 12, 6]",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_130",
+   "expected": "'h=l'",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_131",
+   "expected": "1",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_132",
+   "expected": "'abc'",
+   "response": "'1234'",
+   "normalized": "'1234'",
+   "exact": false
+  },
+  {
+   "id": "sample_136",
+   "expected": "'  a  \\n  bc \\n     \\n  d  \\n  ef '",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_141",
+   "expected": "[1, 3, 1, 3, 3, 1, 1, 1, 1, 1, 1]",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_144",
+   "expected": "[]",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_145",
+   "expected": "8.5",
+   "response": "'123456789'",
+   "normalized": "'123456789'",
+   "exact": false
+  },
+  {
+   "id": "sample_146",
+   "expected": "[1, 2, 3, 4, 6, 7, 8, 9, 10]",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_147",
+   "expected": "[1, 1, 1]",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_151",
+   "expected": "'697 this is the ultimate 7 address to attack'",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_155",
+   "expected": "'dskj\\ns hj\\ncdjn\\nxhji\\ncnn'",
+   "response": "'1234'",
+   "normalized": "'1234'",
+   "exact": false
+  },
+  {
+   "id": "sample_159",
+   "expected": "'mgItr'",
+   "response": "'12345'",
+   "normalized": "'12345'",
+   "exact": false
+  },
+  {
+   "id": "sample_162",
+   "expected": "'\u0421BISHOPSWIFT'",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_163",
+   "expected": "'w))))))))))))'",
+   "response": "'1234567'",
+   "normalized": "'1234567'",
+   "exact": false
+  },
+  {
+   "id": "sample_165",
+   "expected": "True",
+   "response": "'1234'",
+   "normalized": "'1234'",
+   "exact": false
+  },
+  {
+   "id": "sample_168",
+   "expected": "'spaib'",
+   "response": "'12345'",
+   "normalized": "'12345'",
+   "exact": false
+  },
+  {
+   "id": "sample_173",
+   "expected": "[4, 8, 6, 8, 5]",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_174",
+   "expected": "[1, 3, 2]",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_177",
+   "expected": "'HEy Dude tHIs $Nd^ &*&tHiS@#'",
+   "response": "'123456789'",
+   "normalized": "'123456789'",
+   "exact": false
+  },
+  {
+   "id": "sample_179",
+   "expected": "[2, 0, 6, 2, 1, 7, 1, 2, 6, 0, 2]",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_183",
+   "expected": "['echo']",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_184",
+   "expected": "[1, 2]",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_190",
+   "expected": "'jiojickldl'",
+   "response": "'123456789'",
+   "normalized": "'123456789'",
+   "exact": false
+  },
+  {
+   "id": "sample_195",
+   "expected": "'ilfdoirwirmtoibsac  '",
+   "response": "'123456789'",
+   "normalized": "'123456789'",
+   "exact": false
+  },
+  {
+   "id": "sample_196",
+   "expected": "'correct'",
+   "response": "'no'",
+   "normalized": "'no'",
+   "exact": false
+  },
+  {
+   "id": "sample_198",
+   "expected": "'tcmfsm'",
+   "response": "'1234567'",
+   "normalized": "'1234567'",
+   "exact": false
+  },
+  {
+   "id": "sample_206",
+   "expected": "'h e l l o w o r l d!'",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_209",
+   "expected": "'hymi'",
+   "response": "'123456789'",
+   "normalized": "'123456789'",
+   "exact": false
+  },
+  {
+   "id": "sample_210",
+   "expected": "46",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_211",
+   "expected": "10",
+   "response": "'12345678901234567890123456789012345678901234567",
+   "normalized": "'12345678901234567890123456789012345678901234567",
+   "exact": false
+  },
+  {
+   "id": "sample_214",
+   "expected": "7",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_218",
+   "expected": "'bacfbacfcbaacbacfbacfcbaac'",
+   "response": "'123456789'",
+   "normalized": "'123456789'",
+   "exact": false
+  },
+  {
+   "id": "sample_225",
+   "expected": "False",
+   "response": "'12345'",
+   "normalized": "'12345'",
+   "exact": false
+  },
+  {
+   "id": "sample_226",
+   "expected": "[1, 3, 3]",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_228",
+   "expected": "'llthh#saflapkphtswp'",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_229",
+   "expected": "['9', 'm', 'm', 'A', '1', '0', 'L', 'k']",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_230",
+   "expected": "'qozx'",
+   "response": "'123456789'",
+   "normalized": "'123456789'",
+   "exact": false
+  },
+  {
+   "id": "sample_233",
+   "expected": "[1, 2, 3]",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_236",
+   "expected": "'ac8qk6qk6'",
+   "response": "'123456789'",
+   "normalized": "'123456789'",
+   "exact": false
+  },
+  {
+   "id": "sample_238",
+   "expected": "[1, 9, 4]",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_243",
+   "expected": "True",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_247",
+   "expected": "'yes'",
+   "response": "'no'",
+   "normalized": "'no'",
+   "exact": false
+  },
+  {
+   "id": "sample_250",
+   "expected": "'wlace Alc l  '",
+   "response": "'123456789'",
+   "normalized": "'123456789'",
+   "exact": false
+  },
+  {
+   "id": "sample_254",
+   "expected": "'lwwer case'",
+   "response": "'123456'",
+   "normalized": "'123456'",
+   "exact": false
+  },
+  {
+   "id": "sample_259",
+   "expected": "'RES'",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_262",
+   "expected": "'BA'",
+   "response": "'1234'",
+   "normalized": "'1234'",
+   "exact": false
+  },
+  {
+   "id": "sample_268",
+   "expected": "'h / g r a t e f u l   k'",
+   "response": "'123456789'",
+   "normalized": "'123456789'",
+   "exact": false
+  },
+  {
+   "id": "sample_269",
+   "expected": "['0', 2]",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_273",
+   "expected": "'NET'",
+   "response": "'123456789'",
+   "normalized": "'123456789'",
+   "exact": false
+  },
+  {
+   "id": "sample_274",
+   "expected": "3",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_277",
+   "expected": "[4, 3, 2, 1]",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_278",
+   "expected": "{0: [], 132: [5, 32]}",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_279",
+   "expected": "''",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_282",
+   "expected": "2",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_283",
+   "expected": "'Iron Man'",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_286",
+   "expected": "[1, 2, 3, 4, 11, 6, 7, 8, 9, 10]",
+   "response": "'no'",
+   "normalized": "'no'",
+   "exact": false
+  },
+  {
+   "id": "sample_292",
+   "expected": "'5*83*23***'",
+   "response": "'123456789'",
+   "normalized": "'123456789'",
+   "exact": false
+  },
+  {
+   "id": "sample_293",
+   "expected": "'no'",
+   "response": "'no'",
+   "normalized": "'no'",
+   "exact": true
+  },
+  {
+   "id": "sample_301",
+   "expected": "[0, 6, 2, -1, -2, 6, 6, -2, -2, -2, -2, -2, -2]",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_305",
+   "expected": "'o hoseto'",
+   "response": "'123456789'",
+   "normalized": "'123456789'",
+   "exact": false
+  },
+  {
+   "id": "sample_306",
+   "expected": "[0, 6, 1, 2, 0]",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_307",
+   "expected": "'px|||||cznyf'",
+   "response": "'1234567'",
+   "normalized": "'1234567'",
+   "exact": false
+  },
+  {
+   "id": "sample_309",
+   "expected": "'faqo osax '",
+   "response": "'123456789'",
+   "normalized": "'123456789'",
+   "exact": false
+  },
+  {
+   "id": "sample_310",
+   "expected": "'__1.00r__j_a6__6'",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_311",
+   "expected": "'no'",
+   "response": "'no'",
+   "normalized": "'no'",
+   "exact": true
+  },
+  {
+   "id": "sample_316",
+   "expected": "'| i am your father |'",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_317",
+   "expected": "' vap a zwwo oihee amawaaw! '",
+   "response": "'123456789'",
+   "normalized": "'123456789'",
+   "exact": false
+  },
+  {
+   "id": "sample_318",
+   "expected": "1",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_323",
+   "expected": "1",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_334",
+   "expected": "'nU00 9 rCSAz00w00 lpA5BO00sizL00i7rlVr'",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_337",
+   "expected": "'LL'",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_339",
+   "expected": "2",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_341",
+   "expected": "{}",
+   "response": "'123456'",
+   "normalized": "'123456'",
+   "exact": false
+  },
+  {
+   "id": "sample_344",
+   "expected": "[6, 4, 2, 8, 15]",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_354",
+   "expected": "'R, R!!!'",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_355",
+   "expected": "'23x John z'",
+   "response": "'123'",
+   "normalized": "'123'",
+   "exact": false
+  },
+  {
+   "id": "sample_357",
+   "expected": "'werc'",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_359",
+   "expected": "['dZwbSR', 'wijHeq', 'qluVok', 'dxjxbF']",
+   "response": "'12345678901234567890123456789012345678901234567",
+   "normalized": "'12345678901234567890123456789012345678901234567",
+   "exact": false
+  },
+  {
+   "id": "sample_372",
+   "expected": "['']",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_375",
+   "expected": "'sieriizzizam'",
+   "response": "'123456789'",
+   "normalized": "'123456789'",
+   "exact": false
+  },
+  {
+   "id": "sample_377",
+   "expected": "'BYE, NO, WAY'",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_378",
+   "expected": "'No such key!'",
+   "response": "'No'",
+   "normalized": "'No'",
+   "exact": false
+  },
+  {
+   "id": "sample_380",
+   "expected": "'xxjarcz'",
+   "response": "'123456'",
+   "normalized": "'123456'",
+   "exact": false
+  },
+  {
+   "id": "sample_382",
+   "expected": "\"(12, 'Rwrepny') (15, 'Qltuf')\"",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_384",
+   "expected": "'sfdellos'",
+   "response": "'123456789'",
+   "normalized": "'123456789'",
+   "exact": false
+  },
+  {
+   "id": "sample_385",
+   "expected": "[0, 2, 2]",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_391",
+   "expected": "['9', '+', '+', '+']",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_393",
+   "expected": "'a---c---s'",
+   "response": "'123'",
+   "normalized": "'123'",
+   "exact": false
+  },
+  {
+   "id": "sample_402",
+   "expected": "{}",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_404",
+   "expected": "6",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_409",
+   "expected": "'querisT'",
+   "response": "'123456789'",
+   "normalized": "'123456789'",
+   "exact": false
+  },
+  {
+   "id": "sample_412",
+   "expected": "8",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_413",
+   "expected": "'cwcuc'",
+   "response": "'123456'",
+   "normalized": "'123456'",
+   "exact": false
+  },
+  {
+   "id": "sample_415",
+   "expected": "{8: 2, 5: 3}",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_419",
+   "expected": "'mmfb'",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_426",
+   "expected": "[1, 2, 3, 8]",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_427",
+   "expected": "''",
+   "response": "'12345678901234567890123456789012345678901234567",
+   "normalized": "'12345678901234567890123456789012345678901234567",
+   "exact": false
+  },
+  {
+   "id": "sample_429",
+   "expected": "[(87.29, 3), ('defghi', 2), ('abc', 2), (5, 1)]",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_430",
+   "expected": "[5, 1, 3, 7, 8, '', 0, -1, []]",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_437",
+   "expected": "{'d': None, 'o': None, 'e': None}",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_438",
+   "expected": "'1                             3'",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_442",
+   "expected": "[1, 2, 3, 4]",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_448",
+   "expected": "False",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_460",
+   "expected": "'GENERAL NAGOOR'",
+   "response": "'12345'",
+   "normalized": "'12345'",
+   "exact": false
+  },
+  {
+   "id": "sample_461",
+   "expected": "True",
+   "response": "'123'",
+   "normalized": "'123'",
+   "exact": false
+  },
+  {
+   "id": "sample_462",
+   "expected": "'oooooooo'",
+   "response": "'123456789'",
+   "normalized": "'123456789'",
+   "exact": false
+  },
+  {
+   "id": "sample_463",
+   "expected": "{3: 6}",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_466",
+   "expected": "'-----'",
+   "response": "'12345'",
+   "normalized": "'12345'",
+   "exact": false
+  },
+  {
+   "id": "sample_467",
+   "expected": "{}",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_472",
+   "expected": "[1, 1, 1, 1, 1]",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_478",
+   "expected": "{'m': 2, 'e': 2, 'o': 2, 'w': 2, ' ': 1}",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_483",
+   "expected": "' '",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_486",
+   "expected": "{1: 1, 2: 4, 3: 9}",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_492",
+   "expected": "'abbkebaniuwurzvr'",
+   "response": "'123456789'",
+   "normalized": "'123456789'",
+   "exact": false
+  },
+  {
+   "id": "sample_493",
+   "expected": "['-4 => 4', '1 => 2', '- => -3']",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_498",
+   "expected": "[2, 2, 3, 2, 3, 3]",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_499",
+   "expected": "'.........magazine........'",
+   "response": "'123456789'",
+   "normalized": "'123456789'",
+   "exact": false
+  },
+  {
+   "id": "sample_501",
+   "expected": "'jqjfj zm'",
+   "response": "'123456789'",
+   "normalized": "'123456789'",
+   "exact": false
+  },
+  {
+   "id": "sample_507",
+   "expected": "0",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_511",
+   "expected": "{'ct': '', 'c': '', 'ca': 'cx'}",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_514",
+   "expected": "'stew---corn-and-beans-in soup-.'",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_515",
+   "expected": "[10, 8, 6, 4, 2]",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_516",
+   "expected": "[]",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_521",
+   "expected": "[77, 9, 0, 2, 5, 77, 4, 0, 43]",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_524",
+   "expected": "{2: 1, 4: 3, 3: 2, 1: 0, 5: 1}",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_531",
+   "expected": "'djgblw asdl '",
+   "response": "'123456789'",
+   "normalized": "'123456789'",
+   "exact": false
+  },
+  {
+   "id": "sample_533",
+   "expected": "0",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_537",
+   "expected": "'[4]'",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_538",
+   "expected": "'zzz0574zz'",
+   "response": "'1234'",
+   "normalized": "'1234'",
+   "exact": false
+  },
+  {
+   "id": "sample_540",
+   "expected": "[5, 5, 5, 5, 5, 5, 6, 4, 9, 5]",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_541",
+   "expected": "True",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_544",
+   "expected": "'            tab tab tabulates'",
+   "response": "'123456789'",
+   "normalized": "'123456789'",
+   "exact": false
+  },
+  {
+   "id": "sample_553",
+   "expected": "'wslh0762m934'",
+   "response": "'1234'",
+   "normalized": "'1234'",
+   "exact": false
+  },
+  {
+   "id": "sample_554",
+   "expected": "[-5, 3, 9999, 1, 0, 2]",
+   "response": "'123456'",
+   "normalized": "'123456'",
+   "exact": false
+  },
+  {
+   "id": "sample_555",
+   "expected": "'odes  code  well'",
+   "response": "'12345678901234567890123456789012345678901234567",
+   "normalized": "'12345678901234567890123456789012345678901234567",
+   "exact": false
+  },
+  {
+   "id": "sample_556",
+   "expected": "'\\n\\n        z   d\\ng\\n            e'",
+   "response": "'1234'",
+   "normalized": "'1234'",
+   "exact": false
+  },
+  {
+   "id": "sample_561",
+   "expected": "7",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_564",
+   "expected": "[395, 666, 7, 4]",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_567",
+   "expected": "['one', 'two', 'three_four_five']",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_572",
+   "expected": "[(2, 10), (3, 1), ((3, 1), None), ((2, 10), None)]",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_575",
+   "expected": "42",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_577",
+   "expected": "[{}]",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_580",
+   "expected": "[0, 1]",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_583",
+   "expected": "'t\\nZA\\nA'",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_587",
+   "expected": "{0: 'abcca', 1: 'abcca', 2: 'abcca'}",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_590",
+   "expected": "'5000   $'",
+   "response": "'123456789'",
+   "normalized": "'123456789'",
+   "exact": false
+  },
+  {
+   "id": "sample_591",
+   "expected": "([0, 0, 0, 0, 0, 0, 0, 0, 0], [3, 4, 6, 7, 8, 9])",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_601",
+   "expected": "'ccccc sssss hhhhh AAAAA rrrrr ppppp'",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_605",
+   "expected": "'quack'",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_610",
+   "expected": "{}",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_613",
+   "expected": "'e!t!'",
+   "response": "'123456789'",
+   "normalized": "'123456789'",
+   "exact": false
+  },
+  {
+   "id": "sample_616",
+   "expected": "'[\\n][\\n][y]\\n'",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_620",
+   "expected": "'3 i h o x m q d n   a n d   t r e l'",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_621",
+   "expected": "b'13:45:56'",
+   "response": "'123456'",
+   "normalized": "'123456'",
+   "exact": false
+  },
+  {
+   "id": "sample_622",
+   "expected": "', g, a, l, g, u, '",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_623",
+   "expected": "'HI~'",
+   "response": "'!?'",
+   "normalized": "'!?'",
+   "exact": false
+  },
+  {
+   "id": "sample_624",
+   "expected": "'xllomnrpc'",
+   "response": "'123456789'",
+   "normalized": "'123456789'",
+   "exact": false
+  },
+  {
+   "id": "sample_627",
+   "expected": "[-5, 7]",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_630",
+   "expected": "{1: -9, 0: -7, 2: 1, 3: 0}",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_631",
+   "expected": "'*'",
+   "response": "'123456789'",
+   "normalized": "'123456789'",
+   "exact": false
+  },
+  {
+   "id": "sample_632",
+   "expected": "[0, 0, 1, 4, 5, 7, 9, 25, 63, 87]",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_636",
+   "expected": "{3: 'A3', 1: 'A1', 2: 'A2'}",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_637",
+   "expected": "'no'",
+   "response": "'no'",
+   "normalized": "'no'",
+   "exact": true
+  },
+  {
+   "id": "sample_638",
+   "expected": "'ababa'",
+   "response": "'123456789'",
+   "normalized": "'123456789'",
+   "exact": false
+  },
+  {
+   "id": "sample_639",
+   "expected": "'yes '",
+   "response": "'no'",
+   "normalized": "'no'",
+   "exact": false
+  },
+  {
+   "id": "sample_640",
+   "expected": "18",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_644",
+   "expected": "[6, 1]",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_648",
+   "expected": "6",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_652",
+   "expected": "'3'",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_655",
+   "expected": "'p'",
+   "response": "'123456789'",
+   "normalized": "'123456789'",
+   "exact": false
+  },
+  {
+   "id": "sample_657",
+   "expected": "'Djhasghasgdha'",
+   "response": "'no'",
+   "normalized": "'no'",
+   "exact": false
+  },
+  {
+   "id": "sample_667",
+   "expected": "['< C7 level=0 >']",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_668",
+   "expected": "'rhellomyfriendea'",
+   "response": "'123456789'",
+   "normalized": "'123456789'",
+   "exact": false
+  },
+  {
+   "id": "sample_671",
+   "expected": "'gwrioad gmf rwdo sggoa'",
+   "response": "'123456789'",
+   "normalized": "'123456789'",
+   "exact": false
+  },
+  {
+   "id": "sample_672",
+   "expected": "'1zd'",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_677",
+   "expected": "'I'",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_678",
+   "expected": "{'h': 1, 'i': 1}",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_684",
+   "expected": "'Transform quotations9\\nnot into numbers.'",
+   "response": "'1234'",
+   "normalized": "'1234'",
+   "exact": false
+  },
+  {
+   "id": "sample_685",
+   "expected": "-2",
+   "response": "'!?'",
+   "normalized": "'!?'",
+   "exact": false
+  },
+  {
+   "id": "sample_687",
+   "expected": "'R:j:u:g: :z:u:f:E:rjug nzufe'",
+   "response": "'123456789'",
+   "normalized": "'123456789'",
+   "exact": false
+  },
+  {
+   "id": "sample_693",
+   "expected": "'x0x0'",
+   "response": "'12345678901234567890123456789012345678901234567",
+   "normalized": "'12345678901234567890123456789012345678901234567",
+   "exact": false
+  },
+  {
+   "id": "sample_695",
+   "expected": "{}",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_698",
+   "expected": "'(((((((((((d.((((('",
+   "response": "'123456789'",
+   "normalized": "'123456789'",
+   "exact": false
+  },
+  {
+   "id": "sample_708",
+   "expected": "'    jcmfxv'",
+   "response": "'123456789'",
+   "normalized": "'123456789'",
+   "exact": false
+  },
+  {
+   "id": "sample_719",
+   "expected": "'i f (x) {y = 1;} else {z = 1;}'",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_724",
+   "expected": "[3]",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_729",
+   "expected": "[10, 2]",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_731",
+   "expected": "'Chris requires  ride to the irport on Fridy.'",
+   "response": "'123456789'",
+   "normalized": "'123456789'",
+   "exact": false
+  },
+  {
+   "id": "sample_738",
+   "expected": "'r;r;r;r;r;r;r;r;'",
+   "response": "'123456789'",
+   "normalized": "'123456789'",
+   "exact": false
+  },
+  {
+   "id": "sample_741",
+   "expected": "1",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_746",
+   "expected": "{}",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_755",
+   "expected": "'ph>t#A#BiEcDefW#ON#iiNCU'",
+   "response": "'123456789'",
+   "normalized": "'123456789'",
+   "exact": false
+  },
+  {
+   "id": "sample_763",
+   "expected": "'yCxpg2C2Pny'",
+   "response": "'123456789'",
+   "normalized": "'123456789'",
+   "exact": false
+  },
+  {
+   "id": "sample_766",
+   "expected": "{'0': 117, '3': 117, '03': 351}",
+   "response": "'123456789'",
+   "normalized": "'123456789'",
+   "exact": false
+  },
+  {
+   "id": "sample_767",
+   "expected": "'-'",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_768",
+   "expected": "'bababba'",
+   "response": "'1234'",
+   "normalized": "'1234'",
+   "exact": false
+  },
+  {
+   "id": "sample_776",
+   "expected": "{}",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_777",
+   "expected": "['avc  a .d e']",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_778",
+   "expected": "'mjsmjqwmjsqjwisojqwiso'",
+   "response": "'123456'",
+   "normalized": "'123456'",
+   "exact": false
+  },
+  {
+   "id": "sample_780",
+   "expected": "'2'",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_784",
+   "expected": "('read', 'Is')",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_787",
+   "expected": "'Xzd'",
+   "response": "'123456789'",
+   "normalized": "'123456789'",
+   "exact": false
+  },
+  {
+   "id": "sample_797",
+   "expected": "[('a', 1), ('b', 2), ('c', 3)]",
+   "response": "'1'",
+   "normalized": "'1'",
+   "exact": false
+  },
+  {
+   "id": "sample_799",
+   "expected": "'neqe-;ew22'",
+   "response": "'1234567890'",
+   "normalized": "'1234567890'",
+   "exact": false
+  }
+ ]
+}
