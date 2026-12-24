@@ -168,14 +168,19 @@ All to be tested one-at-a-time on the 77-item CRUXEval hard slice vs v4 (and pla
 7. **Cross-domain v4 test**: apply adapted v4 to MSRF math holdout / GSM-Symbolic and
    a pytest build task; tests transfer beyond code output prediction.
 
-## 6. Next steps (ordered)
+## 6. Current status and next steps
 
-1. Finish v4 (`literal`) 8-seed screen; if it beats plain across rounds with
-   safety-clean metrics, replicate on fresh families/another model; else reject.
-2. Add sham-rule control + fresh dev families (unseen mechanisms) to escape the
-   8-family dev loop and improve power.
-3. Add at least CRUXEval + QuixBugs/EvalPlus slices to test generalisation of the
-   surviving rule(s) before RB3-v2 sealed.
-4. Freeze RB3 v2 sealed with new mechanisms and 40–70% calibrated plain baseline.
-5. Only after a rule clears all gates: consider distilling the verified behaviour
-   into a small Qwen (prompt-free SFT → RL if SFT transfers).
+Done: v4 screen (dev 8 rounds + CRUXEval hard slice + sham control); mutation extension
+rejected; prompt stacking plateaued; 4B QLoRA prompt-free transfer proved on held-out
+CRUXEval (3 seeds, +7.5 pp, p<.05, sham 1.25% — see `FINETUNE-4B-E2E.md`).
+
+Next:
+1. Fresh non-public executable task family (sealed, calibrated 40–70%, new mechanisms) to
+   test generalisation of both v4 prompt and the 4B QLoRA recipe beyond CRUXEval.
+2. Second-model check on a difficulty-matched slice (Qwen3.8-27B / Muse with their own
+   failure-selected split; NemoChonk/ThinkingCap hard slice is at ceiling for strong models).
+3. If pursuing prompt rules: freeze RB3-v2 sealed and run one pre-registered v4 vs plain
+   confirmation (RB3 v1 is spent); otherwise freeze v4 and keep training/distillation as
+   the main lever.
+4. Scale QLoRA only after fresh-family validation: more diverse oracle train data, seed
+   repeats, then RLVR; 27B QLoRA post-4B.

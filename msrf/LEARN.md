@@ -1,5 +1,7 @@
 # MSRF — quick learn sheet
 
+> **Latest scope note (24 Dec 2026).** This sheet describes the MSRF math/answer task (Qwen3.5-4B). Separate Review Bench / CRUXEval / QLoRA work is in `msrf/REVIEW-BENCH-RESEARCH.md`, `msrf/CONSTRAINT-PROMPT-PLAYBOOK.md`, `msrf/FINETUNE-4B-E2E.md` (4B QLoRA proved on held-out CRUXEval; does not test the MSRF v5 method).
+
 Plain-language, one page, to stay in the loop.
 
 ## The question in one sentence

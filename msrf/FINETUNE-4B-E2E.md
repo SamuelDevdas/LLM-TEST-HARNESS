@@ -3,6 +3,16 @@
 Status: end-to-end pipeline demonstrated; directional held-out gain (**+8.3 pp**, exact
 McNemar p=0.110) — not a confirmatory claim yet.
 
+## Feasibility smokes (M4 Max 128 GB, MLX; `mlx-lm 0.32.2`)
+
+| Model | Iter time | Max RSS | Peak footprint | Trainable | Adapter |
+|---|---:|---:|---:|---:|---:|
+| Qwen3.5-4B-MLX-4bit (2.9 GB) | 0.5–1.7 s | 3.8 GB | 16.4 GB | 8.1 M (0.193%) | 32 MB |
+| Qwen3.8-27B-4bit (15 GB) | 3.5–3.8 s | 16.6 GB | 32.4 GB | 14.6 M (0.054%) | 58 MB |
+
+10 iters (4B) in 25.6 s; 2 iters (27B) in 20.5 s; both natively supported by
+`mlx_lm.lora` QLoRA on 4-bit MLX (no Unsloth/CUDA needed). Fast path: 4B QLoRA.
+
 ## Setup
 - Base: `mlx-community/Qwen3.5-4B-MLX-4bit` (2.9 GB), MLX 4-bit, chat template
   (`enable_thinking=False` at generation), greedy temp 0.

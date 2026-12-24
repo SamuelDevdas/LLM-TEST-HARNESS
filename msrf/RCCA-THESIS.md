@@ -1,5 +1,7 @@
 # RCCA — what is blocking a valid test of the MSRF thesis?
 
+> **Scope note (24 Dec 2026).** This RCCA covers the MSRF math/answer thesis. Review Bench / CRUXEval findings are separately recorded in `msrf/REVIEW-BENCH-RESEARCH.md` / `msrf/RB3-RESULT.md` / `msrf/FINETUNE-4B-E2E.md`; 4B QLoRA prompt-free transfer is proved on held-out CRUXEval (3 seeds, +7.5 pp, sham control) but is a different task from MSRF v5.
+
 **Perspective:** independent review of the experiment chain, not another prompt rewrite.
 
 ## Executive verdict

@@ -63,7 +63,7 @@ receipts live under `output/review-bench/` in that project and are copied/indexe
   contradictions 2/60 both; median 118.2 s plain vs 68.2 s guided. The guide did **not**
   help in this sample, and the saved smoke (guided 15/15 vs plain 11/15) was not
   reproduced — run-to-run variance dominates the guide effect on 5 repeated families.
-  See `msrf/RB1-THINKINGCAP.md` and `msrf/reports/rb1-thinkingcap.html`.
+  See `msrf/RB1-THINKINGCAP.md` and `msrf/reports/rb1-all-models.html`.
 - **Swift (fresh 4 rounds):** 0/60 exact, all 8 calls incomplete — 7/8 hit the
   32,768-token cap (Pi `maxTokens`, stopReason ≠ stop, ~138–164 s, ~154–181 tok/s) and
   1/8 refused the task as malformed. Identical config to ThinkingCap; model-level

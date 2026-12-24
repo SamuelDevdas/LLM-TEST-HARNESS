@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "created_at": "2026-12-16T21:50:53+01:00",
+  "base_model": "/Users/samue/.omlx/models/unsloth/Qwen3.5-4B",
+  "format": "MLX LoRA adapter; load with mlx_lm.load(base_model, adapter_path=adapter_dir)",
+  "adapters": {
+    "sft-v41": {
+      "path": "msrf/checkpoints/sft-v41",
+      "source": "/tmp/pi/msrf-build/sft-v41",
+      "weights_sha256": "5f3602af15d1a8b2b8ea3e9c9e29e50f6db28786585dc43cb303fe229cf421aa",
+      "adapter_config_sha256": "0c8b485c8fb0895c95d6bae914eb8b25e6106d7a8fc53d6fd8964ee624ba666d",
+      "weights_bytes": 129922531,
+      "rank": 16,
+      "max_steps": 17,
+      "learning_rate": 0.0001,
+      "max_seq_length": 1536,
+      "base_model_name_or_path": "/Users/samue/.omlx/models/unsloth/Qwen3.5-4B",
+      "note": "SFT-v4.1, 17 steps; parity on earlier val-24 screen."
+    },
+    "grpo-v5d": {
+      "path": "msrf/checkpoints/grpo-v5d",
+      "source": "/tmp/pi/msrf-build/grpo-v5d",
+      "weights_sha256": "ae737fd9472d812f2f4e3d60b296e352720d7ffa402b6fb2470c9120444c0df0",
+      "adapter_config_sha256": "44cd1a667da087a291550c2529ae94f916802db9bb0e91463a51cfa2777ab267",
+      "weights_bytes": 129922531,
+      "rank": 16,
+      "max_steps": 16,
+      "learning_rate": 1e-05,
+      "max_seq_length": 4096,
+      "base_model_name_or_path": "/Users/samue/.omlx/models/unsloth/Qwen3.5-4B",
+      "note": "GRPO-v5d, 16 steps; no gain over stock-v5 on matched cap-safe screens."
+    },
+    "sft-v2-1ep": {
+      "path": "msrf/checkpoints/sft-v2-1ep",
+      "source": "/tmp/pi/msrf-build/sft-v2-1ep",
+      "weights_sha256": "0e516c6654adfedf794b39c9f7d77c16afed0cab77a29c17fdee3a19b9e0fd6e",
+      "adapter_config_sha256": "168f80e11446148c6ceec3e020f36d2ab85b6bfe3c9051caa83307cc6ffa124b",
+      "weights_bytes": 129922531,
+      "rank": 16,
+      "max_steps": 17,
+      "learning_rate": 0.0001,
+      "max_seq_length": 2048,
+      "base_model_name_or_path": "/Users/samue/.omlx/models/unsloth/Qwen3.5-4B",
+      "note": "SFT-1ep, 17 steps; parity on earlier val-24 screen."
+    }
+  }
+}

@@ -1,5 +1,7 @@
 # Hypothesis status — does the MSRF method work?
 
+> **Scope note (24 Dec 2026).** This status is for the MSRF math/reasoning prompt + Qwen3.5-4B transfer. Separate work: Review Bench RB1–3 (`msrf/RB-LEDGER.md`, prompt v4 external CRUXEval gain, root-only sealed failure) and 4B QLoRA on oracle-verified CRUXEval examples (prompt-free transfer proved on held-out CRUXEval: +7.5 pp, 3 seeds p<.05, sham 1.25%; `msrf/FINETUNE-4B-E2E.md`). Neither proves MSRF v5 weight transfer.
+
 Original broad hypothesis: a structured reasoning **system prompt** makes a small non-reasoning model better; SFT/RL can transfer the method into weights.
 
 Current narrow test: does a short selective instruction, shown to Qwen3.5-4B (a hybrid reasoning model), improve exact-answer performance? Process-quality, system-role, non-reasoning-model, SFT-transfer, and RL-scaling claims are separate and still unproven.

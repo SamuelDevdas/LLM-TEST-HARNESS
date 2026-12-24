@@ -11,8 +11,11 @@ Statuses: DONE · ACTIVE · NEXT · BLOCKED · OPEN
 | 5 | P1 | RB2 blind explanation-quality rubric; C569/C835 regression checks; separate explanation grade from accuracy (small Qwen primary) | RB2 | DONE mechanical+sample (`msrf/RB2-REPORT.md`, blinded rows ready) |
 | 6 | P1 | Phase 2: classify every miss; test automatic skill discovery vs explicit guide (small Qwen) | RB2/Phase2 | DONE (0/4 skill reads; advertised-only ≈ plain; see PHASE2-ABLATION.md) |
 | 7 | P1 | Phase 2: controlled ablations of guide components (dev / root-cause / blindspot-audit) on small Qwen; scale only if proven | Phase2 | DONE (root-cause best secondary signal, none beats plain exact) |
-| 8 | P2 | Phase 3: author unseen executable-key cases across domains; dev/calibration/sealed split | RB3 | DONE — 40 sealed families / 120 rows frozen (hash 55e3b79f…) |
+| 8 | P2 | Phase 3: executable-oracle corpus + splits | RB3 | DONE — 40 sealed families / 120 rows frozen (hash 55e3b79f…) |
 | 9 | P2 | Phase 3: run plain vs root-only confirmation | RB3 | DONE — **GATE FAILED** (plain 112/120 vs root 57/120, p<.0001) |
-| 10 | P3 | Phase 4: prompt-free SFT on disjoint verified examples, then RL if justified | RB4 | BLOCKED — RB3 failed; no training until a new confirmed hypothesis |
+| 10 | P2 | External prompt-rule check (v4 bundle) | Phase2 | DONE — CRUXEval hard slice +9.96 pp p=.0117, sham passed; no sealed v2 yet |
+| 11 | P2 | Fine-tune prompt-free proof on held-out oracle data | RB4-alt | **DONE** — Qwen3.5-4B QLoRA: 3 seeds 72–78/240 vs base 57/240, p<.05 each, sham 1.25%; report `msrf/reports/qwen35-4b-qlora-cruxeval.html` |
+| 12 | P2 | Generalise beyond CRUXEval: fresh non-public executable task family + sealed set | RB4-alt | NEXT |
+| 13 | P3 | Review-Bench/RL training after new confirmed prompt or transfer test | RB4 | BLOCKED — RB3 Review-Bench gate failed |
 | 10b | P3 | Evaluate older coding-agent skill-enforced session traces as a separate SFT/behaviour corpus (redaction, provenance, repo/time split, executable grounding where possible; never mix with sealed eval) | RB4 | OPEN, gated |
 | 11 | continuous | Improve experimentation skills with each iteration (record reusable lessons) | all | ACTIVE (review-bench skill updated with local-run lessons)

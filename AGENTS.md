@@ -29,7 +29,7 @@ python3 msrf/datagen/audit_traces.py msrf/datagen/data/train-v41.jsonl --min-swi
 8. **Record every experiment.** Update `msrf/LEARN.md` + `msrf/EXPERIMENTS.md` with raw numbers, commit, tag `msrf-gateN[.M]`. Never `git add promptfooconfig.yaml` (pre-existing edit).
 9. **Prompt lesson.** Mandatory stage rituals hurt: v3 pilot C 84.4 vs A 94.8; v4.1 prompt 19/24 vs base 21/24 at 2.2× tokens/time. Use a short **selective** prompt (stop rule; expand only on ambiguity/stuck route), tested as one variable (val-24, temp 0, thinking off).
 10. **No scaling (data flywheel / long RL) before a clean aligned test shows a gain.** Also: don't parse rewards from truncated stdout — use the JSON dumps.
-11. **Every A/B eval gets a review sheet (each run).** `python msrf/reports/make_review.py --a <A.json> --b <B.json> --dataset <ds.json> --out msrf/reports/<name>.html` → commit it. Low-cognitive-load: expected answer, chips, extracted answers, line-diff of the traces, tokens/time, filters (wins/losses/both wrong), plus small charts (accuracy, tokens, time; training runs: reward/loss curves from the JSON dumps) each with a one-line plain-English caption saying which direction is better. The human must be able to judge from one screen.
+11. **Every A/B or fine-tune comparison gets a review sheet (each run).** MSRF/math pair: `python msrf/reports/make_review.py --a <A.json> --b <B.json> --dataset <ds.json> --out msrf/reports/<name>.html`. Fine-tune/multi-run: `python msrf/finetune/make_ft_review.py --results msrf/finetune/results --out msrf/reports/<name>.html` (hypothesis, recipe, Wilson CI + paired McNemar, seed/sham controls, per-type breakdown, filtered win/loss prompt+answer diffs). Commit it. The human must be able to judge from one screen; follow the shared `experiment-review` skill for the full loop.
 
 12. **Deficiency register.** Every RCCA finding gets an ID + status in `msrf/DEFICIENCIES.md` (open/partial/fixed) — review the register at each gate so open items are not lost.
 13. **Proceed when the gates are in place.** After a full RCCA round + fixes, the next step is the next empirical test, not another analysis round. Run a new RCCA only if a new failure class appears (zero-variance rewards, capped > 30 %, contract fail, stale metrics). Pre-register the criterion, then act.
@@ -43,6 +43,7 @@ python3 msrf/datagen/audit_traces.py msrf/datagen/data/train-v41.jsonl --min-swi
 - oMLX `http://127.0.0.1:8000`; bearer = `~/.omlx/settings.json` auth.api_key; admin POST `/admin/api/models/<id>/unload|load`; Qwen3.5-4B `enable_thinking:false`.
 - Calibration: use `msrf/rl/calib_batch.py` (batched, ~4× faster) — the HTTP `calib_pool.py` is serial and takes ~28 min for 260×2.
 - Work dir `/tmp/pi/msrf-build/`; repo data `msrf/datagen/data/{train-v41,grader-v41}.jsonl`, `msrf/rl/rl-pool-band.jsonl`.
+- Fast fine-tune env: `/tmp/pi/qwen-ft-venv` (mlx-lm 0.32.2), Qwen3.5-4B MLX 4-bit at `/tmp/pi/qwen35-4b`; 4B QLoRA ~147 s/200 iters, 4 GB RSS, 31 MB adapter (see `msrf/FINETUNE-4B-E2E.md`). Qwen3.8-27B-4bit + DFlash2 draft installed under `~/.omlx/models` with Splash enabled.
 
 ## Known negative results (do not repeat)
 - SFT v3/v4.1 = base parity (21/24), no token/time win.
@@ -55,5 +56,10 @@ python3 msrf/datagen/audit_traces.py msrf/datagen/data/train-v41.jsonl --min-swi
 - val-diverse55 cap-safe: v5 40/55 vs 38/55, p=.791. Pooled hard40+diverse55 cap-safe n=95: 70 vs 63, 15 wins/8 losses, p=.210 — **not confirmed**.
 - 16-step 13.3 % GRPO run invalid (chat template skipped).
 
-## Open next decision
-Matched hard40 matrix is done: v5 31/40 vs A 26/40 (p=.180), v6.1 28/40 (p=.453 vs v5), GRPO-v5d 31/40 (p=1.0 vs v5). Next reserve ≥120 untouched items for confirmation (not calibrated/reused). v5/v6.1 screens remain development evidence. Original system-role and genuinely non-reasoning-model claims are untested.
+## Open next decision (MSRF v5 — historical)
+Matched hard40 matrix is done: v5 31/40 vs A 26/40 (p=.180), v6.1 28/40 (p=.453 vs v5), GRPO-v5d 31/40 (p=1.0 vs v5). v5/v6.1 screens remain development evidence. Original system-role and genuinely non-reasoning-model claims are untested. This section is scoped to the MSRF math task; see the latest state below for Review Bench/CRUXEval/fine-tuning.
+
+## Latest state (24 Dec 2026) — Review Bench / CRUXEval / QLoRA
+- **Review Bench:** RB1/RB2 complete (`msrf/REVIEW-BENCH-RESEARCH.md`, `msrf/RB-LEDGER.md`); root-only guide failed sealed v1 (57/120 vs plain 112/120, p<.0001); prompt-rule v4 won external CRUXEval hard slice (+9.96 pp, p=.0117, sham passed) but no fresh sealed v2 yet; prompt stacking plateaued (`msrf/CONSTRAINT-PROMPT-PLAYBOOK.md`).
+- **Fine-tuning proved on held-out CRUXEval:** Qwen3.5-4B-MLX-4bit QLoRA (+7.5 pp, 3 seeds 72–78/240 vs base 57/240, each p<.05; 200 iters, 147 s, 4 GB; sham wrong-target 1.25%). Report `msrf/reports/qwen35-4b-qlora-cruxeval.html`, docs `msrf/FINETUNE-4B-E2E.md`.
+- **Next:** fresh non-public executable task family + sealed set (not CRUXEval) for general claim; Review Bench RB4 (distil v5-style Review Bench behaviour) stays blocked until a fresh prompt/rule or transfer test passes; use the shared `experiment-review` skill and review-sheet gate.
