@@ -20,13 +20,14 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 NS_BASE = {'__builtins__': __builtins__}
 import re as _re, ast as _ast, json as _json, html as _html, difflib as _difflib, math as _math
-import hashlib as _hashlib, heapq as _heapq, signal as _signal
+import hashlib as _hashlib, heapq as _heapq, itertools as _itertools, signal as _signal
 from collections import deque as _deque
 from fractions import Fraction as _Fraction
 from itertools import combinations as _combinations
 NS_BASE.update({'re': _re, 'ast': _ast, 'json': _json, 'html': _html, 'difflib': _difflib,
                 'math': _math, 'hashlib': _hashlib, 'Fraction': _Fraction,
-                'combinations': _combinations, 'heapq': _heapq, 'deque': _deque})
+                'combinations': _combinations, 'heapq': _heapq, 'deque': _deque,
+                'itertools': _itertools})
 
 
 class _EvalTimeout(Exception):
@@ -146,6 +147,23 @@ NEXT_CASES = [
      'probes': [([50.0, 75.0], ['a', 'b']), ([0.0], ['x']), ([100.0, 0.0, 25.0], ['a', 'b', 'c'], 300, 100)]},
     {'file': 'msrf/finetune/build_synexec_v2.py', 'name': 'prompt',
      'probes': [({'code': 'def f(x):\n    return x', 'input': '3'},), ({'code': 'x=1', 'input': '[]', 'expected': '1'},), ({'code': ' def f():\n  pass ', 'input': '0'},)]},
+]
+
+FINAL_CASES = [
+    {'file': REF_ROOT + 'utils/local-model-serving/extreme_quality_tests.py', 'name': '_mcmf_ref',
+     'probes': [(2, [(0, 1, 1, 5)], 0, 1), (2, [], 0, 1), (3, [(0, 1, 2, 1), (1, 2, 2, 1), (0, 2, 1, 10)], 0, 2), (4, [(0, 1, 1, 1), (1, 3, 1, 1), (0, 2, 1, 5), (2, 3, 1, 5)], 0, 3), (3, [(0, 1, 1, 2), (1, 2, 1, 2), (0, 2, 1, 9)], 0, 2)]},
+    {'file': REF_ROOT + 'utils/codex-qwen/qwen_responses.py', 'name': 'tool_registry',
+     'probes': [([],), ([{'type': 'function', 'name': 'a'}],), ([{'type': 'namespace', 'name': 'ns', 'tools': [{'type': 'function', 'name': 'a'}]}],), ([{'type': 'custom', 'name': 'c'}],), ([{'type': 'function', 'name': 'a'}, {'type': 'namespace', 'name': 'n', 'tools': [{'type': 'function', 'name': 'b'}]}],)]},
+    {'file': 'msrf/datagen/audit_traces.py', 'name': 'text_of',
+     'probes': [([{'content': 'a'}, {'content': 'b'}],), ('hello',), (None,), ([],), ([{'x': 1}],), ('',)]},
+    {'file': 'msrf/reports/make_story.py', 'name': 'bar',
+     'probes': [('a', 50.0, '50%'), ('b', 0.0, '0%', 'hot'), ('c', 100.0, '100%'), ('d', 33.3, '33%')]},
+    {'file': 'msrf/finetune/build_patchreview_v3.py', 'name': 'seqs',
+     'probes': [(['a', 'b'], 0), (['a', 'b'], 1), (['a', 'b'], 2), ([], 2), ([1, 2], 1), (['x'], 3)]},
+    {'file': 'msrf/finetune/record_experiment.py', 'name': 'compact_runs',
+     'probes': [(None,), ({},), ({'s0': {'exact': 1, 'n': 2, 'junk': 9}},), ({'a': {'wins': 1}},), ({'s0': {'p_mcnemar': 0.5, 'accuracy': 0.9}, 's1': {'exact': 4}},)]},
+    {'file': 'msrf/finetune/eval_patchreview_witness.py', 'name': 'parse_response',
+     'probes': [('PASS', {}), ('FAIL [1, 2]', {}), ('```\nPASS\n```', {}), ('FAIL\n[3]', {}), ('FAIL abc', {}), ('', {})]},
 ]
 
 CMP_SWAP = {ast.Eq: [ast.NotEq], ast.NotEq: [ast.Eq], ast.Lt: [ast.LtE], ast.LtE: [ast.Lt],
@@ -275,14 +293,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', required=True)
     ap.add_argument('--seed', type=int, default=20270104)
-    ap.add_argument('--suite', choices=['pilot', 'fresh', 'confirm', 'next'], default='pilot')
+    ap.add_argument('--suite', choices=['pilot', 'fresh', 'confirm', 'next', 'final'], default='pilot')
     ap.add_argument('--max-fail', type=int, default=2)
     ap.add_argument('--max-pass', type=int, default=1)
     args = ap.parse_args()
     out = Path(args.out); out.mkdir(parents=True, exist_ok=True)
     rng = random.Random(args.seed)
     rows = []; stats = []
-    cases = {'pilot': CASES, 'fresh': FRESH_CASES, 'confirm': CONFIRM_CASES, 'next': NEXT_CASES}[args.suite]
+    cases = {'pilot': CASES, 'fresh': FRESH_CASES, 'confirm': CONFIRM_CASES,
+             'next': NEXT_CASES, 'final': FINAL_CASES}[args.suite]
     for case in cases:
         fn_name = case['name']
         orig_src, file_src = extract(case['file'], fn_name)

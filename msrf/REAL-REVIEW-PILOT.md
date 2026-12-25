@@ -35,6 +35,28 @@ Mean across 3 clean QLoRA seeds: **74.3/82 = 90.7%**, all seeds clear +8pp and p
 Remaining before claim: fresh untouched function-disjoint sealed confirmation. Do not
 cite pre-retraction numbers.
 
+### Final fresh untouched confirmation — PASS (pre-registered)
+
+`REAL-REVIEW-FINAL-PREREG.md` frozen before eval: 65 tasks (41 FAIL / 24 PASS) from 7
+unused real functions (`_mcmf_ref`, `tool_registry`, `text_of`, `bar`, `seqs`,
+`compact_runs`, `parse_response`), function-disjoint from clean SFT train/valid and all
+prior suites; base + frozen clean QLoRA seeds 0/1/2 (no retraining/threshold/prompt
+changes), strict PASS/FAIL, max 12 tokens.
+
+| Arm (fresh 65) | Exact | FAIL recall | PASS recall | False approvals | vs base wins/losses | McNemar p | Format |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Base 4B | 34/65 (52.3%) | 24.4% | 100% | 31/41 = 75.6% | — | — | 65/65 |
+| **QLoRA seed0** | **60/65 (92.3%)** | 97.6% | 83.3% | 1/41 = 2.4% | 30 / 4 | 6.2e-06 | 65/65 |
+| **QLoRA seed1** | **59/65 (90.8%)** | 87.8% | 95.8% | 5/41 = 12.2% | 26 / 1 | 4.2e-07 | 65/65 |
+| **QLoRA seed2** | **62/65 (95.4%)** | 92.7% | 100% | 3/41 = 7.3% | 28 / 0 | 7.5e-09 | 65/65 |
+
+Mean across seeds: **60.3/65 = 92.8%** vs base 52.3% (**+40.5 pp**); all 3 seeds
+p<.05; mean false approvals **7.3% vs 75.6%**. **Pre-registered final confirmation
+PASSES** (≥+8pp mean, ≥2/3 p<.05, FA not higher, strict format 100%). Shuffled-target sham
+from clean stage collapsed to 41.5% with 48/48 false approvals. Claim-ready internal
+result on clean real-repo benchmark; external/public claim remains a human gate.
+Review sheet: `msrf/reports/real-repo-final-confirmation.html`.
+
 **Active branch:** real-repo executable code review (`msrf/NORTH-STAR.md`).
 
 ## What was built

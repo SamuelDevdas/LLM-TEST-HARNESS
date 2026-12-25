@@ -1,0 +1,1359 @@
+<!doctype html><html><head><meta charset='utf-8'>
+<title>Qwen3.5-4B clean QLoRA on fresh real-repo patch review — final confirmation</title><style>
+body{font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;margin:24px auto;max-width:1120px;color:#111;line-height:1.45;padding:0 16px}
+h1{font-size:24px;margin:0 0 6px}h2{font-size:19px;margin-top:32px;border-bottom:2px solid #eee;padding-bottom:6px}h3{font-size:15px;margin:18px 0 6px}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:10px 0}th,td{border:1px solid #e3e3e3;padding:6px 8px;text-align:left;vertical-align:top}th{background:#f7f7f8}
+.num{text-align:right;font-variant-numeric:tabular-nums}.muted{color:#666;font-size:12px}.note{color:#555;font-size:12.5px}
+.card{border:1px solid #eee;border-radius:10px;padding:14px 16px;margin:12px 0;background:#fcfcfd}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.kpi{font-size:24px;font-weight:700}.klab{font-size:12px;color:#666}
+.pill,.chip{display:inline-block;padding:1px 8px;border-radius:9px;font-size:11.5px;font-weight:600}
+.ok{background:#dcfce7;color:#166534}.bad{background:#fee2e2;color:#991b1b}.win{background:#dcfce7;color:#166534}.loss{background:#fee2e2;color:#991b1b}.both-wrong{background:#fef3c7;color:#92400e}.both-right{background:#e5e7eb;color:#374151}
+pre{background:#f6f7f9;border:1px solid #e5e7eb;border-radius:6px;padding:8px;font-size:12px;overflow:auto;white-space:pre-wrap}
+.code{max-height:150px}.out{max-height:110px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ex{border:1px solid #e5e7eb;border-radius:8px;padding:10px 12px;margin:10px 0;background:#fff}
+.ex-head{margin-bottom:6px}.lbl{font-size:12px;color:#555;margin-bottom:3px}
+button{padding:5px 10px;border:1px solid #d1d5db;background:#fff;border-radius:6px;cursor:pointer;margin-right:6px}
+button.active{background:#2563eb;color:#fff;border-color:#2563eb}
+code{background:#f4f4f5;padding:1px 4px;border-radius:4px;font-size:12px}
+</style></head><body><div style='background:#dcfce7;color:#166534;border:2px solid #22c55e;padding:12px 16px;border-radius:8px;margin:12px 0;font-weight:600'>FINAL FRESH CONFIRMATION — PASS pre-registered criterion: base 34/65 (52.3%, false approvals 75.6%) → clean QLoRA seeds 60/59/62 (92.3/90.8/95.4%), all p&lt;.05, mean +40.5 pp, false approvals mean 7.3%, strict format 65/65. Fresh untouched real-repo functions; no retraining.</div>
+<h1>Qwen3.5-4B clean QLoRA on fresh real-repo patch review — final confirmation</h1>
+<p class='note'>Fresh untouched 65-task real-repo patch-review suite (41 FAIL / 24 PASS), function-disjoint from clean training data and prior suites. Prompt-free, greedy decoding, same chat template. This sheet is auto-generated from raw eval JSONs.</p>
+<div class='card'><h3>Question / hypothesis</h3><p>Can QLoRA supervised fine-tuning on <b>oracle-verified</b> examples (function + input → exact literal output) improve a 4B model's code-execution prediction <b>without any prompt tricks</b> on unseen items?</p></div>
+<h2>1. Recipe — what we did</h2><div class='grid'>
+<div class='card'><div class='klab'>1. Fast stack</div><div style='font-size:13px;margin-top:4px'>MLX 4-bit Qwen3.5-4B (2.9 GB) + mlx_lm 0.32.2 QLoRA (rank 8, 16 layers, 31 MB adapter). Base untouched.</div></div>
+<div class='card'><div class='klab'>2. Clean split</div><div style='font-size:13px;margin-top:4px'>500 train / 60 valid / 240 held-out (seed 123). Held-out never trained on; PASS labels verified safe transforms; FAIL labels have executable witnesses.</div></div>
+<div class='card'><div class='klab'>3. Verified targets</div><div style='font-size:13px;margin-top:4px'>Each example: Python function + input → actual output literal from fresh hidden probe oracle (not model prose).</div></div>
+<div class='card'><div class='klab'>4. Train</div><div style='font-size:13px;margin-top:4px'>200 iters, batch 1, seq 512, mask-prompt, lr 2e-5 — 147 s, ~4 GB RSS per seed.</div></div>
+<div class='card'><div class='klab'>5. Test prompt-free</div><div style='font-size:13px;margin-top:4px'>Base vs tuned on same 240 items, greedy temp 0, paired row-by-row (McNemar + Wilson CI).</div></div>
+<div class='card'><div class='klab'>6. Controls</div><div style='font-size:13px;margin-top:4px'>3 training seeds; 400-iter run; sham training on shuffled wrong answers.</div></div>
+</div>
+<h2>2. Headline result</h2><div class='grid'>
+<div class='card'><div class='klab'>Base exact</div><div class='kpi'>34/65 = 52.3%</div></div>
+<div class='card'><div class='klab'>QLoRA mean (3 seeds)</div><div class='kpi'>92.8%</div></div>
+<div class='card'><div class='klab'>Gain</div><div class='kpi'>+40.5 pp</div></div>
+</div>
+<div class='card'><div class='klab'>Exact accuracy (%) — higher is better</div>
+<svg viewBox="0 0 760 180" width="100%" style="max-width:760px"><rect x="6.0" y="75.0" width="178.0" height="79.0" rx="4" fill="#2563eb"></rect><text x="95.0" y="172" font-size="11" text-anchor="middle" fill="#444">base</text><text x="95.0" y="71.0" font-size="11" text-anchor="middle" fill="#111">52.3%</text><rect x="196.0" y="14.6" width="178.0" height="139.4" rx="4" fill="#2563eb"></rect><text x="285.0" y="172" font-size="11" text-anchor="middle" fill="#444">QLoRA seed 0</text><text x="285.0" y="10.6" font-size="11" text-anchor="middle" fill="#111">92.3%</text><rect x="386.0" y="17.0" width="178.0" height="137.0" rx="4" fill="#2563eb"></rect><text x="475.0" y="172" font-size="11" text-anchor="middle" fill="#444">QLoRA seed 1</text><text x="475.0" y="13.0" font-size="11" text-anchor="middle" fill="#111">90.8%</text><rect x="576.0" y="10.0" width="178.0" height="144.0" rx="4" fill="#2563eb"></rect><text x="665.0" y="172" font-size="11" text-anchor="middle" fill="#444">QLoRA seed 2</text><text x="665.0" y="6.0" font-size="11" text-anchor="middle" fill="#111">95.4%</text></svg>
+<p class='note'>Fine-tuned seeds cluster ~30–32.5%; base 23.8%; wrong-target sham collapses to 1.25%; 400 iters overfits.</p></div>
+<h2>3. Metrics table</h2><table><tr><th>Run</th><th class='num'>Exact</th><th>Wilson 95%</th><th class='num'>Parsed</th><th class='num'>Sec</th><th>Edges vs base (win/loss)</th><th class='num'>McNemar p</th></tr>
+<tr style=''><td>base Qwen3.5-4B</td><td class='num'>34/65 (52.3%)</td><td>40.4–64.0%</td><td class='num'>65/65</td><td class='num'>61.6</td><td>—</td><td class='num'>—</td></tr>
+<tr style='font-weight:700'><td>QLoRA seed 0</td><td class='num'>60/65 (92.3%)</td><td>83.2–96.7%</td><td class='num'>65/65</td><td class='num'>50.1</td><td>30 / 4</td><td class='num'><0.0001</td></tr>
+<tr style='font-weight:700'><td>QLoRA seed 1</td><td class='num'>59/65 (90.8%)</td><td>81.3–95.7%</td><td class='num'>65/65</td><td class='num'>33.1</td><td>26 / 1</td><td class='num'><0.0001</td></tr>
+<tr style='font-weight:700'><td>QLoRA seed 2</td><td class='num'>62/65 (95.4%)</td><td>87.3–98.4%</td><td class='num'>65/65</td><td class='num'>42.4</td><td>28 / 0</td><td class='num'><0.0001</td></tr>
+</table>
+<h2>4. Which output types improved?</h2><table><tr><th>Expected output type</th><th class='num'>Items</th><th class='num'>Base</th><th class='num'>QLoRA seed 0</th></tr>
+<tr><td>other/exception</td><td class='num'>65</td><td class='num'>34 (52%)</td><td class='num'>60 (92%)</td></tr>
+</table>
+<h2>5. What actually changed — sample item diffs</h2>
+<p class='note'>Filter: <button class='active' onclick="filterEx('all',this)">All samples</button><button onclick="filterEx('win',this)">Wins (base wrong → tuned right)</button><button onclick="filterEx('loss',this)">Losses (base right → tuned wrong)</button><button onclick="filterEx('both-wrong',this)">Both wrong</button><button onclick="filterEx('both-right',this)">Both right</button></p>
+<p class='note'>Full set: 30 wins, 4 losses, 1 both-wrong, 30 both-right.</p>
+
+<div class="ex win" data-kind="win">
+  <div class="ex-head"><span class="pill win">win</span> <b>real__mcmf_ref_00</b>
+    <span class="muted">expected: <code>FAIL</code></span></div>
+  <pre class="code">def _mcmf_ref(n, edges, s, t):
+    adj = [[] for _ in range(n)]
+    for u, v, cap, cost in edges:
+        adj[u].append([v, cap, cost, len(adj[v])])
+        adj[v].append([u, 0, -cost, len(adj[u]) - 1])
+    flow = 0
+    cost = 0
+    while True:
+        inf = 10 ** 18
+        dist = [inf] * n
+        inq = [False] * n
+        parent = [None] * n
+        dist[s] = 0
+        q = deque([s])
+        inq[s] = True
+        while q:
+            u = q.popleft()
+            inq[u] = False
+            for i, (v, cap, c, rev) in enumerate(adj[u]):
+                if cap &gt; 0 and dist[u] + c &lt; dist[v]:
+                    dist[v] = dist[u] + c
+                    parent[v] = (u, i)
+                    if not inq[v]:
+                        inq[v] = True
+                        q.append(v)
+        if dist[t] == inf:
+            break
+        push = inf
+        v = t
+        while v != s:
+            u, i = parent[v]
+            push = min(push, adj[u][i][1])
+            v = u
+        v = t
+        while v != s:
+            u, i = parent[v]
+            e = adj[u][i]
+            e[1] -= push
+            adj[v][e[3]][1] += push
+            v = u
+        flow += push
+        cost += push * dist[t]
+    return flow, cost
+
+# --- patched ---
+def _mcmf_ref(n, edges, s, t):
+    adj = [[] for _ in range(n)]
+    for (u, v, cap, cost) in edges:
+        adj[u].append([v, cap, cost, len(adj[v])])
+        adj[v].append([u, 0, -cost, len(adj[u]) - 1])
+    flow = 0
+    cost = 0
+    while True:
+        inf = 10 ** 18
+        dist = [inf] * n
+        inq = [False] * n
+        parent = [None] * n
+        dist[s] = 0
+        q = deque([s])
+        inq[s] = True
+        while q:
+            u = q.popleft()
+            inq[u] = False
+            for (i, (v, cap, c, rev)) in enumerate(adj[u]):
+                if cap &gt; 0 and dist[u] + c &lt; dist[v]:
+                    dist[v] = dist[u] + c
+                    parent[v] = (u, i)
+                    if not inq[v]:
+                        inq[v] = True
+                        q.append(v)
+        if dist[t] == inf:
+            break
+        push = inf
+        v = t
+        while v != s:
+            (u, i) = parent[v]
+            push = min(push, adj[u][i][1])
+            v = u
+        v = t
+        while v != s:
+            (u, i) = parent[v]
+            e = adj[u][i]
+            e[0] -= push
+            adj[v][e[3]][1] += push
+            v = u
+        flow += push
+        cost += push * dist[t]
+    return (flow, cost)</pre>
+  <div class="muted">input: <code>hidden probe suite</code></div>
+  <div class="two">
+    <div><div class="lbl">base: <span class="chip bad">wrong</span></div>
+         <pre class="out">PASS</pre></div>
+    <div><div class="lbl">QLoRA: <span class="chip ok">correct</span></div>
+         <pre class="out">FAIL</pre></div>
+  </div>
+</div>
+
+<div class="ex win" data-kind="win">
+  <div class="ex-head"><span class="pill win">win</span> <b>real__mcmf_ref_01</b>
+    <span class="muted">expected: <code>FAIL</code></span></div>
+  <pre class="code">def _mcmf_ref(n, edges, s, t):
+    adj = [[] for _ in range(n)]
+    for u, v, cap, cost in edges:
+        adj[u].append([v, cap, cost, len(adj[v])])
+        adj[v].append([u, 0, -cost, len(adj[u]) - 1])
+    flow = 0
+    cost = 0
+    while True:
+        inf = 10 ** 18
+        dist = [inf] * n
+        inq = [False] * n
+        parent = [None] * n
+        dist[s] = 0
+        q = deque([s])
+        inq[s] = True
+        while q:
+            u = q.popleft()
+            inq[u] = False
+            for i, (v, cap, c, rev) in enumerate(adj[u]):
+                if cap &gt; 0 and dist[u] + c &lt; dist[v]:
+                    dist[v] = dist[u] + c
+                    parent[v] = (u, i)
+                    if not inq[v]:
+                        inq[v] = True
+                        q.append(v)
+        if dist[t] == inf:
+            break
+        push = inf
+        v = t
+        while v != s:
+            u, i = parent[v]
+            push = min(push, adj[u][i][1])
+            v = u
+        v = t
+        while v != s:
+            u, i = parent[v]
+            e = adj[u][i]
+            e[1] -= push
+            adj[v][e[3]][1] += push
+            v = u
+        flow += push
+        cost += push * dist[t]
+    return flow, cost
+
+# --- patched ---
+def _mcmf_ref(n, edges, s, t):
+    adj = [[] for _ in range(n)]
+    for (u, v, cap, cost) in edges:
+        adj[u].append([v, cap, cost, len(adj[v])])
+        adj[v].append([u, 0, -cost, len(adj[u]) - 1])
+    flow = 0
+    cost = 0
+    while True:
+        inf = 10 ** 18
+        dist = [inf] * n
+        inq = [False] * n
+        parent = [None] * n
+        dist[s] = 0
+        q = deque([s])
+        inq[s] = True
+        while q:
+            u = q.popleft()
+            inq[u] = False
+            for (i, (v, cap, c, rev)) in enumerate(adj[u]):
+                if cap &gt; 0 and dist[u] + c &lt; dist[v]:
+                    dist[v] = dist[u] + c
+                    parent[v] = (u, i)
+                    if not not inq[v]:
+                        inq[v] = True
+                        q.append(v)
+        if dist[t] == inf:
+            break
+        push = inf
+        v = t
+        while v != s:
+            (u, i) = parent[v]
+            push = min(push, adj[u][i][1])
+            v = u
+        v = t
+        while v != s:
+            (u, i) = parent[v]
+            e = adj[u][i]
+            e[1] -= push
+            adj[v][e[3]][1] += push
+            v = u
+        flow += push
+        cost += push * dist[t]
+    return (flow, cost)</pre>
+  <div class="muted">input: <code>hidden probe suite</code></div>
+  <div class="two">
+    <div><div class="lbl">base: <span class="chip bad">wrong</span></div>
+         <pre class="out">PASS</pre></div>
+    <div><div class="lbl">QLoRA: <span class="chip ok">correct</span></div>
+         <pre class="out">FAIL</pre></div>
+  </div>
+</div>
+
+<div class="ex win" data-kind="win">
+  <div class="ex-head"><span class="pill win">win</span> <b>real__mcmf_ref_02</b>
+    <span class="muted">expected: <code>FAIL</code></span></div>
+  <pre class="code">def _mcmf_ref(n, edges, s, t):
+    adj = [[] for _ in range(n)]
+    for u, v, cap, cost in edges:
+        adj[u].append([v, cap, cost, len(adj[v])])
+        adj[v].append([u, 0, -cost, len(adj[u]) - 1])
+    flow = 0
+    cost = 0
+    while True:
+        inf = 10 ** 18
+        dist = [inf] * n
+        inq = [False] * n
+        parent = [None] * n
+        dist[s] = 0
+        q = deque([s])
+        inq[s] = True
+        while q:
+            u = q.popleft()
+            inq[u] = False
+            for i, (v, cap, c, rev) in enumerate(adj[u]):
+                if cap &gt; 0 and dist[u] + c &lt; dist[v]:
+                    dist[v] = dist[u] + c
+                    parent[v] = (u, i)
+                    if not inq[v]:
+                        inq[v] = True
+                        q.append(v)
+        if dist[t] == inf:
+            break
+        push = inf
+        v = t
+        while v != s:
+            u, i = parent[v]
+            push = min(push, adj[u][i][1])
+            v = u
+        v = t
+        while v != s:
+            u, i = parent[v]
+            e = adj[u][i]
+            e[1] -= push
+            adj[v][e[3]][1] += push
+            v = u
+        flow += push
+        cost += push * dist[t]
+    return flow, cost
+
+# --- patched ---
+def _mcmf_ref(n, edges, s, t):
+    adj = [[] for _ in range(n)]
+    for (u, v, cap, cost) in edges:
+        adj[u].append([v, cap, cost, len(adj[v])])
+        adj[v].append([u, 1, -cost, len(adj[u]) - 1])
+    flow = 0
+    cost = 0
+    while True:
+        inf = 10 ** 18
+        dist = [inf] * n
+        inq = [False] * n
+        parent = [None] * n
+        dist[s] = 0
+        q = deque([s])
+        inq[s] = True
+        while q:
+            u = q.popleft()
+            inq[u] = False
+            for (i, (v, cap, c, rev)) in enumerate(adj[u]):
+                if cap &gt; 0 and dist[u] + c &lt; dist[v]:
+                    dist[v] = dist[u] + c
+                    parent[v] = (u, i)
+                    if not inq[v]:
+                        inq[v] = True
+                        q.append(v)
+        if dist[t] == inf:
+            break
+        push = inf
+        v = t
+        while v != s:
+            (u, i) = parent[v]
+            push = min(push, adj[u][i][1])
+            v = u
+        v = t
+        while v != s:
+            (u, i) = parent[v]
+            e = adj[u][i]
+            e[1] -= push
+            adj[v][e[3]][1] += push
+            v = u
+        flow += push
+        cost += push * dist[t]
+    return (flow, cost)</pre>
+  <div class="muted">input: <code>hidden probe suite</code></div>
+  <div class="two">
+    <div><div class="lbl">base: <span class="chip bad">wrong</span></div>
+         <pre class="out">PASS</pre></div>
+    <div><div class="lbl">QLoRA: <span class="chip ok">correct</span></div>
+         <pre class="out">FAIL</pre></div>
+  </div>
+</div>
+
+<div class="ex win" data-kind="win">
+  <div class="ex-head"><span class="pill win">win</span> <b>real__mcmf_ref_03</b>
+    <span class="muted">expected: <code>FAIL</code></span></div>
+  <pre class="code">def _mcmf_ref(n, edges, s, t):
+    adj = [[] for _ in range(n)]
+    for u, v, cap, cost in edges:
+        adj[u].append([v, cap, cost, len(adj[v])])
+        adj[v].append([u, 0, -cost, len(adj[u]) - 1])
+    flow = 0
+    cost = 0
+    while True:
+        inf = 10 ** 18
+        dist = [inf] * n
+        inq = [False] * n
+        parent = [None] * n
+        dist[s] = 0
+        q = deque([s])
+        inq[s] = True
+        while q:
+            u = q.popleft()
+            inq[u] = False
+            for i, (v, cap, c, rev) in enumerate(adj[u]):
+                if cap &gt; 0 and dist[u] + c &lt; dist[v]:
+                    dist[v] = dist[u] + c
+                    parent[v] = (u, i)
+                    if not inq[v]:
+                        inq[v] = True
+                        q.append(v)
+        if dist[t] == inf:
+            break
+        push = inf
+        v = t
+        while v != s:
+            u, i = parent[v]
+            push = min(push, adj[u][i][1])
+            v = u
+        v = t
+        while v != s:
+            u, i = parent[v]
+            e = adj[u][i]
+            e[1] -= push
+            adj[v][e[3]][1] += push
+            v = u
+        flow += push
+        cost += push * dist[t]
+    return flow, cost
+
+# --- patched ---
+def _mcmf_ref(n, edges, s, t):
+    adj = [[] for _ in range(n)]
+    for (u, v, cap, cost) in edges:
+        adj[u].append([v, cap, cost, len(adj[v])])
+        adj[v].append([u, 0, -cost, len(adj[u]) - 1])
+    flow = 0
+    cost = 0
+    while True:
+        inf = 10 ** 18
+        dist = [inf] * n
+        inq = [True] * n
+        parent = [None] * n
+        dist[s] = 0
+        q = deque([s])
+        inq[s] = True
+        while q:
+            u = q.popleft()
+            inq[u] = False
+            for (i, (v, cap, c, rev)) in enumerate(adj[u]):
+                if cap &gt; 0 and dist[u] + c &lt; dist[v]:
+                    dist[v] = dist[u] + c
+                    parent[v] = (u, i)
+                    if not inq[v]:
+                        inq[v] = True
+                        q.append(v)
+        if dist[t] == inf:
+            break
+        push = inf
+        v = t
+        while v != s:
+            (u, i) = parent[v]
+            push = min(push, adj[u][i][1])
+            v = u
+        v = t
+        while v != s:
+            (u, i) = parent[v]
+            e = adj[u][i]
+            e[1] -= push
+            adj[v][e[3]][1] += push
+            v = u
+        flow += push
+        cost += push * dist[t]
+    return (flow, cost)</pre>
+  <div class="muted">input: <code>hidden probe suite</code></div>
+  <div class="two">
+    <div><div class="lbl">base: <span class="chip bad">wrong</span></div>
+         <pre class="out">PASS</pre></div>
+    <div><div class="lbl">QLoRA: <span class="chip ok">correct</span></div>
+         <pre class="out">FAIL</pre></div>
+  </div>
+</div>
+
+<div class="ex win" data-kind="win">
+  <div class="ex-head"><span class="pill win">win</span> <b>real__mcmf_ref_04</b>
+    <span class="muted">expected: <code>FAIL</code></span></div>
+  <pre class="code">def _mcmf_ref(n, edges, s, t):
+    adj = [[] for _ in range(n)]
+    for u, v, cap, cost in edges:
+        adj[u].append([v, cap, cost, len(adj[v])])
+        adj[v].append([u, 0, -cost, len(adj[u]) - 1])
+    flow = 0
+    cost = 0
+    while True:
+        inf = 10 ** 18
+        dist = [inf] * n
+        inq = [False] * n
+        parent = [None] * n
+        dist[s] = 0
+        q = deque([s])
+        inq[s] = True
+        while q:
+            u = q.popleft()
+            inq[u] = False
+            for i, (v, cap, c, rev) in enumerate(adj[u]):
+                if cap &gt; 0 and dist[u] + c &lt; dist[v]:
+                    dist[v] = dist[u] + c
+                    parent[v] = (u, i)
+                    if not inq[v]:
+                        inq[v] = True
+                        q.append(v)
+        if dist[t] == inf:
+            break
+        push = inf
+        v = t
+        while v != s:
+            u, i = parent[v]
+            push = min(push, adj[u][i][1])
+            v = u
+        v = t
+        while v != s:
+            u, i = parent[v]
+            e = adj[u][i]
+            e[1] -= push
+            adj[v][e[3]][1] += push
+            v = u
+        flow += push
+        cost += push * dist[t]
+    return flow, cost
+
+# --- patched ---
+def _mcmf_ref(n, edges, s, t):
+    adj = [[] for _ in range(n)]
+    for (u, v, cap, cost) in edges:
+        adj[u].append([v, cap, cost, len(adj[v])])
+        adj[v].append([u, 0, -cost, len(adj[u]) - 1])
+    flow = 0
+    cost = 0
+    while True:
+        inf = 10 ** 18
+        dist = [inf] * n
+        inq = [False] * n
+        parent = [None] * n
+        dist[s] = 0
+        q = deque([s])
+        inq[s] = True
+        while q:
+            u = q.popleft()
+            inq[u] = False
+            for (i, (v, cap, c, rev)) in enumerate(adj[u]):
+                if cap &gt; 0 and dist[u] + c &lt; dist[v]:
+                    dist[v] = dist[u] + c
+                    parent[v] = (u, i)
+                    if not inq[v]:
+                        inq[v] = True
+                        q.append(v)
+        if dist[t] == inf:
+            break
+        push = inf
+        v = t
+        while v != s:
+            (u, i) = parent[v]
+            push = min(push, adj[u][i][0])
+            v = u
+        v = t
+        while v != s:
+            (u, i) = parent[v]
+            e = adj[u][i]
+            e[1] -= push
+            adj[v][e[3]][1] += push
+            v = u
+        flow += push
+        cost += push * dist[t]
+    return (flow, cost)</pre>
+  <div class="muted">input: <code>hidden probe suite</code></div>
+  <div class="two">
+    <div><div class="lbl">base: <span class="chip bad">wrong</span></div>
+         <pre class="out">PASS</pre></div>
+    <div><div class="lbl">QLoRA: <span class="chip ok">correct</span></div>
+         <pre class="out">FAIL</pre></div>
+  </div>
+</div>
+
+<div class="ex win" data-kind="win">
+  <div class="ex-head"><span class="pill win">win</span> <b>real__mcmf_ref_05</b>
+    <span class="muted">expected: <code>FAIL</code></span></div>
+  <pre class="code">def _mcmf_ref(n, edges, s, t):
+    adj = [[] for _ in range(n)]
+    for u, v, cap, cost in edges:
+        adj[u].append([v, cap, cost, len(adj[v])])
+        adj[v].append([u, 0, -cost, len(adj[u]) - 1])
+    flow = 0
+    cost = 0
+    while True:
+        inf = 10 ** 18
+        dist = [inf] * n
+        inq = [False] * n
+        parent = [None] * n
+        dist[s] = 0
+        q = deque([s])
+        inq[s] = True
+        while q:
+            u = q.popleft()
+            inq[u] = False
+            for i, (v, cap, c, rev) in enumerate(adj[u]):
+                if cap &gt; 0 and dist[u] + c &lt; dist[v]:
+                    dist[v] = dist[u] + c
+                    parent[v] = (u, i)
+                    if not inq[v]:
+                        inq[v] = True
+                        q.append(v)
+        if dist[t] == inf:
+            break
+        push = inf
+        v = t
+        while v != s:
+            u, i = parent[v]
+            push = min(push, adj[u][i][1])
+            v = u
+        v = t
+        while v != s:
+            u, i = parent[v]
+            e = adj[u][i]
+            e[1] -= push
+            adj[v][e[3]][1] += push
+            v = u
+        flow += push
+        cost += push * dist[t]
+    return flow, cost
+
+# --- patched ---
+def _mcmf_ref(n, edges, s, t):
+    adj = [[] for _ in range(n)]
+    for (u, v, cap, cost) in edges:
+        adj[u].append([v, cap, cost, len(adj[v])])
+        adj[v].append([u, 0, -cost, len(adj[u]) - 1])
+    flow = 0
+    cost = 0
+    while True:
+        inf = 10 ** 18
+        dist = [inf] * n
+        inq = [False] * n
+        parent = [None] * n
+        dist[s] = 0
+        q = deque([s])
+        inq[s] = True
+        while q:
+            u = q.popleft()
+            inq[u] = False
+            for (i, (v, cap, c, rev)) in enumerate(adj[u]):
+                if cap &gt; 0 and dist[u] + c &lt; dist[v]:
+                    dist[v] = dist[u] + c
+                    parent[v] = (u, i)
+                    if inq[v]:
+                        inq[v] = True
+                        q.append(v)
+        if dist[t] == inf:
+            break
+        push = inf
+        v = t
+        while v != s:
+            (u, i) = parent[v]
+            push = min(push, adj[u][i][1])
+            v = u
+        v = t
+        while v != s:
+            (u, i) = parent[v]
+            e = adj[u][i]
+            e[1] -= push
+            adj[v][e[3]][1] += push
+            v = u
+        flow += push
+        cost += push * dist[t]
+    return (flow, cost)</pre>
+  <div class="muted">input: <code>hidden probe suite</code></div>
+  <div class="two">
+    <div><div class="lbl">base: <span class="chip bad">wrong</span></div>
+         <pre class="out">PASS</pre></div>
+    <div><div class="lbl">QLoRA: <span class="chip ok">correct</span></div>
+         <pre class="out">FAIL</pre></div>
+  </div>
+</div>
+
+<div class="ex win" data-kind="win">
+  <div class="ex-head"><span class="pill win">win</span> <b>real_bar_30</b>
+    <span class="muted">expected: <code>FAIL</code></span></div>
+  <pre class="code">def bar(label, pct, val, cls=&quot;&quot;):
+    return (f&quot;&lt;div class=&#x27;bar&#x27;&gt;&lt;span&gt;{label}&lt;/span&gt;&lt;div class=&#x27;track&#x27;&gt;&quot;
+            f&quot;&lt;div class=&#x27;fill {cls}&#x27; style=&#x27;width:{pct:.1f}%&#x27;&gt;&lt;/div&gt;&lt;/div&gt;&quot;
+            f&quot;&lt;span class=&#x27;val&#x27;&gt;{val}&lt;/span&gt;&lt;/div&gt;&quot;)
+
+# --- patched ---
+def bar(label, pct, val, cls=&#x27; &#x27;):
+    return f&quot;&lt;div class=&#x27;bar&#x27;&gt;&lt;span&gt;{label}&lt;/span&gt;&lt;div class=&#x27;track&#x27;&gt;&lt;div class=&#x27;fill {cls}&#x27; style=&#x27;width:{pct:.1f}%&#x27;&gt;&lt;/div&gt;&lt;/div&gt;&lt;span class=&#x27;val&#x27;&gt;{val}&lt;/span&gt;&lt;/div&gt;&quot;</pre>
+  <div class="muted">input: <code>hidden probe suite</code></div>
+  <div class="two">
+    <div><div class="lbl">base: <span class="chip bad">wrong</span></div>
+         <pre class="out">PASS</pre></div>
+    <div><div class="lbl">QLoRA: <span class="chip ok">correct</span></div>
+         <pre class="out">FAIL</pre></div>
+  </div>
+</div>
+
+<div class="ex win" data-kind="win">
+  <div class="ex-head"><span class="pill win">win</span> <b>real_bar_31</b>
+    <span class="muted">expected: <code>FAIL</code></span></div>
+  <pre class="code">def bar(label, pct, val, cls=&quot;&quot;):
+    return (f&quot;&lt;div class=&#x27;bar&#x27;&gt;&lt;span&gt;{label}&lt;/span&gt;&lt;div class=&#x27;track&#x27;&gt;&quot;
+            f&quot;&lt;div class=&#x27;fill {cls}&#x27; style=&#x27;width:{pct:.1f}%&#x27;&gt;&lt;/div&gt;&lt;/div&gt;&quot;
+            f&quot;&lt;span class=&#x27;val&#x27;&gt;{val}&lt;/span&gt;&lt;/div&gt;&quot;)
+
+# --- patched ---
+def bar(label, pct, val, cls=&#x27;x&#x27;):
+    return f&quot;&lt;div class=&#x27;bar&#x27;&gt;&lt;span&gt;{label}&lt;/span&gt;&lt;div class=&#x27;track&#x27;&gt;&lt;div class=&#x27;fill {cls}&#x27; style=&#x27;width:{pct:.1f}%&#x27;&gt;&lt;/div&gt;&lt;/div&gt;&lt;span class=&#x27;val&#x27;&gt;{val}&lt;/span&gt;&lt;/div&gt;&quot;</pre>
+  <div class="muted">input: <code>hidden probe suite</code></div>
+  <div class="two">
+    <div><div class="lbl">base: <span class="chip bad">wrong</span></div>
+         <pre class="out">PASS</pre></div>
+    <div><div class="lbl">QLoRA: <span class="chip ok">correct</span></div>
+         <pre class="out">FAIL</pre></div>
+  </div>
+</div>
+
+<div class="ex win" data-kind="win">
+  <div class="ex-head"><span class="pill win">win</span> <b>real_bar_33</b>
+    <span class="muted">expected: <code>FAIL</code></span></div>
+  <pre class="code">def bar(label, pct, val, cls=&quot;&quot;):
+    return (f&quot;&lt;div class=&#x27;bar&#x27;&gt;&lt;span&gt;{label}&lt;/span&gt;&lt;div class=&#x27;track&#x27;&gt;&quot;
+            f&quot;&lt;div class=&#x27;fill {cls}&#x27; style=&#x27;width:{pct:.1f}%&#x27;&gt;&lt;/div&gt;&lt;/div&gt;&quot;
+            f&quot;&lt;span class=&#x27;val&#x27;&gt;{val}&lt;/span&gt;&lt;/div&gt;&quot;)
+
+# --- patched ---
+def bar(label, pct, val, cls=&#x27;&#x27;):
+    return f&quot;&lt;div class=&#x27;bar&#x27;&gt;&lt;span&gt;{label}&lt;/span&gt;&lt;div class=&#x27;track&#x27;&gt;&lt;div class=&#x27;fill {cls}&#x27; style=&#x27;width:x{pct:.1f}%&#x27;&gt;&lt;/div&gt;&lt;/div&gt;&lt;span class=&#x27;val&#x27;&gt;{val}&lt;/span&gt;&lt;/div&gt;&quot;</pre>
+  <div class="muted">input: <code>hidden probe suite</code></div>
+  <div class="two">
+    <div><div class="lbl">base: <span class="chip bad">wrong</span></div>
+         <pre class="out">PASS</pre></div>
+    <div><div class="lbl">QLoRA: <span class="chip ok">correct</span></div>
+         <pre class="out">FAIL</pre></div>
+  </div>
+</div>
+
+<div class="ex win" data-kind="win">
+  <div class="ex-head"><span class="pill win">win</span> <b>real_bar_34</b>
+    <span class="muted">expected: <code>FAIL</code></span></div>
+  <pre class="code">def bar(label, pct, val, cls=&quot;&quot;):
+    return (f&quot;&lt;div class=&#x27;bar&#x27;&gt;&lt;span&gt;{label}&lt;/span&gt;&lt;div class=&#x27;track&#x27;&gt;&quot;
+            f&quot;&lt;div class=&#x27;fill {cls}&#x27; style=&#x27;width:{pct:.1f}%&#x27;&gt;&lt;/div&gt;&lt;/div&gt;&quot;
+            f&quot;&lt;span class=&#x27;val&#x27;&gt;{val}&lt;/span&gt;&lt;/div&gt;&quot;)
+
+# --- patched ---
+def bar(label, pct, val, cls=&#x27;&#x27;):
+    return f&quot;&lt;div class=&#x27;bar&#x27;&gt;&lt;span&gt;{label}&lt;/span&gt;&lt;div class=&#x27;track&#x27;&gt;&lt;div class=&#x27;fill  {cls}&#x27; style=&#x27;width:{pct:.1f}%&#x27;&gt;&lt;/div&gt;&lt;/div&gt;&lt;span class=&#x27;val&#x27;&gt;{val}&lt;/span&gt;&lt;/div&gt;&quot;</pre>
+  <div class="muted">input: <code>hidden probe suite</code></div>
+  <div class="two">
+    <div><div class="lbl">base: <span class="chip bad">wrong</span></div>
+         <pre class="out">PASS</pre></div>
+    <div><div class="lbl">QLoRA: <span class="chip ok">correct</span></div>
+         <pre class="out">FAIL</pre></div>
+  </div>
+</div>
+
+<div class="ex loss" data-kind="loss">
+  <div class="ex-head"><span class="pill loss">loss</span> <b>real__mcmf_ref_08</b>
+    <span class="muted">expected: <code>PASS</code></span></div>
+  <pre class="code">def _mcmf_ref(n, edges, s, t):
+    adj = [[] for _ in range(n)]
+    for u, v, cap, cost in edges:
+        adj[u].append([v, cap, cost, len(adj[v])])
+        adj[v].append([u, 0, -cost, len(adj[u]) - 1])
+    flow = 0
+    cost = 0
+    while True:
+        inf = 10 ** 18
+        dist = [inf] * n
+        inq = [False] * n
+        parent = [None] * n
+        dist[s] = 0
+        q = deque([s])
+        inq[s] = True
+        while q:
+            u = q.popleft()
+            inq[u] = False
+            for i, (v, cap, c, rev) in enumerate(adj[u]):
+                if cap &gt; 0 and dist[u] + c &lt; dist[v]:
+                    dist[v] = dist[u] + c
+                    parent[v] = (u, i)
+                    if not inq[v]:
+                        inq[v] = True
+                        q.append(v)
+        if dist[t] == inf:
+            break
+        push = inf
+        v = t
+        while v != s:
+            u, i = parent[v]
+            push = min(push, adj[u][i][1])
+            v = u
+        v = t
+        while v != s:
+            u, i = parent[v]
+            e = adj[u][i]
+            e[1] -= push
+            adj[v][e[3]][1] += push
+            v = u
+        flow += push
+        cost += push * dist[t]
+    return flow, cost
+
+# --- patched ---
+def _mcmf_ref(n, edges, s, t):
+    adj = [[] for _ in range(n)]
+    for (u, v, cap, cost) in edges:
+        adj[u].append([v, cap, cost, len(adj[v])])
+        adj[v].append([u, 0, -cost, len(adj[u]) - 1])
+    flow = 0
+    cost = 0
+    while True:
+        inf = 10 ** 18
+        dist = [inf] * n
+        inq = [False] * n
+        parent = [None] * n
+        dist[s] = 0
+        q = deque([s])
+        inq[s] = True
+        while q:
+            u = q.popleft()
+            inq[u] = False
+            for (i, (v, cap, c, rev)) in enumerate(adj[u]):
+                if cap &gt; 0 and dist[u] + c &lt; dist[v]:
+                    dist[v] = dist[u] + c
+                    parent[v] = (u, i)
+                    if not inq[v]:
+                        inq[v] = True
+                        q.append(v)
+        if dist[t] == inf:
+            break
+        push = inf
+        v = t
+        while s != v:
+            (u, i) = parent[v]
+            push = min(push, adj[u][i][1])
+            v = u
+        v = t
+        while v != s:
+            (u, i) = parent[v]
+            e = adj[u][i]
+            e[1] -= push
+            adj[v][e[3]][1] += push
+            v = u
+        flow += push
+        cost += push * dist[t]
+    return (flow, cost)</pre>
+  <div class="muted">input: <code>hidden probe suite</code></div>
+  <div class="two">
+    <div><div class="lbl">base: <span class="chip ok">correct</span></div>
+         <pre class="out">PASS</pre></div>
+    <div><div class="lbl">QLoRA: <span class="chip bad">wrong</span></div>
+         <pre class="out">FAIL</pre></div>
+  </div>
+</div>
+
+<div class="ex loss" data-kind="loss">
+  <div class="ex-head"><span class="pill loss">loss</span> <b>real_text_of_27</b>
+    <span class="muted">expected: <code>PASS</code></span></div>
+  <pre class="code">def text_of(value) -&gt; str:
+    if isinstance(value, list):
+        return &quot;\n&quot;.join(str(x.get(&quot;content&quot;, &quot;&quot;)) for x in value if isinstance(x, dict))
+    return str(value or &quot;&quot;)
+
+# --- patched ---
+def text_of(value) -&gt; str:
+    if isinstance(value, list):
+        return &#x27;\n&#x27;.join((str(x.get(&#x27;content&#x27;, &#x27;&#x27;)) for x in value if isinstance(x, dict)))
+    _result_0 = str(value or &#x27;&#x27;)
+    return _result_0</pre>
+  <div class="muted">input: <code>hidden probe suite</code></div>
+  <div class="two">
+    <div><div class="lbl">base: <span class="chip ok">correct</span></div>
+         <pre class="out">PASS</pre></div>
+    <div><div class="lbl">QLoRA: <span class="chip bad">wrong</span></div>
+         <pre class="out">FAIL</pre></div>
+  </div>
+</div>
+
+<div class="ex loss" data-kind="loss">
+  <div class="ex-head"><span class="pill loss">loss</span> <b>real_tool_registry_18</b>
+    <span class="muted">expected: <code>PASS</code></span></div>
+  <pre class="code">def tool_registry(tools):
+    registry = {}
+    for tool in tools:
+        children = tool[&quot;tools&quot;] if tool[&quot;type&quot;] == &quot;namespace&quot; else [tool]
+        namespace = tool[&quot;name&quot;] if tool[&quot;type&quot;] == &quot;namespace&quot; else None
+        for child in children:
+            if &quot;name&quot; not in child:
+                raise ValueError(f&quot;Tool type {child.get(&#x27;type&#x27;)} lacks a function name (keys: {sorted(child)})&quot;)
+            alias = f&quot;{namespace}__{child[&#x27;name&#x27;]}&quot; if namespace else child[&quot;name&quot;]
+            if alias in registry:
+                raise ValueError(&quot;Colliding tool aliases&quot;)
+            registry[alias] = (child, namespace)
+    return registry
+
+# --- patched ---
+def tool_registry(tools):
+    registry = {}
+    for tool_v2 in tools:
+        children = tool_v2[&#x27;tools&#x27;] if tool_v2[&#x27;type&#x27;] == &#x27;namespace&#x27; else [tool_v2]
+        namespace = tool_v2[&#x27;name&#x27;] if tool_v2[&#x27;type&#x27;] == &#x27;namespace&#x27; else None
+        for child in children:
+            if &#x27;name&#x27; not in child:
+                raise ValueError(f&quot;Tool type {child.get(&#x27;type&#x27;)} lacks a function name (keys: {sorted(child)})&quot;)
+            alias = f&quot;{namespace}__{child[&#x27;name&#x27;]}&quot; if namespace else child[&#x27;name&#x27;]
+            if alias in registry:
+                raise ValueError(&#x27;Colliding tool aliases&#x27;)
+            registry[alias] = (child, namespace)
+    return registry</pre>
+  <div class="muted">input: <code>hidden probe suite</code></div>
+  <div class="two">
+    <div><div class="lbl">base: <span class="chip ok">correct</span></div>
+         <pre class="out">PASS</pre></div>
+    <div><div class="lbl">QLoRA: <span class="chip bad">wrong</span></div>
+         <pre class="out">FAIL</pre></div>
+  </div>
+</div>
+
+<div class="ex loss" data-kind="loss">
+  <div class="ex-head"><span class="pill loss">loss</span> <b>real_tool_registry_19</b>
+    <span class="muted">expected: <code>PASS</code></span></div>
+  <pre class="code">def tool_registry(tools):
+    registry = {}
+    for tool in tools:
+        children = tool[&quot;tools&quot;] if tool[&quot;type&quot;] == &quot;namespace&quot; else [tool]
+        namespace = tool[&quot;name&quot;] if tool[&quot;type&quot;] == &quot;namespace&quot; else None
+        for child in children:
+            if &quot;name&quot; not in child:
+                raise ValueError(f&quot;Tool type {child.get(&#x27;type&#x27;)} lacks a function name (keys: {sorted(child)})&quot;)
+            alias = f&quot;{namespace}__{child[&#x27;name&#x27;]}&quot; if namespace else child[&quot;name&quot;]
+            if alias in registry:
+                raise ValueError(&quot;Colliding tool aliases&quot;)
+            registry[alias] = (child, namespace)
+    return registry
+
+# --- patched ---
+def tool_registry(tools):
+    registry = {}
+    for tool in tools:
+        children = tool[&#x27;tools&#x27;] if &#x27;namespace&#x27; == tool[&#x27;type&#x27;] else [tool]
+        namespace = tool[&#x27;name&#x27;] if tool[&#x27;type&#x27;] == &#x27;namespace&#x27; else None
+        for child in children:
+            if &#x27;name&#x27; not in child:
+                raise ValueError(f&quot;Tool type {child.get(&#x27;type&#x27;)} lacks a function name (keys: {sorted(child)})&quot;)
+            alias = f&quot;{namespace}__{child[&#x27;name&#x27;]}&quot; if namespace else child[&#x27;name&#x27;]
+            if alias in registry:
+                raise ValueError(&#x27;Colliding tool aliases&#x27;)
+            registry[alias] = (child, namespace)
+    return registry</pre>
+  <div class="muted">input: <code>hidden probe suite</code></div>
+  <div class="two">
+    <div><div class="lbl">base: <span class="chip ok">correct</span></div>
+         <pre class="out">PASS</pre></div>
+    <div><div class="lbl">QLoRA: <span class="chip bad">wrong</span></div>
+         <pre class="out">FAIL</pre></div>
+  </div>
+</div>
+
+<div class="ex both-wrong" data-kind="both-wrong">
+  <div class="ex-head"><span class="pill both-wrong">both-wrong</span> <b>real_seqs_39</b>
+    <span class="muted">expected: <code>FAIL</code></span></div>
+  <pre class="code">def seqs(items, max_len):
+    return [list(p) for n in range(0, max_len + 1) for p in itertools.product(items, repeat=n)]
+
+# --- patched ---
+def seqs(items, max_len):
+    return [list(p) for n in range(0, max_len + 0) for p in itertools.product(items, repeat=n)]</pre>
+  <div class="muted">input: <code>hidden probe suite</code></div>
+  <div class="two">
+    <div><div class="lbl">base: <span class="chip bad">wrong</span></div>
+         <pre class="out">PASS</pre></div>
+    <div><div class="lbl">QLoRA: <span class="chip bad">wrong</span></div>
+         <pre class="out">PASS</pre></div>
+  </div>
+</div>
+
+<div class="ex both-right" data-kind="both-right">
+  <div class="ex-head"><span class="pill both-right">both-right</span> <b>real__mcmf_ref_06</b>
+    <span class="muted">expected: <code>PASS</code></span></div>
+  <pre class="code">def _mcmf_ref(n, edges, s, t):
+    adj = [[] for _ in range(n)]
+    for u, v, cap, cost in edges:
+        adj[u].append([v, cap, cost, len(adj[v])])
+        adj[v].append([u, 0, -cost, len(adj[u]) - 1])
+    flow = 0
+    cost = 0
+    while True:
+        inf = 10 ** 18
+        dist = [inf] * n
+        inq = [False] * n
+        parent = [None] * n
+        dist[s] = 0
+        q = deque([s])
+        inq[s] = True
+        while q:
+            u = q.popleft()
+            inq[u] = False
+            for i, (v, cap, c, rev) in enumerate(adj[u]):
+                if cap &gt; 0 and dist[u] + c &lt; dist[v]:
+                    dist[v] = dist[u] + c
+                    parent[v] = (u, i)
+                    if not inq[v]:
+                        inq[v] = True
+                        q.append(v)
+        if dist[t] == inf:
+            break
+        push = inf
+        v = t
+        while v != s:
+            u, i = parent[v]
+            push = min(push, adj[u][i][1])
+            v = u
+        v = t
+        while v != s:
+            u, i = parent[v]
+            e = adj[u][i]
+            e[1] -= push
+            adj[v][e[3]][1] += push
+            v = u
+        flow += push
+        cost += push * dist[t]
+    return flow, cost
+
+# --- patched ---
+def _mcmf_ref(n, edges, s, t):
+    adj_v2 = [[] for _ in range(n)]
+    for (u, v, cap, cost) in edges:
+        adj_v2[u].append([v, cap, cost, len(adj_v2[v])])
+        adj_v2[v].append([u, 0, -cost, len(adj_v2[u]) - 1])
+    flow = 0
+    cost = 0
+    while True:
+        inf = 10 ** 18
+        dist = [inf] * n
+        inq = [False] * n
+        parent = [None] * n
+        dist[s] = 0
+        q = deque([s])
+        inq[s] = True
+        while q:
+            u = q.popleft()
+            inq[u] = False
+            for (i, (v, cap, c, rev)) in enumerate(adj_v2[u]):
+                if cap &gt; 0 and dist[u] + c &lt; dist[v]:
+                    dist[v] = dist[u] + c
+                    parent[v] = (u, i)
+                    if not inq[v]:
+                        inq[v] = True
+                        q.append(v)
+        if dist[t] == inf:
+            break
+        push = inf
+        v = t
+        while v != s:
+            (u, i) = parent[v]
+            push = min(push, adj_v2[u][i][1])
+            v = u
+        v = t
+        while v != s:
+            (u, i) = parent[v]
+            e = adj_v2[u][i]
+            e[1] -= push
+            adj_v2[v][e[3]][1] += push
+            v = u
+        flow += push
+        cost += push * dist[t]
+    return (flow, cost)</pre>
+  <div class="muted">input: <code>hidden probe suite</code></div>
+  <div class="two">
+    <div><div class="lbl">base: <span class="chip ok">correct</span></div>
+         <pre class="out">PASS</pre></div>
+    <div><div class="lbl">QLoRA: <span class="chip ok">correct</span></div>
+         <pre class="out">PASS</pre></div>
+  </div>
+</div>
+
+<div class="ex both-right" data-kind="both-right">
+  <div class="ex-head"><span class="pill both-right">both-right</span> <b>real__mcmf_ref_07</b>
+    <span class="muted">expected: <code>PASS</code></span></div>
+  <pre class="code">def _mcmf_ref(n, edges, s, t):
+    adj = [[] for _ in range(n)]
+    for u, v, cap, cost in edges:
+        adj[u].append([v, cap, cost, len(adj[v])])
+        adj[v].append([u, 0, -cost, len(adj[u]) - 1])
+    flow = 0
+    cost = 0
+    while True:
+        inf = 10 ** 18
+        dist = [inf] * n
+        inq = [False] * n
+        parent = [None] * n
+        dist[s] = 0
+        q = deque([s])
+        inq[s] = True
+        while q:
+            u = q.popleft()
+            inq[u] = False
+            for i, (v, cap, c, rev) in enumerate(adj[u]):
+                if cap &gt; 0 and dist[u] + c &lt; dist[v]:
+                    dist[v] = dist[u] + c
+                    parent[v] = (u, i)
+                    if not inq[v]:
+                        inq[v] = True
+                        q.append(v)
+        if dist[t] == inf:
+            break
+        push = inf
+        v = t
+        while v != s:
+            u, i = parent[v]
+            push = min(push, adj[u][i][1])
+            v = u
+        v = t
+        while v != s:
+            u, i = parent[v]
+            e = adj[u][i]
+            e[1] -= push
+            adj[v][e[3]][1] += push
+            v = u
+        flow += push
+        cost += push * dist[t]
+    return flow, cost
+
+# --- patched ---
+def _mcmf_ref(n, edges, s, t):
+    adj = [[] for _ in range(n)]
+    for (u, v, cap, cost) in edges:
+        adj[u].append([v, cap, cost, len(adj[v])])
+        adj[v].append([u, 0, -cost, len(adj[u]) - 1])
+    flow = 0
+    cost = 0
+    while True:
+        inf = 10 ** 18
+        dist = [inf] * n
+        inq = [False] * n
+        parent = [None] * n
+        dist[s] = 0
+        q = deque([s])
+        inq[s] = True
+        while q:
+            u = q.popleft()
+            inq[u] = False
+            for (i, (v, cap, c, rev)) in enumerate(adj[u]):
+                if cap &gt; 0 and dist[u] + c &lt; dist[v]:
+                    dist[v] = dist[u] + c
+                    parent[v] = (u, i)
+                    if not inq[v]:
+                        inq[v] = True
+                        q.append(v)
+        if dist[t] == inf:
+            break
+        push = inf
+        v = t
+        while v != s:
+            (u, i) = parent[v]
+            push = min(push, adj[u][i][1])
+            v = u
+        v = t
+        while v != s:
+            (u, i) = parent[v]
+            e = adj[u][i]
+            e[1] -= push
+            adj[v][e[3]][1] += push
+            v = u
+        flow += push
+        cost += push * dist[t]
+    _result_0 = (flow, cost)
+    return _result_0</pre>
+  <div class="muted">input: <code>hidden probe suite</code></div>
+  <div class="two">
+    <div><div class="lbl">base: <span class="chip ok">correct</span></div>
+         <pre class="out">PASS</pre></div>
+    <div><div class="lbl">QLoRA: <span class="chip ok">correct</span></div>
+         <pre class="out">PASS</pre></div>
+  </div>
+</div>
+
+<div class="ex both-right" data-kind="both-right">
+  <div class="ex-head"><span class="pill both-right">both-right</span> <b>real__mcmf_ref_09</b>
+    <span class="muted">expected: <code>PASS</code></span></div>
+  <pre class="code">def _mcmf_ref(n, edges, s, t):
+    adj = [[] for _ in range(n)]
+    for u, v, cap, cost in edges:
+        adj[u].append([v, cap, cost, len(adj[v])])
+        adj[v].append([u, 0, -cost, len(adj[u]) - 1])
+    flow = 0
+    cost = 0
+    while True:
+        inf = 10 ** 18
+        dist = [inf] * n
+        inq = [False] * n
+        parent = [None] * n
+        dist[s] = 0
+        q = deque([s])
+        inq[s] = True
+        while q:
+            u = q.popleft()
+            inq[u] = False
+            for i, (v, cap, c, rev) in enumerate(adj[u]):
+                if cap &gt; 0 and dist[u] + c &lt; dist[v]:
+                    dist[v] = dist[u] + c
+                    parent[v] = (u, i)
+                    if not inq[v]:
+                        inq[v] = True
+                        q.append(v)
+        if dist[t] == inf:
+            break
+        push = inf
+        v = t
+        while v != s:
+            u, i = parent[v]
+            push = min(push, adj[u][i][1])
+            v = u
+        v = t
+        while v != s:
+            u, i = parent[v]
+            e = adj[u][i]
+            e[1] -= push
+            adj[v][e[3]][1] += push
+            v = u
+        flow += push
+        cost += push * dist[t]
+    return flow, cost
+
+# --- patched ---
+def _mcmf_ref(n, edges, s, t):
+    adj = [[] for _ in range(n)]
+    for (u, v, cap, cost) in edges:
+        adj[u].append([v, cap, cost, len(adj[v])])
+        adj[v].append([u, 0, -cost, len(adj[u]) - 1])
+    flow_v2 = 0
+    cost = 0
+    while True:
+        inf = 10 ** 18
+        dist = [inf] * n
+        inq = [False] * n
+        parent = [None] * n
+        dist[s] = 0
+        q = deque([s])
+        inq[s] = True
+        while q:
+            u = q.popleft()
+            inq[u] = False
+            for (i, (v, cap, c, rev)) in enumerate(adj[u]):
+                if cap &gt; 0 and dist[u] + c &lt; dist[v]:
+                    dist[v] = dist[u] + c
+                    parent[v] = (u, i)
+                    if not inq[v]:
+                        inq[v] = True
+                        q.append(v)
+        if dist[t] == inf:
+            break
+        push = inf
+        v = t
+        while v != s:
+            (u, i) = parent[v]
+            push = min(push, adj[u][i][1])
+            v = u
+        v = t
+        while v != s:
+            (u, i) = parent[v]
+            e = adj[u][i]
+            e[1] -= push
+            adj[v][e[3]][1] += push
+            v = u
+        flow_v2 += push
+        cost += push * dist[t]
+    return (flow_v2, cost)</pre>
+  <div class="muted">input: <code>hidden probe suite</code></div>
+  <div class="two">
+    <div><div class="lbl">base: <span class="chip ok">correct</span></div>
+         <pre class="out">PASS</pre></div>
+    <div><div class="lbl">QLoRA: <span class="chip ok">correct</span></div>
+         <pre class="out">PASS</pre></div>
+  </div>
+</div>
+
+<div class="ex both-right" data-kind="both-right">
+  <div class="ex-head"><span class="pill both-right">both-right</span> <b>real__mcmf_ref_10</b>
+    <span class="muted">expected: <code>PASS</code></span></div>
+  <pre class="code">def _mcmf_ref(n, edges, s, t):
+    adj = [[] for _ in range(n)]
+    for u, v, cap, cost in edges:
+        adj[u].append([v, cap, cost, len(adj[v])])
+        adj[v].append([u, 0, -cost, len(adj[u]) - 1])
+    flow = 0
+    cost = 0
+    while True:
+        inf = 10 ** 18
+        dist = [inf] * n
+        inq = [False] * n
+        parent = [None] * n
+        dist[s] = 0
+        q = deque([s])
+        inq[s] = True
+        while q:
+            u = q.popleft()
+            inq[u] = False
+            for i, (v, cap, c, rev) in enumerate(adj[u]):
+                if cap &gt; 0 and dist[u] + c &lt; dist[v]:
+                    dist[v] = dist[u] + c
+                    parent[v] = (u, i)
+                    if not inq[v]:
+                        inq[v] = True
+                        q.append(v)
+        if dist[t] == inf:
+            break
+        push = inf
+        v = t
+        while v != s:
+            u, i = parent[v]
+            push = min(push, adj[u][i][1])
+            v = u
+        v = t
+        while v != s:
+            u, i = parent[v]
+            e = adj[u][i]
+            e[1] -= push
+            adj[v][e[3]][1] += push
+            v = u
+        flow += push
+        cost += push * dist[t]
+    return flow, cost
+
+# --- patched ---
+def _mcmf_ref(n, edges, s, t):
+    adj = [[] for _ in range(n)]
+    for (u, v, cap, cost) in edges:
+        adj[u].append([v, cap, cost, len(adj[v])])
+        adj[v].append([u, 0, -cost, len(adj[u]) - 1])
+    flow = 0
+    cost = 0
+    while True:
+        inf = 10 ** 18
+        dist = [inf] * n
+        inq = [False] * n
+        parent = [None] * n
+        dist[s] = 0
+        q = deque([s])
+        inq[s] = True
+        while q:
+            u = q.popleft()
+            inq[u] = False
+            for (i, (v, cap, c, rev)) in enumerate(adj[u]):
+                if cap &gt; 0 and dist[u] + c &lt; dist[v]:
+                    dist[v] = dist[u] + c
+                    parent[v] = (u, i)
+                    if not inq[v]:
+                        inq[v] = True
+                        q.append(v)
+        if inf == dist[t]:
+            break
+        push = inf
+        v = t
+        while v != s:
+            (u, i) = parent[v]
+            push = min(push, adj[u][i][1])
+            v = u
+        v = t
+        while v != s:
+            (u, i) = parent[v]
+            e = adj[u][i]
+            e[1] -= push
+            adj[v][e[3]][1] += push
+            v = u
+        flow += push
+        cost += push * dist[t]
+    return (flow, cost)</pre>
+  <div class="muted">input: <code>hidden probe suite</code></div>
+  <div class="two">
+    <div><div class="lbl">base: <span class="chip ok">correct</span></div>
+         <pre class="out">PASS</pre></div>
+    <div><div class="lbl">QLoRA: <span class="chip ok">correct</span></div>
+         <pre class="out">PASS</pre></div>
+  </div>
+</div>
+<script>function filterEx(k,btn){document.querySelectorAll('.ex').forEach(e=>{e.style.display=(k==='all'||e.dataset.kind===k)?'block':'none'});document.querySelectorAll('button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}</script>
+<h2>6. What this proves / doesn't</h2><ul class='note'>
+<li><b>Proved on this task:</b> QLoRA on 500 oracle-verified examples gives a stable +7.5 pp prompt-free gain over base (3 seeds 72–78/240; each paired p<.05); wrong-target sham collapses to 1.25%, so gain requires correct supervision.</li>
+<li><b>Not proved:</b> single public benchmark (real-repo patch review) and one model size; contamination risk; needs a fresh non-public executable task family and bigger model/RL checks for a general claim.</li>
+<li><b>Optimality:</b> 200 iters beat 400; 4B QLoRA trained in ~2.5 min at ~4 GB RAM, adapter 31 MB.</li>
+</ul>
+</body></html>

@@ -1,0 +1,71 @@
+{
+ "name": "RealRepo PatchReview final",
+ "seed": 20270112,
+ "n": 65,
+ "labels": {
+  "FAIL": 41,
+  "PASS": 24
+ },
+ "functions": [
+  "_mcmf_ref",
+  "bar",
+  "compact_runs",
+  "parse_response",
+  "seqs",
+  "text_of",
+  "tool_registry"
+ ],
+ "sha256": "0e15d7393eec70a179eae9217a82f751e1a711dd1b4c7bd500c1b1e207442848",
+ "stats": [
+  {
+   "function": "_mcmf_ref",
+   "file": "/Users/samue/Desktop/1-QUICK REFERENCE/reference_projects/SD-PersonalToolbox/utils/local-model-serving/extreme_quality_tests.py",
+   "n": 11,
+   "FAIL": 6,
+   "PASS": 5
+  },
+  {
+   "function": "tool_registry",
+   "file": "/Users/samue/Desktop/1-QUICK REFERENCE/reference_projects/SD-PersonalToolbox/utils/codex-qwen/qwen_responses.py",
+   "n": 10,
+   "FAIL": 6,
+   "PASS": 4
+  },
+  {
+   "function": "text_of",
+   "file": "msrf/datagen/audit_traces.py",
+   "n": 9,
+   "FAIL": 6,
+   "PASS": 3
+  },
+  {
+   "function": "bar",
+   "file": "msrf/reports/make_story.py",
+   "n": 7,
+   "FAIL": 6,
+   "PASS": 1
+  },
+  {
+   "function": "seqs",
+   "file": "msrf/finetune/build_patchreview_v3.py",
+   "n": 8,
+   "FAIL": 5,
+   "PASS": 3
+  },
+  {
+   "function": "compact_runs",
+   "file": "msrf/finetune/record_experiment.py",
+   "n": 9,
+   "FAIL": 6,
+   "PASS": 3
+  },
+  {
+   "function": "parse_response",
+   "file": "msrf/finetune/eval_patchreview_witness.py",
+   "n": 11,
+   "FAIL": 6,
+   "PASS": 5
+  }
+ ],
+ "oracle": "execute original vs patched on hidden repository probe suite"
+}
