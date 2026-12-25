@@ -1,0 +1,24 @@
+{
+ "name": "PolicyReview expense claims",
+ "seed": 20270114,
+ "counts": {
+  "train": 500,
+  "valid": 60,
+  "sealed": 240
+ },
+ "labels": {
+  "train": {
+   "APPROVE": 250,
+   "REJECT": 250
+  },
+  "valid": {
+   "APPROVE": 30,
+   "REJECT": 30
+  },
+  "sealed": {
+   "APPROVE": 120,
+   "REJECT": 120
+  }
+ },
+ "sealed_sha256": "72656a6815bb896121c5998ce27a2f86b88612bed78eaeedf29b88072d33a5b6"
+}
