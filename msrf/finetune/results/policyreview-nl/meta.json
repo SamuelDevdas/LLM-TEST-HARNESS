@@ -1,0 +1,24 @@
+{
+ "name": "PolicyReview NL",
+ "seed": 20270115,
+ "counts": {
+  "train": 500,
+  "valid": 60,
+  "sealed": 240
+ },
+ "labels": {
+  "train": {
+   "APPROVE": 250,
+   "REJECT": 250
+  },
+  "valid": {
+   "APPROVE": 30,
+   "REJECT": 30
+  },
+  "sealed": {
+   "APPROVE": 120,
+   "REJECT": 120
+  }
+ },
+ "sealed_sha256": "eb2675721d5012176ed6256a79c54725d332b694ef759c5f0975d7d287aef61f"
+}
