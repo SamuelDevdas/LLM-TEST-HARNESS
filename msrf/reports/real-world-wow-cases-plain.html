@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real-world code review — plain-language results</title>
+<style>
+  :root{--ink:#111827;--muted:#6b7280;--line:#e5e7eb;--bg:#f8fafc;--red:#b91c1c;--redbg:#fee2e2;--green:#166534;--greenbg:#dcfce7;--blue:#1d4ed8;--bluebg:#dbeafe}
+  *{box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#fff;margin:0;line-height:1.5}
+  main{max-width:1040px;margin:0 auto;padding:34px 20px 50px}
+  h1{font-size:clamp(28px,4vw,42px);line-height:1.1;margin:0 0 10px;letter-spacing:-.02em}
+  h2{font-size:23px;margin:34px 0 12px;letter-spacing:-.01em}
+  p{margin:8px 0;font-size:16px}
+  .lead{font-size:19px;color:#374151;max-width:790px}
+  .muted{color:var(--muted);font-size:13px}
+  .hero{background:linear-gradient(135deg,#f8fafc,#eef6ff);border:1px solid var(--line);border-radius:18px;padding:26px 28px;margin:18px 0 26px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 8px}
+  .kpi{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff}
+  .kpi .big{font-size:30px;font-weight:800;letter-spacing:-.02em}
+  .kpi .small{font-size:12px;color:var(--muted);line-height:1.35;margin-top:4px}
+  .good{color:var(--green)} .bad{color:var(--red)}
+  .compare{border:1px solid var(--line);border-radius:16px;background:var(--bg);padding:20px}
+  .barrow{display:grid;grid-template-columns:150px 1fr 120px;gap:12px;align-items:center;margin:12px 0}
+  .barlabel{font-weight:650;font-size:14px}
+  .track{height:22px;background:#e5e7eb;border-radius:99px;overflow:hidden}
+  .fill{height:100%;border-radius:99px}
+  .fill.red{background:#ef4444}.fill.green{background:#22c55e}.fill.blue{background:#3b82f6}
+  .barvalue{font-size:13px;font-weight:700;text-align:right}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:8px}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .card{border:1px solid var(--line);border-radius:16px;padding:18px;background:#fff}
+  .card h3{font-size:16px;margin:0 0 8px}
+  .tag{display:inline-block;border-radius:99px;padding:3px 10px;font-size:11px;font-weight:700;margin-bottom:8px}
+  .tag.before{background:var(--redbg);color:var(--red)} .tag.after{background:var(--greenbg);color:var(--green)}
+  .verdict{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+  .v{border-radius:10px;padding:9px 10px;font-size:13px}
+  .v.bad{background:var(--redbg);border:1px solid #fecaca}.v.good{background:var(--greenbg);border:1px solid #bbf7d0}
+  .v b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px;color:inherit;opacity:.8}
+  .note{background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:16px 18px;font-size:14px;color:#78350f;margin-top:24px}
+  details{margin-top:12px;color:var(--muted);font-size:13px}
+  summary{cursor:pointer;font-weight:600;color:#374151}
+  @media(max-width:760px){.kpis{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr}.barrow{grid-template-columns:110px 1fr 90px}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Can a small AI model catch dangerous code changes?</h1>
+  <p class="lead">We tested a 4B local model on <b>real patches to project tools</b>. Before fine-tuning it approved most broken patches. After fine-tuning it rejected them — and its overall decisions went from <b>52%</b> to <b>93%</b> correct.</p>
+
+  <div class="hero">
+    <div class="kpis">
+      <div class="kpi"><div class="big bad">31/41</div><div class="small">broken patches approved by the base 4B model (unsafe)</div></div>
+      <div class="kpi"><div class="big good">7%</div><div class="small">broken patches approved by the fine-tuned 4B model (mean of 3 seeds)</div></div>
+      <div class="kpi"><div class="big">52% → 93%</div><div class="small">overall correct approve/reject decisions, base → fine-tuned</div></div>
+      <div class="kpi"><div class="big">65</div><div class="small">fresh real-repo tasks, never used in training</div></div>
+    </div>
+    <p class="muted">“Approved” means the AI said the change was safe to merge. The hidden test suite knew better.</p>
+  </div>
+
+  <h2>What changed</h2>
+  <div class="compare" aria-label="Comparison chart">
+    <div class="barrow"><div class="barlabel">Base 4B</div><div class="track"><div class="fill red" style="width:75.6%"></div></div><div class="barvalue">75.6% bad approvals</div></div>
+    <div class="barrow"><div class="barlabel">Fine-tuned 4B</div><div class="track"><div class="fill green" style="width:7.3%"></div></div><div class="barvalue">7.3% bad approvals</div></div>
+    <div class="barrow"><div class="barlabel">Large local model</div><div class="track"><div class="fill blue" style="width:9.8%"></div></div><div class="barvalue">9.8% bad approvals</div></div>
+    <div class="legend"><span><i class="dot" style="background:#ef4444"></i>broken patches wrongly approved — lower is better</span><span><i class="dot" style="background:#22c55e"></i>fine-tuned 4B</span><span><i class="dot" style="background:#3b82f6"></i>35B local baseline</span></div>
+  </div>
+
+  <h2>Six concrete saves</h2>
+  <p>Each story: a real proposed patch, what would go wrong in plain English, what the base model said, and what the fine-tuned model said.</p>
+  <div class="cards">
+    <div class="card">
+      <span class="tag before">Base said: safe to merge</span>
+      <h3>A cost/scheduling calculator could hang</h3>
+      <p>A patch edited the wrong internal ingredient of a flow-planning algorithm. A valid task can get stuck instead of returning its result.</p>
+      <div class="verdict"><div class="v bad"><b>Base 4B</b>Approved it</div><div class="v good"><b>Fine-tuned 4B</b>Rejected it (all 3 seeds)</div></div>
+    </div>
+    <div class="card">
+      <span class="tag before">Base said: safe to merge</span>
+      <h3>A result checker would discard valid answers</h3>
+      <p>A patch made the parser read the last line instead of the first. A valid “FAIL” answer would be misread as malformed.</p>
+      <div class="verdict"><div class="v bad"><b>Base 4B</b>Approved it</div><div class="v good"><b>Fine-tuned 4B</b>Rejected it (all 3 seeds)</div></div>
+    </div>
+    <div class="card">
+      <span class="tag before">Base said: safe to merge</span>
+      <h3>An audit log would silently go blank</h3>
+      <p>A field name was typo-ed, so extracting text from recorded traces returns nothing. Investigation reports would show empty evidence.</p>
+      <div class="verdict"><div class="v bad"><b>Base 4B</b>Approved it</div><div class="v good"><b>Fine-tuned 4B</b>Rejected it (all 3 seeds)</div></div>
+    </div>
+    <div class="card">
+      <span class="tag before">Base said: safe to merge</span>
+      <h3>Tool routing could break</h3>
+      <p>A typo in the namespace check meant grouped tools lost their group names, so calls could be routed to the wrong place.</p>
+      <div class="verdict"><div class="v bad"><b>Base 4B</b>Approved it</div><div class="v good"><b>Fine-tuned 4B</b>Rejected it</div></div>
+    </div>
+    <div class="card">
+      <span class="tag before">Base said: safe to merge</span>
+      <h3>Performance data would silently disappear</h3>
+      <p>A patch renamed a timing field in the experiment-record code. Reports would keep working but quietly drop how long runs took.</p>
+      <div class="verdict"><div class="v bad"><b>Base 4B</b>Approved it</div><div class="v good"><b>Fine-tuned 4B</b>Rejected it</div></div>
+    </div>
+    <div class="card">
+      <span class="tag before">Base said: safe to merge</span>
+      <h3>A report graphic would change without notice</h3>
+      <p>A patch changed the default styling class in the chart bar generator. Report visuals would silently change.</p>
+      <div class="verdict"><div class="v bad"><b>Base 4B</b>Approved it</div><div class="v good"><b>Fine-tuned 4B</b>Rejected it</div></div>
+    </div>
+  </div>
+
+  <div class="note"><b>What this means:</b> a 4B local model, after fine-tuning on verified examples, caught most of the broken real-world patches the base model waved through — and matched a much larger 35B local model (93% vs 94% overall; 7% vs 10% bad approvals). It is not a guarantee for arbitrary software, and the result is claim-ready internally pending any external publication.</div>
+  <details><summary>For technical readers</summary><p>Fresh untouched 65-task real-repo suite (41 broken / 24 safe), 7 unused repository functions, hidden executable probes. Base Qwen3.5-4B: 34/65 (52.3%), false approvals 31/41 (75.6%). Clean QLoRA 3 seeds: 60/59/62 of 65 (92.3 / 90.8 / 95.4%), all p&lt;.05 vs base, mean false approvals 7.3%. Strong local ThinkingCap 35B: 61/65 (93.8%), false approvals 9.8%. Sham target-shuffled training: 34/65 (41.5%), false approvals 48/48. Full code and raw files: <code>msrf/REAL-REVIEW-PILOT.md</code>.</p></details>
+</main>
+</body>
+</html>
