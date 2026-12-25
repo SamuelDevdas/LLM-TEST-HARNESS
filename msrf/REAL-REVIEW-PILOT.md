@@ -61,6 +61,25 @@ baseline while using a 4B model. Claim-ready internal result; external/public cl
 frontier API comparison remain human gates.
 Review sheet: `msrf/reports/real-repo-final-confirmation.html`.
 
+### 27B clean QLoRA development screen — PASS
+
+`REAL-REVIEW-27B-PREREG.md`: same clean balanced real-repo SFT data/recipe with base
+Qwen3.8-27B-4bit (200/200 iters, val loss 0.019, adapter saved), evaluated on the same
+exposed fresh 65 (development screen only).
+
+| Arm | Exact | FAIL recall | PASS recall | False approvals |
+|---|---:|---:|---:|---:|
+| Base Qwen3.5-4B | 34/65 (52.3%) | 24.4% | 100% | 31/41 = 75.6% |
+| Clean 4B QLoRA mean (3 seeds) | 60.3/65 (92.8%) | 92.7% | 92.8% | 7.3% |
+| Strong local ThinkingCap 35B | 61/65 (93.8%) | 90.2% | 100% | 9.8% |
+| **27B clean QLoRA seed0** | **63/65 (96.9%)** | **95.1%** | **100%** | **2/41 = 4.9%** |
+
+27B QLoRA beats the 4B mean (+4.1 pp) and strong 35B local baseline (+3.1 pp) and has
+lowest false approvals (4.9%). Passes development-screen criterion; same exposed 65 is
+not an untouched confirmation for 27B — needs fresh function-disjoint 27B confirmation
+before any 27B claim. Adapter path `/tmp/pi/ft-qwen38-27b-clean-bal-s0` (final
+`adapters.safetensors` copied to `msrf/checkpoints/qwen38-27b-clean-bal-s0/`).
+
 **Active branch:** real-repo executable code review (`msrf/NORTH-STAR.md`).
 
 ## What was built
