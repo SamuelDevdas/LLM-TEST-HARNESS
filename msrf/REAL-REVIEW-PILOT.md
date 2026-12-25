@@ -80,6 +80,16 @@ not an untouched confirmation for 27B — needs fresh function-disjoint 27B conf
 before any 27B claim. Adapter path `/tmp/pi/ft-qwen38-27b-clean-bal-s0` (final
 `adapters.safetensors` copied to `msrf/checkpoints/qwen38-27b-clean-bal-s0/`).
 
+### 27B fresh confirmation — NEGATIVE (ceiling)
+
+`REAL-REVIEW-27B-FINAL-PREREG.md`: fresh 39-task suite (4 unused functions, audit 0
+problems) comparing 27B base vs frozen 27B QLoRA seed0. Result: **27B base 38/39
+(97.4%, 0/24 false approvals) and 27B QLoRA 38/39 (97.4%, 0/24)** — delta 0, wins 0 /
+losses 0, p=1.0. The fresh suite was at ceiling for 27B base, so it cannot show a 27B
+fine-tune gain; **27B QLoRA claim route closed (ceiling)**. 4B clean fresh confirmation
+remains claim-ready internal. Next would require a harder multi-file/real-repo suite, not
+more variants of the same small-function task.
+
 **Active branch:** real-repo executable code review (`msrf/NORTH-STAR.md`).
 
 ## What was built
