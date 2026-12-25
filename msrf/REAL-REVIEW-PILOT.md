@@ -53,8 +53,12 @@ changes), strict PASS/FAIL, max 12 tokens.
 Mean across seeds: **60.3/65 = 92.8%** vs base 52.3% (**+40.5 pp**); all 3 seeds
 p<.05; mean false approvals **7.3% vs 75.6%**. **Pre-registered final confirmation
 PASSES** (≥+8pp mean, ≥2/3 p<.05, FA not higher, strict format 100%). Shuffled-target sham
-from clean stage collapsed to 41.5% with 48/48 false approvals. Claim-ready internal
-result on clean real-repo benchmark; external/public claim remains a human gate.
+from clean stage collapsed to 41.5% with 48/48 false approvals. **Strong local baseline on
+the same fresh 65:** ThinkingCap 35B **61/65 (93.8%), FAIL 37/41, PASS 24/24, FA 4/41
+(9.8%)**. Clean 4B QLoRA mean **92.8%** (−1.0 pp vs strong, seed2 95.4% > strong 93.8%),
+false approvals mean **7.3% vs 9.8%** — statistically indistinguishable from the 35B local
+baseline while using a 4B model. Claim-ready internal result; external/public claim and
+frontier API comparison remain human gates.
 Review sheet: `msrf/reports/real-repo-final-confirmation.html`.
 
 **Active branch:** real-repo executable code review (`msrf/NORTH-STAR.md`).
