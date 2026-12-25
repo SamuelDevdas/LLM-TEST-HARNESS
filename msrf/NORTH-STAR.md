@@ -22,7 +22,7 @@ prediction.
 | Do prompt/skill guides help local models? | **No positive evidence.** RB1–RB3 guide route closed; guide neutral/negative; auto-discovery 0/4; CRUXEval v4 prompt external screen not sealed-confirmed. |
 | Does QLoRA on oracle labels transfer to weights? | **Task-specific only.** Held-out CRUXEval 4B QLoRA +7.5pp, 3 seeds p<.05, sham collapses; public task; no cross-family claim. |
 | Does it transfer to another executable family? | **No.** SynExec clean v3 REJECT; authored PatchReview binary ceiling / witness prompts + SFT negative; synthetic branch closed. |
-| Does it work on real repo software-engineering review? | **Not tested yet — this is the only active branch.** |
+| Does it work on real repo software-engineering review? | **Yes — clean fresh confirmation PASSED (internal claim-ready).** Base 4B 34/65 (52.3%, false approvals 75.6%) → clean QLoRA 3 seeds 60/59/62 (92.3/90.8/95.4%), all p<.05, mean false approvals 7.3%; sham collapses 41.5%; matches 35B local strong baseline (93.8%, FA 9.8%). Not yet frontier API or multi-file scope; external claim human-gated. |
 
 ## Direction rules
 - **Allowed next work:** build a ~30-item real-repo patch-review pilot with hidden tests /

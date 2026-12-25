@@ -74,6 +74,8 @@ Review this register at every gate.
 
 | D53 | Process-rule validation risked self-grading | Anti-circling gate spec test: dev 12/12 and "holdout" 12/12, but cases and labels were authored with the rule (tautological); would overclaim extrapolation | Skill §8 adds no-self-grading rule: self-authored rule-shaped tests = specification/unit only; freeze rule and validate on independent blind labels or prospectively on next ≥10 real proposals, logging decisions/rationale and reporting false stops/missed circles before claiming generalisation | PARTIAL (prospective log open; must fill on next real proposals) |
 
+| D54 | Real-repo PASS labels included probe-escaping mutations (not semantically equivalent) | Audit: 5/10 pilot, 7/9 fresh, 14/24 confirm, 24/42 next PASS rows were not verified-safe transforms; invalidated prior real-repo prompt/QLoRA results | Builder fixed: PASS only from safe transforms (rename/materialize/reverse equality); probe-matching mutations dropped. Added `audit_real_labels.py` exit-2 gate (PASS safe-origin + FAIL witness executes differently + function-disjointness). Clean suites all pass audit (pilot30, fresh30, confirm26, next82, final65); all pre-fix results retracted | FIXED (builder + audit gate) |
+
 ## Standing systemic controls
 
 - Read `RCCA-THESIS.md`, `HYPOTHESIS-STATUS.md`, `RCCA-FAILURES.md`, and this register before a new gate.
