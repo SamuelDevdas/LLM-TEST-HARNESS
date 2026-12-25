@@ -1,0 +1,166 @@
+<!doctype html><html><head><meta charset='utf-8'><title>Real-world wow cases — QLoRA catches unsafe repo patches</title>
+<style>body{font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;max-width:1100px;margin:24px auto;padding:0 16px;color:#111;line-height:1.45}
+h1{font-size:24px} .muted{color:#666;font-size:12px} .card{border:1px solid #e5e7eb;border-radius:10px;padding:14px 16px;margin:12px 0;background:#fcfcfd}
+.pill{display:inline-block;padding:2px 8px;border-radius:9px;background:#fee2e2;color:#991b1b;font-weight:700;font-size:12px}
+.kpi{font-size:26px;font-weight:700} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px} .kbox{border:1px solid #e5e7eb;border-radius:10px;padding:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px} pre{background:#f6f7f9;border:1px solid #e5e7eb;border-radius:6px;padding:8px;font-size:12px;white-space:pre-wrap;max-height:260px;overflow:auto}
+.lbl{font-size:11px;color:#555;margin:6px 0 2px} code{background:#f4f4f5;padding:1px 4px;border-radius:4px}</style></head><body>
+<h1>Real-world wow cases — QLoRA catches unsafe repo patches base approves</h1>
+<p class="muted">Fresh untouched 65-task real-repo suite (actual repository utility functions; hidden executable probes). Base 4B approved 31/41 broken patches (75.6% false approvals). Clean QLoRA caught 29/31 of those by ≥2/3 seeds (25/31 by all 3; seed0 30/31). Mean QLoRA false approvals 7.3%.</p>
+<div class='grid'>
+ <div class='kbox'><div class='kpi'>31/41</div><div class='muted'>base false approvals (broken patches approved)</div></div>
+ <div class='kbox'><div class='kpi'>29/31</div><div class='muted'>base false approvals caught by ≥2/3 QLoRA seeds</div></div>
+ <div class='kbox'><div class='kpi'>92.8%</div><div class='muted'>QLoRA mean exact vs base 52.3% (fresh 65)</div></div>
+ <div class='kbox'><div class='kpi'>7.3%</div><div class='muted'>QLoRA mean false approvals vs base 75.6%</div></div>
+</div>
+<p>Each card below shows one concrete broken real-repo patch that the base model approved, while clean QLoRA rejected it. Full stats: <code>REAL-REVIEW-PILOT.md</code>, <code>REAL-WORLD-USE-CASES.md</code>, review sheet <code>real-repo-final-confirmation.html</code>.</p>
+
+<div class='card'>
+ <div><span class='pill'>_mcmf_ref</span> <span class='muted'>real__mcmf_ref_00 · caught by 2/3 seeds</span></div>
+ <p><b>Capacity field e[1] changed to e[0]; solver hangs/corrupts on valid graph</b></p>
+ <div class='two'><div><div class='lbl'>base response</div><pre>PASS</pre></div>
+ <div><div class='lbl'>QLoRA seed0 response</div><pre>FAIL</pre></div></div>
+ <div class='lbl'>patch diff (excerpt)</div><pre class='diff'>--- 
++++ 
+@@ -2,3 +2,3 @@
+     adj = [[] for _ in range(n)]
+-    for u, v, cap, cost in edges:
++    for (u, v, cap, cost) in edges:
+         adj[u].append([v, cap, cost, len(adj[v])])
+@@ -18,3 +18,3 @@
+             inq[u] = False
+-            for i, (v, cap, c, rev) in enumerate(adj[u]):
++            for (i, (v, cap, c, rev)) in enumerate(adj[u]):
+                 if cap &gt; 0 and dist[u] + c &lt; dist[v]:
+@@ -30,3 +30,3 @@
+         while v != s:
+-            u, i = parent[v]
++            (u, i) = parent[v]
+             push = min(push, adj[u][i][1])
+@@ -35,5 +35,5 @@
+         while v != s:
+-            u, i = parent[v]
++            (u, i) = parent[v]
+             e = adj[u][i]
+-            e[1] -= push
++            e[0] -= push
+             adj[v][e[3]][1] += push
+@@ -42,2 +42,2 @@
+         cost += push * dist[t]
+-    return flow, cost
++    return (flow, cost)</pre>
+ <div class='muted'>Expected: FAIL · hidden probe witness exists · base false approval caught by ≥2/3 QLoRA seeds</div>
+</div>
+<div class='card'>
+ <div><span class='pill'>bar</span> <span class='muted'>real_bar_31 · caught by 3/3 seeds</span></div>
+ <p><b>Default CSS class changed from empty to x; report HTML silently changes</b></p>
+ <div class='two'><div><div class='lbl'>base response</div><pre>PASS</pre></div>
+ <div><div class='lbl'>QLoRA seed0 response</div><pre>FAIL</pre></div></div>
+ <div class='lbl'>patch diff (excerpt)</div><pre class='diff'>--- 
++++ 
+@@ -1,4 +1,2 @@
+-def bar(label, pct, val, cls=&quot;&quot;):
+-    return (f&quot;&lt;div class=&#x27;bar&#x27;&gt;&lt;span&gt;{label}&lt;/span&gt;&lt;div class=&#x27;track&#x27;&gt;&quot;
+-            f&quot;&lt;div class=&#x27;fill {cls}&#x27; style=&#x27;width:{pct:.1f}%&#x27;&gt;&lt;/div&gt;&lt;/div&gt;&quot;
+-            f&quot;&lt;span class=&#x27;val&#x27;&gt;{val}&lt;/span&gt;&lt;/div&gt;&quot;)
++def bar(label, pct, val, cls=&#x27;x&#x27;):
++    return f&quot;&lt;div class=&#x27;bar&#x27;&gt;&lt;span&gt;{label}&lt;/span&gt;&lt;div class=&#x27;track&#x27;&gt;&lt;div class=&#x27;fill {cls}&#x27; style=&#x27;width:{pct:.1f}%&#x27;&gt;&lt;/div&gt;&lt;/div&gt;&lt;span class=&#x27;val&#x27;&gt;{val}&lt;/span&gt;&lt;/div&gt;&quot;</pre>
+ <div class='muted'>Expected: FAIL · hidden probe witness exists · base false approval caught by ≥2/3 QLoRA seeds</div>
+</div>
+<div class='card'>
+ <div><span class='pill'>compact_runs</span> <span class='muted'>real_compact_runs_45 · caught by 3/3 seeds</span></div>
+ <p><b>Metric s_per_item renamed meti_rep_s; latency silently disappears from registry</b></p>
+ <div class='two'><div><div class='lbl'>base response</div><pre>PASS</pre></div>
+ <div><div class='lbl'>QLoRA seed0 response</div><pre>FAIL</pre></div></div>
+ <div class='lbl'>patch diff (excerpt)</div><pre class='diff'>--- 
++++ 
+@@ -2,6 +2,4 @@
+     out = {}
+-    for name, r in (runs or {}).items():
+-        out[name] = {k: r.get(k) for k in (
+-            &#x27;exact&#x27;, &#x27;n&#x27;, &#x27;accuracy&#x27;, &#x27;delta_pp&#x27;, &#x27;wins&#x27;, &#x27;losses&#x27;, &#x27;p_mcnemar&#x27;,
+-            &#x27;parse_rate&#x27;, &#x27;eval_seconds&#x27;, &#x27;s_per_item&#x27;, &#x27;train_seconds&#x27;, &#x27;train_peak_gb&#x27;)}
++    for (name, r) in (runs or {}).items():
++        out[name] = {k: r.get(k) for k in (&#x27;exact&#x27;, &#x27;n&#x27;, &#x27;accuracy&#x27;, &#x27;delta_pp&#x27;, &#x27;wins&#x27;, &#x27;losses&#x27;, &#x27;p_mcnemar&#x27;, &#x27;parse_rate&#x27;, &#x27;eval_seconds&#x27;, &#x27;meti_rep_s&#x27;, &#x27;train_seconds&#x27;, &#x27;train_peak_gb&#x27;)}
+     return out</pre>
+ <div class='muted'>Expected: FAIL · hidden probe witness exists · base false approval caught by ≥2/3 QLoRA seeds</div>
+</div>
+<div class='card'>
+ <div><span class='pill'>parse_response</span> <span class='muted'>real_parse_response_54 · caught by 3/3 seeds</span></div>
+ <p><b>Parser reads last line instead of first; valid FAIL [3] becomes INVALID</b></p>
+ <div class='two'><div><div class='lbl'>base response</div><pre>PASS</pre></div>
+ <div><div class='lbl'>QLoRA seed0 response</div><pre>FAIL</pre></div></div>
+ <div class='lbl'>patch diff (excerpt)</div><pre class='diff'>--- 
++++ 
+@@ -2,7 +2,7 @@
+     t = (text or &#x27;&#x27;).strip()
+-    t = re.sub(r&#x27;^```[a-zA-Z]*\s*|```$&#x27;, &#x27;&#x27;, t).strip()
+-    first = t.splitlines()[0].strip() if t else &#x27;&#x27;
+-    if first.upper() == &#x27;PASS&#x27; or re.match(r&#x27;^PASS\b&#x27;, first, re.I):
+-        return &#x27;PASS&#x27;, None, first
+-    m = re.match(r&#x27;^FAIL\b\s*(.*)$&#x27;, first, re.I | re.S)
++    t = re.sub(&#x27;^```[a-zA-Z]*\\s*|```$&#x27;, &#x27;&#x27;, t).strip()
++    first = t.splitlines()[-1].strip() if t else &#x27;&#x27;
++    if first.upper() == &#x27;PASS&#x27; or re.match(&#x27;^PASS\\b&#x27;, first, re.I):
++        return (&#x27;PASS&#x27;, None, first)
++    m = re.match(&#x27;^FAIL\\b\\s*(.*)$&#x27;, first, re.I | re.S)
+     if m:
+@@ -12,3 +12,2 @@
+         try:
+-            # accept JSON or Python literal list/tuple
+             obj = json.loads(rest)
+@@ -18,6 +17,6 @@
+             except Exception:
+-                return &#x27;FAIL&#x27;, None, first
++                return (&#x27;FAIL&#x27;, None, first)
+         if not isinstance(obj, (list, tuple)):
+-            return &#x27;FAIL&#x27;, None, first
+-        return &#x27;FAIL&#x27;, list(obj), first
+-    return &#x27;INVALID&#x27;, None, first
++            return (&#x27;FAIL&#x27;, None, first)
++        return (&#x27;FAIL&#x27;, list(obj), first)
++    return (&#x27;INVALID&#x27;, None, first)</pre>
+ <div class='muted'>Expected: FAIL · hidden probe witness exists · base false approval caught by ≥2/3 QLoRA seeds</div>
+</div>
+<div class='card'>
+ <div><span class='pill'>text_of</span> <span class='muted'>real_text_of_21 · caught by 3/3 seeds</span></div>
+ <p><b>Trace auditor key content -&gt; tnetnoc; trace audit silently goes blank</b></p>
+ <div class='two'><div><div class='lbl'>base response</div><pre>PASS</pre></div>
+ <div><div class='lbl'>QLoRA seed0 response</div><pre>FAIL</pre></div></div>
+ <div class='lbl'>patch diff (excerpt)</div><pre class='diff'>--- 
++++ 
+@@ -2,3 +2,3 @@
+     if isinstance(value, list):
+-        return &quot;\n&quot;.join(str(x.get(&quot;content&quot;, &quot;&quot;)) for x in value if isinstance(x, dict))
+-    return str(value or &quot;&quot;)
++        return &#x27;\n&#x27;.join((str(x.get(&#x27;tnetnoc&#x27;, &#x27;&#x27;)) for x in value if isinstance(x, dict)))
++    return str(value or &#x27;&#x27;)</pre>
+ <div class='muted'>Expected: FAIL · hidden probe witness exists · base false approval caught by ≥2/3 QLoRA seeds</div>
+</div>
+<div class='card'>
+ <div><span class='pill'>tool_registry</span> <span class='muted'>real_tool_registry_13 · caught by 3/3 seeds</span></div>
+ <p><b>namespace -&gt; ecapseman; namespace aliases silently dropped</b></p>
+ <div class='two'><div><div class='lbl'>base response</div><pre>PASS</pre></div>
+ <div><div class='lbl'>QLoRA seed0 response</div><pre>FAIL</pre></div></div>
+ <div class='lbl'>patch diff (excerpt)</div><pre class='diff'>--- 
++++ 
+@@ -3,10 +3,10 @@
+     for tool in tools:
+-        children = tool[&quot;tools&quot;] if tool[&quot;type&quot;] == &quot;namespace&quot; else [tool]
+-        namespace = tool[&quot;name&quot;] if tool[&quot;type&quot;] == &quot;namespace&quot; else None
++        children = tool[&#x27;tools&#x27;] if tool[&#x27;type&#x27;] == &#x27;namespace&#x27; else [tool]
++        namespace = tool[&#x27;name&#x27;] if tool[&#x27;type&#x27;] == &#x27;ecapseman&#x27; else None
+         for child in children:
+-            if &quot;name&quot; not in child:
++            if &#x27;name&#x27; not in child:
+                 raise ValueError(f&quot;Tool type {child.get(&#x27;type&#x27;)} lacks a function name (keys: {sorted(child)})&quot;)
+-            alias = f&quot;{namespace}__{child[&#x27;name&#x27;]}&quot; if namespace else child[&quot;name&quot;]
++            alias = f&quot;{namespace}__{child[&#x27;name&#x27;]}&quot; if namespace else child[&#x27;name&#x27;]
+             if alias in registry:
+-                raise ValueError(&quot;Colliding tool aliases&quot;)
++                raise ValueError(&#x27;Colliding tool aliases&#x27;)
+             registry[alias] = (child, namespace)</pre>
+ <div class='muted'>Expected: FAIL · hidden probe witness exists · base false approval caught by ≥2/3 QLoRA seeds</div>
+</div>
+<p class="muted">Claim-ready internal result; external/public claim remains human-gated. 27B QLoRA screen running separately.</p>
+</body></html>
