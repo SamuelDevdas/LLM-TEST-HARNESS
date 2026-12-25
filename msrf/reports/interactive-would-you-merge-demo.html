@@ -1,0 +1,145 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Would you merge this change? — interactive review demo</title>
+<style>
+:root{--ink:#111827;--muted:#6b7280;--line:#e5e7eb;--bg:#f8fafc;--red:#b91c1c;--redbg:#fee2e2;--green:#166534;--greenbg:#dcfce7;--blue:#1d4ed8;--bluebg:#dbeafe}
+*{box-sizing:border-box} body{margin:0;background:#fff;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5}
+main{max-width:1060px;margin:0 auto;padding:32px 18px 48px}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.12;letter-spacing:-.02em;margin:0 0 8px}
+.lead{font-size:18px;color:#374151;max-width:800px}
+.meterbox{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:18px 0 24px}
+.meter{display:flex;gap:12px;flex-wrap:wrap} .m{flex:1;min-width:180px} .m .big{font-size:26px;font-weight:800} .m .sub{font-size:12px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{border:1px solid var(--line);border-radius:16px;padding:18px 18px 14px;background:#fff}
+.topline{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.num{font-size:12px;font-weight:700;color:var(--muted)} .tag{font-size:11px;background:#f3f4f6;color:#374151;padding:2px 8px;border-radius:99px}
+h2{font-size:18px;margin:4px 0 6px} .what{color:#374151;font-size:14px;margin:0 0 12px;min-height:50px}
+.buttons{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid #d1d5db;border-radius:10px;padding:8px 11px;font-size:13px;font-weight:650;cursor:pointer;background:#fff}
+.btn.base:hover{background:var(--redbg);border-color:#fecaca} .btn.tuned:hover{background:var(--greenbg);border-color:#bbf7d0} .btn.truth:hover{background:var(--bluebg);border-color:#bfdbfe}
+.answers{margin-top:10px;display:grid;gap:8px}
+.answer{border-radius:10px;padding:9px 11px;font-size:13px;display:flex;flex-direction:column;gap:4px}
+.answer.base{background:var(--redbg);border:1px solid #fecaca} .answer.tuned{background:var(--greenbg);border:1px solid #bbf7d0} .answer.truth{background:var(--bluebg);border:1px solid #bfdbfe}
+.answer b{font-size:11px;text-transform:uppercase;letter-spacing:.04em;opacity:.75} .answer small{color:#4b5563;font-size:12px}
+.chip{display:inline-block;width:fit-content;border-radius:99px;padding:3px 9px;font-size:12px;font-weight:700} .chip.red{background:#fecaca;color:#7f1d1d} .chip.green{background:#bbf7d0;color:#14532d}
+details{margin-top:10px;color:var(--muted);font-size:12px} summary{cursor:pointer;color:#4b5563;font-weight:600} code{background:#f3f4f6;padding:1px 4px;border-radius:4px}
+.note{background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:14px 16px;margin:24px 0 0;color:#78350f;font-size:14px}
+@media(max-width:760px){.cards{grid-template-columns:1fr}}
+</style></head><body><main>
+<h1>Would you merge this change?</h1>
+<p class="lead">Six real code changes from the project's own tools. Each one looks plausible — but all six are broken. Ask the original 4B model, the fine-tuned 4B model, then reveal the hidden test.</p>
+<div class="meterbox"><div class="meter">
+  <div class="m"><div class="big bad">31/41</div><div class="sub">broken patches the original 4B approved (75.6%)</div></div>
+  <div class="m"><div class="big good">7.3%</div><div class="sub">broken patches the fine-tuned 4B approved (mean of 3 seeds)</div></div>
+  <div class="m"><div class="big">52% → 93%</div><div class="sub">overall correct decisions, original → fine-tuned</div></div>
+</div></div>
+<p class="lead" style="font-size:15px">These are real repository utility patches (not made-up snippets); the hidden test suite is the judge. Click each button to reveal one answer at a time.</p>
+<div class="cards">
+<article class="card" data-id="real__mcmf_ref_00">
+  <div class="topline"><span class="num">Case 1</span><span class="tag">real repo function</span></div>
+  <h2>A cost/scheduling calculator could hang</h2>
+  <p class="what">The patch changed one internal field in a flow-planning algorithm. On a valid task the solver gets stuck instead of returning a result.</p>
+  <div class="buttons">
+    <button class="btn base" onclick="reveal(this,'base')">Ask original 4B</button>
+    <button class="btn tuned" onclick="reveal(this,'tuned')">Ask fine-tuned 4B</button>
+    <button class="btn truth" onclick="reveal(this,'truth')">Reveal hidden test</button>
+  </div>
+  <div class="answers">
+    <div class="answer base" hidden><b>Original 4B said</b><span class="chip red">APPROVED as safe</span><small>The change would actually break behaviour.</small></div>
+    <div class="answer tuned" hidden><b>Fine-tuned 4B said</b><span class="chip green">REJECTED — needs changes</span><small>Caught by 2/3 fine-tuned seeds.</small></div>
+    <div class="answer truth" hidden><b>Hidden test result</b><span class="chip red">FAIL — change is broken</span><small>The job hangs; a real workflow would stall or timeout.</small></div>
+  </div>
+  <details><summary>What was the change? (technical detail)</summary><p><code>_mcmf_ref</code> · expected label <b>FAIL</b> · base response <code>PASS</code> · fine-tuned seed0 response <code>FAIL</code></p></details>
+</article>
+<article class="card" data-id="real_parse_response_54">
+  <div class="topline"><span class="num">Case 2</span><span class="tag">real repo function</span></div>
+  <h2>A result checker would discard valid answers</h2>
+  <p class="what">The patch made the parser read the last line instead of the first. A valid “FAIL” reply is misread as malformed.</p>
+  <div class="buttons">
+    <button class="btn base" onclick="reveal(this,'base')">Ask original 4B</button>
+    <button class="btn tuned" onclick="reveal(this,'tuned')">Ask fine-tuned 4B</button>
+    <button class="btn truth" onclick="reveal(this,'truth')">Reveal hidden test</button>
+  </div>
+  <div class="answers">
+    <div class="answer base" hidden><b>Original 4B said</b><span class="chip red">APPROVED as safe</span><small>The change would actually break behaviour.</small></div>
+    <div class="answer tuned" hidden><b>Fine-tuned 4B said</b><span class="chip green">REJECTED — needs changes</span><small>Caught by 3/3 fine-tuned seeds.</small></div>
+    <div class="answer truth" hidden><b>Hidden test result</b><span class="chip red">FAIL — change is broken</span><small>Valid results would be thrown away or scored wrong.</small></div>
+  </div>
+  <details><summary>What was the change? (technical detail)</summary><p><code>parse_response</code> · expected label <b>FAIL</b> · base response <code>PASS</code> · fine-tuned seed0 response <code>FAIL</code></p></details>
+</article>
+<article class="card" data-id="real_text_of_21">
+  <div class="topline"><span class="num">Case 3</span><span class="tag">real repo function</span></div>
+  <h2>An audit log would silently go blank</h2>
+  <p class="what">A field name was typo-ed, so text extracted from recorded traces comes back empty.</p>
+  <div class="buttons">
+    <button class="btn base" onclick="reveal(this,'base')">Ask original 4B</button>
+    <button class="btn tuned" onclick="reveal(this,'tuned')">Ask fine-tuned 4B</button>
+    <button class="btn truth" onclick="reveal(this,'truth')">Reveal hidden test</button>
+  </div>
+  <div class="answers">
+    <div class="answer base" hidden><b>Original 4B said</b><span class="chip red">APPROVED as safe</span><small>The change would actually break behaviour.</small></div>
+    <div class="answer tuned" hidden><b>Fine-tuned 4B said</b><span class="chip green">REJECTED — needs changes</span><small>Caught by 3/3 fine-tuned seeds.</small></div>
+    <div class="answer truth" hidden><b>Hidden test result</b><span class="chip red">FAIL — change is broken</span><small>Investigation reports would look empty even though logs exist.</small></div>
+  </div>
+  <details><summary>What was the change? (technical detail)</summary><p><code>text_of</code> · expected label <b>FAIL</b> · base response <code>PASS</code> · fine-tuned seed0 response <code>FAIL</code></p></details>
+</article>
+<article class="card" data-id="real_tool_registry_13">
+  <div class="topline"><span class="num">Case 4</span><span class="tag">real repo function</span></div>
+  <h2>Tool routing could break</h2>
+  <p class="what">A typo in the namespace check meant grouped tools lost their group name.</p>
+  <div class="buttons">
+    <button class="btn base" onclick="reveal(this,'base')">Ask original 4B</button>
+    <button class="btn tuned" onclick="reveal(this,'tuned')">Ask fine-tuned 4B</button>
+    <button class="btn truth" onclick="reveal(this,'truth')">Reveal hidden test</button>
+  </div>
+  <div class="answers">
+    <div class="answer base" hidden><b>Original 4B said</b><span class="chip red">APPROVED as safe</span><small>The change would actually break behaviour.</small></div>
+    <div class="answer tuned" hidden><b>Fine-tuned 4B said</b><span class="chip green">REJECTED — needs changes</span><small>Caught by 3/3 fine-tuned seeds.</small></div>
+    <div class="answer truth" hidden><b>Hidden test result</b><span class="chip red">FAIL — change is broken</span><small>Calls could be routed to the wrong tool or fail to find it.</small></div>
+  </div>
+  <details><summary>What was the change? (technical detail)</summary><p><code>tool_registry</code> · expected label <b>FAIL</b> · base response <code>PASS</code> · fine-tuned seed0 response <code>FAIL</code></p></details>
+</article>
+<article class="card" data-id="real_compact_runs_45">
+  <div class="topline"><span class="num">Case 5</span><span class="tag">real repo function</span></div>
+  <h2>Performance data would silently disappear</h2>
+  <p class="what">A timing field was renamed in the experiment-record code.</p>
+  <div class="buttons">
+    <button class="btn base" onclick="reveal(this,'base')">Ask original 4B</button>
+    <button class="btn tuned" onclick="reveal(this,'tuned')">Ask fine-tuned 4B</button>
+    <button class="btn truth" onclick="reveal(this,'truth')">Reveal hidden test</button>
+  </div>
+  <div class="answers">
+    <div class="answer base" hidden><b>Original 4B said</b><span class="chip red">APPROVED as safe</span><small>The change would actually break behaviour.</small></div>
+    <div class="answer tuned" hidden><b>Fine-tuned 4B said</b><span class="chip green">REJECTED — needs changes</span><small>Caught by 3/3 fine-tuned seeds.</small></div>
+    <div class="answer truth" hidden><b>Hidden test result</b><span class="chip red">FAIL — change is broken</span><small>Reports keep working but quietly lose how long runs took.</small></div>
+  </div>
+  <details><summary>What was the change? (technical detail)</summary><p><code>compact_runs</code> · expected label <b>FAIL</b> · base response <code>PASS</code> · fine-tuned seed0 response <code>FAIL</code></p></details>
+</article>
+<article class="card" data-id="real_bar_31">
+  <div class="topline"><span class="num">Case 6</span><span class="tag">real repo function</span></div>
+  <h2>A report graphic would change without notice</h2>
+  <p class="what">The patch changed the default styling class in the chart-bar generator.</p>
+  <div class="buttons">
+    <button class="btn base" onclick="reveal(this,'base')">Ask original 4B</button>
+    <button class="btn tuned" onclick="reveal(this,'tuned')">Ask fine-tuned 4B</button>
+    <button class="btn truth" onclick="reveal(this,'truth')">Reveal hidden test</button>
+  </div>
+  <div class="answers">
+    <div class="answer base" hidden><b>Original 4B said</b><span class="chip red">APPROVED as safe</span><small>The change would actually break behaviour.</small></div>
+    <div class="answer tuned" hidden><b>Fine-tuned 4B said</b><span class="chip green">REJECTED — needs changes</span><small>Caught by 3/3 fine-tuned seeds.</small></div>
+    <div class="answer truth" hidden><b>Hidden test result</b><span class="chip red">FAIL — change is broken</span><small>Dashboard visuals change silently; nobody gets warned.</small></div>
+  </div>
+  <details><summary>What was the change? (technical detail)</summary><p><code>bar</code> · expected label <b>FAIL</b> · base response <code>PASS</code> · fine-tuned seed0 response <code>FAIL</code></p></details>
+</article></div>
+<div class="note"><b>Why it matters:</b> the original 4B model approves unsafe real-world changes; after fine-tuning on verified examples, the same 4B model rejects almost all of them while matching a much larger 35B local model. The six cards above are among <b>29/31</b> base false approvals caught by at least 2/3 fine-tuned seeds.</div>
+<p class="muted" style="font-size:12px;margin-top:16px">Offline static demo · fresh real-repo suite · details and raw data: <code>REAL-WORLD-USE-CASES.md</code>, <code>REAL-REVIEW-PILOT.md</code>, <code>real-world-wow-cases-plain.html</code>.</p>
+</main>
+<script>
+function reveal(btn, kind) {
+  const card = btn.closest('.card');
+  const answer = card.querySelector('.answer.' + kind);
+  answer.hidden = false;
+  btn.disabled = true;
+  btn.style.opacity = '.55';
+}
+</script>
+</body></html>
