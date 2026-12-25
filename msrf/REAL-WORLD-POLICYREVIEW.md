@@ -16,7 +16,21 @@ paid. No code, no jargon.
 - REJECT recall 102/120 (85%), APPROVE recall 119/120 (99.2%), **false approvals 18/120 = 15.0%**.
 - Strong model is still permissive on policy violations; clear headroom.
 
-## 4B base + QLoRA
-- Qwen3.5-4B weights re-downloaded via parallel range curl (3.03 GB) after `/tmp` cleanup.
-- Base 4B eval running; QLoRA fine-tune planned next (500 train / 60 valid, 200 iters,
-  lr 2e-5, seq 1024, mask-prompt; 240 sealed eval; false-approval safety gate).
+## 4B base + QLoRA (structured claims)
+- Base 4B: **207/240 = 86.25%** verdict accuracy (strict 197/240), false approvals 10/120 = 8.3%.
+- QLoRA seed0: 213/240 = 88.75% (+2.5 pp), false approvals 11/120 = 9.2% → fails screen; too easy/no safety gain.
+
+## PolicyReview NL (plain-English claim narratives) — screen PASS
+`build_policyreview_nl.py`: same policy/oracle; 500 train / 60 valid / 240 sealed balanced
+(seed 20270115); claim written as natural narrative.
+
+| Arm (sealed 240 NL) | Verdict accuracy | Strict fmt | False approvals | APPROVE recall |
+|---|---:|---:|---:|---:|
+| Base Qwen3.5-4B | 192/240 (80.0%) | 240/240 | 9/120 = 7.5% | 67.5% |
+| **QLoRA seed 0** | **214/240 (89.17%)** | **240/240** | **6/120 = 5.0%** | **83.3%** |
+
+**+9.17 pp**, wins 27 / losses 5, exact McNemar **p=.00011**; false approvals fall
+7.5%→5.0%; PASS pre-registered screen (`REAL-WORLD-POLICYREVIEW-NL-PREREG.md`).
+Seeds 1–2 + shuffled-target sham are running; if they replicate, this is the universal
+“Would you approve this expense?” wow case with an offline interactive demo:
+`msrf/reports/policyreview-interactive-demo.html`.

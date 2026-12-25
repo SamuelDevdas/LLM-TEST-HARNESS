@@ -1,0 +1,26 @@
+{
+  "result": "/tmp/pi/policyreview-nl-qlora-s0.json",
+  "n": 240,
+  "verdict_exact": 214,
+  "verdict_accuracy": 0.8916666666666667,
+  "strict_exact": 214,
+  "strict_accuracy": 0.8916666666666667,
+  "false_approvals": 6,
+  "reject_n": 120,
+  "false_approval_rate": 0.05,
+  "approve_recall": 0.8333333333333334,
+  "by_label": {
+    "REJECT": {
+      "n": 120,
+      "correct": 114
+    },
+    "APPROVE": {
+      "n": 120,
+      "correct": 100
+    }
+  },
+  "preds": {
+    "REJECT": 134,
+    "APPROVE": 106
+  }
+}
