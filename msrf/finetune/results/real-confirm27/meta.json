@@ -1,0 +1,47 @@
+{
+ "name": "RealRepo PatchReview confirm27",
+ "seed": 20270113,
+ "n": 39,
+ "labels": {
+  "FAIL": 24,
+  "PASS": 15
+ },
+ "functions": [
+  "_options_from_query",
+  "check",
+  "check_pair",
+  "extra_tags"
+ ],
+ "sha256": "9405e17a49f92f6839c7b9f7c8dc05590f784b5a5e37e920e84a677817ab5944",
+ "stats": [
+  {
+   "function": "check",
+   "file": "msrf/datagen/audit_traces.py",
+   "n": 11,
+   "FAIL": 8,
+   "PASS": 3
+  },
+  {
+   "function": "check_pair",
+   "file": "msrf/eval/provenance.py",
+   "n": 13,
+   "FAIL": 8,
+   "PASS": 5
+  },
+  {
+   "function": "_options_from_query",
+   "file": "msrf/rl/rewards.py",
+   "n": 4,
+   "FAIL": 0,
+   "PASS": 4
+  },
+  {
+   "function": "extra_tags",
+   "file": "/Users/samue/Desktop/1-QUICK REFERENCE/reference_projects/SD-PersonalToolbox/utils/local-model-serving/frontier_scan.py",
+   "n": 11,
+   "FAIL": 8,
+   "PASS": 3
+  }
+ ],
+ "oracle": "execute original vs patched on hidden repository probe suite"
+}

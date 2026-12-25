@@ -27,7 +27,20 @@ from itertools import combinations as _combinations
 NS_BASE.update({'re': _re, 'ast': _ast, 'json': _json, 'html': _html, 'difflib': _difflib,
                 'math': _math, 'hashlib': _hashlib, 'Fraction': _Fraction,
                 'combinations': _combinations, 'heapq': _heapq, 'deque': _deque,
-                'itertools': _itertools})
+                'itertools': _itertools,
+                'PAIR_FIELDS': ('model_id', 'runner', 'dataset_sha256', 'grader_sha256',
+                                'chat_template_sha256', 'sampler', 'max_tokens', 'thinking',
+                                'prompt_role', 'batch_size'),
+                'OPTION_RE': _re.compile(r'^([A-J])[.)]\\s+(.*)$', _re.M),
+                'KNOWN_TAGS': {'fp8', 'reasoning', 'agentic', 'qwen4-moe', 'exl3', '2-bit',
+                               'license:apache-2.0', 'region:us', 'base_model:quantized:', 'distill',
+                               'basalt', 'omlx', 'moe', 'transformers', 'unsloth', '3-bit',
+                               'conversational', 'llama.cpp', '8-bit', 'mlx-community', '6-bit',
+                               'mixture-of-experts', 'mlx', 'qwen4-35b-a3b', 'image-text-to-text',
+                               'imatrix', 'mxfp4', 'text-generation', 'coding', 'nvfp4', 'qat',
+                               'quantized', 'mistral', 'license:other', 'dflash2', '4-bit',
+                               'bfloat16', 'gguf', 'bf16', 'en', 'qwen4', 'apple-silicon',
+                               'safetensors', 'endpoints_compatible'}})
 
 
 class _EvalTimeout(Exception):
@@ -166,6 +179,17 @@ FINAL_CASES = [
      'probes': [('PASS', {}), ('FAIL [1, 2]', {}), ('```\nPASS\n```', {}), ('FAIL\n[3]', {}), ('FAIL abc', {}), ('', {})]},
 ]
 
+CONFIRM27_CASES = [
+    {'file': 'msrf/datagen/audit_traces.py', 'name': 'check',
+     'probes': [({'n': 1, 'missing_stage': {'s': 0}, 'no_final': 0, 'switch_rate': 0.2, 'mean_chars': 100, 'confirm': 1}, 0.1, 200), ({'n': 0, 'missing_stage': {}, 'no_final': 0, 'switch_rate': 0.0, 'mean_chars': 0, 'confirm': 0}, 0.0, None), ({'n': 2, 'missing_stage': {'s': 1}, 'no_final': 1, 'switch_rate': 0.5, 'mean_chars': 500, 'confirm': 1}, 0.1, 100), ({'n': 2, 'missing_stage': {'s': 0}, 'no_final': 0, 'switch_rate': 0.1, 'mean_chars': 300, 'confirm': 1}, 0.2, 400), ({'n': 2, 'missing_stage': {'s': 0}, 'no_final': 0, 'switch_rate': 0.5, 'mean_chars': 150, 'confirm': 1}, 0.5, 100)]},
+    {'file': 'msrf/eval/provenance.py', 'name': 'check_pair',
+     'probes': [({'model_id': 'm', 'runner': 'r'}, {'model_id': 'm', 'runner': 'r'}), ({'model_id': 'm'}, {'model_id': 'n'}), (None, {'model_id': 'm'}), ({}, {}), ({'model_id': 'm', 'batch_size': 8}, {'model_id': 'm', 'batch_size': 4})]},
+    {'file': 'msrf/rl/rewards.py', 'name': '_options_from_query',
+     'probes': [('A) foo\nB) bar',), ('1. no',), ('',), ('C) x\nC) y',), (None,), ('J. last',)]},
+    {'file': REF_ROOT + 'utils/local-model-serving/frontier_scan.py', 'name': 'extra_tags',
+     'probes': [(['mlx', 'custom', 'qwen4', 'Data_Set:1', 'license:MIT', 'foo', 'foo'],), (None,), ([],), (['base_model:x', 'README', 'en', 'new_tag', 'NEW_TAG'],), (['4-bit', 'bf16', 'abc'],)]},
+]
+
 CMP_SWAP = {ast.Eq: [ast.NotEq], ast.NotEq: [ast.Eq], ast.Lt: [ast.LtE], ast.LtE: [ast.Lt],
             ast.Gt: [ast.GtE], ast.GtE: [ast.Gt], ast.In: [ast.NotIn], ast.NotIn: [ast.In]}
 BIN_SWAP = {ast.Add: [ast.Sub], ast.Sub: [ast.Add], ast.Mult: [ast.Add, ast.FloorDiv],
@@ -293,7 +317,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', required=True)
     ap.add_argument('--seed', type=int, default=20270104)
-    ap.add_argument('--suite', choices=['pilot', 'fresh', 'confirm', 'next', 'final'], default='pilot')
+    ap.add_argument('--suite', choices=['pilot', 'fresh', 'confirm', 'next', 'final', 'confirm27'], default='pilot')
     ap.add_argument('--max-fail', type=int, default=2)
     ap.add_argument('--max-pass', type=int, default=1)
     args = ap.parse_args()
@@ -301,7 +325,7 @@ def main():
     rng = random.Random(args.seed)
     rows = []; stats = []
     cases = {'pilot': CASES, 'fresh': FRESH_CASES, 'confirm': CONFIRM_CASES,
-             'next': NEXT_CASES, 'final': FINAL_CASES}[args.suite]
+             'next': NEXT_CASES, 'final': FINAL_CASES, 'confirm27': CONFIRM27_CASES}[args.suite]
     for case in cases:
         fn_name = case['name']
         orig_src, file_src = extract(case['file'], fn_name)
